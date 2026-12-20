@@ -116,6 +116,12 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - `CONCEPTS` maps English ideas to page words, so "footwork" also finds tai sabaki and tenkan. Add to it when a search comes up empty.
   - Only add public teachers to `LAB_PEOPLE` and `TITLE_PEOPLE`.
 - An "Index by attack" section built from the hand-curated `ATTACK_ITEMS` list. Update it when grades or rows change.
+  - Attacks are grouped by type (strikes, wrist grabs, shoulder grabs, from behind, weapons) in `ATTACK_GROUPS`. A new attack must be added there, or the build stops. Names are coloured Iwama orange and Kai teal, as in Techniques.
+  - Each attack has an icon from `tools/aikido/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like `ATTACKS`). It's shown on the heading and the chip; the nav is text only.
+- A "Techniques" index built from the hand-curated `TECHNIQUES` list in `build.py`, grouped into foundations, pins, throws and weapon taking.
+  - Each technique lists all its names, coloured by origin: Iwama orange (also used when both clubs share the name), Kai teal, other styles purple.
+  - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `rx` matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `rx` when a video lands in the wrong place.
+  - The Howcast "How to Do Aikido" video for each technique is added from `HOWCAST`. Howcast's attack videos go on the matching attack (`ATTACK_HOWCAST`).
 - A glossary harvested from the Reference tab tables (`harvest`): the first mention of a term links to its definition, and each definition lists where it appears.
 - Videos are rendered one per line by `videos()`, with the tag and the (source).
 

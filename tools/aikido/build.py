@@ -6,6 +6,16 @@ Each XML file is the doc's own export of one tab (Claude Docs `view` read).
 """
 import re, sys, html, datetime
 import xml.etree.ElementTree as ET
+import importlib.util as _ilu, os as _os
+# Attack icons live in their own file next to this one (loaded by path, so `python3 -I` works).
+_spec = _ilu.spec_from_file_location("attack_icons", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "attack_icons.py"))
+_mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+ATTACK_ICONS = _mod.ATTACK_ICONS
+
+
+def aicon(key, cls="aicon"):
+    svg = ATTACK_ICONS.get(key, "")
+    return svg.replace("<svg ", f'<svg class="{cls}" ', 1) if svg else ""
 
 IWAMA = {"TAOD", "TAE", "TAKN", "AVD", "HK", "PV", "NR", "TS", "TIA", "MK", "CV", "WCA", "AW", "WMAA"}
 KAI = {"TAN", "TAK", "UK", "BR"}
@@ -49,7 +59,24 @@ def crosslink(text, prefix):
     return text
 
 
+def merge_split_links(el):
+    """The doc editor sometimes splits one link into two runs with the same href. Join them back into one."""
+    kids = list(el)
+    for a, b in zip(kids, kids[1:]):
+        la, lb = a.find("link"), b.find("link")
+        if (a.tag == b.tag == "text" and la is not None and lb is not None and len(a) == len(b) == 1
+                and not (a.text or "").strip() and not (b.text or "").strip() and not (la.tail or "").strip()
+                and la.get("href") == lb.get("href") and la.get("href")):
+            la.text = (la.text or "") + (lb.text or "")
+            lb.set("href", "")  # mark as merged
+    for t in kids:
+        l = t.find("link") if t.tag == "text" else None
+        if l is not None and l.get("href") == "" and len(t) == 1:
+            el.remove(t)
+
+
 def inline(el, prefix, in_link=False):
+    merge_split_links(el)
     out = []
     for ch in el:
         tag = ch.tag
@@ -496,7 +523,9 @@ a.yt:hover,a.x:hover{text-decoration:underline}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:none;border:0;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer}
 .seg button.on{background:#444;color:var(--ink)}
-.seg button[data-v=iw].on{color:var(--or)}.seg button[data-v=kai].on{color:var(--kai)}
+.seg button[data-v=iw]{color:var(--or)}.seg button[data-v=kai]{color:var(--kai)}
+.seg button[data-v=iw].on{background:rgba(255,165,0,.2)}.seg button[data-v=kai].on{background:rgba(79,209,197,.2)}
+.seg button:not(.on):hover{background:#333}
 #menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit}
 .wrap{display:flex}
 nav.side{position:sticky;top:57px;align-self:flex-start;width:270px;flex:none;height:calc(100vh - 57px);overflow:auto;padding:16px 10px 40px 18px;border-right:1px solid var(--line)}
@@ -549,6 +578,14 @@ tr.def:target td{background:rgba(255,165,0,.12)}
 .chips a:hover{border-color:var(--or)}
 .chips a span{color:var(--mute);font-size:12px}
 p.sub{color:var(--mute);margin-top:-4px}
+nav.side .ne{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+svg.aicon{width:30px;height:30px;vertical-align:-7px;margin-right:10px;color:var(--ink);flex:none}
+svg.aicon.sm{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+.vid .dur{color:var(--mute);font-size:12px}
+.niw{color:var(--or)}.nkai{color:var(--kai)}.noth{color:var(--oth)}
+.chips a span.niw,.chips a span.nkai,.chips a span.noth,.chips a span.nb{font-size:inherit}.chips a span.niw{color:var(--or)}.chips a span.nkai{color:var(--kai)}.chips a span.noth{color:var(--oth)}.chips a span.nb{color:var(--ink)}
+table.tech td{vertical-align:top}table.tech td>div{margin:0 0 6px}table.tech .none{color:var(--mute)}
+p.hc{margin:-2px 0 10px;font-size:14px;color:var(--mute)}
 @keyframes fl{from{background:rgba(255,165,0,.28)}to{background:transparent}}
 .flash,.flash td{animation:fl 1.6s ease-out}
 footer{color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:12px}
@@ -808,6 +845,20 @@ ATTACK_ITEMS = [
 ]
 
 
+ATTACK_GROUPS = [
+    ("Strikes: uchi and tsuki", ["shomen-uchi", "yokomen-uchi", "tsuki"]),
+    ("Wrist grabs: katate dori", ["gyaku-hanmi-katate-dori", "kosa-dori", "ryote-dori", "morote-dori"]),
+    ("Shoulder grabs: kata dori", ["kata-dori", "ryokata-dori"]),
+    ("From behind: ushiro", ["ushiro-ryote-dori"]),
+    ("Weapon attacks: buki dori", ["tachi-dori", "jo-dori", "tanto-dori"]),
+]
+
+
+def attack_names(ja):
+    parts = ja.split(" / ")
+    return tech_names([(parts[0], "iw")] + ([(parts[1], "kai")] if len(parts) > 1 else []))
+
+
 def attack_index():
     rowid = {}
     for r in ROWS:
@@ -818,26 +869,191 @@ def attack_index():
         if not rid:
             raise SystemExit(f"no row for {stage} {rname}")
         groups.setdefault(key, []).append((tech, iw, kai, stage, rid))
+    byk = {k: (k, ja, en, rx) for k, ja, en, rx in ATTACKS}
+    grouped = [k for g, ks in ATTACK_GROUPS for k in ks]
+    missing = [k for k in byk if k in groups and k not in grouped]
+    if missing:
+        raise SystemExit(f"attacks not in ATTACK_GROUPS: {missing}")
     out = ['<section class="tab" id="attacks"><header class="tabhead"><p class="kicker">Index</p><h1>By attack</h1></header>',
-           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. The technique jumps to its row in the grade tables. From 3rd kyu, Iwama also asks for the main throws from attacks you choose.</p>',
-           '<div class="chips">' + "".join(f'<a href="#attack-{k}">{esc(ja.split(" / ")[0])}<span> {esc(en.split(":")[0])}</span></a>' for k, ja, en, rx in ATTACKS if k in groups) + '</div>']
+           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. The technique jumps to its row in the grade tables. From 3rd kyu, Iwama also asks for the main throws from attacks you choose. '
+           'Names are coloured like the Techniques section: <span class="niw">Iwama</span> and <span class="nkai">Kai</span>.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
-    for key, ja, en, rx in ATTACKS:
-        items = groups.get(key)
-        if not items:
+    for group, keys in ATTACK_GROUPS:
+        keys = [k for k in keys if k in groups]
+        if not keys:
             continue
-        did = GLOSS.get(ja.split(" / ")[0].lower(), (None,))[0]
-        deflink = f' \u00b7 <a class="x" href="#{did}">definition</a>' if did else ""
-        out.append(f'<h2 id="attack-{key}"><a class="anchor" href="#attack-{key}">#</a>{esc(ja)}</h2><p class="sub">{esc(en)}{deflink}</p>')
-        nav.append((2, f"attack-{key}", ja.split(" / ")[0] + " \u00b7 " + en.split(":")[0], "attacks"))
-        out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
-        for tech, iw, kai, stage, rid in items:
-            out.append(f'<tr><td data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
-                       f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
-                       f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
-        out.append("</tbody></table></div>")
+        gid = "attacks-" + slug(group.split(":")[0])
+        out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
+        out.append('<div class="chips">' + "".join(f'<a href="#attack-{k}">{aicon(k, "aicon sm")}{attack_names(byk[k][1])}<span> {esc(byk[k][2].split(":")[0])}</span></a>' for k in keys) + '</div>')
+        nav.append((2, gid, group.split(":")[0], "attacks"))
+        for key in keys:
+            _, ja, en, rx = byk[key]
+            items = groups[key]
+            did = GLOSS.get(ja.split(" / ")[0].lower(), (None,))[0]
+            deflink = f' \u00b7 <a class="x" href="#{did}">definition</a>' if did else ""
+            hc = "".join(f'<p class="hc">Overview from another style: {howto_vid(n)}</p>' for n in ATTACK_HOWCAST.get(key, []))
+            out.append(f'<h3 id="attack-{key}"><a class="anchor" href="#attack-{key}">#</a>{aicon(key)}{attack_names(ja)}</h3><p class="sub">{esc(en)}{deflink}</p>{hc}')
+            nav.append((3, f"attack-{key}", ("html", attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span>'), "attacks"))
+            out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
+            for tech, iw, kai, stage, rid in items:
+                out.append(f'<tr><td data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
+                           f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
+                           f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
+            out.append("</tbody></table></div>")
     out.append("</section>")
     return "".join(out), nav
+
+
+# Howcast "How to Do Aikido" (New York Aikikai): playlist number -> (video id, title, length).
+HOWTO_LIST = "PL970B7BDB368DB950"
+HOWCAST = {
+    2: ("OQ7e-8yKfI4", "How to Do Tai Sabaki", "3:28"), 3: ("qa_FqblUxLU", "How to Do Te Sabaki", "2:45"),
+    4: ("jWDN6bxlC98", "How to Do Suwari Waza", "2:28"), 5: ("CQRrpGQWtoo", "How to Do Ukemi Nage", "3:11"),
+    6: ("7ZhiuhbWD5E", "How to Do Katatetori", "2:15"), 7: ("3I2dGhDeZjU", "How to Do Katatori", "1:43"),
+    8: ("NoU2wlNrup0", "How to Do Morotetori & Ushiro", "2:28"), 9: ("TLnIpDVA4P0", "How to Do Shomen, Yokomen & Tsuki", "3:24"),
+    10: ("KihiVy0in4E", "How to Do Irimi Nage", "2:11"), 11: ("T9vWR7EdQdM", "How to Do Shihonage", "1:47"),
+    12: ("tLsXsaGlMWQ", "How to Do Kokyu Nage", "1:26"), 13: ("gqvZ4KzIESw", "How to Do Kaiten Nage", "1:57"),
+    14: ("tpkrD9hxiJE", "How to Do Udekime Nage", "1:37"), 15: ("JT9b4ZnLF6E", "How to Do Juji Nage", "1:46"),
+    16: ("i8uu52XeZno", "How to Do Koshi Nage", "2:11"), 17: ("uEEV-ZzoWgo", "How to Do Aiki Otoshi", "2:12"),
+    18: ("ZGOtPXAPYx0", "How to Do Sumi Otoshi", "1:32"), 19: ("SVdY3AwlH_w", "How to Do Ikkyo", "1:59"),
+    20: ("ummLn3M_Sk8", "How to Do Nikyo", "2:30"), 21: ("u71nroaAXnM", "How to Do Sankyo", "2:33"),
+    22: ("ksGerDJYcc8", "How to Do Yonkyo", "2:02"), 23: ("b3MGSYIzUFw", "How to Do Gokyo", "2:34"),
+    24: ("ll1GCzl4Bxg", "How to Do Kotegaeshi", "1:40"), 25: ("mjbZDCkIZeU", "How to Do Hiji Waza", "3:01"),
+    26: ("05hBVD0tHgg", "How to Do Kubishime", "3:02"), 27: ("iLU5Q5vt2QQ", "How to Do Tanto Tori", "3:32"),
+    28: ("oEbok4Ckddc", "How to Do Jo Tori", "3:25"), 29: ("0chEhBFIT1M", "How to Do Tachi Tori", "2:51"),
+}
+# Howcast's attack videos go on the matching attack in "Index by attack".
+ATTACK_HOWCAST = {"gyaku-hanmi-katate-dori": [6], "kosa-dori": [6], "kata-dori": [7], "ryokata-dori": [7],
+                  "morote-dori": [8], "ushiro-ryote-dori": [8], "shomen-uchi": [9], "yokomen-uchi": [9], "tsuki": [9]}
+
+
+def howto_vid(n):
+    vid, title, dur = HOWCAST[n]
+    u = f"https://www.youtube.com/watch?v={vid}&list={HOWTO_LIST}&index={n}"
+    return (f'<span class="vid vid-oth" data-u="{esc(u)}"><a class="yt" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>'
+            f' <span class="lbl oth" data-u="{esc(u)}">Aikido</span> <span class="src">(Howcast)</span> <span class="dur">{esc(dur)}</span></span>')
+
+
+# The Techniques index. Names carry where they come from: "both" (both clubs), "iw", "kai" or "oth" (other styles,
+# mostly Howcast's Aikikai names). `rx` finds the technique in a video title, or in the grade-table row a video sits in.
+# (key, [(name, origin)], English, rx, [Howcast playlist numbers])
+TECHNIQUES = [
+    ("Foundations: moving, falling, kneeling", [
+        ("tai-sabaki", [("tai sabaki", "both")], "Moving off the line", r"tai sabaki|footwork|body turn|four and eight|enter, turn, pivot", [2]),
+        ("tai-no-henko", [("tai no henko", "iw"), ("tai no henka", "kai")], "The blending turn. Not quite the same exercise", r"tai no hen[kc][oa]|irimi tenkan|blending turn|flowing turn", []),
+        ("ukemi", [("ukemi", "both"), ("ukemi nage", "oth")], "Falling and rolling", r"ukemi|\broll|breakfall|backward fall|getting ready to fall|falling", [5]),
+        ("shikko", [("seiza", "both"), ("shikko", "both")], "Kneeling and knee walking", r"shikko|seiza|knee walking|kneeling and knee|stance and kneeling", [4]),
+        ("kokyu-ho", [("kokyu ho", "both")], "Breath exercise", r"kokyu ho|breath exercise", []),
+        ("te-sabaki", [("te sabaki", "oth")], "Hand movement. Not on either syllabus", r"te sabaki", [3]),
+    ]),
+    ("Pins: osae waza", [
+        ("ikkyo", [("ikkyo", "both")], "First pin", r"\bikkyo", [19]),
+        ("nikkyo", [("nikkyo", "both"), ("nikyo", "oth")], "Second pin", r"\bnikk?yo", [20]),
+        ("sankyo", [("sankyo", "both")], "Third pin", r"\bsankyo", [21]),
+        ("yonkyo", [("yonkyo", "both")], "Fourth pin", r"\byonkyo", [22]),
+        ("gokyo", [("gokyo", "both")], "Fifth pin", r"\bgokyo", [23]),
+        ("rokkyo", [("rokkyo", "both"), ("hiji kime osae", "iw"), ("hiji shime", "kai"), ("hiji waza", "oth")], "Elbow lock", r"rokkyo|hiji", [25]),
+    ]),
+    ("Throws: nage waza", [
+        ("shiho-nage", [("shiho nage", "iw"), ("shihonage", "kai")], "Four-direction throw", r"shiho ?nage", [11]),
+        ("irimi-nage", [("irimi nage", "both")], "Entering throw", r"(?<!sokumen )irimi nage", [10]),
+        ("sokumen-irimi-nage", [("sokumen irimi nage", "kai")], "Side entering throw", r"sokumen", []),
+        ("kote-gaeshi", [("kote gaeshi", "both"), ("kotegaeshi", "oth")], "Wrist-turn throw", r"kote ?gaeshi", [24]),
+        ("kokyu-nage", [("kokyu nage", "both")], "Breath throw", r"kokyu nage", [12]),
+        ("kaiten-nage", [("kaiten nage", "both")], "Rotary throw, inside (uchi) and outside (soto)", r"kaiten nage|rotary throw", [13]),
+        ("tenchi-nage", [("tenchi nage", "both")], "Heaven-and-earth throw", r"tenchi nage", []),
+        ("sumi-otoshi", [("sumi otoshi", "both")], "Corner drop", r"sumi otoshi", [18]),
+        ("koshi-nage", [("koshi nage", "both")], "Hip throw", r"koshi nage", [16]),
+        ("juji-nage", [("juji nage", "iw"), ("juji garami", "kai")], "Arm-entangling throw", r"juji", [15]),
+        ("aiki-otoshi", [("aiki otoshi", "kai")], "Aiki drop", r"aiki otoshi", [17]),
+        ("ushiro-kiri-otoshi", [("ushiro kiri otoshi", "iw"), ("ushiro ate", "kai")], "Rear pull-down", r"ushiro (kiri otoshi|ate)", []),
+        ("aiki-nage", [("aiki nage", "kai")], "Aiki throw", r"aiki nage", []),
+        ("tenbinage", [("tenbinage", "kai")], "Balance-beam throw", r"tenbi ?nage", []),
+        ("ude-kime-nage", [("ude kime nage", "oth")], "Arm-lock throw. Not on either syllabus", r"ude ?kime", [14]),
+    ]),
+    ("Taking weapons: buki dori", [
+        ("tachi-dori", [("tachi dori", "iw"), ("bokken dori", "kai"), ("tachi tori", "oth")], "Taking the sword", r"tachi [dt]ori|bokken dori|sword taking", [29]),
+        ("jo-dori", [("jo dori", "iw"), ("jo tori", "oth")], "Taking the staff", r"\bjo [dt]ori", [28]),
+        ("tanto-dori", [("tanken dori", "iw"), ("tanto dori", "kai"), ("tanto tori", "oth")], "Taking the knife", r"tanken|tanto [dt]ori", [27]),
+    ]),
+    ("Also in the Howcast series", [
+        ("kubi-shime", [("kubi shime", "oth")], "Defence against a choke. Not on either syllabus", r"kubi ?shime", [26]),
+    ]),
+]
+ORIGIN_CLS = {"both": "niw",  # a name both clubs use shows in the Iwama colour
+              "iw": "niw", "kai": "nkai", "oth": "noth"}
+
+
+def tech_names(names):
+    return " / ".join(f'<span class="{ORIGIN_CLS[o]}">{esc(n)}</span>' for n, o in names)
+
+
+def technique_shell():
+    """Section with a placeholder per technique; the videos are filled in by fill_techniques() once the page is final."""
+    out = ['<section class="tab" id="techniques"><header class="tabhead"><p class="kicker">Index</p><h1>Techniques</h1></header>',
+           '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
+           'Where a technique has more than one name, the colour shows whose name it is: '
+           '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>']
+    nav = [(1, "techniques", "Techniques", "techniques")]
+    for group, items in TECHNIQUES:
+        gid = "tech-" + slug(group.split(":")[0])
+        out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
+        out.append('<div class="chips">' + "".join(f'<a href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
+        nav.append((2, gid, group.split(":")[0], "techniques"))
+        for key, names, en, rx, hc in items:
+            hid = f"tech-{key}"
+            did = next((GLOSS[n.lower()][0] for n, o in names if n.lower() in GLOSS), None)
+            deflink = f' · <a class="x" href="#{did}">definition</a>' if did else ""
+            out.append(f'<h3 id="{hid}"><a class="anchor" href="#{hid}">#</a>{tech_names(names)}</h3><p class="sub">{esc(en)}{deflink}</p>\x05{key}\x05')
+            nav.append((3, hid, ("html", tech_names(names)), "techniques"))
+    out.append("</section>")
+    return "".join(out), nav
+
+
+def fill_techniques(page):
+    """Collect every video already on the page, file it under its techniques, and fill the placeholders."""
+    norm = lambda t: re.sub(r"\s+", " ", re.sub(r"[-‐-—]", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)).lower())).strip()
+    techs = [(k, re.compile(rx)) for g, items in TECHNIQUES for k, nm, en, rx, hc in items]
+    found = {k: {"iw": [], "kai": [], "oth": []} for k, _ in techs}
+    seen = {k: set() for k, _ in techs}
+    start = page.index('<section class="tab" id="techniques"')
+    stop = page.index("</section>", start)
+    pat = re.compile(r'<span class="vid vid-(iw|kai|oth|unk)"[^>]*><a class="yt" href="([^"]+)"[^>]*>(.*?)</a>.*?</span>(?: <span class="src">\([^)]*\)</span>)?(?: <span class="dur">[^<]*</span>)?</span>', re.S)
+    for m in pat.finditer(page):
+        if start <= m.start() <= stop or 'id="attacks"' in page[page.rfind('<section', 0, m.start()):m.start() + 1][:60]:
+            continue
+        c, href, title = m.group(1), m.group(2), norm(m.group(3))
+        vid = re.search(r"v=([\w-]{11})", href)
+        if not vid or c == "unk":
+            continue
+        tr = page.rfind("<tr", 0, m.start())
+        row = ""
+        if tr > page.rfind("</table>", 0, m.start()):
+            td = re.search(r"<t[dh][^>]*>(.*?)</t[dh]>", page[tr:m.start()], re.S)
+            row = norm(td.group(1)) if td else ""
+        if "seminar" in row:
+            continue
+        hits = [k for k, r in techs if r.search(title)]
+        if not hits:
+            rows = [k for k, r in techs if r.search(row)]
+            hits = rows if len(rows) == 1 else []
+        for k in hits:
+            if vid.group(1) not in seen[k]:
+                seen[k].add(vid.group(1))
+                found[k][c].append(m.group(0))
+    for g, items in TECHNIQUES:
+        for k, nm, en, rx, hc in items:
+            for n in hc:
+                if HOWCAST[n][0] not in seen[k]:
+                    seen[k].add(HOWCAST[n][0])
+                    found[k]["oth"].append(howto_vid(n))
+            f = found[k]
+            cell = lambda vs, s: "".join(f"<div>{v}</div>" for v in vs) or f'<span class="none">No {s} video</span>'
+            tbl = ('<div class="tw"><table class="t tech"><thead><tr><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Other styles</th></tr></thead><tbody><tr>'
+                   f'<td class="c-iw" data-label="Iwama">{cell(f["iw"], "Iwama")}</td><td class="c-kai" data-label="Kai">{cell(f["kai"], "Kai")}</td>'
+                   f'<td data-label="Other styles">{cell(f["oth"], "other-style")}</td></tr></tbody></table></div>')
+            page = page.replace(f"\x05{k}\x05", tbl, 1)
+    return page
 
 
 # Search helpers. Who appears on each video source, so a search for a person finds their videos.
@@ -936,6 +1152,8 @@ def name_index(nav):
                        ("Sword attack", "tachi-dori"), ("Staff attack", "jo-dori"), ("Knife attack", "tanto-dori")]:
         add(alias, dict((a[0], a[1]) for a in ATTACKS)[key], "#attack-" + key, "By attack")
     for lvl, hid, title, tab in nav:
+        if isinstance(title, tuple):
+            title = re.sub(r"<[^>]+>", "", title[1])
         add(title, "", "#" + hid, "Section")
     return idx
 
@@ -948,9 +1166,12 @@ def build(path_xml, grades_xml, ref_xml, out):
     body.append(b.tab(grades_xml, "grades", ("Grade by grade", "Iwama and Kai, side by side")))
     body.append(b.tab(ref_xml, "ref", ("Reference", "Both styles")))
     att_html, att_nav = attack_index()
-    body.insert(1, att_html)
-    first_grades = next(i for i, n in enumerate(b.nav) if n[3] == "grades")
-    allnav = b.nav[:first_grades] + att_nav + b.nav[first_grades:]
+    tech_html, tech_nav = technique_shell()
+    # Page order: Techniques, Index by attack, Grade by grade, Reference, then My aikido path last.
+    path_html, grades_html, ref_html = body
+    body = [tech_html, att_html, grades_html, ref_html, path_html]
+    tabnav = lambda t: [n for n in b.nav if n[3] == t]
+    allnav = tech_nav + att_nav + tabnav("grades") + tabnav("ref") + tabnav("path")
     import json as _json
     names = _json.dumps(name_index(allnav), ensure_ascii=False).replace("</", "<\\/")
     people = _json.dumps(LAB_PEOPLE, ensure_ascii=False)
@@ -960,7 +1181,8 @@ def build(path_xml, grades_xml, ref_xml, out):
     for lvl, hid, title, tab in allnav:
         if lvl > 3:
             continue
-        navh.append(f'<a class="l{lvl}" href="#{hid}">{esc(title)}</a>')
+        label = title[1] if isinstance(title, tuple) else esc(title)
+        navh.append(f'<a class="l{lvl}" href="#{hid}">{label}</a>')
     route = ('<div class="route">'
              '<a class="x" href="#path">My path</a><span class="sep">\u2192</span>'
              + "".join(f'<a href="#path-step-{i}">Step {i}</a>' for i in range(1, 6))
@@ -985,7 +1207,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <body>
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
- <a class="brand" href="#path">Aikido<small>Iwama \u00b7 Kai</small></a>
+ <a class="brand" href="#techniques">Aikido<small>Iwama \u00b7 Kai</small></a>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
 </div>
@@ -1018,6 +1240,7 @@ def build(path_xml, grades_xml, ref_xml, out):
         lab = URLLAB.get(html.unescape(m.group(1)))
         return f' <span class="src">({lab})</span>' if lab else ""
     page = re.sub(r"\x04([^\x04]*)\x04", fin_src, page)
+    page = fill_techniques(page)
     open(out, "w").write(page)
     print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")
 
