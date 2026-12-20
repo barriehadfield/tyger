@@ -254,10 +254,12 @@ def videos(body):
         if not tk:
             continue
         if tk.startswith("\x02"):
+            curlab = tk.strip("\x02:")
+            cur = lab_cat(curlab)
             if tk.endswith(":"):
-                curlab = tk.strip("\x02:")
-                cur = lab_cat(curlab)
                 continue
+            # A label with no colon ("AVD [video]", "TAKN, with variations: [video]") still names the source
+            # of the videos after it; it stays in the text as well.
             res.append(("txt", tk))
             continue
         if tk.startswith("\x03"):
