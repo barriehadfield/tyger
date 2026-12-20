@@ -126,3 +126,75 @@ Before pushing, check that:
 - there are no broken `#` links and no duplicate ids;
 - no `\x01`–`\x04` sentinel characters are left in the output;
 - the page has no console errors at 390px and 1400px wide (for example with Playwright).
+
+## Where the content came from
+
+All of this is also listed in the doc's Reference tab under "Sources and credits".
+
+### Syllabuses and teaching
+
+- **Iwama grades:** the [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf), from the Traditional Aikido Europe examination committee. It's summarised in plain English, not quoted. See also [traditionalaikido.eu](https://traditionalaikido.eu/) and its [seminars page](https://traditionalaikido.eu/seminars.html).
+- **Kai grades:** the Takemusu Aikido Kai Norwich grading syllabus and promotion guidance, from the [club website](https://www.takemusu-aikido-kai-norwich.com/).
+  - The Kai philosophy sections draw on the club blog. Posts used:
+    - [correct grip](https://www.takemusu-aikido-kai-norwich.com/post/correct-grip)
+    - [relaxation](https://www.takemusu-aikido-kai-norwich.com/post/the-challenge-of-relaxation-in-aikido-mastery)
+    - [the dilemma at the heart of aikido](https://www.takemusu-aikido-kai-norwich.com/post/the-dilemma-at-the-heart-of-aikido)
+    - [the unbendable arm](https://www.takemusu-aikido-kai-norwich.com/post/the-unbendable-arm)
+    - [why strength is inefficient](https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient)
+    - [principles of effective self defence](https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence)
+    - [revisiting traditional training methods](https://www.takemusu-aikido-kai-norwich.com/post/is-it-time-to-revisit-the-traditional-aikido-training-methods)
+    - [benefits and requirements of training](https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training)
+    - [finding the spiritual in aikido](https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido)
+    - [Tom's stream of consciousness](https://www.takemusu-aikido-kai-norwich.com/post/tom-s-stream-of-consciousness)
+- **Kai lineage:** [Takemusu Aikido Kai, Japan](https://takemusuaikidokai.org/) ([history](https://takemusuaikidokai.org/history/)), [UK Takemusu Aikido Kai](https://www.takemusukai.co.uk/), [Bristol](https://www.atk-bristol.co.uk/) and [Australia](https://tak.org.au/).
+- **Online Dojo:** [aikidoonline.org](https://aikidoonline.org/).
+- **Background:** Wikipedia on [Iwama style](https://en.wikipedia.org/wiki/Iwama_style) and [Morihiro Saito](https://en.wikipedia.org/wiki/Morihiro_Saito).
+
+### Earlier guides this site merges
+
+- "Takemusu Iwama Aikido Learning Guide": Claude Doc https://claude.ai/artifact/JaGE5KRyxEeHPzqVShQPxJ (slug `8e5048dd-74fe-449c-9d06-7e83f891a257`). A Google Doc copy is `1sxYY8Inu-TDkYtvRGFBBs34FJnrh6OuNEkG1V4aXbTk`.
+- "Takemusu Aikido Kai Norwich: Learning Guide": Google Doc `1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4`.
+
+### Video channels (YouTube)
+
+| Label | Tag | Channel |
+|---|---|---|
+| TAOD | Iwama | https://www.youtube.com/@TAKEMUSUAIKIDO (Takemusu Aikido Online Dojo) |
+| TAE | Iwama | https://www.youtube.com/@TraditionalAikidoEurope (Lewis's organisation: seminars, short teaching clips) |
+| TAKN | Iwama | https://www.youtube.com/@TakemusuAikidoNL (Netherlands; most of it is Lewis, check the description) |
+| AVD | Iwama | https://www.youtube.com/@AikidoVirtualDojo (Miles Kessler) |
+| HK | Iwama | https://www.youtube.com/@HaraKai (Marco Rubatto) |
+| PV | Iwama | https://www.youtube.com/@AikidoTakemusu (Philippe Voarino) |
+| NR, TS, TIA | Iwama | https://www.youtube.com/@nickregnier1 (Nick Regnier, Tony Sargeant, Takemusu Iwama Aikido Europe) |
+| MK | Iwama | The Integral Dojo, Miles Kessler |
+| CV | Iwama | https://www.youtube.com/@chetvalleyaikido (Lewis solo tutorials) |
+| WCA | Iwama | https://www.youtube.com/@WestCumbriaAikido (Lewis seminar clips, 2023–2026) |
+| AW | Iwama | https://www.youtube.com/@aikiweesp (Weesp, Netherlands) |
+| TAN | Kai | https://www.youtube.com/@takemusuaikidonorwich9874 (Norwich dojo) |
+| TAK | Kai | https://www.youtube.com/@takemusuaikidokai7328 (Japan HQ and Australia) |
+| UK | Kai | https://www.youtube.com/@uktakemusuaikidokai4488 |
+| BR | Kai | https://www.youtube.com/@jnr9870 (Bristol) |
+| AR | Aikido | Aikido Ryu (Talant), France; lineage not confirmed |
+| Howcast | Aikido | https://www.youtube.com/playlist?list=PL970B7BDB368DB950 (New York Aikikai, neutral overview) |
+
+### How videos were found and checked
+
+- Videos come from:
+  - full channel listings: TAE, TAKN, TAN, TAK, UK, BR, AVD, HK and WCA;
+  - Online Dojo channel search for "Lewis Bernaldo";
+  - YouTube searches such as "Lewis Bernaldo de Quiros" with seminar, Netherlands, Almere, jo, ken tai jo, kokyu nage, suwari waza or ushiro waza.
+- TAKN video descriptions name who performs. Descriptions saying "executed by Lewis Bernaldo de Quiros" were taken as his. Arjan de Haan-only videos are tagged TAKN but aren't credited to Lewis.
+- Each video was checked from its thumbnail frames before it was added.
+- Videos longer than about 15 minutes that cover a whole class or seminar are not used in technique rows.
+
+To list every video the guide links:
+
+    grep -oh 'watch?v=[A-Za-z0-9_-]\{11\}' tools/aikido/data/*.xml | sort -u
+
+Use this before adding a video, so you don't add duplicates.
+
+## Backlog
+
+- Link the long Lewis seminar classes (Dorset 2022–2024, Edinburgh 2023) at the chapter where each technique starts, with `&t=<seconds>`, and add those links to the matching technique rows. Get the chapter times from each video page's chapter list. Do this slowly to avoid YouTube's robot check.
+- Keep `ATTACK_ITEMS` in `build.py` in step with any new technique rows.
+- When the doc changes, re-export all three tabs, rebuild, commit, push, and update the preview artifact.
