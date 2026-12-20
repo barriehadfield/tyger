@@ -7,7 +7,7 @@ Each XML file is the doc's own export of one tab (Claude Docs `view` read).
 import re, sys, html, datetime
 import xml.etree.ElementTree as ET
 
-IWAMA = {"TAOD", "TAE", "TAKN", "AVD", "HK", "PV", "NR", "TS", "TIA", "MK", "CV", "WCA", "AW"}
+IWAMA = {"TAOD", "TAE", "TAKN", "AVD", "HK", "PV", "NR", "TS", "TIA", "MK", "CV", "WCA", "AW", "WMAA"}
 KAI = {"TAN", "TAK", "UK", "BR"}
 OTHER = {"AR", "Howcast"}
 LABELS = IWAMA | KAI | OTHER
@@ -44,6 +44,7 @@ def crosslink(text, prefix):
     text = re.sub(r"Stage (\d)\b", stage, text)
     text = re.sub(r"Stages (\d) (and|to) (\d)",
                   lambda m: f'Stages <a class="x" href="#grades-stage-{m.group(1)}">{m.group(1)}</a> {m.group(2)} <a class="x" href="#grades-stage-{m.group(3)}">{m.group(3)}</a>', text)
+    text = re.sub(r"\bFootwork in Reference\b", '<a class="x" href="#ref-footwork-entering-and-turning">Footwork in Reference</a>', text)
     text = re.sub(r"\bStep (\d)\b", lambda m: f'<a class="x" href="#path-step-{m.group(1)}">Step {m.group(1)}</a>', text)
     return text
 
@@ -855,6 +856,7 @@ LAB_PEOPLE = {
     "CV": "Lewis Bernaldo de Quiros, Chet Valley Aikido",
     "WCA": "Lewis Bernaldo de Quiros, West Cumbria Aikido",
     "AW": "aikiweesp, Weesp, Netherlands",
+    "WMAA": "Morihiro Saito, West Midlands Aikido Association",
     "TAN": "Takemusu Aikido Norwich, Norwich",
     "TAK": "Takemusu Aikido Kai, Japan, Australia",
     "UK": "UK Takemusu Aikido Kai",

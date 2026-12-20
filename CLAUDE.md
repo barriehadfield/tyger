@@ -82,7 +82,7 @@ To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo
 
 Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). The short source label shows in brackets after the tag.
 
-- **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, MK, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp)
+- **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, MK, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR
 - **Aikido:** AR (lineage not confirmed), Howcast (Aikikai)
 
@@ -174,6 +174,7 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
 | CV | Iwama | https://www.youtube.com/@chetvalleyaikido (Lewis solo tutorials) |
 | WCA | Iwama | https://www.youtube.com/@WestCumbriaAikido (Lewis seminar clips, 2023–2026) |
 | AW | Iwama | https://www.youtube.com/@aikiweesp (Weesp, Netherlands) |
+| WMAA | Iwama | https://www.youtube.com/@westmidlandsaikidoassociat7856 (West Midlands Aikido Association, UK; archive footage of Morihiro Saito) |
 | TAN | Kai | https://www.youtube.com/@takemusuaikidonorwich9874 (Norwich dojo) |
 | TAK | Kai | https://www.youtube.com/@takemusuaikidokai7328 (Japan HQ and Australia) |
 | UK | Kai | https://www.youtube.com/@uktakemusuaikidokai4488 |
