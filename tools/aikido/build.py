@@ -486,6 +486,10 @@ a.yt:hover,a.x:hover{text-decoration:underline}
 #dd .kd{font-size:11px;color:var(--or);align-self:center;white-space:nowrap}
 #dd .ds{grid-column:1/-1;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dd .none{color:var(--mute);cursor:default}
+#dd li.grp{display:block;cursor:default;padding:10px 10px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#dd li.grp:hover{background:none}
+#dd mark{background:none;color:var(--or);font-weight:700}
+#dd .ds.wrap{white-space:normal}
 #q{width:100%;background:#1b1b1b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:none;border:0;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer}
@@ -600,20 +604,94 @@ JS = r"""
  nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
  // typeahead over names
  var q=document.getElementById('q'),dd=document.getElementById('dd'),sel=-1,cur=[];
- NAMES.forEach(function(x){x.l=x.n.toLowerCase();x.le=(x.e||'').toLowerCase()});
+ NAMES.forEach(function(x){x.l=norm(x.n);x.le=norm(x.e||'')});
  function score(x,v){var i=x.l.indexOf(v);if(i===0)return 0;if(i>0&&/[\s\-\/(]/.test(x.l[i-1]))return 1;if(i>0)return 3;var j=x.le.indexOf(v);if(j===0||j>0&&/[\s\-\/(]/.test(x.le[j-1]))return 4;return -1}
  var kindRank={'Definition':0,'By attack':1,'Section':3};
  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function show(){var v=q.value.trim().toLowerCase();if(!v){close();return}
-  cur=NAMES.map(function(x){return[score(x,v),x]}).filter(function(p){return p[0]>=0})
-   .sort(function(a,b){return a[0]-b[0]||(kindRank[a[1].k]||2)-(kindRank[b[1].k]||2)||a[1].n.length-b[1].n.length}).slice(0,14).map(function(p){return p[1]});
+ // full-text index, built from the page itself so it never drifts from the content
+ function norm(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u2019']/g,'').replace(/[-_\/\u2010-\u2014]/g,' ').replace(/\s+/g,' ').trim()}
+ var UNITS=[],VIDS=[],fid=0;
+ (function(){var sec='',sub='';
+  document.querySelectorAll('main h2, main h3, main tbody tr, main li, main p, main .vid').forEach(function(el){
+   var tg=el.tagName;
+   function ht(){return el.textContent.replace(/^\s*#/,'').trim()}
+   if(tg==='H2'){sec=ht();sub='';return}
+   if(tg==='H3'){sub=ht();return}
+   var where=sub?sec+' \u203a '+sub:sec;
+   if(el.classList.contains('vid')){
+    var a=el.querySelector('a'),lb=el.querySelector('.lbl'),sr=el.querySelector('.src');if(!a)return;
+    var lab=sr?sr.textContent.replace(/[()]/g,'').trim():'',title=a.textContent.trim();
+    var who=LAB_PEOPLE[lab]||'';Object.keys(TITLE_PEOPLE).forEach(function(k){var n=TITLE_PEOPLE[k];if(norm(title).indexOf(k)>=0&&who.indexOf(n)<0)who=n+(who?', '+who:'')});
+    var row=el.closest('tr'),rn=row?(row.querySelector('td,th')||row).textContent.trim().split(/[.:\u25b8]/)[0].slice(0,60):'';
+    if(!el.id)el.id='v'+(++fid);
+    VIDS.push({el:el,title:title,tag:lb?lb.textContent.trim():'',lab:lab,who:who,where:rn||where,
+     t:norm(title+' '+lab+' '+who+' '+(lb?lb.textContent:'')),kai:el.classList.contains('vid-kai'),iw:el.classList.contains('vid-iw')});return}
+   if(el.closest('#dd,nav'))return;
+   if(tg!=='TR'&&el.parentElement.closest('main tbody tr, main li'))return;
+   if(tg==='P'&&el.closest('li'))return;
+   var raw=el.textContent.replace(/\s+/g,' ').trim();if(raw.length<3)return;
+   if(!el.id)el.id='f'+(++fid);
+   var name=tg==='TR'?(el.querySelector('td,th')||el).textContent.trim().split(/[.:\u25b8]/)[0].slice(0,60):'';
+   UNITS.push({el:el,raw:raw,t:norm(raw),where:where,name:name});
+  });
+  try{var h=location.hash.slice(1);if(/^[fv]\d+$/.test(h)){var el=document.getElementById(h);if(el)el.scrollIntoView({block:'start'})}}catch(_){}
+ })();
+ var CKEYS=Object.keys(CONCEPTS).map(function(k){return[norm(k),CONCEPTS[k].map(norm)]});
+ // each query word becomes a set of alternatives: the word itself (weight 0) plus any idea it names (weight 1)
+ function terms(v){var whole=null;CKEYS.forEach(function(c){if(c[0]===v||(v.length>3&&c[0].indexOf(v)===0&&c[0].indexOf(' ')<0))whole=c});
+  if(whole)return[[[v,0]].concat(whole[1].map(function(x){return[x,1]}))];
+  return v.split(' ').filter(Boolean).map(function(w){var alts=[[w,0]];
+   CKEYS.forEach(function(c){if(c[0]===w||(w.length>3&&c[0].indexOf(w)===0))c[1].forEach(function(x){alts.push([x,1])})});return alts})}
+ function hit(t,w){var i=t.indexOf(w);while(i>=0){if(i===0||!/[a-z0-9]/.test(t[i-1]))return 1;i=t.indexOf(w,i+1)}return 0}
+ function match(t,ts){var sc=0;for(var k=0;k<ts.length;k++){var best=-1;
+   for(var m=0;m<ts[k].length;m++){if(hit(t,ts[k][m][0])){var w=ts[k][m][1];if(best<0||w<best)best=w}}
+   if(best<0)return -1;sc+=best}return sc}
+ function snip(raw,ts){var n=norm(raw),pos=-1,len=0;
+  ts.forEach(function(a){a.forEach(function(x){if(pos<0){var i=n.indexOf(x[0]);if(i>=0){pos=i;len=x[0].length}}})});
+  // norm() keeps length except for removed quotes/accents; close enough for a snippet window
+  var st=Math.max(0,pos-50),out=raw.slice(st,st+170);
+  var e=esc(out);ts.forEach(function(a){a.forEach(function(x){if(x[0].length<3)return;
+   var re=new RegExp('(^|[^a-z0-9])('+x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[\\s\\-]')+')','gi');e=e.replace(re,'$1<mark>$2</mark>')})});
+  return(st>0?'\u2026':'')+e+(st+170<raw.length?'\u2026':'')}
+ var VIEWHIDE=function(v){return document.body.classList.contains('only-iw')&&v.kai||document.body.classList.contains('only-kai')&&v.iw};
+ function show(){var raw=q.value.trim(),v=norm(raw);if(!v){close();return}
+  var names=NAMES.map(function(x){return[score(x,v),x]}).filter(function(p){return p[0]>=0})
+   .sort(function(a,b){return a[0]-b[0]||(kindRank[a[1].k]||2)-(kindRank[b[1].k]||2)||a[1].n.length-b[1].n.length}).slice(0,8).map(function(p){return{type:'name',x:p[1]}});
+  var ts=terms(v);
+  var vids=VIDS.filter(function(x){return!VIEWHIDE(x)}).map(function(x){return[match(x.t,ts),x]}).filter(function(p){return p[0]>=0})
+   .sort(function(a,b){return a[0]-b[0]}).map(function(p){return{type:'vid',x:p[1]}});
+  var txt=UNITS.map(function(x){return[match(x.t,ts),x]}).filter(function(p){return p[0]>=0})
+   .sort(function(a,b){return a[0]-b[0]||a[1].raw.length-b[1].raw.length}).map(function(p){return{type:'txt',x:p[1]}});
+  // a person or channel search puts their videos first
+  var personish=VIDS.some(function(x){return hit(norm(x.who+' '+x.lab),v)});
+  var groups=[['Names',names,8],['On the page',txt,12],['Videos',vids,15]];
+  if(personish)groups=[groups[2],groups[0],groups[1]];
+  cur=[];var h=[];
+  groups.forEach(function(g){if(!g[1].length)return;
+   h.push('<li class="grp" aria-hidden="true">'+g[0]+(g[1].length>g[2]?' \u00b7 top '+g[2]+' of '+g[1].length:' \u00b7 '+g[1].length)+'</li>');
+   g[1].slice(0,g[2]).forEach(function(r){var i=cur.length;cur.push(r);var x=r.x,li;
+    if(r.type==='name')li='<span class="nm">'+esc(x.n)+'</span><span class="kd">'+esc(x.k)+'</span>'+(x.e?'<span class="ds">'+esc(x.e)+'</span>':'');
+    else if(r.type==='vid')li='<span class="nm">'+esc(x.title)+'</span><span class="kd">'+esc(x.tag)+(x.lab?' \u00b7 '+esc(x.lab):'')+'</span><span class="ds">'+esc(x.where)+(x.who?' \u2014 '+esc(x.who.split(', ')[0]):'')+'</span>';
+    else li='<span class="nm">'+esc(x.name||x.where.split(' \u203a ').pop())+'</span><span class="kd">'+esc(x.where.split(' \u203a ')[0].slice(0,28))+'</span><span class="ds wrap">'+snip(x.raw,ts)+'</span>';
+    h.push('<li role="option" data-i="'+i+'">'+li+'</li>')})});
   sel=cur.length?0:-1;
-  dd.innerHTML=cur.length?cur.map(function(x,i){return '<li role="option" data-i="'+i+'"'+(i===sel?' class="on"':'')+'><span class="nm">'+esc(x.n)+'</span><span class="kd">'+esc(x.k)+'</span>'+(x.e?'<span class="ds">'+esc(x.e)+'</span>':'')+'</li>'}).join(''):'<li class="none">No name matches</li>';
-  dd.hidden=false;q.setAttribute('aria-expanded','true')}
+  dd.innerHTML=cur.length?h.join(''):'<li class="none">Nothing matches \u201c'+esc(raw)+'\u201d</li>';
+  mark();dd.hidden=false;q.setAttribute('aria-expanded','true')}
  function close(){dd.hidden=true;q.setAttribute('aria-expanded','false')}
- function go(x){if(!x)return;close();q.value='';q.blur();var id=x.h.slice(1),el=document.getElementById(id);
-  if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
- function mark(){[].forEach.call(dd.children,function(li,i){li.classList.toggle('on',i===sel)});var on=dd.children[sel];if(on)on.scrollIntoView({block:'nearest'})}
+ // in-page jumps go into browser history so Back returns to where you were.
+ // pushState throws in the Claude artifact sandbox, so fall back to a plain scroll there.
+ var canHist=true;try{history.scrollRestoration='manual';history.replaceState({y:window.scrollY},'')}catch(_){canHist=false}
+ function flash(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+ function jump(id){var el=document.getElementById(id);if(!el)return;
+  if(canHist){try{history.replaceState({y:window.scrollY},'');history.pushState({id:id},'','#'+id)}catch(_){canHist=false}}
+  flash(el)}
+ window.addEventListener('popstate',function(e){var st=e.state||{};
+  if(typeof st.y==='number'){window.scrollTo(0,st.y);return}
+  var id=st.id||location.hash.slice(1),el=id&&document.getElementById(id);
+  if(el)flash(el);else window.scrollTo(0,0)});
+ function go(r){if(!r)return;close();q.value='';q.blur();
+  var id=r.type==='name'?r.x.h.slice(1):r.x.el.id;jump(id)}
+ function mark(){var on=null;dd.querySelectorAll('li[data-i]').forEach(function(li){var y=+li.dataset.i===sel;li.classList.toggle('on',y);if(y)on=li});if(on)on.scrollIntoView({block:'nearest'})}
  q.addEventListener('input',show);q.addEventListener('focus',show);
  q.addEventListener('keydown',function(e){if(dd.hidden)return;
   if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);mark();e.preventDefault()}
@@ -624,7 +702,9 @@ JS = r"""
  document.addEventListener('click',function(e){if(!e.target.closest('.qw'))close()});
  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
  // instant in-page jumps
- document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;var id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;e.preventDefault();jump(id)});
+ // external links always open in a new tab
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||a.target==='_blank')return;var h=a.getAttribute('href');if(!/^https?:/i.test(h)||a.host===location.host)return;a.target='_blank';a.rel='noopener noreferrer'});
  // active nav item
  var links={};document.querySelectorAll('nav.side a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
  var heads=[].slice.call(document.querySelectorAll('main h2[id], main section[id]'));
@@ -756,6 +836,77 @@ def attack_index():
     return "".join(out), nav
 
 
+# Search helpers. Who appears on each video source, so a search for a person finds their videos.
+# Public teachers only: never name the two club teachers (see CLAUDE.md).
+LAB_PEOPLE = {
+    "TAOD": "Lewis Bernaldo de Quiros, Takemusu Aikido Online Dojo",
+    "TAE": "Lewis Bernaldo de Quiros, Traditional Aikido Europe",
+    "TAKN": "TakemusuAikidoNL, Netherlands",  # who performs is named in the title; see TITLE_PEOPLE
+    "AVD": "Miles Kessler, Aikido Virtual Dojo",
+    "MK": "Miles Kessler, Integral Dojo",
+    "HK": "Marco Rubatto, Hara Kai",
+    "PV": "Philippe Voarino",
+    "NR": "Nick Regnier",
+    "TS": "Tony Sargeant",
+    "TIA": "Takemusu Iwama Aikido Europe",
+    "CV": "Lewis Bernaldo de Quiros, Chet Valley Aikido",
+    "WCA": "Lewis Bernaldo de Quiros, West Cumbria Aikido",
+    "AW": "aikiweesp, Weesp, Netherlands",
+    "TAN": "Takemusu Aikido Norwich, Norwich",
+    "TAK": "Takemusu Aikido Kai, Japan, Australia",
+    "UK": "UK Takemusu Aikido Kai",
+    "BR": "Bristol",
+    "AR": "Aikido Ryu, Talant, France",
+    "Howcast": "Howcast, New York Aikikai",
+}
+
+# A first name or surname in a video title credits that person too.
+TITLE_PEOPLE = {"lewis": "Lewis Bernaldo de Quiros", "arjan": "Arjan de Haan", "saito": "Morihiro Saito", "nemoto": "Hiroki Nemoto"}
+
+# English ideas -> words used on the page. A search for the idea also finds these.
+CONCEPTS = {
+    "footwork": ["tai sabaki", "tai no henko", "tenkan", "shikko", "pivot", "feet", "ashi", "step"],
+    "movement": ["tai sabaki", "tai no henko", "tenkan", "irimi", "shikko"],
+    "falling": ["ukemi", "roll", "breakfall"],
+    "rolling": ["ukemi", "roll", "breakfall"],
+    "breathing": ["kokyu", "breath"],
+    "breath": ["kokyu"],
+    "distance": ["maai", "ma ai"],
+    "timing": ["awase", "blend"],
+    "blending": ["awase", "blend", "musubi"],
+    "balance": ["kuzushi", "off balance"],
+    "posture": ["kamae", "hanmi", "stance", "seiza"],
+    "stance": ["kamae", "hanmi", "posture"],
+    "kneeling": ["suwari waza", "seiza", "shikko", "hanmi handachi"],
+    "pins": ["ikkyo", "nikyo", "sankyo", "yonkyo", "gokyo", "osae", "pin"],
+    "locks": ["nikyo", "sankyo", "yonkyo", "kotegaeshi", "kote gaeshi"],
+    "throws": ["nage", "throw", "kotegaeshi", "kote gaeshi"],
+    "strikes": ["atemi", "uchi", "tsuki", "strike"],
+    "centre": ["hara", "hips", "center"],
+    "center": ["hara", "hips", "centre"],
+    "awareness": ["zanshin"],
+    "weapons": ["bokken", "jo", "tanto", "ken", "suburi", "kumitachi", "kumijo", "buki waza"],
+    "sword": ["bokken", "ken", "kumitachi", "tachi", "suburi"],
+    "staff": ["jo", "kumijo"],
+    "stick": ["jo", "kumijo"],
+    "knife": ["tanto", "tanken"],
+    "warm up": ["aiki taiso", "taiso", "warm", "stretch"],
+    "warmup": ["aiki taiso", "taiso", "warm", "stretch"],
+    "etiquette": ["rei", "bow", "onegaishimasu", "dojo"],
+    "relaxation": ["relax", "soft"],
+    "connection": ["connect", "musubi", "contact"],
+    "extension": ["extend", "unbendable"],
+    "solo": ["suburi", "solo", "home"],
+    "basics": ["kihon", "basic"],
+    "flowing": ["ki no nagare", "flow"],
+    "freestyle": ["jiyu waza", "randori"],
+    "behind": ["ushiro"],
+    "grab": ["dori", "grip"],
+    "grading": ["kyu", "exam", "syllabus"],
+    "exam": ["kyu", "grading", "syllabus"],
+}
+
+
 def name_index(nav):
     idx, seen = [], set()
     def add(n, e, h, k):
@@ -797,6 +948,9 @@ def build(path_xml, grades_xml, ref_xml, out):
     allnav = b.nav[:first_grades] + att_nav + b.nav[first_grades:]
     import json as _json
     names = _json.dumps(name_index(allnav), ensure_ascii=False).replace("</", "<\\/")
+    people = _json.dumps(LAB_PEOPLE, ensure_ascii=False)
+    concepts = _json.dumps(CONCEPTS, ensure_ascii=False)
+    tpeople = _json.dumps(TITLE_PEOPLE, ensure_ascii=False)
     navh = []
     for lvl, hid, title, tab in allnav:
         if lvl > 3:
@@ -827,7 +981,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
  <a class="brand" href="#path">Aikido<small>Iwama \u00b7 Kai</small></a>
- <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a name: ikkyo, side strike, cross grab\u2026  ( / )" aria-label="Find a name" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
+ <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
 </div>
 <div class="wrap">
@@ -839,7 +993,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 </main>
 </div>
 <button id="totop" aria-label="Back to top">\u2191</button>
-<script>var NAMES={names};</script>
+<script>var NAMES={names};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>
 <script>{JS}</script>
 </body>
 </html>

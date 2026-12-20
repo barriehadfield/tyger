@@ -111,7 +111,12 @@ Add new labels to both the sets and the doc's labels table.
 The generator writes one self-contained HTML page with no external JS. Layout:
 - Left nav, top bar and a "Both / Iwama / Kai" switch.
 - The switch hides `.c-iw` / `.c-kai` columns and `.vid-iw` / `.vid-kai` video lines. The choice is saved in localStorage, inside try/catch.
-- A typeahead search over Japanese and English names (`name_index`).
+- A search box with three result groups:
+  - **Names**: Japanese and English names from `name_index`.
+  - **On the page**: full text of every table row, list item and paragraph. It's indexed in the browser from the page itself, so it never drifts from the content.
+  - **Videos**: title, tag and source label, plus the people in `LAB_PEOPLE` (by label) and `TITLE_PEOPLE` (a name in the title). A search for a person or channel puts videos first.
+  - `CONCEPTS` maps English ideas to page words, so "footwork" also finds tai sabaki and tenkan. Add to it when a search comes up empty.
+  - Only add public teachers to `LAB_PEOPLE` and `TITLE_PEOPLE`.
 - An "Index by attack" section built from the hand-curated `ATTACK_ITEMS` list. Update it when grades or rows change.
 - A glossary harvested from the Reference tab tables (`harvest`): the first mention of a term links to its definition, and each definition lists where it appears.
 - Videos are rendered one per line by `videos()`, with the tag and the (source).
@@ -119,7 +124,8 @@ The generator writes one self-contained HTML page with no external JS. Layout:
 Other behaviour:
 - Columns are classed by header text: a header starting "Iwama" or "For Iwama" is Iwama, and "Kai" or "For Kai" is Kai.
 - On phones (under 900px), wide tables become cards. Tables with 3 columns or fewer, or short 4–5 column tables, stay tables and scroll sideways.
-- Don't use `history.pushState` or `replaceState`. The Claude artifact sandbox throws a SecurityError. In-page jumps use `scrollIntoView` only.
+- In-page jumps (links and search results) go through `jump()`. It pushes a history entry and saves the scroll position, so Back returns you to where you were. `pushState` throws a SecurityError in the Claude artifact sandbox, so it's wrapped in try/catch, and the artifact falls back to a plain `scrollIntoView` without history.
+- External links always open in a new tab, through `target="_blank"` at build time and a click handler as a backstop.
 - Keep the `claude:search` meta and the reduced-motion rule.
 
 Before pushing, check that:
