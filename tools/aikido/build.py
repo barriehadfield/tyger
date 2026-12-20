@@ -1,0 +1,867 @@
+#!/usr/bin/env python3
+"""Build aikido/index.html from the three tabs of the 'My aikido path' Claude Doc.
+
+Usage: python3 build.py path.xml grades.xml ref.xml out.html
+Each XML file is the doc's own export of one tab (Claude Docs `view` read).
+"""
+import re, sys, html, datetime
+import xml.etree.ElementTree as ET
+
+IWAMA = {"TAOD", "TAE", "TAKN", "AVD", "HK", "PV", "NR", "TS", "TIA", "MK", "CV", "WCA", "AW"}
+KAI = {"TAN", "TAK", "UK", "BR"}
+OTHER = {"AR", "Howcast"}
+LABELS = IWAMA | KAI | OTHER
+LABEL_RE = re.compile(r"(?<![\w-])(" + "|".join(sorted(LABELS, key=len, reverse=True)) + r")(:?)(?=[,)]|\s|$)")
+
+TAB_IDS = {"ed9d0a0e-6269": "grades", "787d1c35-e5dd": "path", "cc662aa2-6ff0": "ref"}
+
+
+def slug(s):
+    s = re.sub(r"[^\w\s-]", "", s.lower()).strip()
+    return re.sub(r"[\s_]+", "-", s)[:60]
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def badge(m):
+    return "\x02" + m.group(1) + "\x02" + m.group(2)
+
+
+def badge_old(m):
+    lab = m.group(1)
+    if m.group(2):
+        pass
+    cls = "iw" if lab in IWAMA else "kai" if lab in KAI else "oth"
+    return f'<span class="lbl {cls}">{lab}</span>'
+
+
+def crosslink(text, prefix):
+    """Add in-page links for 'Stage N', 'Stages N and M', 'Step N' in plain text."""
+    def stage(m):
+        return f'<a class="x" href="#grades-stage-{m.group(1)}">Stage {m.group(1)}</a>'
+    text = re.sub(r"Stage (\d)\b", stage, text)
+    text = re.sub(r"Stages (\d) (and|to) (\d)",
+                  lambda m: f'Stages <a class="x" href="#grades-stage-{m.group(1)}">{m.group(1)}</a> {m.group(2)} <a class="x" href="#grades-stage-{m.group(3)}">{m.group(3)}</a>', text)
+    text = re.sub(r"\bStep (\d)\b", lambda m: f'<a class="x" href="#path-step-{m.group(1)}">Step {m.group(1)}</a>', text)
+    return text
+
+
+def inline(el, prefix, in_link=False):
+    out = []
+    for ch in el:
+        tag = ch.tag
+        if tag == "text":
+            out.append(runs(ch, prefix, in_link))
+        elif tag == "mention":
+            ref = ch.get("ref", "")
+            if ref.startswith("file/"):
+                tab = TAB_IDS.get(ref[5:], "")
+                out.append(f'<a class="x" href="#{tab}">{esc(ch.get("label", ""))}</a>')
+            else:
+                out.append(esc(ch.get("name", "")))
+        elif tag == "date":
+            v = ch.get("value", "")
+            try:
+                out.append(datetime.date.fromisoformat(v).strftime("%-d %b %Y"))
+            except Exception:
+                out.append(esc(v))
+        else:
+            out.append(inline(ch, prefix, in_link))
+    return "".join(out)
+
+
+def runs(t, prefix, in_link):
+    """A <text> run: plain text, or nested bold/italic/link."""
+    parts = []
+    if t.text:
+        parts.append(fmt_text(t.text, prefix, in_link))
+    for ch in t:
+        if ch.tag == "link":
+            href = ch.get("href", "")
+            inner = runs(ch, prefix, True)
+            if href.startswith("#"):
+                parts.append(f'<a class="x" href="{esc(href)}">{inner}</a>')
+            else:
+                yt = "youtube.com" in href or "youtu.be" in href
+                cls = ' class="yt"' if yt else ""
+                a = f'<a{cls} href="{html.escape(href)}" target="_blank" rel="noopener noreferrer">{inner}</a>'
+                plain_inner = re.sub(r"<[^>]+>", "", inner).strip()
+                if yt and ("/@" in href or "/channel/" in href or "/c/" in href or "/playlist" in href and False or re.fullmatch(r"\d+:\d\d", plain_inner)):
+                    yt = False
+                if yt:
+                    VIDS.append((href, a))
+                    parts.append(f"\x01{len(VIDS)-1}\x01")
+                else:
+                    parts.append(a)
+        elif ch.tag == "bold":
+            parts.append(f"<strong>{runs(ch, prefix, in_link)}</strong>")
+        elif ch.tag == "italic":
+            parts.append(f"<em>{runs(ch, prefix, in_link)}</em>")
+        else:
+            parts.append(runs(ch, prefix, in_link))
+        if ch.tail:
+            parts.append(fmt_text(ch.tail, prefix, in_link))
+    return "".join(parts)
+
+
+GLOSS = {}      # term -> (def id, short definition)
+TERM_RE = None
+CTX = {"section": None, "row_def": None, "seen": None}
+BACKLINKS = {}  # def id -> ordered {section id: title}
+SKIP_TERMS = {"rei", "uke", "nage", "tori", "jo", "ken", "hajime", "yame", "kiritsu", "hanmi", "uchi", "soto", "waza", "hidari", "migi", "shichi", "connection", "continuity", "distance", "timing", "solid", "supple", "flowing", "flow of ki", "stance and basic strikes", "posture and balance", "hips and centre", "defensive awareness", "relaxed extension", "leading and blending"}
+EXTRA = {
+ "tai no henko": ("grades-stage-1", "Iwama blending turn: a partner holds your wrist and you turn to stand beside them"),
+ "tai no henka": ("grades-stage-1", "Kai body change: a 180-degree turn around the front foot"),
+ "tai sabaki": ("grades-stage-1", "Body movement: stepping and turning off the line of attack"),
+ "irimi tenkan": ("grades-stage-1", "Enter, then turn"),
+ "mae ukemi": ("grades-stage-1", "Forward roll"),
+ "ushiro ukemi": ("grades-stage-1", "Backward roll or fall"),
+ "ukemi": ("grades-stage-1", "Falling and rolling safely"),
+ "shikko": ("grades-stage-1", "Knee walking, used in suwari waza"),
+ "kokyu ho": ("grades-stage-1", "Breath exercise: unbalancing a partner with whole-body power"),
+ "ken suburi": ("def-ken-bokken-suburi-17", "Seven solo sword cutting drills"),
+ "isshin": ("ref-principles", "Focused attention and a feel for your partner\u2019s whole body"),
+ "zanshin": ("ref-principles", "Wide awareness in all directions"),
+ "mushin": ("ref-principles", "Calm and clear under pressure"),
+ "kokyu ryoku": ("ref-principles", "Whole-body power from the ground through the centre"),
+ "gyakute-dori": ("def-kosa-dori", "Aikido Virtual Dojo\u2019s name for the cross grab"),
+ "takemusu": ("grades-how-the-two-styles-differ", "Iwama: where the system leads. Kai: technique arising by itself in response to an attack"),
+}
+
+
+def set_glossary(g):
+    global TERM_RE
+    GLOSS.update(g)
+    terms = sorted(GLOSS, key=len, reverse=True)
+    TERM_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(t) for t in terms) + r")(?![\w-])", re.I) if terms else None
+
+
+def link_terms(s, tokens):
+    if not TERM_RE:
+        return s
+    seen = CTX["seen"] if CTX["seen"] is not None else set()
+    def rep(m):
+        t = m.group(1)
+        did, short = GLOSS[t.lower()]
+        if did == CTX["row_def"] or did in seen:
+            return t
+        seen.add(did)
+        sec = CTX["section"]
+        if sec and not sec[0].startswith("ref"):
+            BACKLINKS.setdefault(did, {})[sec[0]] = sec[1]
+        tokens.append(f'<a class="term" href="#{did}" title="{html.escape(short)}">{t}</a>')
+        return f"\x00{len(tokens)-1}\x00"
+    return TERM_RE.sub(rep, s)
+
+
+def fmt_text(s, prefix, in_link):
+    s = esc(s)
+    if in_link:
+        return s
+    tokens = []
+    s = link_terms(s, tokens)
+    s = LABEL_RE.sub(badge, s)
+    s = crosslink(s, prefix)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: tokens[int(m.group(1))], s)
+    return s
+
+
+VIDS = []
+URLCAT = {}
+CATS = {"iw": "Iwama", "kai": "Kai", "oth": "Aikido"}
+SRC_NAMES = [("nick regnier", "iw"), ("aikido virtual dojo", "iw"), ("philippe voarino", "iw"), ("hiroki nemoto", "iw"), ("online dojo", "iw"), ("lewis bernaldo de quiros", "iw"), ("takemusu aikido kai", "kai"),
+             ("norwich", "kai"), ("howcast", "oth"), ("aikikai", "oth"), ("iwama", "iw"), ("kai", "kai")]
+
+
+def lab_cat(lab):
+    return "iw" if lab in IWAMA else "kai" if lab in KAI else "oth"
+
+
+NAME_LAB = {"nick regnier": "NR", "online dojo": "TAOD", "lewis bernaldo de quiros": "TAE", "aikido virtual dojo": "AVD",
+            "philippe voarino": "PV", "hiroki nemoto": "TAOD", "takemusu aikido kai": "TAK", "norwich": "TAN", "howcast": "Howcast", "aikikai": "Howcast"}
+URLLAB = {}
+
+
+def src_lab(txt):
+    t = re.sub(r"<[^>]+>", "", txt)
+    m = re.search(r"\x02(\w+)\x02", t)
+    if m:
+        return m.group(1)
+    return NAME_LAB.get(t.strip().lower())
+
+
+def src_cat(txt):
+    t = re.sub(r"<[^>]+>", "", txt)
+    m = re.fullmatch(r"\s*\x02(\w+)\x02\s*", t)
+    if m:
+        return lab_cat(m.group(1))
+    t = t.strip().lower()
+    for name, c in SRC_NAMES:
+        if t == name:
+            return c
+    return None
+
+
+def videos(body):
+    """Put each video on its own line with an Iwama / Kai / Aikido tag."""
+    if "\x01" not in body:
+        return body
+    body = re.sub(r"\s*\(lineage not confirmed\)", "", body)
+    # "NR (Iwama):" -> "NR:"
+    body = re.sub(r"(\x02\w+\x02)\s*\([^()]*\)(:?)", r"\1\2", body)
+    # a credit in brackets straight after a video
+    def credit(m):
+        inner = m.group(2)
+        lab = re.search(r"\x02(\w+)\x02", inner)
+        c = lab_cat(lab.group(1)) if lab else src_cat(inner)
+        if not c:
+            return m.group(0)
+        return m.group(1) + "\x03" + c + "|" + (src_lab(inner) or "") + "\x03"
+    body = re.sub(r"(\x01\d+\x01(?:\s*(?:\u00b7|,|and)\s*\x01\d+\x01)*)\s*\(([^()]*)\)", credit, body)
+    toks = re.split(r"(\x01\d+\x01|\x02\w+\x02:?|\x03[\w|]+\x03)", body)
+    res, cur, curlab = [], None, None
+    for tk in toks:
+        if not tk:
+            continue
+        if tk.startswith("\x02"):
+            if tk.endswith(":"):
+                curlab = tk.strip("\x02:")
+                cur = lab_cat(curlab)
+                continue
+            res.append(("txt", tk))
+            continue
+        if tk.startswith("\x03"):
+            c, lab = tk.strip("\x03").split("|")
+            j = len(res) - 1
+            while j >= 0 and res[j][0] in ("vid", "sep"):
+                if res[j][0] == "vid":
+                    res[j][3] = c
+                    res[j][4] = lab or res[j][4]
+                j -= 1
+            res.append(("mark",))
+            continue
+        if tk.startswith("\x01"):
+            href, a = VIDS[int(tk.strip("\x01"))]
+            res.append(["vid", href, a, cur, curlab])
+            continue
+        if res and res[-1][0] in ("vid", "sep") and re.fullmatch(r"[\s\u00b7,;:]*(and|or)?[\s\u00b7,;:]*", re.sub(r"<[^>]+>", "", tk)):
+            res.append(("sep", tk))
+            continue
+        res.append(("txt", tk))
+    out = []
+    for i, it in enumerate(res):
+        if it[0] == "vid":
+            c = it[3]
+            if c:
+                URLCAT.setdefault(it[1], c)
+            if it[4]:
+                URLLAB.setdefault(it[1], it[4])
+            out.append(f'<span class="vid vid-{c or "unk"}" data-u="{html.escape(it[1])}">{it[2]} <span class="lbl {c or "unk"}" data-u="{html.escape(it[1])}">{CATS.get(c, "")}</span>\x04{html.escape(it[1])}\x04</span>')
+        elif it[0] == "txt":
+            t = it[1]
+            prev = [r for r in res[:i] if r[0] != "mark"]
+            after_vid = bool(prev) and prev[-1][0] in ("vid", "sep")
+            t = re.sub(r"[\s\u00b7]+$", " ", t)
+            if after_vid:
+                t = re.sub(r"^[\s\u00b7,;.]+", "", t)
+                if not re.sub(r"<[^>]+>", "", t).strip(" ,;.:()"):
+                    continue
+                out.append(f'<span class="vt">{t}</span>')
+            else:
+                out.append(t)
+    return "".join(out)
+
+
+def para_html(p, prefix, in_cell=False):
+    body = videos(inline(p, prefix))
+    if in_cell:
+        # split "notes ▸ videos" into two lines
+        body = body.replace(" \u25b8 ", '<span class="watch">', 1)
+        if '<span class="watch">' in body:
+            body += "</span>"
+    return body
+
+
+ROWDEF = {}
+EN_NAMES = []   # (english, def id, japanese)
+ROWS = []       # stage-table rows: dict(id, name, first, section, iw, kai)
+GLOSS_TABLE_HEADS = {"Japanese", "Technique", "Term", "Form", "Principle", "Level", "Iwama"}
+
+
+def harvest(ref_xml):
+    """Collect term -> definition anchors from the reference tab's tables."""
+    root = ET.fromstring(open(ref_xml).read())
+    g, used = {}, set()
+    for ti, tb in enumerate(root.iter("table")):
+        rows = [r for r in tb if r.tag == "row"]
+        if len(rows) < 2:
+            continue
+        heads = ["".join(c.itertext()).strip() for c in rows[0] if c.tag == "cell"]
+        if not heads or heads[0] not in GLOSS_TABLE_HEADS:
+            continue
+        termcols = [0] + ([1] if heads[:2] in (["Iwama", "Kai"], ["Iwama", "Takemusu"]) else [])
+        defcol = next((i for i, h in enumerate(heads) if h in ("In English", "What it does", "What it means", "Meaning", "What it is", "English")), None)
+        for ri, r in enumerate(rows[1:]):
+            cells = ["".join(c.itertext()).strip() for c in r if c.tag == "cell"]
+            if not cells or not cells[0]:
+                continue
+            base = "def-" + slug(cells[0])
+            did, i = base, 2
+            while did in used:
+                did, i = f"{base}-{i}", i + 1
+            used.add(did)
+            ROWDEF[(ti, ri)] = did
+            short = cells[defcol] if defcol is not None and defcol < len(cells) else (cells[2] if len(cells) > 2 else "")
+            if heads[:2] in (["Iwama", "Kai"], ["Iwama", "Takemusu"]) and len(cells) > 2:
+                short = cells[2]
+            if defcol is not None and defcol < len(cells) and heads[defcol] in ("In English", "English") and cells[defcol]:
+                EN_NAMES.append((cells[defcol], did, cells[0]))
+            if heads[:2] in (["Iwama", "Kai"], ["Iwama", "Takemusu"]) and len(cells) > 2:
+                EN_NAMES.append((cells[2], did, cells[0]))
+            for ci in termcols:
+                if ci >= len(cells):
+                    continue
+                for t in re.split(r" / |, | \(|\)|\u2026", cells[ci]):
+                    t = t.strip().strip(".").lower()
+                    t = re.sub(r"\s+\d.*$", "", t) if re.search(r"suburi|kumitachi", t) and re.search(r"\d", t) else t
+                    if len(t) < 4 or t in SKIP_TERMS or not re.search(r"[a-z]", t) or t.startswith("open") or t.startswith("close"):
+                        continue
+                    g.setdefault(t, (did, short[:140]))
+    for t, v in EXTRA.items():
+        g.setdefault(t, v)
+    return g
+
+
+class Builder:
+    def __init__(self):
+        self.nav = []  # (level, id, title, tab)
+        self.used = set()
+        self.tcount = {}
+
+    def uid(self, base):
+        u, i = base, 2
+        while u in self.used:
+            u, i = f"{base}-{i}", i + 1
+        self.used.add(u)
+        return u
+
+    def block(self, el, prefix, tabtitle):
+        tag = el.tag
+        if tag == "gone":
+            return ""
+        if tag == "paragraph":
+            lvl = el.get("heading")
+            text_only = "".join(el.itertext()).strip()
+            if lvl:
+                lvl = int(lvl)
+                if lvl == 1:
+                    return ""  # tab title rendered separately
+                m = re.match(r"(Stage|Step) (\d)", text_only)
+                if m:
+                    hid = f"{prefix}-{m.group(1).lower()}-{m.group(2)}"
+                    self.used.add(hid)
+                else:
+                    hid = self.uid(f"{prefix}-{slug(text_only)}")
+                self.nav.append((lvl, hid, text_only, prefix))
+                if lvl == 2:
+                    CTX["section"] = (hid, text_only)
+                inner = esc(text_only)
+                return f'<h{lvl} id="{hid}"><a class="anchor" href="#{hid}">#</a>{inner}</h{lvl}>\n'
+            if not text_only and not list(el):
+                return ""
+            CTX["seen"] = set()
+            out = f"<p>{videos(inline(el, prefix))}</p>\n"
+            CTX["seen"] = None
+            return out
+        if tag == "table":
+            return self.table(el, prefix)
+        if tag == "list":
+            kind = el.get("kind", "bullet")
+            items = []
+            for li in el:
+                inner = "".join(self.block(c, prefix, tabtitle) if c.tag != "paragraph" else f"{videos(inline(c, prefix))}" for c in li)
+                if kind == "check":
+                    key = slug("".join(li.itertext()))[:50]
+                    items.append(f'<li class="chk"><label><input type="checkbox" data-key="{prefix}-{key}"> <span>{inner}</span></label></li>')
+                else:
+                    items.append(f"<li>{inner}</li>")
+            tagname = "ol" if kind == "ordered" else "ul"
+            cls = ' class="checks"' if kind == "check" else ""
+            return f"<{tagname}{cls}>" + "".join(items) + f"</{tagname}>\n"
+        return ""
+
+    def table(self, el, prefix):
+        rows = [r for r in el if r.tag == "row"]
+        if not rows:
+            return ""
+        header = rows[0]
+        hcells = [c for c in header if c.tag == "cell"]
+        is_header = hcells and hcells[0].get("header") == "true"
+        heads = ["".join(c.itertext()).strip() for c in hcells] if is_header else []
+        colcls = []
+        for h in heads:
+            colcls.append("c-iw" if re.match(r"(For )?Iwama", h) else "c-kai" if re.match(r"(For )?(Kai|Takemusu)", h) else "")
+        compact = len(hcells) <= 3 or (len(hcells) <= 5 and all(len("".join(c.itertext())) < 110 for r in rows for c in r if c.tag == "cell"))
+        out = [f'<div class="tw"><table class="t{" compact" if compact else ""}{" wide" if compact and len(hcells) >= 4 else ""}">']
+        if is_header:
+            out.append("<thead><tr>" + "".join(
+                f'<th class="{colcls[i]}">{inline(c[0], prefix) if len(c) else ""}</th>' for i, c in enumerate(hcells)) + "</tr></thead>")
+            body_rows = rows[1:]
+        else:
+            body_rows = rows
+        out.append("<tbody>")
+        stagecol = heads.index("Stage") if "Stage" in heads else -1
+        ti = self.tcount.get(prefix, 0)
+        self.tcount[prefix] = ti + 1
+        for ri, r in enumerate(body_rows):
+            cells = [c for c in r if c.tag == "cell"]
+            tds = []
+            first = "".join(cells[0].itertext()).strip() if cells else ""
+            did = ROWDEF.get((ti, ri)) if prefix == "ref" and is_header else None
+            CTX["row_def"] = did
+            for i, c in enumerate(cells):
+                cls = colcls[i] if i < len(colcls) else ""
+                CTX["seen"] = set()
+                inner = "".join(f'<div class="cp">{para_html(p, prefix, True)}</div>' for p in c if p.tag == "paragraph")
+                CTX["seen"] = None
+                if did and i == len(cells) - 1:
+                    bl = BACKLINKS.get(did, {})
+                    if bl:
+                        inner += '<div class="seen">Appears in: ' + " \u00b7 ".join(f'<a class="x" href="#{k}">{esc(v.split(":")[0] if re.match(r"(Stage|Step) \d", v) else v)}</a>' for k, v in list(bl.items())[:12]) + "</div>"
+                if i == stagecol:
+                    txt = "".join(c.itertext()).strip()
+                    inner = re.sub(r"\d", lambda m: f'<a class="x" href="#grades-stage-{m.group(0)}">{m.group(0)}</a>', esc(txt))
+                lab = f' data-label="{esc(heads[i])}"' if i < len(heads) and heads[i] else ""
+                tds.append(f'<td class="{cls}"{lab}>{inner}</td>')
+            CTX["row_def"] = None
+            rid = f' id="{did}" class="def"' if did else ""
+            sec = CTX["section"]
+            if prefix == "grades" and heads and heads[0] == "Technique" and sec and sec[0].startswith("grades-stage"):
+                name = first.split(":")[0].strip()
+                rowid = self.uid(f"{sec[0]}-{slug(name)}")
+                rid = f' id="{rowid}" class="def"'
+                txt = ["".join(c.itertext()).strip() for c in cells]
+                ROWS.append(dict(id=rowid, name=name, first=txt[0], section=sec, iw=txt[1] if len(txt) > 1 else "", kai=txt[2] if len(txt) > 2 else ""))
+            out.append(f"<tr{rid}>" + "".join(tds) + "</tr>")
+        out.append("</tbody></table></div>\n")
+        return "".join(out)
+
+    def tab(self, xmlpath, prefix, title, lead_skip=False):
+        root = ET.fromstring(open(xmlpath).read())
+        h = [f'<section class="tab" id="{prefix}"><header class="tabhead"><p class="kicker">{esc(title[0])}</p><h1>{esc(title[1])}</h1></header>\n']
+        self.used.add(prefix)
+        self.nav.append((1, prefix, title[1], prefix))
+        for el in root:
+            h.append(self.block(el, prefix, title))
+        h.append("</section>\n")
+        return "".join(h)
+
+
+CSS = r"""
+:root{--bg:#2b2b2b;--panel:#333;--ink:#ececec;--mute:#a8a8a8;--line:#444;--or:#FFA500;--kai:#4fd1c5;--oth:#b39ddb}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Poppins',system-ui,sans-serif}
+a{color:var(--or)}
+a.x{color:var(--or);text-decoration:none;border-bottom:1px dotted var(--or)}
+a.yt{color:#ffd27a;text-decoration:none}
+a.yt::before{content:'\25B6\FE0E';font-size:.7em;margin-right:.25em;opacity:.8}
+a.yt:hover,a.x:hover{text-decoration:underline}
+.vid{display:block;margin:3px 0;line-height:1.45}
+.vid .lbl{margin-left:4px}
+.src{color:var(--mute);font-size:12px;margin-left:2px}
+.lbl.unk{display:none}
+.vt{display:block;margin-top:4px}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:10px 18px;background:#222;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;color:var(--or);text-decoration:none;white-space:nowrap}
+.brand small{color:var(--mute);font-weight:400;margin-left:6px}
+.qw{position:relative;flex:1;min-width:120px;max-width:460px}
+#dd{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#1e1e1e;border:1px solid #555;border-radius:10px;max-height:min(70vh,520px);overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:30}
+#dd li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 10px;border-radius:7px;cursor:pointer}
+#dd li.on,#dd li:hover{background:#3a3a3a}
+#dd .nm{font-weight:700;color:var(--ink)}
+#dd .kd{font-size:11px;color:var(--or);align-self:center;white-space:nowrap}
+#dd .ds{grid-column:1/-1;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dd .none{color:var(--mute);cursor:default}
+#q{width:100%;background:#1b1b1b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer}
+.seg button.on{background:#444;color:var(--ink)}
+.seg button[data-v=iw].on{color:var(--or)}.seg button[data-v=kai].on{color:var(--kai)}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit}
+.wrap{display:flex}
+nav.side{position:sticky;top:57px;align-self:flex-start;width:270px;flex:none;height:calc(100vh - 57px);overflow:auto;padding:16px 10px 40px 18px;border-right:1px solid var(--line)}
+nav.side a{display:block;color:var(--mute);text-decoration:none;padding:3px 8px;border-radius:6px;font-size:13.5px}
+nav.side a:hover{color:var(--ink);background:#3a3a3a}
+nav.side a.l1{color:var(--or);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
+nav.side a.l3{padding-left:22px;font-size:12.5px}
+nav.side a.act{color:var(--ink);background:#3a3a3a}
+main{flex:1;min-width:0;padding:8px 32px 120px;max-width:1300px}
+.tabhead{margin:36px 0 8px;padding-bottom:14px;border-bottom:2px solid var(--or)}
+.kicker{margin:0;color:var(--mute);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:4px 0 0;font-size:30px;color:var(--or)}
+h2{margin:40px 0 10px;font-size:22px}
+h3{margin:26px 0 8px;font-size:17px;color:#ddd}
+h2 .anchor,h3 .anchor{opacity:0;margin-left:-20px;width:20px;display:inline-block;color:var(--mute);text-decoration:none}
+h2:hover .anchor,h3:hover .anchor{opacity:1}
+p{margin:8px 0;max-width:80ch}
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table.t{border-collapse:collapse;width:100%;font-size:13.8px}
+.t th{position:sticky;top:0;background:#3b3b3b;text-align:left;padding:9px 12px;font-weight:700;border-bottom:1px solid var(--line)}
+.t td{vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+.t tr:hover td{background:#303030}
+.t th.c-iw{color:var(--or)}.t th.c-kai{color:var(--kai)}
+.t td.c-iw{border-left:3px solid rgba(255,165,0,.35)}.t td.c-kai{border-left:3px solid rgba(79,209,197,.35)}
+.t td:first-child{min-width:150px}
+.cp+.cp{margin-top:6px}
+.watch{display:block;margin-top:6px;color:var(--mute)}
+.watch .arrow{color:var(--mute)}
+.lbl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;line-height:17px;vertical-align:1px}
+.lbl.iw{background:rgba(255,165,0,.16);color:var(--or)}
+.lbl.kai{background:rgba(79,209,197,.16);color:var(--kai)}
+.lbl.oth{background:rgba(179,157,219,.16);color:var(--oth)}
+ul.checks{list-style:none;padding-left:0}
+li.chk label{display:flex;gap:8px;cursor:pointer}
+li.chk input{accent-color:var(--or);margin-top:5px}
+li.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+body.only-iw .vid-kai,body.only-kai .vid-iw,body.only-iw .c-kai,body.only-kai .c-iw,body.only-iw .t .c-kai,body.only-kai .t .c-iw{display:none!important}
+.hide{display:none!important}
+mark{background:rgba(255,165,0,.35);color:inherit;border-radius:2px}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.route a{background:#3a3a3a;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:13px;border:1px solid var(--line)}
+.route a:hover{border-color:var(--or)}
+.route .sep{color:var(--mute);align-self:center}
+a.term{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(236,236,236,.45)}
+a.term:hover{color:var(--or);border-bottom-color:var(--or)}
+tr.def:target td{background:rgba(255,165,0,.12)}
+.seen{margin-top:6px;font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{background:#3a3a3a;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:13px;border:1px solid var(--line)}
+.chips a:hover{border-color:var(--or)}
+.chips a span{color:var(--mute);font-size:12px}
+p.sub{color:var(--mute);margin-top:-4px}
+@keyframes fl{from{background:rgba(255,165,0,.28)}to{background:transparent}}
+.flash,.flash td{animation:fl 1.6s ease-out}
+footer{color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:12px}
+#totop{position:fixed;right:18px;bottom:18px;background:#444;color:var(--ink);border:0;border-radius:20px;padding:8px 12px;cursor:pointer;opacity:.85}
+@media (max-width:900px){
+ #menu{display:block}
+ nav.side{position:fixed;top:57px;left:0;z-index:15;background:#262626;transform:translateX(-100%);transition:transform .2s;width:280px}
+ nav.side.open{transform:none}
+ main{padding:6px 14px 100px}
+ .brand small{display:none}
+ .tw{border:0;overflow:visible}
+ table.t,.t tbody,.t tr,.t td{display:block;width:100%}
+ .t thead{display:none}
+ .t tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:4px 0;background:#303030}
+ .t td{border-top:0;padding:6px 12px}
+ .t td:first-child{font-size:15px;padding-top:10px;min-width:0}
+ .t td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+ .t td.c-iw::before{color:var(--or)!important}.t td.c-kai::before{color:var(--kai)!important}
+ .t td.c-iw,.t td.c-kai{border-left:3px solid;margin-left:8px;width:calc(100% - 8px)}
+ .t td.c-iw{border-left-color:rgba(255,165,0,.5)}.t td.c-kai{border-left-color:rgba(79,209,197,.5)}
+ .top{flex-wrap:wrap;gap:8px;padding:8px 12px}
+ .qw{order:5;flex:1 1 100%;max-width:none}
+ #q{font-size:16px}
+ .seg{margin-left:auto}
+ .seg button{padding:6px 10px}
+ nav.side{top:100px;height:calc(100vh - 100px)}
+ html{scroll-padding-top:112px}
+ h1{font-size:24px}
+ .tw:has(table.compact){overflow-x:auto}
+ table.t.compact{display:table;width:100%}
+ .tw:has(table.compact.wide) table{min-width:620px}
+ .t.compact thead{display:table-header-group}.t.compact tbody{display:table-row-group}
+ .t.compact tr{display:table-row;border:0;border-radius:0;margin:0;padding:0;background:none}
+ .t.compact td,.t.compact td.c-iw,.t.compact td.c-kai{display:table-cell;width:auto;margin:0;border-left:0;border-top:1px solid var(--line);padding:8px 8px;font-size:14px}
+ .t.compact td:first-child{font-size:14px;padding-top:8px}
+ .t.compact td::before{display:none!important}
+ .t.compact th{padding:6px 8px}
+}
+"""
+
+JS = r"""
+(function(){
+ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+ // column toggle
+ var seg=document.querySelectorAll('.seg button');
+ function setView(v){document.body.classList.remove('only-iw','only-kai');if(v!=='both')document.body.classList.add('only-'+v);
+  seg.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});store.set('aikido-view',v)}
+ seg.forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
+ setView(store.get('aikido-view')||'both');
+ // checkboxes
+ document.querySelectorAll('li.chk input').forEach(function(c){c.checked=store.get('aikido-chk-'+c.dataset.key)==='1';
+  c.onchange=function(){store.set('aikido-chk-'+c.dataset.key,c.checked?'1':'0')}});
+ // mobile menu
+ var nav=document.querySelector('nav.side');document.getElementById('menu').onclick=function(){nav.classList.toggle('open')};
+ nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+ // typeahead over names
+ var q=document.getElementById('q'),dd=document.getElementById('dd'),sel=-1,cur=[];
+ NAMES.forEach(function(x){x.l=x.n.toLowerCase();x.le=(x.e||'').toLowerCase()});
+ function score(x,v){var i=x.l.indexOf(v);if(i===0)return 0;if(i>0&&/[\s\-\/(]/.test(x.l[i-1]))return 1;if(i>0)return 3;var j=x.le.indexOf(v);if(j===0||j>0&&/[\s\-\/(]/.test(x.le[j-1]))return 4;return -1}
+ var kindRank={'Definition':0,'By attack':1,'Section':3};
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function show(){var v=q.value.trim().toLowerCase();if(!v){close();return}
+  cur=NAMES.map(function(x){return[score(x,v),x]}).filter(function(p){return p[0]>=0})
+   .sort(function(a,b){return a[0]-b[0]||(kindRank[a[1].k]||2)-(kindRank[b[1].k]||2)||a[1].n.length-b[1].n.length}).slice(0,14).map(function(p){return p[1]});
+  sel=cur.length?0:-1;
+  dd.innerHTML=cur.length?cur.map(function(x,i){return '<li role="option" data-i="'+i+'"'+(i===sel?' class="on"':'')+'><span class="nm">'+esc(x.n)+'</span><span class="kd">'+esc(x.k)+'</span>'+(x.e?'<span class="ds">'+esc(x.e)+'</span>':'')+'</li>'}).join(''):'<li class="none">No name matches</li>';
+  dd.hidden=false;q.setAttribute('aria-expanded','true')}
+ function close(){dd.hidden=true;q.setAttribute('aria-expanded','false')}
+ function go(x){if(!x)return;close();q.value='';q.blur();var id=x.h.slice(1),el=document.getElementById(id);
+  if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+ function mark(){[].forEach.call(dd.children,function(li,i){li.classList.toggle('on',i===sel)});var on=dd.children[sel];if(on)on.scrollIntoView({block:'nearest'})}
+ q.addEventListener('input',show);q.addEventListener('focus',show);
+ q.addEventListener('keydown',function(e){if(dd.hidden)return;
+  if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);mark();e.preventDefault()}
+  else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);mark();e.preventDefault()}
+  else if(e.key==='Enter'){go(cur[sel]);e.preventDefault()}
+  else if(e.key==='Escape'){close();q.blur()}});
+ dd.addEventListener('mousedown',function(e){var li=e.target.closest('li[data-i]');if(li){e.preventDefault();go(cur[+li.dataset.i])}});
+ document.addEventListener('click',function(e){if(!e.target.closest('.qw'))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+ // instant in-page jumps
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+ // active nav item
+ var links={};document.querySelectorAll('nav.side a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ var heads=[].slice.call(document.querySelectorAll('main h2[id], main section[id]'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=links[e.target.id];if(a){document.querySelectorAll('nav.side a.act').forEach(function(x){x.classList.remove('act')});a.classList.add('act')}}})},{rootMargin:'-60px 0px -70% 0px'});
+ heads.forEach(function(h){io.observe(h)});
+ document.getElementById('totop').onclick=function(){window.scrollTo(0,0)};
+})();
+"""
+
+
+ATTACKS = [
+ ("shomen-uchi", "shomen uchi", "Front strike: hand blade straight down onto the head", r"shomen uchi|front[- ]strike|overhead strike"),
+ ("yokomen-uchi", "yokomen uchi / yokumen uchi", "Side strike: diagonal swing at the side of the head", r"yok[ou]men uchi|side[- ]strike"),
+ ("tsuki", "tsuki / mune tsuki", "Punch to the stomach or chest", r"\bpunch|mune[- ]tsuki|\btsuki (irimi|kote|ushiro|gyaku|rokkyo)|from a punch"),
+ ("gyaku-hanmi-katate-dori", "gyaku hanmi katate dori / katate tori gyaku hanmi", "Mirror-side wrist grab: their left on your right", r"mirror-side|gyaku hanmi|katate[- ]dori(?! jiyu)|\ba wrist grab|katate tori (sankyo|nikkyo)"),
+ ("kosa-dori", "kosa dori / katate tori ai hanmi", "Cross grab: their right on your right", r"cross[- ]grab|ai hanmi|kosa dori|gyakute"),
+ ("ryote-dori", "ryote dori / ryote tori", "Both wrists held from the front", r"both wrists|ryote[- ](dori|tori)"),
+ ("morote-dori", "morote dori / gyaku morote tori", "Two hands on one arm", r"two hands on one arm|two-hand grab|morote"),
+ ("kata-dori", "kata dori / kata tori", "Grab at one shoulder", r"shoulder[- ]grab|kata[- ](dori|tori)\b|katadori"),
+ ("ryokata-dori", "ryo kata dori / ryokata tori", "Both shoulders grabbed", r"both shoulders|ryo ?kata"),
+ ("ushiro-ryote-dori", "ushiro ryote dori / ushiro ryote tori", "Both wrists grabbed from behind", r"rear two-wrist|ushiro ryote|from behind|attacks from behind"),
+ ("tachi-dori", "tachi dori / bokken dori", "Sword attack: taking the sword", r"against the sword|sword taking|tachi[- ]dori|bokken dori|against sword|against the bokken"),
+ ("jo-dori", "jo dori", "Staff attack: taking the staff", r"against the staff|jo[- ](dori|tori)|middle thrust|staff, (and|one)"),
+ ("tanto-dori", "tanken dori / tanto dori", "Knife attack: taking the knife", r"knife|tanken|tanto"),
+]
+SKIP_ROWS = re.compile(r"^(Sword|Staff|Warm-up|Falling|Stance|Moving off|See a grading|Rolls|Breakfalls|Foundations|The blending turn|Flowing turn|Standing breath|Seated breath)", re.I)
+
+
+def notes(cell):
+    return cell.split("\u25b8")[0]
+
+
+def grade_of(cell):
+    n = notes(cell)
+    m = re.search(r"((?:\d(?:st|nd|rd|th) (?:and \d(?:st|nd|rd|th) )?kyu|[1-3](?:st|nd|rd) Dan|After the kyu grades|Not on [^.]*|Not named[^.]*|One of the attacks you can choose|From 3rd kyu[^.]*|Part of every grade[^.]*|Spread across[^.]*))", n)
+    return m.group(1) if m else ""
+
+
+# (attack key, technique, Iwama grade, Kai grade, stage, row name)
+ATTACK_ITEMS = [
+ ("gyaku-hanmi-katate-dori", "tai no henko", "6th kyu, static; 5th kyu, flowing", "", 1, "The blending turn"),
+ ("gyaku-hanmi-katate-dori", "ikkyo", "5th kyu", "", 2, "Ikkyo"),
+ ("gyaku-hanmi-katate-dori", "nikkyo", "4th kyu", "3rd kyu (katate tori)", 3, "Nikkyo"),
+ ("gyaku-hanmi-katate-dori", "shiho nage / shihonage", "4th kyu", "7th kyu", 3, "Shihonage"),
+ ("gyaku-hanmi-katate-dori", "sumi otoshi", "", "7th kyu", 2, "Sumi otoshi"),
+ ("gyaku-hanmi-katate-dori", "sokumen irimi nage", "", "7th kyu", 2, "Sokumen irimi nage"),
+ ("gyaku-hanmi-katate-dori", "uchi kaiten nage", "", "5th kyu", 4, "Inside rotary throw"),
+ ("gyaku-hanmi-katate-dori", "sankyo", "", "4th kyu (katate tori)", 5, "Sankyo from a wrist grab"),
+ ("gyaku-hanmi-katate-dori", "kote gaeshi", "", "3rd kyu", 5, "The main throws, two ways each"),
+ ("gyaku-hanmi-katate-dori", "gokyo", "", "2nd kyu", 6, "Gokyo"),
+ ("gyaku-hanmi-katate-dori", "koshi nage", "", "1st kyu", 6, "Koshi nage"),
+ ("gyaku-hanmi-katate-dori", "suwari waza irimi nage", "", "4th kyu", 5, "Kneeling techniques"),
+ ("gyaku-hanmi-katate-dori", "suwari waza kote gaeshi", "", "3rd kyu", 5, "Kneeling techniques"),
+ ("gyaku-hanmi-katate-dori", "suwari waza yonkyo, rokkyo", "", "1st kyu", 6, "Kneeling techniques"),
+ ("gyaku-hanmi-katate-dori", "hanmi handachi shihonage", "", "1st kyu", 6, "You kneel, they stand"),
+ ("kosa-dori", "kote gaeshi", "5th kyu", "", 2, "Kote gaeshi"),
+ ("kosa-dori", "ikkyo", "", "7th kyu", 2, "Ikkyo"),
+ ("kosa-dori", "sokumen irimi nage", "", "5th kyu", 4, "Sokumen irimi nage from the cross grab"),
+ ("kosa-dori", "yonkyo", "", "2nd kyu", 6, "Sankyo and yonkyo"),
+ ("kosa-dori", "suwari waza yonkyo", "", "2nd kyu", 6, "Kneeling techniques"),
+ ("ryote-dori", "suwari waza kokyu ho", "6th kyu", "6th kyu", 1, "Seated breath exercise"),
+ ("ryote-dori", "tenchi nage", "", "4th kyu", 5, "Tenchi nage"),
+ ("ryote-dori", "juji garami", "", "2nd kyu", 6, "Juji garami / juji nage"),
+ ("ryote-dori", "hanmi handachi aiki nage", "", "2nd kyu", 6, "You kneel, they stand"),
+ ("morote-dori", "kokyu ho", "6th kyu", "", 1, "Standing breath exercise"),
+ ("morote-dori", "ikkyo", "", "1st kyu", 6, "Two-hand grab"),
+ ("morote-dori", "sokumen irimi nage", "", "1st kyu", 6, "Two-hand grab"),
+ ("kata-dori", "nikkyo", "", "6th kyu", 3, "Nikkyo"),
+ ("kata-dori", "suwari waza nikkyo", "", "4th kyu", 5, "Kneeling techniques"),
+ ("kata-dori", "rokkyo", "", "2nd kyu", 6, "Rokkyo / hiji shime"),
+ ("kata-dori", "suwari waza sokumen irimi nage", "", "1st kyu", 6, "Kneeling techniques"),
+ ("ryokata-dori", "aiki otoshi", "", "1st kyu", 6, "Aiki otoshi, ushiro ate"),
+ ("ryokata-dori", "hanmi handachi tenchi nage", "", "1st kyu", 6, "You kneel, they stand"),
+ ("ushiro-ryote-dori", "ushiro waza (three, your choice)", "1st kyu", "", 6, "Attacks from behind"),
+ ("ushiro-ryote-dori", "sankyo", "", "2nd kyu", 6, "Sankyo and yonkyo"),
+ ("ushiro-ryote-dori", "sokumen irimi nage, tenchi nage", "", "2nd kyu", 6, "Attacks from behind"),
+ ("ushiro-ryote-dori", "aiki nage", "", "1st kyu", 6, "Attacks from behind"),
+ ("shomen-uchi", "irimi nage", "", "7th kyu", 2, "Irimi nage"),
+ ("shomen-uchi", "ikkyo", "3rd kyu (attack not fixed)", "6th kyu", 4, "Ikkyo from a front strike"),
+ ("shomen-uchi", "nikkyo", "3rd kyu", "5th kyu", 4, "Nikkyo from a front strike"),
+ ("shomen-uchi", "suwari waza ikkyo", "1st kyu (attack not fixed)", "5th kyu", 6, "Kneeling ikkyo"),
+ ("shomen-uchi", "suwari waza sankyo", "", "4th kyu", 5, "Kneeling techniques"),
+ ("yokomen-uchi", "nikkyo", "1st kyu", "", 6, "Side-strike nikkyo"),
+ ("yokomen-uchi", "shihonage", "", "5th kyu", 4, "Side-strike shihonage"),
+ ("yokomen-uchi", "kokyu nage", "", "4th kyu", 5, "Kokyu nage"),
+ ("yokomen-uchi", "tenbinage", "", "3rd kyu", 5, "Tenbinage"),
+ ("yokomen-uchi", "suwari waza shihonage", "", "2nd kyu", 6, "Kneeling techniques"),
+ ("tsuki", "irimi nage", "", "6th kyu", 3, "Punch defences"),
+ ("tsuki", "kote gaeshi", "", "6th kyu", 3, "Punch defences"),
+ ("tsuki", "ushiro ate", "", "1st kyu", 6, "Aiki otoshi, ushiro ate"),
+ ("tachi-dori", "tachi dori (one, two, then three)", "3rd, 2nd and 1st kyu", "", 4, "Taking a weapon"),
+ ("tachi-dori", "bokken dori: sokumen irimi nage, kote gaeshi", "", "1st kyu", 6, "Taking a weapon"),
+ ("jo-dori", "jo dori (one, two, then three)", "3rd, 2nd and 1st kyu", "", 4, "Taking a weapon"),
+ ("jo-dori", "two responses to a middle thrust", "1st kyu", "", 6, "Staff"),
+ ("tanto-dori", "tanken dori (three)", "1st kyu", "", 6, "Taking a weapon"),
+ ("tanto-dori", "gokyo (the knife grip)", "1st kyu, ura only", "", 6, "Gokyo"),
+]
+
+
+def attack_index():
+    rowid = {}
+    for r in ROWS:
+        rowid.setdefault((r["section"][0], r["name"]), r["id"])
+    groups = {}
+    for key, tech, iw, kai, stage, rname in ATTACK_ITEMS:
+        rid = rowid.get((f"grades-stage-{stage}", rname))
+        if not rid:
+            raise SystemExit(f"no row for {stage} {rname}")
+        groups.setdefault(key, []).append((tech, iw, kai, stage, rid))
+    out = ['<section class="tab" id="attacks"><header class="tabhead"><p class="kicker">Index</p><h1>By attack</h1></header>',
+           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. The technique jumps to its row in the grade tables. From 3rd kyu, Iwama also asks for the main throws from attacks you choose.</p>',
+           '<div class="chips">' + "".join(f'<a href="#attack-{k}">{esc(ja.split(" / ")[0])}<span> {esc(en.split(":")[0])}</span></a>' for k, ja, en, rx in ATTACKS if k in groups) + '</div>']
+    nav = [(1, "attacks", "Index by attack", "attacks")]
+    for key, ja, en, rx in ATTACKS:
+        items = groups.get(key)
+        if not items:
+            continue
+        did = GLOSS.get(ja.split(" / ")[0].lower(), (None,))[0]
+        deflink = f' \u00b7 <a class="x" href="#{did}">definition</a>' if did else ""
+        out.append(f'<h2 id="attack-{key}"><a class="anchor" href="#attack-{key}">#</a>{esc(ja)}</h2><p class="sub">{esc(en)}{deflink}</p>')
+        nav.append((2, f"attack-{key}", ja.split(" / ")[0] + " \u00b7 " + en.split(":")[0], "attacks"))
+        out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
+        for tech, iw, kai, stage, rid in items:
+            out.append(f'<tr><td data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
+                       f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
+                       f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
+        out.append("</tbody></table></div>")
+    out.append("</section>")
+    return "".join(out), nav
+
+
+def name_index(nav):
+    idx, seen = [], set()
+    def add(n, e, h, k):
+        key = (n.lower(), h)
+        if n and key not in seen:
+            seen.add(key)
+            idx.append({"n": n, "e": e, "h": h, "k": k})
+    for t, (did, short) in GLOSS.items():
+        add(t, short, "#" + did, "Definition")
+    for en, did, ja in EN_NAMES:
+        add(en, ja, "#" + did, "Definition")
+    for r in ROWS:
+        st = r["section"][1].split(":")[0]
+        add(r["name"], r["first"][len(r["name"]):].lstrip(": ").split("Howcast")[0].strip(" ."), "#" + r["id"], st)
+    for key, ja, en, rx in ATTACKS:
+        for part in ja.split(" / "):
+            add(part, en, "#attack-" + key, "By attack")
+        add(en.split(":")[0], ja, "#attack-" + key, "By attack")
+    for alias, key in [("Overhead strike", "shomen-uchi"), ("Front hand overhead blow", "shomen-uchi"), ("Strike to the head", "shomen-uchi"),
+                       ("Diagonal strike", "yokomen-uchi"), ("Punch", "tsuki"), ("Thrust", "tsuki"), ("Wrist grab, same side", "kosa-dori"),
+                       ("Wrist grab, opposite hand", "gyaku-hanmi-katate-dori"), ("Shoulder grab", "kata-dori"), ("Grab from behind", "ushiro-ryote-dori"),
+                       ("Sword attack", "tachi-dori"), ("Staff attack", "jo-dori"), ("Knife attack", "tanto-dori")]:
+        add(alias, dict((a[0], a[1]) for a in ATTACKS)[key], "#attack-" + key, "By attack")
+    for lvl, hid, title, tab in nav:
+        add(title, "", "#" + hid, "Section")
+    return idx
+
+
+def build(path_xml, grades_xml, ref_xml, out):
+    set_glossary(harvest(ref_xml))
+    b = Builder()
+    body = []
+    body.append(b.tab(path_xml, "path", ("Start here", "My aikido path")))
+    body.append(b.tab(grades_xml, "grades", ("Grade by grade", "Iwama and Kai, side by side")))
+    body.append(b.tab(ref_xml, "ref", ("Reference", "Both styles")))
+    att_html, att_nav = attack_index()
+    body.insert(1, att_html)
+    first_grades = next(i for i, n in enumerate(b.nav) if n[3] == "grades")
+    allnav = b.nav[:first_grades] + att_nav + b.nav[first_grades:]
+    import json as _json
+    names = _json.dumps(name_index(allnav), ensure_ascii=False).replace("</", "<\\/")
+    navh = []
+    for lvl, hid, title, tab in allnav:
+        if lvl > 3:
+            continue
+        navh.append(f'<a class="l{lvl}" href="#{hid}">{esc(title)}</a>')
+    route = ('<div class="route">'
+             '<a class="x" href="#path">My path</a><span class="sep">\u2192</span>'
+             + "".join(f'<a href="#path-step-{i}">Step {i}</a>' for i in range(1, 6))
+             + '<span class="sep">\u2192</span>'
+             + "".join(f'<a href="#grades-stage-{i}">Stage {i}</a>' for i in range(1, 7))
+             + '<span class="sep">\u2192</span><a href="#grades-grade-checklists">Checklists</a><a href="#attacks">By attack</a><a href="#ref">Reference</a></div>')
+    today = datetime.date.today().strftime("%-d %B %Y")
+    page = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Aikido \u00b7 tyger.com</title>
+<meta name="claude:search" content="A private reference site for aikido training at two clubs, Iwama and Takemusu Aikido Kai. Grade-by-grade tables compare the two syllabuses with linked training videos, and every technique name links to its definition. Dark, searchable, works on phone and desktop, with a column switch for one style.">
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="top">
+ <button id="menu" aria-label="Menu">\u2630</button>
+ <a class="brand" href="#path">Aikido<small>Iwama \u00b7 Kai</small></a>
+ <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a name: ikkyo, side strike, cross grab\u2026  ( / )" aria-label="Find a name" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
+ <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
+</div>
+<div class="wrap">
+<nav class="side">{''.join(navh)}</nav>
+<main>
+{route}
+{''.join(body)}
+<footer>Built {today} from the Claude Doc \u201cMy aikido path: training at two clubs\u201d. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Private page: not linked from tyger.com and not indexed.</footer>
+</main>
+</div>
+<button id="totop" aria-label="Back to top">\u2191</button>
+<script>var NAMES={names};</script>
+<script>{JS}</script>
+</body>
+</html>
+"""
+    def fin_lab(m):
+        lab = m.group(1)
+        c = lab_cat(lab)
+        return f'<span class="lbl {c}">{lab}</span>' + m.group(2)
+    page = re.sub(r"\x02(\w+)\x02(:?)", fin_lab, page)
+    def fin_unk(m):
+        c = URLCAT.get(html.unescape(m.group(1)), "oth")
+        return f'<span class="lbl {c}" data-u="{m.group(1)}">{CATS[c]}</span>'
+    page = re.sub(r'<span class="lbl unk" data-u="([^"]*)"></span>', fin_unk, page)
+    page = re.sub(r'<span class="vid vid-unk" data-u="([^"]*)">', lambda m: f'<span class="vid vid-{URLCAT.get(html.unescape(m.group(1)), "oth")}">', page)
+    page = re.sub(r"\x01(\d+)\x01", lambda m: VIDS[int(m.group(1))][1], page)
+    def fin_src(m):
+        lab = URLLAB.get(html.unescape(m.group(1)))
+        return f' <span class="src">({lab})</span>' if lab else ""
+    page = re.sub(r"\x04([^\x04]*)\x04", fin_src, page)
+    open(out, "w").write(page)
+    print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")
+
+
+if __name__ == "__main__":
+    build(*sys.argv[1:5])
