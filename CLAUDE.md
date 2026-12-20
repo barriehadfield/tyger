@@ -67,11 +67,9 @@ Related docs, which are background only:
 - Iwama guide: Claude Doc `8e5048dd-74fe-449c-9d06-7e83f891a257`
 - Norwich (Kai) guide: Google Doc `1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4`
 
-Barrie also keeps a preview copy as a Claude artifact:
-- "Aikido: Iwama and Kai", slug `0ee11640-274c-46ae-a627-2419a564dcc8`
-- URL: https://claude.ai/artifact/2qZrZVUuETEFR3KpwvpHLK
+There's an old preview copy as a Claude artifact ("Aikido: Iwama and Kai", https://claude.ai/artifact/2qZrZVUuETEFR3KpwvpHLK). Barrie doesn't need it kept up to date, so don't update it.
 
-Update the artifact with the same `aikido/index.html` when you change the site.
+To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo root, then open http://localhost:8000/aikido/. Rebuild with `build.py` and refresh after each change.
 
 ### Doc layout and cell conventions
 
@@ -203,4 +201,4 @@ Use this before adding a video, so you don't add duplicates.
 
 - Link the long Lewis seminar classes (Dorset 2022–2024, Edinburgh 2023) at the chapter where each technique starts, with `&t=<seconds>`, and add those links to the matching technique rows. Get the chapter times from each video page's chapter list. Do this slowly to avoid YouTube's robot check.
 - Keep `ATTACK_ITEMS` in `build.py` in step with any new technique rows.
-- When the doc changes, re-export all three tabs, rebuild, commit, push, and update the preview artifact.
+- When the doc changes, re-export all three tabs, rebuild, commit and push.

@@ -463,7 +463,8 @@ CSS = r"""
 :root{--bg:#2b2b2b;--panel:#333;--ink:#ececec;--mute:#a8a8a8;--line:#444;--or:#FFA500;--kai:#4fd1c5;--oth:#b39ddb}
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-html{scroll-padding-top:72px}
+/* offset jump targets below the sticky top bar. Not scroll-padding on html: that makes Chrome scroll the page while typing in the sticky search box */
+main [id]{scroll-margin-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Poppins',system-ui,sans-serif}
 a{color:var(--or)}
 a.x{color:var(--or);text-decoration:none;border-bottom:1px dotted var(--or)}
@@ -573,7 +574,7 @@ footer{color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var
  .seg{margin-left:auto}
  .seg button{padding:6px 10px}
  nav.side{top:100px;height:calc(100vh - 100px)}
- html{scroll-padding-top:112px}
+ main [id]{scroll-margin-top:112px}
  h1{font-size:24px}
  .tw:has(table.compact){overflow-x:auto}
  table.t.compact{display:table;width:100%}
@@ -691,7 +692,9 @@ JS = r"""
   if(el)flash(el);else window.scrollTo(0,0)});
  function go(r){if(!r)return;close();q.value='';q.blur();
   var id=r.type==='name'?r.x.h.slice(1):r.x.el.id;jump(id)}
- function mark(){var on=null;dd.querySelectorAll('li[data-i]').forEach(function(li){var y=+li.dataset.i===sel;li.classList.toggle('on',y);if(y)on=li});if(on)on.scrollIntoView({block:'nearest'})}
+ function mark(){var on=null;dd.querySelectorAll('li[data-i]').forEach(function(li){var y=+li.dataset.i===sel;li.classList.toggle('on',y);if(y)on=li});
+  // scroll only the dropdown, never the page
+  if(on){var t=on.offsetTop,b=t+on.offsetHeight;if(t<dd.scrollTop)dd.scrollTop=t-6;else if(b>dd.scrollTop+dd.clientHeight)dd.scrollTop=b-dd.clientHeight+6}}
  q.addEventListener('input',show);q.addEventListener('focus',show);
  q.addEventListener('keydown',function(e){if(dd.hidden)return;
   if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);mark();e.preventDefault()}
