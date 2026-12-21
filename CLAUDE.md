@@ -270,7 +270,7 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
   - Apply schema changes with `npx wrangler d1 execute aikido-sync --remote --file schema.sql`.
 - **Local preview:** it uses the live service like tyger.com, so the same account works in both.
 - **Test copy of the service:** run `npx wrangler d1 execute aikido-sync --local --file schema.sql` once, then `npx wrangler dev --local --port 8787`. Open the preview with `?localsync` to use it (`SYNC_LOCAL` in `sitegen/config.py`).
-- **When ticks move:** a tick saves 0.3s after the click. Open windows fetch changes when they get focus, and every 10s while showing. There's no manual sync button.
+- **When ticks move:** a tick saves 0.3s after the click. A page fetches changes when it opens and when its tab becomes visible again. There's no polling and no manual sync button.
 - **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
 - **Accounts:** name and password. A new name creates the account; an existing name needs the same password. Names are stored in lower case. There's no email and no invite code.
 - **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. Each device sends all its ticks. Per tick, the newest timestamp wins, both in the database (`ON CONFLICT ... WHERE excluded.ts > ticks.ts`) and on the page. Ticks from before sync count as oldest.
@@ -282,3 +282,17 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Allowed origins:** tyger.com and localhost:8000 (`ORIGINS` in `worker.js`).
 - **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
 - **Removing someone completely:** also delete their rows from `ticks` and `sessions`.
+
+## Video dialog
+
+Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The code is the last block in `page/page.js`; the styles are under `/* video dialog */` in `page/page.css`.
+- **Player:** `youtube-nocookie.com`, with the link's `t=` as the start time. The iframe sends `referrerpolicy="strict-origin-when-cross-origin"`, so YouTube sees only `https://tyger.com`, never the `/aikido` path. The page itself stays no-referrer. YouTube's player refuses to play with no referrer at all.
+- **Tabs:**
+  - **Technique tab:** one per technique the video is filed under, listing all of that technique's videos from the Techniques section.
+  - **"This row":** the stage table row, for a video outside Techniques.
+  - **"This section":** used instead, when the video isn't in a table row; it lists all videos under the same heading.
+- **The list:** grouped Iwama / Kai / Other, with jump buttons. Clicking one swaps the player without closing the dialog.
+- **Notes:** for a technique, the notes area clones its meaning, researched notes and a "happy with it" box, which goes through `tick()`.
+- **Opening on YouTube instead:** Cmd/Ctrl/Shift-click still goes to YouTube, and the dialog has a YouTube ↗ link. Videos whose owners block embedding are listed in `<body data-noembed>`, from `check_channels.py`'s cache (status 401/403), and always open on YouTube. Run `check_channels.py` after adding videos so new ones are checked.
+- **Controls bar (`.vd-ctl`):** under the player there's a seek bar, back 5s, play/pause, 1×/½×/¼× speed, mute and fullscreen. YouTube's own controls are hidden (`controls=0`). Shorts still show YouTube's overlay, which embeds can't turn off. Space and ←/→ work while the dialog is open. They drive YouTube's iframe API, loaded once from `youtube.com/iframe_api`; the embed URL carries `enablejsapi=1` and `origin`. They're needed because embedded Shorts have no usable seek bar or speed setting. Automated headless Chrome won't stream YouTube video after a seek, so test playback in a real browser.
+- **Glossary popup (`#tip`):** moves into the dialog while it's open, because a modal dialog sits above everything else.
