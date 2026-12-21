@@ -103,7 +103,7 @@ def build(path_xml, grades_xml, ref_xml, out):
  <div id="acctbox" hidden>
   <div class="out"><p>Sign in to keep your ticks in step across your devices. A new name makes a new account; use the same name and password on each device.</p>
    <form><input name="n" autocomplete="username" placeholder="Name" required maxlength="40"><input name="p" type="password" autocomplete="current-password" placeholder="Password" required minlength="4"><button type="submit">Sign in</button></form></div>
-  <div class="in" hidden><p>Signed in as <b class="who"></b>. Ticks sync across your devices.</p><button type="button" class="syncnow">Sync now</button> <button type="button" class="signout">Sign out</button></div>
+  <div class="in" hidden><p>Signed in as <b class="who"></b>. Each tick saves as you make it, and shows in your other open windows and devices within about 10 seconds.</p><button type="button" class="signout">Sign out</button></div>
   <p id="acctmsg" role="status"></p>
  </div>
 </div>

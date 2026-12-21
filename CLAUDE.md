@@ -268,7 +268,9 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
   - D1 rather than KV because KV can serve copies up to a minute old, which let one device overwrite another's ticks.
   - Deploy from that folder: `npx wrangler deploy`.
   - Apply schema changes with `npx wrangler d1 execute aikido-sync --remote --file schema.sql`.
-- **Running locally:** `npx wrangler d1 execute aikido-sync --local --file schema.sql` once, then `npx wrangler dev --local --port 8787`. A page served from localhost uses that copy (`SYNC_LOCAL` in `sitegen/config.py`), never the live one.
+- **Local preview:** it uses the live service like tyger.com, so the same account works in both.
+- **Test copy of the service:** run `npx wrangler d1 execute aikido-sync --local --file schema.sql` once, then `npx wrangler dev --local --port 8787`. Open the preview with `?localsync` to use it (`SYNC_LOCAL` in `sitegen/config.py`).
+- **When ticks move:** a tick saves 0.3s after the click. Open windows fetch changes when they get focus, and every 10s while showing. There's no manual sync button.
 - **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
 - **Accounts:** name and password. A new name creates the account; an existing name needs the same password. Names are stored in lower case. There's no email and no invite code.
 - **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. Each device sends all its ticks. Per tick, the newest timestamp wins, both in the database (`ON CONFLICT ... WHERE excluded.ts > ticks.ts`) and on the page. Ticks from before sync count as oldest.
