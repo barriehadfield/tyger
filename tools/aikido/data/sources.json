@@ -1,0 +1,223 @@
+{
+ "_about": "Video source labels. 'style' sets the Iwama/Kai/Aikido tag. 'youtube' lists the YouTube channel names the label stands for (check_channels.py compares them). 'people' is who a search for a person finds on that source. Public teachers only: never name the two club teachers.",
+ "labels": {
+  "TAOD": {
+   "style": "iw",
+   "youtube": [
+    "TAKEMUSU AIKIDO ONLINE DOJO"
+   ],
+   "people": "Lewis Bernaldo de Quiros, Takemusu Aikido Online Dojo"
+  },
+  "TAE": {
+   "style": "iw",
+   "youtube": [
+    "Traditional Aikido Europe"
+   ],
+   "people": "Lewis Bernaldo de Quiros, Traditional Aikido Europe"
+  },
+  "TAKN": {
+   "style": "iw",
+   "youtube": [
+    "TakemusuAikidoNL"
+   ],
+   "people": "TakemusuAikidoNL, Netherlands"
+  },
+  "AVD": {
+   "style": "iw",
+   "youtube": [
+    "Aikido Virtual Dojo"
+   ],
+   "people": "Miles Kessler, Aikido Virtual Dojo"
+  },
+  "MK": {
+   "style": "iw",
+   "youtube": [
+    "The Integral Dojo"
+   ],
+   "people": "Miles Kessler, Integral Dojo"
+  },
+  "HK": {
+   "style": "iw",
+   "youtube": [
+    "Hara Kai"
+   ],
+   "people": "Marco Rubatto, Hara Kai"
+  },
+  "PV": {
+   "style": "iw",
+   "youtube": [
+    "Aikido Takemusu"
+   ],
+   "people": "Philippe Voarino"
+  },
+  "NR": {
+   "style": "iw",
+   "youtube": [
+    "Nick Regnier"
+   ],
+   "people": "Nick Regnier"
+  },
+  "TS": {
+   "style": "iw",
+   "youtube": [
+    "Tony Sargeant"
+   ],
+   "people": "Tony Sargeant"
+  },
+  "TIA": {
+   "style": "iw",
+   "youtube": [
+    "TIA Europe"
+   ],
+   "people": "Takemusu Iwama Aikido Europe"
+  },
+  "CV": {
+   "style": "iw",
+   "youtube": [
+    "CHET VALLEY AIKIDO"
+   ],
+   "people": "Lewis Bernaldo de Quiros, Chet Valley Aikido"
+  },
+  "WCA": {
+   "style": "iw",
+   "youtube": [
+    "West Cumbria Aikido"
+   ],
+   "people": "Lewis Bernaldo de Quiros, West Cumbria Aikido"
+  },
+  "AW": {
+   "style": "iw",
+   "youtube": [
+    "aikiweesp"
+   ],
+   "people": "aikiweesp, Weesp, Netherlands"
+  },
+  "WMAA": {
+   "style": "iw",
+   "youtube": [
+    "West Midlands Aikido Association"
+   ],
+   "people": "Morihiro Saito, West Midlands Aikido Association"
+  },
+  "TAN": {
+   "style": "kai",
+   "youtube": [
+    "takemusu aikido Norwich"
+   ],
+   "people": "Takemusu Aikido Norwich, Norwich"
+  },
+  "TAK": {
+   "style": "kai",
+   "youtube": [
+    "武産合気道会 Takemusu Aikido Kai"
+   ],
+   "people": "Takemusu Aikido Kai, Japan, Australia"
+  },
+  "UK": {
+   "style": "kai",
+   "youtube": [
+    "UK Takemusu Aikido Kai"
+   ],
+   "people": "UK Takemusu Aikido Kai"
+  },
+  "BR": {
+   "style": "kai",
+   "youtube": [
+    "Jnr"
+   ],
+   "people": "Bristol"
+  },
+  "AR": {
+   "style": "oth",
+   "youtube": [
+    "Aikido Ryu"
+   ],
+   "people": "Aikido Ryu, Talant, France"
+  },
+  "Howcast": {
+   "style": "oth",
+   "youtube": [
+    "Howcast"
+   ],
+   "people": "Howcast, New York Aikikai"
+  },
+  "ASD": {
+   "style": "oth",
+   "youtube": [
+    "AIKIDO SILVERDALE"
+   ],
+   "people": "Dunken Francis, Aikido Silverdale, New Zealand"
+  }
+ },
+ "_credit_names": "A credit written in words after a video, e.g. '(Nick Regnier)', and the label it means.",
+ "credit_names": {
+  "nick regnier": "NR",
+  "online dojo": "TAOD",
+  "lewis bernaldo de quiros": "TAE",
+  "aikido virtual dojo": "AVD",
+  "philippe voarino": "PV",
+  "hiroki nemoto": "TAOD",
+  "takemusu aikido kai": "TAK",
+  "norwich": "TAN",
+  "howcast": "Howcast",
+  "aikikai": "Howcast"
+ },
+ "_credit_styles": "Credit words and the style they mean, checked in this order.",
+ "credit_styles": [
+  [
+   "nick regnier",
+   "iw"
+  ],
+  [
+   "aikido virtual dojo",
+   "iw"
+  ],
+  [
+   "philippe voarino",
+   "iw"
+  ],
+  [
+   "hiroki nemoto",
+   "iw"
+  ],
+  [
+   "online dojo",
+   "iw"
+  ],
+  [
+   "lewis bernaldo de quiros",
+   "iw"
+  ],
+  [
+   "takemusu aikido kai",
+   "kai"
+  ],
+  [
+   "norwich",
+   "kai"
+  ],
+  [
+   "howcast",
+   "oth"
+  ],
+  [
+   "aikikai",
+   "oth"
+  ],
+  [
+   "iwama",
+   "iw"
+  ],
+  [
+   "kai",
+   "kai"
+  ]
+ ],
+ "_title_people": "A first name or surname in a video title credits that person too.",
+ "title_people": {
+  "lewis": "Lewis Bernaldo de Quiros",
+  "arjan": "Arjan de Haan",
+  "saito": "Morihiro Saito",
+  "nemoto": "Hiroki Nemoto"
+ }
+}

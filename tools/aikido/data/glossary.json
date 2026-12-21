@@ -1,0 +1,219 @@
+{
+ "_about": "Terms the build links to their definition. Most come from the Reference tab's tables. 'extra' adds terms linked everywhere; 'notes_only' adds very common words that are linked only in the technique notes, so the grade tables don't fill with underlines. Each is term: [anchor id, short definition]; an empty id gives a popup with no 'Full definition' link. 'skip_terms' are never linked from the doc text.",
+ "skip_terms": [
+  "connection",
+  "continuity",
+  "defensive awareness",
+  "distance",
+  "flow of ki",
+  "flowing",
+  "hajime",
+  "hanmi",
+  "hidari",
+  "hips and centre",
+  "jo",
+  "ken",
+  "kiritsu",
+  "leading and blending",
+  "migi",
+  "nage",
+  "posture and balance",
+  "rei",
+  "relaxed extension",
+  "shichi",
+  "solid",
+  "soto",
+  "stance and basic strikes",
+  "supple",
+  "timing",
+  "tori",
+  "uchi",
+  "uke",
+  "waza",
+  "yame"
+ ],
+ "extra": {
+  "tai no henko": [
+   "ref-footwork-entering-and-turning",
+   "Iwama blending turn: a partner holds your wrist and you turn to stand beside them"
+  ],
+  "tai no henka": [
+   "ref-footwork-entering-and-turning",
+   "Kai body change: a 180-degree turn around the front foot"
+  ],
+  "tai sabaki": [
+   "ref-footwork-entering-and-turning",
+   "Body movement: stepping and turning off the line of attack"
+  ],
+  "irimi tenkan": [
+   "ref-footwork-entering-and-turning",
+   "Enter, then turn"
+  ],
+  "mae ukemi": [
+   "grades-stage-1-falling",
+   "Forward roll"
+  ],
+  "ushiro ukemi": [
+   "grades-stage-1-falling",
+   "Backward roll or fall"
+  ],
+  "ukemi": [
+   "grades-stage-1-falling",
+   "Falling and rolling safely"
+  ],
+  "shikko": [
+   "grades-stage-1-stance-and-kneeling",
+   "Knee walking, used in suwari waza"
+  ],
+  "kokyu ho": [
+   "grades-stage-1-seated-breath-exercise",
+   "Breath exercise: unbalancing a partner with whole-body power"
+  ],
+  "ken suburi": [
+   "def-ken-bokken-suburi-17",
+   "Seven solo sword cutting drills"
+  ],
+  "isshin": [
+   "ref-principles",
+   "Focused attention and a feel for your partner’s whole body"
+  ],
+  "zanshin": [
+   "ref-principles",
+   "Wide awareness in all directions"
+  ],
+  "mushin": [
+   "ref-principles",
+   "Calm and clear under pressure"
+  ],
+  "kokyu ryoku": [
+   "ref-principles",
+   "Whole-body power from the ground through the centre"
+  ],
+  "gyakute-dori": [
+   "def-kosa-dori",
+   "Aikido Virtual Dojo’s name for the cross grab"
+  ],
+  "takemusu": [
+   "grades-how-the-two-styles-differ",
+   "Iwama: where the system leads. Kai: technique arising by itself in response to an attack"
+  ],
+  "irimi": [
+   "ref-footwork-entering-and-turning",
+   "Entering: stepping in past the attack, to the partner's side or behind them"
+  ],
+  "tenkan": [
+   "ref-footwork-entering-and-turning",
+   "Turning: pivoting so you end up facing the same way as the partner"
+  ],
+  "ura": [
+   "def-omote-ura",
+   "The turning version of a technique, going round behind uke (the opposite of omote)"
+  ],
+  "osae": [
+   "tech-pins",
+   "Pin or hold-down: how ikkyo to gokyo finish, with uke face down on the mat"
+  ],
+  "tegatana": [
+   "",
+   "Hand blade: the little-finger edge of the hand and forearm, used like a sword"
+  ],
+  "kokyu": [
+   "",
+   "Breath; in aikido, whole-body power moving in time with the breath"
+  ],
+  "katate dori": [
+   "def-gyaku-hanmi-katate-dori",
+   "One-hand wrist grab"
+  ],
+  "katatedori": [
+   "def-gyaku-hanmi-katate-dori",
+   "One-hand wrist grab"
+  ],
+  "morotedori": [
+   "def-morote-dori",
+   "Two hands on one arm"
+  ],
+  "shomenuchi": [
+   "def-shomen-uchi",
+   "Front strike"
+  ],
+  "yokomenuchi": [
+   "def-yokomen-uchi",
+   "Side strike"
+  ],
+  "muna dori": [
+   "",
+   "Grab at the chest or lapel"
+  ],
+  "munadori": [
+   "",
+   "Grab at the chest or lapel"
+  ],
+  "mune dori": [
+   "",
+   "Grab at the chest or lapel"
+  ],
+  "eri dori": [
+   "",
+   "Collar grab"
+  ],
+  "ushiro eri dori": [
+   "",
+   "Collar grabbed from behind"
+  ],
+  "kubi shime": [
+   "tech-kubi-shime",
+   "A choke or strangle"
+  ],
+  "ai hanmi": [
+   "def-kosa-dori",
+   "Same stance: both partners with the same foot forward"
+  ],
+  "gyaku hanmi": [
+   "def-gyaku-hanmi-katate-dori",
+   "Opposite stance: the partners have opposite feet forward"
+  ]
+ },
+ "notes_only": {
+  "hanmi": [
+   "def-kamae",
+   "Half-facing stance: one foot forward, hips turned slightly to the side"
+  ],
+  "uke": [
+   "",
+   "The partner who attacks and then receives the technique"
+  ],
+  "nage": [
+   "",
+   "The person doing the technique; also the word for a throw"
+  ],
+  "tori": [
+   "",
+   "The person doing the technique (Iwama's usual word); also means a grab"
+  ],
+  "ushiro": [
+   "",
+   "Behind: attacks from behind"
+  ],
+  "bokken": [
+   "def-ken-bokken-suburi-17",
+   "Wooden practice sword"
+  ],
+  "tanto": [
+   "tech-tanto-dori",
+   "Knife; a wooden one in practice"
+  ],
+  "sensei": [
+   "",
+   "Teacher"
+  ],
+  "aikikai": [
+   "",
+   "The Aikido World Headquarters line in Tokyo, the most widespread style of aikido"
+  ],
+  "juji garame": [
+   "def-juji-nage-juji-garami",
+   "Arm-entangling throw (Iwama syllabus spelling)"
+  ]
+ }
+}

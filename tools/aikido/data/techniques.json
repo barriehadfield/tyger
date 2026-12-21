@@ -1,0 +1,517 @@
+{
+ "_about": "The Techniques index. Each name says where it comes from: both (both clubs, shown in the Iwama colour), iw, kai or oth (other styles). 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names.",
+ "groups": [
+  {
+   "title": "Foundations: moving, falling, kneeling",
+   "techniques": [
+    {
+     "key": "tai-sabaki",
+     "names": [
+      [
+       "tai sabaki",
+       "both"
+      ]
+     ],
+     "english": "Body handling: moving the whole body off the line of attack, so you end up where a technique is possible",
+     "match": "tai sabaki|footwork|body turn|four and eight|enter, turn, pivot",
+     "howcast": [
+      2
+     ]
+    },
+    {
+     "key": "tai-no-henko",
+     "names": [
+      [
+       "tai no henko",
+       "iw"
+      ],
+      [
+       "tai no henka",
+       "kai"
+      ]
+     ],
+     "english": "Body change: the blending turn. A partner holds your wrist firmly and you turn to stand beside them, facing the same way. Kai's tai no henka (also 'body change') is a 180-degree turn on the front foot, not quite the same exercise",
+     "match": "tai no hen[kc][oa]|irimi tenkan|blending turn|flowing turn",
+     "howcast": [],
+     "exclude": [
+      "vIoTZsYmw9E"
+     ]
+    },
+    {
+     "key": "ukemi",
+     "names": [
+      [
+       "ukemi",
+       "both"
+      ],
+      [
+       "ukemi nage",
+       "oth"
+      ]
+     ],
+     "english": "Receiving with the body: falling and rolling safely when you are thrown or pinned",
+     "match": "ukemi|\\broll|breakfall|backward fall|getting ready to fall|falling",
+     "howcast": [
+      5
+     ]
+    },
+    {
+     "key": "shikko",
+     "names": [
+      [
+       "seiza",
+       "both"
+      ],
+      [
+       "shikko",
+       "both"
+      ]
+     ],
+     "english": "Correct sitting, and knee walking: kneeling in seiza, and moving on the knees for suwari waza",
+     "match": "shikko|seiza|knee walking|kneeling and knee|stance and kneeling",
+     "howcast": [
+      4
+     ]
+    },
+    {
+     "key": "kokyu-ho",
+     "names": [
+      [
+       "kokyu ho",
+       "both"
+      ]
+     ],
+     "english": "Breath method: the breath exercise, unbalancing a partner who holds your wrists with whole-body power rather than arm strength",
+     "match": "kokyu ho|breath exercise",
+     "howcast": []
+    },
+    {
+     "key": "te-sabaki",
+     "names": [
+      [
+       "te sabaki",
+       "oth"
+      ]
+     ],
+     "english": "Hand handling: how the hands move to meet, lead and release a grab. Not on either syllabus",
+     "match": "te sabaki",
+     "howcast": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pins: osae waza",
+   "techniques": [
+    {
+     "key": "ikkyo",
+     "names": [
+      [
+       "ikkyo",
+       "both"
+      ]
+     ],
+     "english": "First teaching: the first pin, controlling the partner through the elbow and taking them face down",
+     "match": "\\bikkyo",
+     "howcast": [
+      19
+     ]
+    },
+    {
+     "key": "nikkyo",
+     "names": [
+      [
+       "nikkyo",
+       "both"
+      ],
+      [
+       "nikyo",
+       "oth"
+      ]
+     ],
+     "english": "Second teaching: the second pin, bending the wrist inwards to lock wrist, elbow and shoulder",
+     "match": "\\bnikk?yo",
+     "howcast": [
+      20
+     ]
+    },
+    {
+     "key": "sankyo",
+     "names": [
+      [
+       "sankyo",
+       "both"
+      ]
+     ],
+     "english": "Third teaching: the third pin, twisting the wrist and arm upwards in a spiral",
+     "match": "\\bsankyo",
+     "howcast": [
+      21
+     ]
+    },
+    {
+     "key": "yonkyo",
+     "names": [
+      [
+       "yonkyo",
+       "both"
+      ]
+     ],
+     "english": "Fourth teaching: the fourth pin, pressing into a nerve point on the inside of the forearm",
+     "match": "\\byonkyo",
+     "howcast": [
+      22
+     ]
+    },
+    {
+     "key": "gokyo",
+     "names": [
+      [
+       "gokyo",
+       "both"
+      ]
+     ],
+     "english": "Fifth teaching: the fifth pin, gripping the wrist from above; used against a knife",
+     "match": "\\bgokyo",
+     "howcast": [
+      23
+     ]
+    },
+    {
+     "key": "rokkyo",
+     "names": [
+      [
+       "rokkyo",
+       "both"
+      ],
+      [
+       "hiji kime osae",
+       "iw"
+      ],
+      [
+       "hiji shime",
+       "kai"
+      ],
+      [
+       "hiji waza",
+       "oth"
+      ]
+     ],
+     "english": "Sixth teaching: an elbow lock. Iwama also calls it hiji kime osae (elbow-locking pin), Kai hiji shime (elbow tightening); hiji waza means elbow techniques",
+     "match": "rokkyo|hiji",
+     "howcast": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Throws: nage waza",
+   "techniques": [
+    {
+     "key": "shiho-nage",
+     "names": [
+      [
+       "shiho nage",
+       "iw"
+      ],
+      [
+       "shihonage",
+       "kai"
+      ]
+     ],
+     "english": "Four-direction throw: turning under the partner's arm and cutting down with it like a sword, so it can be done in any direction",
+     "match": "shiho ?nage",
+     "howcast": [
+      11
+     ]
+    },
+    {
+     "key": "irimi-nage",
+     "names": [
+      [
+       "irimi nage",
+       "both"
+      ]
+     ],
+     "english": "Entering-body throw: entering behind the partner, turning them and throwing them back past your shoulder",
+     "match": "(?<!sokumen )irimi nage",
+     "howcast": [
+      10
+     ]
+    },
+    {
+     "key": "sokumen-irimi-nage",
+     "names": [
+      [
+       "sokumen irimi nage",
+       "kai"
+      ]
+     ],
+     "english": "Side entering throw: entering at the partner's side and throwing them backwards across your arm",
+     "match": "sokumen",
+     "howcast": []
+    },
+    {
+     "key": "kote-gaeshi",
+     "names": [
+      [
+       "kote gaeshi",
+       "both"
+      ],
+      [
+       "kotegaeshi",
+       "oth"
+      ]
+     ],
+     "english": "Wrist turn-over: turning the partner's wrist outwards so they fall over their own arm",
+     "match": "kote ?gaeshi",
+     "howcast": [
+      24
+     ]
+    },
+    {
+     "key": "kokyu-nage",
+     "names": [
+      [
+       "kokyu nage",
+       "both"
+      ]
+     ],
+     "english": "Breath throw: a family of throws by timing and whole-body power, with no lock on a joint",
+     "match": "kokyu nage",
+     "howcast": [
+      12
+     ]
+    },
+    {
+     "key": "kaiten-nage",
+     "names": [
+      [
+       "kaiten nage",
+       "both"
+      ]
+     ],
+     "english": "Rotation throw: bending the partner forward and turning them over their own arm, inside (uchi) or outside (soto)",
+     "match": "kaiten nage|rotary throw",
+     "howcast": [
+      13
+     ]
+    },
+    {
+     "key": "tenchi-nage",
+     "names": [
+      [
+       "tenchi nage",
+       "both"
+      ]
+     ],
+     "english": "Heaven-and-earth throw: one hand rises towards heaven, the other drops towards earth, splitting the partner's balance",
+     "match": "tenchi nage",
+     "howcast": []
+    },
+    {
+     "key": "sumi-otoshi",
+     "names": [
+      [
+       "sumi otoshi",
+       "both"
+      ]
+     ],
+     "english": "Corner drop: dropping the partner into the weak corner of their balance",
+     "match": "sumi otoshi",
+     "howcast": [
+      18
+     ]
+    },
+    {
+     "key": "koshi-nage",
+     "names": [
+      [
+       "koshi nage",
+       "both"
+      ]
+     ],
+     "english": "Hip throw: loading the partner across your hips and turning them over",
+     "match": "koshi nage",
+     "howcast": [
+      16
+     ]
+    },
+    {
+     "key": "juji-nage",
+     "names": [
+      [
+       "juji nage",
+       "iw"
+      ],
+      [
+       "juji garami",
+       "kai"
+      ]
+     ],
+     "english": "Cross throw (Kai juji garami, cross entanglement): the partner's arms are locked across each other in a cross",
+     "match": "juji",
+     "howcast": [
+      15
+     ]
+    },
+    {
+     "key": "aiki-otoshi",
+     "names": [
+      [
+       "aiki otoshi",
+       "kai"
+      ]
+     ],
+     "english": "Aiki drop: entering behind the partner and lifting their legs so they drop backwards",
+     "match": "aiki otoshi",
+     "howcast": [
+      17
+     ]
+    },
+    {
+     "key": "ushiro-kiri-otoshi",
+     "names": [
+      [
+       "ushiro kiri otoshi",
+       "iw"
+      ],
+      [
+       "ushiro ate",
+       "kai"
+      ]
+     ],
+     "english": "Rear cutting drop (Kai ushiro ate, rear strike): taking the partner down backwards from behind",
+     "match": "ushiro (kiri otoshi|ate)",
+     "howcast": []
+    },
+    {
+     "key": "aiki-nage",
+     "names": [
+      [
+       "aiki nage",
+       "kai"
+      ]
+     ],
+     "english": "Aiki throw: the partner, attacking from behind, is thrown over your back as you drop",
+     "match": "aiki nage",
+     "howcast": []
+    },
+    {
+     "key": "tenbinage",
+     "names": [
+      [
+       "tenbinage",
+       "kai"
+      ]
+     ],
+     "english": "Balance-beam throw: the partner's straight arm is levered across yours like a balance beam, locking the elbow",
+     "match": "tenbi ?nage",
+     "howcast": []
+    },
+    {
+     "key": "ude-kime-nage",
+     "names": [
+      [
+       "ude kime nage",
+       "oth"
+      ]
+     ],
+     "english": "Arm-locking throw: throwing with the partner's arm locked straight at the elbow. Not on either syllabus",
+     "match": "ude ?kime",
+     "howcast": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Taking weapons: buki dori",
+   "techniques": [
+    {
+     "key": "tachi-dori",
+     "names": [
+      [
+       "tachi dori",
+       "iw"
+      ],
+      [
+       "bokken dori",
+       "kai"
+      ],
+      [
+       "tachi tori",
+       "oth"
+      ]
+     ],
+     "english": "Sword taking (Kai bokken dori, wooden-sword taking): taking the sword from an attacker",
+     "match": "tachi [dt]ori|bokken dori|sword taking",
+     "howcast": [
+      29
+     ]
+    },
+    {
+     "key": "jo-dori",
+     "names": [
+      [
+       "jo dori",
+       "iw"
+      ],
+      [
+       "jo tori",
+       "oth"
+      ]
+     ],
+     "english": "Staff taking: taking the staff from an attacker. Iwama keeps this apart from jo nage, throwing someone who has grabbed your staff",
+     "match": "\\bjo [dt]ori",
+     "howcast": [
+      28
+     ]
+    },
+    {
+     "key": "tanto-dori",
+     "names": [
+      [
+       "tanken dori",
+       "iw"
+      ],
+      [
+       "tanto dori",
+       "kai"
+      ],
+      [
+       "tanto tori",
+       "oth"
+      ]
+     ],
+     "english": "Short-sword taking, or knife taking: taking the knife from an attacker",
+     "match": "tanken|tanto [dt]ori",
+     "howcast": [
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Also in the Howcast series",
+   "techniques": [
+    {
+     "key": "kubi-shime",
+     "names": [
+      [
+       "kubi shime",
+       "oth"
+      ]
+     ],
+     "english": "Neck strangling: defending against a choke. Not on either syllabus",
+     "match": "kubi ?shime",
+     "howcast": [
+      26
+     ]
+    }
+   ]
+  }
+ ]
+}

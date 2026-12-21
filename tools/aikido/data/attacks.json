@@ -1,0 +1,643 @@
+{
+ "_about": "Index by attack. 'attacks': key, names ('Iwama / Kai' when they differ) and English. 'groups' order the attacks; every attack used must be in a group. 'techniques' says what each club does from each attack and points at a grade-table row by stage and row name (the build fails if the row is missing). 'howcast' adds Howcast overview videos. 'search_aliases' are extra names for search.",
+ "attacks": [
+  {
+   "key": "shomen-uchi",
+   "names": "shomen uchi",
+   "english": "Front strike: hand blade straight down onto the head"
+  },
+  {
+   "key": "yokomen-uchi",
+   "names": "yokomen uchi / yokumen uchi",
+   "english": "Side strike: diagonal swing at the side of the head"
+  },
+  {
+   "key": "tsuki",
+   "names": "tsuki / mune tsuki",
+   "english": "Punch to the stomach or chest"
+  },
+  {
+   "key": "gyaku-hanmi-katate-dori",
+   "names": "gyaku hanmi katate dori / katate tori gyaku hanmi",
+   "english": "Mirror-side wrist grab: their left on your right"
+  },
+  {
+   "key": "kosa-dori",
+   "names": "kosa dori / katate tori ai hanmi",
+   "english": "Cross grab: their right on your right"
+  },
+  {
+   "key": "ryote-dori",
+   "names": "ryote dori / ryote tori",
+   "english": "Both wrists held from the front"
+  },
+  {
+   "key": "morote-dori",
+   "names": "morote dori / gyaku morote tori",
+   "english": "Two hands on one arm"
+  },
+  {
+   "key": "kata-dori",
+   "names": "kata dori / kata tori",
+   "english": "Grab at one shoulder"
+  },
+  {
+   "key": "ryokata-dori",
+   "names": "ryo kata dori / ryokata tori",
+   "english": "Both shoulders grabbed"
+  },
+  {
+   "key": "ushiro-ryote-dori",
+   "names": "ushiro ryote dori / ushiro ryote tori",
+   "english": "Both wrists grabbed from behind"
+  },
+  {
+   "key": "tachi-dori",
+   "names": "tachi dori / bokken dori",
+   "english": "Sword attack: taking the sword"
+  },
+  {
+   "key": "jo-dori",
+   "names": "jo dori",
+   "english": "Staff attack: taking the staff"
+  },
+  {
+   "key": "tanto-dori",
+   "names": "tanken dori / tanto dori",
+   "english": "Knife attack: taking the knife"
+  }
+ ],
+ "groups": [
+  {
+   "title": "Strikes: uchi and tsuki",
+   "attacks": [
+    "shomen-uchi",
+    "yokomen-uchi",
+    "tsuki"
+   ]
+  },
+  {
+   "title": "Wrist grabs: katate dori",
+   "attacks": [
+    "gyaku-hanmi-katate-dori",
+    "kosa-dori",
+    "ryote-dori",
+    "morote-dori"
+   ]
+  },
+  {
+   "title": "Shoulder grabs: kata dori",
+   "attacks": [
+    "kata-dori",
+    "ryokata-dori"
+   ]
+  },
+  {
+   "title": "From behind: ushiro",
+   "attacks": [
+    "ushiro-ryote-dori"
+   ]
+  },
+  {
+   "title": "Weapon attacks: buki dori",
+   "attacks": [
+    "tachi-dori",
+    "jo-dori",
+    "tanto-dori"
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "tai no henko",
+   "iwama": "6th kyu, static; 5th kyu, flowing",
+   "kai": "",
+   "stage": 1,
+   "row": "The blending turn"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "ikkyo",
+   "iwama": "5th kyu",
+   "kai": "",
+   "stage": 2,
+   "row": "Ikkyo"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "nikkyo",
+   "iwama": "4th kyu",
+   "kai": "3rd kyu (katate tori)",
+   "stage": 3,
+   "row": "Nikkyo"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "shiho nage / shihonage",
+   "iwama": "4th kyu",
+   "kai": "7th kyu",
+   "stage": 3,
+   "row": "Shihonage"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "sumi otoshi",
+   "iwama": "",
+   "kai": "7th kyu",
+   "stage": 2,
+   "row": "Sumi otoshi"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "sokumen irimi nage",
+   "iwama": "",
+   "kai": "7th kyu",
+   "stage": 2,
+   "row": "Sokumen irimi nage"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "uchi kaiten nage",
+   "iwama": "",
+   "kai": "5th kyu",
+   "stage": 4,
+   "row": "Inside rotary throw"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "sankyo",
+   "iwama": "",
+   "kai": "4th kyu (katate tori)",
+   "stage": 5,
+   "row": "Sankyo from a wrist grab"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "kote gaeshi",
+   "iwama": "",
+   "kai": "3rd kyu",
+   "stage": 5,
+   "row": "The main throws, two ways each"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "gokyo",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Gokyo"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "koshi nage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Koshi nage"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "suwari waza irimi nage",
+   "iwama": "",
+   "kai": "4th kyu",
+   "stage": 5,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "suwari waza kote gaeshi",
+   "iwama": "",
+   "kai": "3rd kyu",
+   "stage": 5,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "suwari waza yonkyo, rokkyo",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "hanmi handachi shihonage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "You kneel, they stand"
+  },
+  {
+   "attack": "kosa-dori",
+   "technique": "kote gaeshi",
+   "iwama": "5th kyu",
+   "kai": "",
+   "stage": 2,
+   "row": "Kote gaeshi"
+  },
+  {
+   "attack": "kosa-dori",
+   "technique": "ikkyo",
+   "iwama": "",
+   "kai": "7th kyu",
+   "stage": 2,
+   "row": "Ikkyo"
+  },
+  {
+   "attack": "kosa-dori",
+   "technique": "sokumen irimi nage",
+   "iwama": "",
+   "kai": "5th kyu",
+   "stage": 4,
+   "row": "Sokumen irimi nage from the cross grab"
+  },
+  {
+   "attack": "kosa-dori",
+   "technique": "yonkyo",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Sankyo and yonkyo"
+  },
+  {
+   "attack": "kosa-dori",
+   "technique": "suwari waza yonkyo",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "ryote-dori",
+   "technique": "suwari waza kokyu ho",
+   "iwama": "6th kyu",
+   "kai": "6th kyu",
+   "stage": 1,
+   "row": "Seated breath exercise"
+  },
+  {
+   "attack": "ryote-dori",
+   "technique": "tenchi nage",
+   "iwama": "",
+   "kai": "4th kyu",
+   "stage": 5,
+   "row": "Tenchi nage"
+  },
+  {
+   "attack": "ryote-dori",
+   "technique": "juji garami",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Juji garami / juji nage"
+  },
+  {
+   "attack": "ryote-dori",
+   "technique": "hanmi handachi aiki nage",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "You kneel, they stand"
+  },
+  {
+   "attack": "morote-dori",
+   "technique": "kokyu ho",
+   "iwama": "6th kyu",
+   "kai": "",
+   "stage": 1,
+   "row": "Standing breath exercise"
+  },
+  {
+   "attack": "morote-dori",
+   "technique": "ikkyo",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Two-hand grab"
+  },
+  {
+   "attack": "morote-dori",
+   "technique": "sokumen irimi nage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Two-hand grab"
+  },
+  {
+   "attack": "kata-dori",
+   "technique": "nikkyo",
+   "iwama": "",
+   "kai": "6th kyu",
+   "stage": 3,
+   "row": "Nikkyo"
+  },
+  {
+   "attack": "kata-dori",
+   "technique": "suwari waza nikkyo",
+   "iwama": "",
+   "kai": "4th kyu",
+   "stage": 5,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "kata-dori",
+   "technique": "rokkyo",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Rokkyo / hiji shime"
+  },
+  {
+   "attack": "kata-dori",
+   "technique": "suwari waza sokumen irimi nage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "ryokata-dori",
+   "technique": "aiki otoshi",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Aiki otoshi, ushiro ate"
+  },
+  {
+   "attack": "ryokata-dori",
+   "technique": "hanmi handachi tenchi nage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "You kneel, they stand"
+  },
+  {
+   "attack": "ushiro-ryote-dori",
+   "technique": "ushiro waza (three, your choice)",
+   "iwama": "1st kyu",
+   "kai": "",
+   "stage": 6,
+   "row": "Attacks from behind"
+  },
+  {
+   "attack": "ushiro-ryote-dori",
+   "technique": "sankyo",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Sankyo and yonkyo"
+  },
+  {
+   "attack": "ushiro-ryote-dori",
+   "technique": "sokumen irimi nage, tenchi nage",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Attacks from behind"
+  },
+  {
+   "attack": "ushiro-ryote-dori",
+   "technique": "aiki nage",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Attacks from behind"
+  },
+  {
+   "attack": "shomen-uchi",
+   "technique": "irimi nage",
+   "iwama": "",
+   "kai": "7th kyu",
+   "stage": 2,
+   "row": "Irimi nage"
+  },
+  {
+   "attack": "shomen-uchi",
+   "technique": "ikkyo",
+   "iwama": "3rd kyu (attack not fixed)",
+   "kai": "6th kyu",
+   "stage": 4,
+   "row": "Ikkyo from a front strike"
+  },
+  {
+   "attack": "shomen-uchi",
+   "technique": "nikkyo",
+   "iwama": "3rd kyu",
+   "kai": "5th kyu",
+   "stage": 4,
+   "row": "Nikkyo from a front strike"
+  },
+  {
+   "attack": "shomen-uchi",
+   "technique": "suwari waza ikkyo",
+   "iwama": "1st kyu (attack not fixed)",
+   "kai": "5th kyu",
+   "stage": 6,
+   "row": "Kneeling ikkyo"
+  },
+  {
+   "attack": "shomen-uchi",
+   "technique": "suwari waza sankyo",
+   "iwama": "",
+   "kai": "4th kyu",
+   "stage": 5,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "yokomen-uchi",
+   "technique": "nikkyo",
+   "iwama": "1st kyu",
+   "kai": "",
+   "stage": 6,
+   "row": "Side-strike nikkyo"
+  },
+  {
+   "attack": "yokomen-uchi",
+   "technique": "shihonage",
+   "iwama": "",
+   "kai": "5th kyu",
+   "stage": 4,
+   "row": "Side-strike shihonage"
+  },
+  {
+   "attack": "yokomen-uchi",
+   "technique": "kokyu nage",
+   "iwama": "",
+   "kai": "4th kyu",
+   "stage": 5,
+   "row": "Kokyu nage"
+  },
+  {
+   "attack": "yokomen-uchi",
+   "technique": "tenbinage",
+   "iwama": "",
+   "kai": "3rd kyu",
+   "stage": 5,
+   "row": "Tenbinage"
+  },
+  {
+   "attack": "yokomen-uchi",
+   "technique": "suwari waza shihonage",
+   "iwama": "",
+   "kai": "2nd kyu",
+   "stage": 6,
+   "row": "Kneeling techniques"
+  },
+  {
+   "attack": "tsuki",
+   "technique": "irimi nage",
+   "iwama": "",
+   "kai": "6th kyu",
+   "stage": 3,
+   "row": "Punch defences"
+  },
+  {
+   "attack": "tsuki",
+   "technique": "kote gaeshi",
+   "iwama": "",
+   "kai": "6th kyu",
+   "stage": 3,
+   "row": "Punch defences"
+  },
+  {
+   "attack": "tsuki",
+   "technique": "ushiro ate",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Aiki otoshi, ushiro ate"
+  },
+  {
+   "attack": "tachi-dori",
+   "technique": "tachi dori (one, two, then three)",
+   "iwama": "3rd, 2nd and 1st kyu",
+   "kai": "",
+   "stage": 4,
+   "row": "Taking a weapon"
+  },
+  {
+   "attack": "tachi-dori",
+   "technique": "bokken dori: sokumen irimi nage, kote gaeshi",
+   "iwama": "",
+   "kai": "1st kyu",
+   "stage": 6,
+   "row": "Taking a weapon"
+  },
+  {
+   "attack": "jo-dori",
+   "technique": "jo dori (one, two, then three)",
+   "iwama": "3rd, 2nd and 1st kyu",
+   "kai": "",
+   "stage": 4,
+   "row": "Taking a weapon"
+  },
+  {
+   "attack": "jo-dori",
+   "technique": "two responses to a middle thrust",
+   "iwama": "1st kyu",
+   "kai": "",
+   "stage": 6,
+   "row": "Staff"
+  },
+  {
+   "attack": "tanto-dori",
+   "technique": "tanken dori (three)",
+   "iwama": "1st kyu",
+   "kai": "",
+   "stage": 6,
+   "row": "Taking a weapon"
+  },
+  {
+   "attack": "tanto-dori",
+   "technique": "gokyo (the knife grip)",
+   "iwama": "1st kyu, ura only",
+   "kai": "",
+   "stage": 6,
+   "row": "Gokyo"
+  }
+ ],
+ "howcast": {
+  "gyaku-hanmi-katate-dori": [
+   6
+  ],
+  "kosa-dori": [
+   6
+  ],
+  "kata-dori": [
+   7
+  ],
+  "ryokata-dori": [
+   7
+  ],
+  "morote-dori": [
+   8
+  ],
+  "ushiro-ryote-dori": [
+   8
+  ],
+  "shomen-uchi": [
+   9
+  ],
+  "yokomen-uchi": [
+   9
+  ],
+  "tsuki": [
+   9
+  ]
+ },
+ "search_aliases": [
+  [
+   "Overhead strike",
+   "shomen-uchi"
+  ],
+  [
+   "Front hand overhead blow",
+   "shomen-uchi"
+  ],
+  [
+   "Strike to the head",
+   "shomen-uchi"
+  ],
+  [
+   "Diagonal strike",
+   "yokomen-uchi"
+  ],
+  [
+   "Punch",
+   "tsuki"
+  ],
+  [
+   "Thrust",
+   "tsuki"
+  ],
+  [
+   "Wrist grab, same side",
+   "kosa-dori"
+  ],
+  [
+   "Wrist grab, opposite hand",
+   "gyaku-hanmi-katate-dori"
+  ],
+  [
+   "Shoulder grab",
+   "kata-dori"
+  ],
+  [
+   "Grab from behind",
+   "ushiro-ryote-dori"
+  ],
+  [
+   "Sword attack",
+   "tachi-dori"
+  ],
+  [
+   "Staff attack",
+   "jo-dori"
+  ],
+  [
+   "Knife attack",
+   "tanto-dori"
+  ]
+ ]
+}

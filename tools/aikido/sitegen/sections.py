@@ -1,0 +1,165 @@
+"""Generated sections: Techniques (with researched notes and every video for each technique) and Index by attack."""
+import html
+import re
+
+from .attack_icons import ATTACK_ICONS
+from .config import NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
+from .doc import ROWS
+from .text import GLOSS, slug, esc, link_plain, target_label
+
+
+def aicon(key, cls="aicon"):
+    svg = ATTACK_ICONS.get(key, "")
+    return svg.replace("<svg ", f'<svg class="{cls}" ', 1) if svg else ""
+
+
+def attack_names(ja):
+    parts = ja.split(" / ")
+    return tech_names([(parts[0], "iw")] + ([(parts[1], "kai")] if len(parts) > 1 else []))
+
+
+def attack_index():
+    rowid = {}
+    for r in ROWS:
+        rowid.setdefault((r["section"][0], r["name"]), r["id"])
+    groups = {}
+    for key, tech, iw, kai, stage, rname in ATTACK_ITEMS:
+        rid = rowid.get((f"grades-stage-{stage}", rname))
+        if not rid:
+            raise SystemExit(f"no row for {stage} {rname}")
+        groups.setdefault(key, []).append((tech, iw, kai, stage, rid))
+    byk = {k: (k, ja, en) for k, ja, en in ATTACKS}
+    grouped = [k for g, ks in ATTACK_GROUPS for k in ks]
+    missing = [k for k in byk if k in groups and k not in grouped]
+    if missing:
+        raise SystemExit(f"attacks not in ATTACK_GROUPS: {missing}")
+    out = ['<section class="tab" id="attacks"><header class="tabhead"><p class="kicker">Index</p><h1>By attack</h1></header>',
+           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. The technique jumps to its row in the grade tables. From 3rd kyu, Iwama also asks for the main throws from attacks you choose. '
+           'Names are coloured like the Techniques section: <span class="niw">Iwama</span> and <span class="nkai">Kai</span>.</p>']
+    nav = [(1, "attacks", "Index by attack", "attacks")]
+    for group, keys in ATTACK_GROUPS:
+        keys = [k for k in keys if k in groups]
+        if not keys:
+            continue
+        gid = "attacks-" + slug(group.split(":")[0])
+        out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
+        out.append('<div class="chips">' + "".join(f'<a href="#attack-{k}">{aicon(k, "aicon sm")}{attack_names(byk[k][1])}<span> {esc(byk[k][2].split(":")[0])}</span></a>' for k in keys) + '</div>')
+        nav.append((2, gid, group.split(":")[0], "attacks"))
+        for key in keys:
+            _, ja, en = byk[key]
+            items = groups[key]
+            did = GLOSS.get(ja.split(" / ")[0].lower(), (None,))[0]
+            deflink = f' \u00b7 <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
+            hc = "".join(f'<p class="hc">Overview from another style: {howto_vid(n)}</p>' for n in ATTACK_HOWCAST.get(key, []))
+            out.append(f'<h3 id="attack-{key}"><a class="anchor" href="#attack-{key}">#</a>{aicon(key)}{attack_names(ja)}</h3><p class="sub">{esc(en)}{deflink}</p>{hc}')
+            nav.append((3, f"attack-{key}", ("html", attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span>'), "attacks"))
+            out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
+            for tech, iw, kai, stage, rid in items:
+                out.append(f'<tr><td data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
+                           f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
+                           f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
+            out.append("</tbody></table></div>")
+    out.append("</section>")
+    return "".join(out), nav
+
+
+def howto_vid(n):
+    vid, title, dur = HOWCAST[n]
+    u = f"https://www.youtube.com/watch?v={vid}&list={HOWTO_LIST}&index={n}"
+    return (f'<span class="vid vid-oth" data-u="{esc(u)}"><a class="yt" href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>'
+            f' <span class="lbl oth" data-u="{esc(u)}">Aikido</span> <span class="src">(Howcast)</span> <span class="dur">{esc(dur)}</span></span>')
+
+
+def tech_note(key, names=()):
+    n = TECH_NOTES.get(key)
+    if not n:
+        return ""
+    own = {nm.lower() for nm, o in names}
+    lp = lambda s: link_plain(s, NOTES_TERMS, own)
+    out = [f'<details class="tnote"><summary>About this technique: description, key points, sources</summary><p>{lp(n["summary"])}</p>']
+    if n.get("key_points"):
+        out.append('<p class="kp">Key points</p><ul>' + "".join(f"<li>{lp(k)}</li>" for k in n["key_points"]) + "</ul>")
+    if n.get("iwama_kai"):
+        out.append(f'<p><span class="niw">Iwama</span> and <span class="nkai">Kai</span>: {lp(n["iwama_kai"])}</p>')
+    if n.get("sources"):
+        out.append('<p class="srcs">Sources: ' + " \u00b7 ".join(
+            f'<a href="{html.escape(x["url"])}" target="_blank" rel="noopener noreferrer">{esc(x["title"])}</a>'
+            + (f' <span>({esc(x["publisher"])})</span>' if x.get("publisher") else "") for x in n["sources"]) + "</p>")
+    out.append("</details>")
+    return "".join(out)
+
+
+ORIGIN_CLS = {"both": "niw",  # a name both clubs use shows in the Iwama colour
+              "iw": "niw", "kai": "nkai", "oth": "noth"}
+
+
+def tech_names(names):
+    return " / ".join(f'<span class="{ORIGIN_CLS[o]}">{esc(n)}</span>' for n, o in names)
+
+
+def technique_shell():
+    """Section with a placeholder per technique; the videos are filled in by fill_techniques() once the page is final."""
+    out = ['<section class="tab" id="techniques"><header class="tabhead"><p class="kicker">Index</p><h1>Techniques</h1></header>',
+           '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
+           'Where a technique has more than one name, the colour shows whose name it is: '
+           '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>']
+    nav = [(1, "techniques", "Techniques", "techniques")]
+    for group, items in TECHNIQUES:
+        gid = "tech-" + slug(group.split(":")[0])
+        out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
+        out.append('<div class="chips">' + "".join(f'<a href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
+        nav.append((2, gid, group.split(":")[0], "techniques"))
+        for key, names, en, rx, hc in items:
+            hid = f"tech-{key}"
+            did = next((GLOSS[n.lower()][0] for n, o in names if n.lower() in GLOSS and GLOSS[n.lower()][0].startswith(("def-", "ref-", "grades-"))), None)
+            deflink = f' · <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
+            out.append(f'<h3 id="{hid}"><a class="anchor" href="#{hid}">#</a>{tech_names(names)}</h3><p class="sub">{esc(en)}{deflink}</p>{tech_note(key, names)}\x05{key}\x05')
+            nav.append((3, hid, ("html", tech_names(names)), "techniques"))
+    out.append("</section>")
+    return "".join(out), nav
+
+
+def fill_techniques(page):
+    """Collect every video already on the page, file it under its techniques, and fill the placeholders."""
+    norm = lambda t: re.sub(r"\s+", " ", re.sub(r"[-‐-—]", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)).lower())).strip()
+    techs = [(k, re.compile(rx)) for g, items in TECHNIQUES for k, nm, en, rx, hc in items]
+    found = {k: {"iw": [], "kai": [], "oth": []} for k, _ in techs}
+    seen = {k: set() for k, _ in techs}
+    start = page.index('<section class="tab" id="techniques"')
+    stop = page.index("</section>", start)
+    pat = re.compile(r'<span class="vid vid-(iw|kai|oth|unk)"[^>]*><a class="yt" href="([^"]+)"[^>]*>(.*?)</a>.*?</span>(?: <span class="src">\([^)]*\)</span>)?(?: <span class="dur">[^<]*</span>)?</span>', re.S)
+    for m in pat.finditer(page):
+        if start <= m.start() <= stop or 'id="attacks"' in page[page.rfind('<section', 0, m.start()):m.start() + 1][:60]:
+            continue
+        c, href, title = m.group(1), m.group(2), norm(m.group(3))
+        vid = re.search(r"v=([\w-]{11})", href)
+        if not vid or c == "unk":
+            continue
+        tr = page.rfind("<tr", 0, m.start())
+        row = ""
+        if tr > page.rfind("</table>", 0, m.start()):
+            td = re.search(r"<t[dh][^>]*>(.*?)</t[dh]>", page[tr:m.start()], re.S)
+            row = norm(td.group(1)) if td else ""
+        if "seminar" in row:
+            continue
+        hits = [k for k, r in techs if r.search(title)]
+        if not hits:
+            rows = [k for k, r in techs if r.search(row)]
+            hits = rows if len(rows) == 1 else []
+        for k in hits:
+            if vid.group(1) not in seen[k] and vid.group(1) not in TECH_EXCLUDE.get(k, ()):
+                seen[k].add(vid.group(1))
+                found[k][c].append(m.group(0))
+    for g, items in TECHNIQUES:
+        for k, nm, en, rx, hc in items:
+            for n in hc:
+                if HOWCAST[n][0] not in seen[k]:
+                    seen[k].add(HOWCAST[n][0])
+                    found[k]["oth"].append(howto_vid(n))
+            f = found[k]
+            cell = lambda vs, s: "".join(f"<div>{v}</div>" for v in vs) or f'<span class="none">No {s} video</span>'
+            tbl = ('<div class="tw"><table class="t tech"><thead><tr><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Other styles</th></tr></thead><tbody><tr>'
+                   f'<td class="c-iw" data-label="Iwama">{cell(f["iw"], "Iwama")}</td><td class="c-kai" data-label="Kai">{cell(f["kai"], "Kai")}</td>'
+                   f'<td data-label="Other styles">{cell(f["oth"], "other-style")}</td></tr></tbody></table></div>')
+            page = page.replace(f"\x05{k}\x05", tbl, 1)
+    return page

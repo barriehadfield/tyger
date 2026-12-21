@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Browser check for the aikido page (check.py --browser). Uses the installed Google Chrome, so no browser download is needed.",
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

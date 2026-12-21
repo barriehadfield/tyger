@@ -6,8 +6,14 @@ Barrie Hadfield's personal site. GitHub Pages serves this repo (`barriehadfield/
 |---|---|
 | `index.html` | Home page: dark #333, orange #FFA500, Poppins, "Tyger Tyger, burning bright." Don't change it unless asked. |
 | `aikido/index.html` | **Private** aikido reference site, served at tyger.com/aikido. It's generated, so never hand-edit it (see below). |
-| `tools/aikido/build.py` | Generator for `aikido/index.html`. |
-| `tools/aikido/data/*.xml` | The latest exports of the three doc tabs that the generator reads. |
+| `tools/aikido/build.py` | Builds `aikido/index.html`, then runs `check.py`. A failed check exits 1: don't push. |
+| `tools/aikido/data/*.xml` | The latest exports of the three doc tabs. Content, from the doc. |
+| `tools/aikido/data/*.json` | Hand-kept content tables (see "Where to change what"). |
+| `tools/aikido/page/page.css`, `page.js` | The page's CSS and JS, inlined at build time. |
+| `tools/aikido/sitegen/` | The generator code (`config`, `text`, `videos`, `doc`, `sections`, `page`, `attack_icons`). |
+| `tools/aikido/check.py` | Page, data and privacy checks; `--browser` adds Playwright checks at 390px and 1400px. |
+| `tools/aikido/check_channels.py` | Checks every video's label against its real YouTube channel (oEmbed, cached in `.cache/`). |
+| `tools/aikido/refresh.py` | Legacy: imports Claude Doc `read` results into `data/<tab>.xml`. Not used now (see Source of truth). |
 | `_config.yml` | Stops Pages from serving `CLAUDE.md` and `tools/`. |
 
 ## Deploy
@@ -15,9 +21,28 @@ Barrie Hadfield's personal site. GitHub Pages serves this repo (`barriehadfield/
 Commit to `main` and push. Pages rebuilds in about a minute. There's no build step on GitHub: the generated HTML is committed.
 
 ```
-python3 tools/aikido/build.py tools/aikido/data/path.xml tools/aikido/data/grades.xml tools/aikido/data/ref.xml aikido/index.html
+python3 -I tools/aikido/build.py              # build + checks; must say "checks passed"
+python3 -I tools/aikido/check.py --browser    # before pushing layout or JS changes (one-time: npm install in tools/aikido)
+python3 -I tools/aikido/check_channels.py     # after adding videos
 git add -A && git commit -m "aikido: <what changed>" && git push
 ```
+
+### Where to change what
+
+| To change | Edit |
+|---|---|
+| Page text, tables, videos | `data/path.xml`, `data/grades.xml`, `data/ref.xml` directly |
+| Video source labels, their style, channel names, people for search | `data/sources.json` |
+| Techniques index: techniques, names, title regex, Howcast numbers | `data/techniques.json` |
+| Notes per technique | `data/technique_notes.json` |
+| Index by attack: attacks, groups, what each club does, search aliases | `data/attacks.json` |
+| Search ideas ("footwork" also finds tai sabaki) | `data/search.json` |
+| Extra glossary terms, words never linked | `data/glossary.json` |
+| Howcast playlist | `data/howcast.json` |
+| Look and behaviour | `page/page.css`, `page/page.js` |
+| Attack icons | `sitegen/attack_icons.py` |
+
+Run any Python here with `python3 -I`. The scripts put their own folder on the path, so the `sitegen` package still loads.
 
 ## Keep /aikido private
 
@@ -39,7 +64,21 @@ Barrie trains at two clubs and the site compares them side by side, grade by gra
 - Lewis Bernaldo de Quiros, Saito, Nemoto and other public teachers are fine to name.
 - Write in plain English and put the Japanese term first. Keep it a personal reference, not over-instructional.
 
-### Source of truth: the Claude Doc
+### Source of truth: the files in `tools/aikido/data/`
+
+**Since 21 Dec 2026 the site's own files are the source of truth.** Barrie no longer keeps the Claude Doc up to date and doesn't want it updated. Make every content change directly in `tools/aikido/data/*.xml` (and the JSON tables), then rebuild. Don't edit the Claude Doc, and don't run `refresh.py`, which would overwrite local edits with the stale doc.
+
+The XML is the Claude Docs export format. The rules:
+- A paragraph is `<paragraph id='…'>` holding `<text>` runs, with `<bold>`, `<italic>` and `<link href='…'>` nested inside.
+- Table cells are `<cell>`s in `<row>`s.
+- `<gone>` elements are deleted blocks; the build skips them.
+- Keep ids unique, but new ones don't need to follow the doc's numbering.
+- Put labels as `LABEL: ` text directly before video links.
+
+Edit with a small Python script or a careful exact-string replace, then build. The checks catch broken markup, links and labels.
+
+Background on the doc, kept for reference only:
+
 
 The content lives in a Claude Doc, "My aikido path: training at two clubs":
 - Slug: `84838172-2ca0-49da-8fd5-336aacc715b2`
@@ -52,7 +91,7 @@ The content lives in a Claude Doc, "My aikido path: training at two clubs":
 | Reference | `cc662aa2-6ff0` | `49999e7c-d182` | `ref.xml` |
 
 The Docs tools, if you have them:
-- **Export a tab:** `read(ref={"object":"node","id":<body>}, container={"kind":"project","id":<slug>}, engine="prose", payload={"kind":"view","sinceRev":0})`, then save `data.xml` from the result to `tools/aikido/data/<file>.xml`.
+- **Export a tab:** `read(ref={"object":"node","id":<body>}, container={"kind":"project","id":<slug>}, engine="prose", payload={"kind":"view","sinceRev":0})`. Then run `python3 -I tools/aikido/refresh.py <saved result file> [...]`. It finds the XML in the result, works out the tab from `<doc node=…>`, refuses partial reads, writes `data/<tab>.xml`, and builds and checks.
 - **Make an edit:** use `update` with `payload.ops`. Full ids carry the prefix `mzbn0vq4x59.` (block ids print as `.123`).
 
 Editing notes:
@@ -61,7 +100,7 @@ Editing notes:
 - Whole-block replace and delete need `ifHash` and `ifRev`.
 - To append links to a cell, `insert` with `"as":"inline"` and `"side":"end"` on the cell's paragraph id.
 
-If you can't reach the doc, edit `tools/aikido/data/*.xml` directly; it's the same XML. Then rebuild.
+(The doc is no longer maintained: edit `tools/aikido/data/*.xml` directly.)
 
 Related docs, which are background only:
 - Iwama guide: Claude Doc `8e5048dd-74fe-449c-9d06-7e83f891a257`
@@ -69,7 +108,7 @@ Related docs, which are background only:
 
 There's an old preview copy as a Claude artifact ("Aikido: Iwama and Kai", https://claude.ai/artifact/2qZrZVUuETEFR3KpwvpHLK). Barrie doesn't need it kept up to date, so don't update it.
 
-To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo root, then open http://localhost:8000/aikido/. Rebuild with `build.py` and refresh after each change.
+To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo root, then open http://localhost:8000/aikido/. Rebuild with `python3 -I tools/aikido/build.py` and refresh after each change.
 
 ### Doc layout and cell conventions
 
@@ -86,11 +125,13 @@ Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aik
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR
 - **Aikido:** AR (lineage not confirmed), Howcast (Aikikai)
 
-In `build.py`:
-- The `IWAMA`, `KAI` and `OTHER` sets drive the tags.
-- `NAME_LAB` maps bracket credits like "(Nick Regnier)" to labels.
+In `data/sources.json`:
+- `labels` gives each label's `style` (`iw`, `kai`, `oth`), which drives the tag. It also lists the label's YouTube channel names (`youtube`, used by `check_channels.py`) and the people a search should find (`people`).
+- `credit_names` maps bracket credits like "(Nick Regnier)" to labels.
 
-Add new labels to both the sets and the doc's labels table.
+To add a new label, add it to `labels` and to the doc's labels table.
+
+The build reads a label when it sits directly before the videos, as `LABEL: [video] · [video]` or `LABEL [video]`. It also reads a bracket credit straight after them, `[video] (LABEL)`. A video with no label of its own takes the last label before it, so write each label next to its videos.
 
 ### Video rules (Barrie's instructions)
 
@@ -104,7 +145,9 @@ Add new labels to both the sets and the doc's labels table.
 - Not yet done: chapter links into the long seminar classes (`&t=` at each technique).
 - YouTube rate-limits heavy scraping and then shows a CAPTCHA. Space out requests, and never try to get past the CAPTCHA. The oEmbed endpoint (`https://www.youtube.com/oembed?url=…`) still works for title and channel lookups.
 
-### How the site is built (`build.py`)
+### How the site is built (`build.py` and `sitegen/`)
+
+The modules keep build state in module globals, so a build runs once per process. Build stages pass markers through the text: `\x01n\x01` (video), `\x02LAB\x02` (label), `\x03…\x03` (credit), `\x04url\x04` (source label slot) and `\x05key\x05` (technique video table). `check.py` fails if any are left.
 
 The generator writes one self-contained HTML page with no external JS. Layout:
 - Left nav, top bar and a "Both / Iwama / Kai" switch.
@@ -112,17 +155,21 @@ The generator writes one self-contained HTML page with no external JS. Layout:
 - A search box with three result groups:
   - **Names**: Japanese and English names from `name_index`.
   - **On the page**: full text of every table row, list item and paragraph. It's indexed in the browser from the page itself, so it never drifts from the content.
-  - **Videos**: title, tag and source label, plus the people in `LAB_PEOPLE` (by label) and `TITLE_PEOPLE` (a name in the title). A search for a person or channel puts videos first.
-  - `CONCEPTS` maps English ideas to page words, so "footwork" also finds tai sabaki and tenkan. Add to it when a search comes up empty.
-  - Only add public teachers to `LAB_PEOPLE` and `TITLE_PEOPLE`.
-- An "Index by attack" section built from the hand-curated `ATTACK_ITEMS` list. Update it when grades or rows change.
-  - Attacks are grouped by type (strikes, wrist grabs, shoulder grabs, from behind, weapons) in `ATTACK_GROUPS`. A new attack must be added there, or the build stops. Names are coloured Iwama orange and Kai teal, as in Techniques.
-  - Each attack has an icon from `tools/aikido/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like `ATTACKS`). It's shown on the heading and the chip; the nav is text only.
-- A "Techniques" index built from the hand-curated `TECHNIQUES` list in `build.py`, grouped into foundations, pins, throws and weapon taking.
+  - **Videos**: title, tag and source label, plus the people in `sources.json`: `labels.*.people` (by label) and `title_people` (a name in the title). A search for a person or channel puts videos first.
+  - `data/search.json` maps English ideas to page words, so "footwork" also finds tai sabaki and tenkan. Add to it when a search comes up empty.
+  - Only add public teachers to the people in `sources.json`.
+- An "Index by attack" section built from the hand-curated `techniques` list in `data/attacks.json`. Update it when grades or rows change.
+  - Attacks are grouped by type (strikes, wrist grabs, shoulder grabs, from behind, weapons) in `groups` (same file). A new attack must be added there, or the build stops. Names are coloured Iwama orange and Kai teal, as in Techniques.
+  - Each attack has an icon from `tools/aikido/sitegen/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like the attacks). It's shown on the heading and the chip; the nav is text only.
+- A "Techniques" index built from the hand-curated `data/techniques.json`, grouped into foundations, pins, throws and weapon taking.
   - Each technique lists all its names, coloured by origin: Iwama orange (also used when both clubs share the name), Kai teal, other styles purple.
-  - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `rx` matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `rx` when a video lands in the wrong place.
-  - The Howcast "How to Do Aikido" video for each technique is added from `HOWCAST`. Howcast's attack videos go on the matching attack (`ATTACK_HOWCAST`).
-- A glossary harvested from the Reference tab tables (`harvest`): the first mention of a term links to its definition, and each definition lists where it appears.
+  - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `match` regex matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `match` when a video lands in the wrong place. To keep one particular video out of a technique, add its id to that technique's `exclude` list.
+  - Each technique has researched notes in `tools/aikido/data/technique_notes.json`: a summary, key points, an Iwama/Kai line and source links. They were written in December 2026 from web sources, with Iwama/TAE sources preferred. Kai has almost no written technical material online, so most Iwama/Kai lines are empty. Keep the text paraphrased and link the sources.
+  - The Howcast "How to Do Aikido" video for each technique is added from `howcast` in `techniques.json` (videos in `data/howcast.json`). Howcast's attack videos go on the matching attack (`howcast` in `attacks.json`).
+- A glossary harvested from the Reference tab tables (`harvest`), plus `extra` in `data/glossary.json`. The first mention of each definition in a paragraph or cell gets a dashed underline, and each definition lists where it appears.
+  - Hovering (desktop) or tapping (phone) a term shows a popup with its short definition and a link named after where it goes (`target_label()`: "In Reference", "Footwork in Reference", "Stage 1 row"…). The definition links under technique and attack headings use the same names. Point glossary entries at the most specific place (a Reference row, the Footwork section, or a grade-table row), never at a bare stage heading. On a phone, a second tap follows the link. The popup is `#tip` in `page.js`, and terms carry the text in `data-d`.
+  - An `extra` term with an empty id gets a popup with no link.
+  - The technique notes are linked the same way (`link_plain`), plus the `notes_only` words (hanmi, uke, nage, tori…). These are too common to underline in the grade tables.
 - Videos are rendered one per line by `videos()`, with the tag and the (source).
 
 Other behaviour:
@@ -132,10 +179,7 @@ Other behaviour:
 - External links always open in a new tab, through `target="_blank"` at build time and a click handler as a backstop.
 - Keep the `claude:search` meta and the reduced-motion rule.
 
-Before pushing, check that:
-- there are no broken `#` links and no duplicate ids;
-- no `\x01`–`\x04` sentinel characters are left in the output;
-- the page has no console errors at 390px and 1400px wide (for example with Playwright).
+Before pushing, `build.py` must end with "checks passed". It checks for broken `#` links, duplicate ids, leftover markers, privacy tags, external links without a new tab, untagged videos, data-file consistency, and whether the root `index.html` mentions aikido. For layout or JS changes, also run `check.py --browser`: it checks for console errors and sideways scroll at 390px and 1400px, nav link landing, the view switch, and that search doesn't scroll the page.
 
 ## Where the content came from
 
@@ -207,5 +251,5 @@ Use this before adding a video, so you don't add duplicates.
 ## Backlog
 
 - Link the long Lewis seminar classes (Dorset 2022–2024, Edinburgh 2023) at the chapter where each technique starts, with `&t=<seconds>`, and add those links to the matching technique rows. Get the chapter times from each video page's chapter list. Do this slowly to avoid YouTube's robot check.
-- Keep `ATTACK_ITEMS` in `build.py` in step with any new technique rows.
+- Keep `techniques` in `data/attacks.json` in step with any new technique rows.
 - When the doc changes, re-export all three tabs, rebuild, commit and push.
