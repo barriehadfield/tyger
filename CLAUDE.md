@@ -160,7 +160,7 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - Only add public teachers to the people in `sources.json`.
 - An "Index by attack" section built from the hand-curated `techniques` list in `data/attacks.json`. Update it when grades or rows change.
   - Attacks are grouped by type (strikes, wrist grabs, shoulder grabs, from behind, weapons) in `groups` (same file). A new attack must be added there, or the build stops. Names are coloured Iwama orange and Kai teal, as in Techniques.
-  - Each attack has an icon from `tools/aikido/sitegen/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like the attacks). It's shown on the heading and the chip; the nav is text only.
+  - Each attack has an icon from `tools/aikido/sitegen/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like the attacks). It's shown on the heading, the chip and the left nav (`svg.aicon.nav`).
 - A "Techniques" index built from the hand-curated `data/techniques.json`, grouped into foundations, pins, throws and weapon taking.
   - Each technique lists all its names, coloured by origin: Iwama orange (also used when both clubs share the name), Kai teal, other styles purple.
   - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `match` regex matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `match` when a video lands in the wrong place. To keep one particular video out of a technique, add its id to that technique's `exclude` list.

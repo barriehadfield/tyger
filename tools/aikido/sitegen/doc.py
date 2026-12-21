@@ -172,6 +172,9 @@ class Builder:
                     bl = BACKLINKS.get(did, {})
                     if bl:
                         inner += '<div class="seen">Appears in: ' + " \u00b7 ".join(f'<a class="x" href="#{k}">{esc(v.split(":")[0] if re.match(r"(Stage|Step) \d", v) else v)}</a>' for k, v in list(bl.items())[:12]) + "</div>"
+                if (i == 1 and heads[:2] == ["Grade", "Items"] and CTX["section"] and CTX["section"][0] == "grades-grade-checklists"
+                        and not re.search(r"for reference", first, re.I)):
+                    inner = self.grade_checklist(inner, first)
                 if i == stagecol:
                     txt = "".join(c.itertext()).strip()
                     inner = re.sub(r"\d", lambda m: f'<a class="x" href="#grades-stage-{m.group(0)}">{m.group(0)}</a>', esc(txt))
@@ -187,11 +190,32 @@ class Builder:
                 txt = ["".join(c.itertext()).strip() for c in cells]
                 techs = tech_for(name) or tech_for(first.split(".")[0])  # e.g. "Moving off the line: tai sabaki"
                 if techs and tds:
-                    tds[0] = tds[0].replace('<td class="', f'<td{tk_attr(techs)} class="tk ', 1)
+                    tds[0] = tds[0].replace('<td class="', f'<td{tk_attr(techs)} class="tk tkrow ', 1)
+                    # the tick sits right after the row's name ("Falling:"), not at the end of the cell
+                    mark = '<span class="tkm">\u2713</span>'
+                    tds[0] = tds[0].replace("</strong>", "</strong>" + mark, 1) if "</strong>" in tds[0] else tds[0].replace('<div class="cp">', '<div class="cp">' + mark, 1)
                 ROWS.append(dict(id=rowid, name=name, first=txt[0], section=sec, iw=txt[1] if len(txt) > 1 else "", kai=txt[2] if len(txt) > 2 else ""))
             out.append(f"<tr{rid}>" + "".join(tds) + "</tr>")
         out.append("</tbody></table></div>\n")
         return "".join(out)
+
+    def grade_checklist(self, inner, grade):
+        """A grade's items ('a · b · c', or 'a; b') as checkboxes. An item about techniques shares their
+        'happy with it' tick (data-techs); any other item has its own key, per syllabus and grade."""
+        body = "".join(re.findall(r'<div class="cp">(.*?)</div>', inner, re.S)) or inner
+        syllabus = next((hid for lvl, hid, t, tab in reversed(self.nav) if lvl == 3), "grades")
+        lis = []
+        tags = []
+        body = re.sub(r"<[^>]+>", lambda m: tags.append(m.group(0)) or f"\x06{len(tags) - 1}\x06", body)  # don't split inside tags
+        for piece in re.split(r"\s*(?:\u00b7|;)\s+", body):
+            piece = re.sub(r"\x06(\d+)\x06", lambda m: tags[int(m.group(1))], piece)
+            plain = re.sub(r"<[^>]+>", "", piece).strip(" .")
+            if not plain:
+                continue
+            techs = tech_for(plain)
+            attr = tk_attr(techs) if techs else f' data-key="{syllabus}-{slug(grade)}-{slug(plain)[:40]}"'
+            lis.append(f'<li class="chk"><label><input type="checkbox"{attr}> <span>{piece.strip()}</span></label></li>')
+        return '<ul class="checks gchk">' + "".join(lis) + "</ul>"
 
     def tab(self, xmlpath, prefix, title, lead_skip=False):
         root = ET.fromstring(open(xmlpath).read())

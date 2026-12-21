@@ -52,7 +52,7 @@ def attack_index():
             deflink = f' \u00b7 <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
             hc = "".join(f'<p class="hc">Overview from another style: {howto_vid(n)}</p>' for n in ATTACK_HOWCAST.get(key, []))
             out.append(f'<h3 id="attack-{key}"><a class="anchor" href="#attack-{key}">#</a>{aicon(key)}{attack_names(ja)}</h3><p class="sub">{esc(en)}{deflink}</p>{hc}')
-            nav.append((3, f"attack-{key}", ("html", attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span>'), "attacks"))
+            nav.append((3, f"attack-{key}", ("html", aicon(key, "aicon nav") + '<span>' + attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span></span>', "ai"), "attacks"))
             out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
             for tech, iw, kai, stage, rid in items:
                 out.append(f'<tr><td class="tk"{tk_attr(tech_for(tech))} data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'

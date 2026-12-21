@@ -34,7 +34,7 @@ def page_checks(h):
     broken = sorted({t for t in re.findall(r'href="#([^"]*)"', h) if t not in idset})
     if broken:
         errs.append(f"broken # links: {broken[:10]}")
-    for c in "\x00\x01\x02\x03\x04\x05":
+    for c in "\x00\x01\x02\x03\x04\x05\x06":
         if c in h:
             errs.append(f"leftover build marker {c!r} ({h.count(c)}x)")
     for m in PRIVACY_META:

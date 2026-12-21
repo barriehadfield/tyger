@@ -24,7 +24,7 @@
  paint();
  // mobile menu
  var nav=document.querySelector('nav.side');document.getElementById('menu').onclick=function(){nav.classList.toggle('open')};
- nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+ nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('open')});  // also when the tap lands on a name or icon inside the link
  // typeahead over names
  var q=document.getElementById('q'),dd=document.getElementById('dd'),sel=-1,cur=[];
  NAMES.forEach(function(x){x.l=norm(x.n);x.le=norm(x.e||'')});

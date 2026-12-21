@@ -53,6 +53,9 @@ def build(path_xml, grades_xml, ref_xml, out):
     body = [tech_html, att_html, grades_html, ref_html, path_html]
     tabnav = lambda t: [n for n in b.nav if n[3] == t]
     allnav = tech_nav + att_nav + tabnav("grades") + tabnav("ref") + tabnav("path")
+    # menu group headings say what each part is; the grade checklists are where progress gets ticked off
+    NAV_LABELS = {"grades": "Grade by grade", "ref": "Reference", "path": "My aikido path", "grades-grade-checklists": ("html", "Grade checklists <span class=\"okmark\">\u2713</span>")}
+    allnav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in allnav]
     names = json.dumps(name_index(allnav), ensure_ascii=False).replace("</", "<\\/")
     people = json.dumps(LAB_PEOPLE, ensure_ascii=False)
     concepts = json.dumps(CONCEPTS, ensure_ascii=False)
@@ -63,7 +66,8 @@ def build(path_xml, grades_xml, ref_xml, out):
             continue
         label = title[1] if isinstance(title, tuple) else esc(title)
         tk = f' data-techs="{hid[5:]}"' if lvl == 3 and hid.startswith("tech-") else ""
-        navh.append(f'<a class="l{lvl}{" tk" if tk else ""}"{tk} href="#{hid}">{label}</a>')
+        extra = f" {title[2]}" if isinstance(title, tuple) and len(title) > 2 else ""
+        navh.append(f'<a class="l{lvl}{" tk" if tk else ""}{extra}"{tk} href="#{hid}">{label}</a>')
     # Quick links: Steps (the personal plan to a first grading) and Stages (the grade syllabus) side by side, labelled.
     titles = {hid: t for lvl, hid, t, tab in b.nav if isinstance(t, str)}
     step = lambda i: titles.get(f"path-step-{i}", "").split(":", 1)[-1].strip()
