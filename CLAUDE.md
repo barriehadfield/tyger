@@ -283,6 +283,10 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
 - **Removing someone completely:** also delete their rows from `ticks` and `sessions`.
 
+## Links section
+
+The Links section at the end of the page (menu entry "Links") is built from `tools/aikido/data/links.json`: links sit in `groups` (each group becomes a heading and a menu entry); each link has `title`, `by`, `url` and an optional `note`. It's made by `links_section()` in `sitegen/sections.py`.
+
 ## Video dialog
 
 Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The code is the last block in `page/page.js`; the styles are under `/* video dialog */` in `page/page.css`.
@@ -293,6 +297,6 @@ Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going
   - **"This section":** used instead, when the video isn't in a table row; it lists all videos under the same heading.
 - **The list:** grouped Iwama / Kai / Other, with jump buttons. Clicking one swaps the player without closing the dialog.
 - **Notes:** for a technique, the notes area clones its meaning, researched notes and a "happy with it" box, which goes through `tick()`.
-- **Opening on YouTube instead:** Cmd/Ctrl/Shift-click still goes to YouTube, and the dialog has a YouTube ↗ link. Videos whose owners block embedding are listed in `<body data-noembed>`, from `check_channels.py`'s cache (status 401/403), and always open on YouTube. Run `check_channels.py` after adding videos so new ones are checked.
+- **Opening on YouTube instead:** Cmd/Ctrl/Shift-click still goes to YouTube, and the control bar ends with a YouTube ↗ button. On phones narrower than 380px it shows just ↗. Videos whose owners block embedding are listed in `<body data-noembed>`, from `check_channels.py`'s cache (status 401/403), and always open on YouTube. Run `check_channels.py` after adding videos so new ones are checked.
 - **Controls bar (`.vd-ctl`):** under the player there's a seek bar, back 5s, play/pause, 1×/½×/¼× speed, mute and fullscreen. YouTube's own controls are hidden (`controls=0`). Shorts still show YouTube's overlay, which embeds can't turn off. Space and ←/→ work while the dialog is open. They drive YouTube's iframe API, loaded once from `youtube.com/iframe_api`; the embed URL carries `enablejsapi=1` and `origin`. They're needed because embedded Shorts have no usable seek bar or speed setting. Automated headless Chrome won't stream YouTube video after a seek, so test playback in a real browser.
 - **Glossary popup (`#tip`):** moves into the dialog while it's open, because a modal dialog sits above everything else.

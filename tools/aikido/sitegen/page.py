@@ -7,7 +7,7 @@ import re
 
 from .config import SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
-from .sections import attack_index, technique_shell, fill_techniques
+from .sections import attack_index, technique_shell, fill_techniques, links_section
 from .text import GLOSS, esc, set_glossary
 from .videos import VIDS, URLCAT, URLLAB
 
@@ -61,9 +61,10 @@ def build(path_xml, grades_xml, ref_xml, out):
     tech_html, tech_nav = technique_shell()
     # Page order: Techniques, Index by attack, Grade by grade, Reference, then My aikido path last.
     path_html, grades_html, ref_html = body
-    body = [tech_html, att_html, grades_html, ref_html, path_html]
+    links_html, links_nav = links_section()
+    body = [tech_html, att_html, grades_html, ref_html, path_html, links_html]
     tabnav = lambda t: [n for n in b.nav if n[3] == t]
-    allnav = tech_nav + att_nav + tabnav("grades") + tabnav("ref") + tabnav("path")
+    allnav = tech_nav + att_nav + tabnav("grades") + tabnav("ref") + tabnav("path") + links_nav
     # menu group headings say what each part is; the grade checklists are where progress gets ticked off
     NAV_LABELS = {"grades": "Grade by grade", "ref": "Reference", "path": "My aikido path", "grades-grade-checklists": ("html", "Grade checklists <span class=\"okmark\">\u2713</span>")}
     allnav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in allnav]
@@ -127,7 +128,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 </main>
 </div>
 <button id="totop" aria-label="Back to top">\u2191</button>
-<dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><span class="vd-rates"><button type="button" data-r="1">1\u00d7</button><button type="button" data-r="0.5">\u00bd\u00d7</button><button type="button" data-r="0.25">\u00bc\u00d7</button></span><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube \u2197</a><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
+<dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><span class="vd-rates"><button type="button" data-r="1">1\u00d7</button><button type="button" data-r="0.5">\u00bd\u00d7</button><button type="button" data-r="0.25">\u00bc\u00d7</button></span><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube">YouTube \u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
 <script>var NAMES={names};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>
 <script>{asset('page.js')}</script>
 </body>

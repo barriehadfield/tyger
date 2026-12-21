@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import tech_for, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
+from .config import load, tech_for, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -59,6 +59,23 @@ def attack_index():
                            f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
                            f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
             out.append("</tbody></table></div>")
+    out.append("</section>")
+    return "".join(out), nav
+
+
+def links_section():
+    """Links: useful pages outside the site, grouped, from data/links.json. Each group is a menu entry."""
+    d = load("links.json")
+    out = ['<section class="tab" id="links"><header class="tabhead"><p class="kicker">Elsewhere</p><h1>Links</h1></header>', f'<p>{esc(d["intro"])}</p>']
+    nav = [(1, "links", "Links", "links")]
+    for g in d["groups"]:
+        gid = "links-" + slug(g["title"])
+        out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(g["title"])}</h2><ul class="links">')
+        nav.append((2, gid, g["title"], "links"))
+        for x in g["links"]:
+            out.append(f'<li><a href="{html.escape(x["url"])}" target="_blank" rel="noopener noreferrer">{esc(x["title"])}</a>'
+                       f' <span class="by">{esc(x["by"])}</span>' + (f'<br><span class="note">{esc(x["note"])}</span>' if x.get("note") else "") + "</li>")
+        out.append("</ul>")
     out.append("</section>")
     return "".join(out), nav
 
