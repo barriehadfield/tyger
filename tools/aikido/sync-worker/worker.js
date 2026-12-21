@@ -1,4 +1,4 @@
-// Tick sync for tyger.com/aikido. Cloudflare Worker + one KV namespace (binding SYNC).
+// Tick sync for tyger.com/aikido. Cloudflare Worker + one D1 database (binding DB, tables in schema.sql).
 //
 //   POST /login   {name, password} -> {token, name, created}
 //                 A new name creates the account with that password; an existing name needs the same password.
@@ -6,8 +6,8 @@
 //   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins
 //   POST /logout  (Bearer) -> ends that device's session
 //
-// KV keys:  user:<name> -> {salt, hash, created}   session:<token> -> name   ticks:<name> -> {key: [value, ms]}
-// No secrets in this file. Reset a forgotten password by deleting user:<name>; the next sign-in recreates it
+// D1 is strongly consistent and each tick is its own row, so two devices syncing at once can't overwrite each other.
+// No secrets in this file. Reset a forgotten password by deleting the users row; the next sign-in recreates it
 // and the ticks are kept (see CLAUDE.md).
 
 const ORIGINS = ['https://tyger.com', 'https://www.tyger.com', 'http://localhost:8000', 'http://127.0.0.1:8000'];
@@ -27,13 +27,14 @@ function sameText(a, b) {  // compare without stopping at the first difference
   return d === 0;
 }
 
-function merge(stored, incoming) {
-  const out = { ...stored };
-  for (const [k, v] of Object.entries(incoming || {})) {
-    if (!/^aikido-chk-[\w-]{1,120}$/.test(k) || !Array.isArray(v) || (v[0] !== '0' && v[0] !== '1') || typeof v[1] !== 'number') continue;
-    if (!out[k] || v[1] > out[k][1]) out[k] = [v[0], v[1]];
-  }
-  return out;
+function valid(incoming) {
+  return Object.entries(incoming || {}).filter(([k, v]) =>
+    /^aikido-chk-[\w-]{1,120}$/.test(k) && Array.isArray(v) && (v[0] === '0' || v[0] === '1') && Number.isFinite(v[1])).slice(0, 2000);
+}
+
+async function allTicks(env, name) {
+  const { results } = await env.DB.prepare('SELECT key, value, ts FROM ticks WHERE name = ?').bind(name).all();
+  return Object.fromEntries(results.map((r) => [r.key, [r.value, r.ts]]));
 }
 
 export default {
@@ -62,34 +63,41 @@ export default {
       const password = String(body.password || '');
       if (!/^[a-z0-9][a-z0-9 ._-]{0,39}$/.test(name)) return json({ error: 'Use a name of letters and numbers (up to 40).' }, 400);
       if (password.length < 4 || password.length > 200) return json({ error: 'Use a password of at least 4 characters.' }, 400);
-      const user = await env.SYNC.get('user:' + name, 'json');
+      let user = await env.DB.prepare('SELECT salt, hash FROM users WHERE name = ?').bind(name).first();
       let created = false;
       if (!user) {
         const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-        await env.SYNC.put('user:' + name, JSON.stringify({ salt, hash: await hashPassword(password, salt), created: Date.now() }));
-        created = true;
-      } else if (!sameText(await hashPassword(password, user.salt), user.hash)) {
+        const hash = await hashPassword(password, salt);
+        const r = await env.DB.prepare('INSERT OR IGNORE INTO users (name, salt, hash, created) VALUES (?, ?, ?, ?)').bind(name, salt, hash, Date.now()).run();
+        created = r.meta.changes === 1;
+        user = created ? { salt, hash } : await env.DB.prepare('SELECT salt, hash FROM users WHERE name = ?').bind(name).first();
+      }
+      if (!created && !sameText(await hashPassword(password, user.salt), user.hash)) {
         return json({ error: 'That name is taken, or the password is wrong.' }, 401);
       }
       const token = hex(crypto.getRandomValues(new Uint8Array(32)));
-      await env.SYNC.put('session:' + token, name);
+      await env.DB.prepare('INSERT INTO sessions (token, name, created) VALUES (?, ?, ?)').bind(token, name, Date.now()).run();
       return json({ token, name, created });
     }
 
     const auth = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-    const name = /^[0-9a-f]{64}$/.test(auth) ? await env.SYNC.get('session:' + auth) : null;
+    const row = /^[0-9a-f]{64}$/.test(auth) ? await env.DB.prepare('SELECT name FROM sessions WHERE token = ?').bind(auth).first() : null;
+    const name = row && row.name;
     if (!name) return json({ error: 'not signed in' }, 401);
 
     if (path === '/ticks' && req.method === 'GET') {
-      return json({ name, ticks: (await env.SYNC.get('ticks:' + name, 'json')) || {} });
+      return json({ name, ticks: await allTicks(env, name) });
     }
     if (path === '/ticks' && req.method === 'PUT') {
-      const merged = merge((await env.SYNC.get('ticks:' + name, 'json')) || {}, body.ticks);
-      await env.SYNC.put('ticks:' + name, JSON.stringify(merged));
-      return json({ name, ticks: merged });
+      // newer timestamp wins, per tick, inside the database
+      const up = env.DB.prepare('INSERT INTO ticks (name, key, value, ts) VALUES (?, ?, ?, ?) ' +
+        'ON CONFLICT (name, key) DO UPDATE SET value = excluded.value, ts = excluded.ts WHERE excluded.ts > ticks.ts');
+      const rows = valid(body.ticks);
+      for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50).map(([k, v]) => up.bind(name, k, v[0], v[1])));
+      return json({ name, ticks: await allTicks(env, name) });
     }
     if (path === '/logout' && req.method === 'POST') {
-      await env.SYNC.delete('session:' + auth);
+      await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(auth).run();
       return json({ ok: true });
     }
     return json({ error: 'not found' }, 404);

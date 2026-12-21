@@ -264,12 +264,19 @@ Use this before adding a video, so you don't add duplicates.
 
 Optional sign-in so a person's ticks follow them across devices. Signed out, ticks stay in that browser as before.
 
-- **Service:** a Cloudflare Worker (`tools/aikido/sync-worker/worker.js`) with one KV namespace (binding `SYNC`), on the free plan. Deploy from that folder with `npx wrangler deploy`. Run it locally with `npx wrangler dev --local --port 8787`; a page served from localhost uses that (`SYNC_LOCAL` in `sitegen/config.py`).
-- **Page side:** `SYNC_URL` in `sitegen/config.py` is the deployed Worker's URL. When it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
-- **Accounts:** name and password. A new name creates the account; an existing name needs the same password. There's no email and no invite code.
-- **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. For each tick key the most recent change wins, on both the Worker and the page. Ticks with no timestamp (from before sync) count as oldest.
-- **What's stored in KV:** `user:<name>` holds a salted PBKDF2 hash (never the password), `session:<token>` holds a name, and `ticks:<name>` holds `{key: [value, ms]}`.
-- **Secrets:** none in the repo or the page. Passwords exist only as hashes in KV, and session tokens only in KV and each browser (`aikido-sync-session`). The account id in `wrangler.toml` is not a secret.
+- **Service:** a Cloudflare Worker (`tools/aikido/sync-worker/worker.js`) at `https://aikido-sync.tyger.workers.dev`, on the free plan. It uses one D1 database, `aikido-sync` (binding `DB`), with tables in `schema.sql`.
+  - D1 rather than KV because KV can serve copies up to a minute old, which let one device overwrite another's ticks.
+  - Deploy from that folder: `npx wrangler deploy`.
+  - Apply schema changes with `npx wrangler d1 execute aikido-sync --remote --file schema.sql`.
+- **Running locally:** `npx wrangler d1 execute aikido-sync --local --file schema.sql` once, then `npx wrangler dev --local --port 8787`. A page served from localhost uses that copy (`SYNC_LOCAL` in `sitegen/config.py`), never the live one.
+- **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
+- **Accounts:** name and password. A new name creates the account; an existing name needs the same password. Names are stored in lower case. There's no email and no invite code.
+- **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. Each device sends all its ticks. Per tick, the newest timestamp wins, both in the database (`ON CONFLICT ... WHERE excluded.ts > ticks.ts`) and on the page. Ticks from before sync count as oldest.
+- **Secrets:** none in the repo or the page.
+  - Passwords are stored only as salted PBKDF2 hashes.
+  - Session tokens live in the `sessions` table and each browser (`aikido-sync-session`).
+  - The ids in `wrangler.toml` are not secrets.
+  - Wrangler's login is in `~/Library/Preferences/.wrangler`, outside the repo.
 - **Allowed origins:** tyger.com and localhost:8000 (`ORIGINS` in `worker.js`).
-- **Forgotten password:** run `npx wrangler kv key delete --binding SYNC --remote "user:<name>"` from the sync-worker folder. The person's next sign-in sets a new password, and their ticks are kept.
-- **Removing someone completely:** also delete `ticks:<name>`.
+- **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
+- **Removing someone completely:** also delete their rows from `ticks` and `sessions`.

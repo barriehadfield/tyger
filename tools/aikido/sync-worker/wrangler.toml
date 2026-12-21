@@ -4,6 +4,7 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 account_id = "9fb3b95be051c25b2a64116bb43da546"   # not a secret: it only names the Cloudflare account
 
-[[kv_namespaces]]
-binding = "SYNC"
-id = "83c33d0a60454dab9273f733aa3ebee3"   # the SYNC namespace; an id, not a secret
+[[d1_databases]]
+binding = "DB"
+database_name = "aikido-sync"
+database_id = "bada5f96-7cad-4f48-8fb1-76602f511545"   # an id, not a secret
