@@ -37,6 +37,14 @@ a.yt:hover,a.x:hover{text-decoration:underline}
 .seg button[data-v=iw]{color:var(--or)}.seg button[data-v=kai]{color:var(--kai)}
 .seg button[data-v=iw].on{background:rgba(255,165,0,.2)}.seg button[data-v=kai].on{background:rgba(79,209,197,.2)}
 .seg button:not(.on):hover{background:#333}
+#acct{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer;margin-left:10px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+#acct:hover{background:#333}#acct.in{color:#8fd694}#acct.in::before{content:'\2713  '}
+#acctbox{position:fixed;top:58px;right:12px;z-index:60;width:300px;max-width:calc(100vw - 24px);background:#2a2a2a;border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px}
+#acctbox p{margin:0 0 10px;color:var(--ink)}#acctbox form{display:flex;flex-direction:column;gap:8px}
+#acctbox input{background:#1e1e1e;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:8px;font:inherit}
+#acctbox button{background:#444;border:0;border-radius:6px;color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer}#acctbox button:hover{background:#555}
+#acctmsg{min-height:1em;margin:10px 0 0!important;color:var(--mute)!important;font-size:13px}#acctmsg.bad{color:#e88!important}
+#acctmsg:empty{display:none}
 #menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit}
 .wrap{display:flex}
 nav.side{position:sticky;top:57px;align-self:flex-start;width:270px;flex:none;height:calc(100vh - 57px);overflow:auto;padding:16px 10px 40px 18px;border-right:1px solid var(--line)}
@@ -147,7 +155,9 @@ footer{color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var
  .t td.c-iw{border-left-color:rgba(255,165,0,.5)}.t td.c-kai{border-left-color:rgba(79,209,197,.5)}
  .top{flex-wrap:wrap;gap:8px;padding:8px 12px}
  .qw{order:5;flex:1 1 100%;max-width:none}
- #q{font-size:16px}
+ #q,#acctbox input{font-size:16px}
+ #acct{margin-left:6px;padding:6px 9px}#acct.in span{display:none}#acct.in::before{content:'\2713'}
+ .brand{margin-right:0}
  .seg{margin-left:auto}
  .seg button{padding:6px 10px}
  nav.side{top:100px;height:calc(100vh - 100px)}

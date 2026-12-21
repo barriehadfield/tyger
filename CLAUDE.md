@@ -259,3 +259,17 @@ Use this before adding a video, so you don't add duplicates.
 - Link the long Lewis seminar classes (Dorset 2022–2024, Edinburgh 2023) at the chapter where each technique starts, with `&t=<seconds>`, and add those links to the matching technique rows. Get the chapter times from each video page's chapter list. Do this slowly to avoid YouTube's robot check.
 - Keep `techniques` in `data/attacks.json` in step with any new technique rows.
 - When the doc changes, re-export all three tabs, rebuild, commit and push.
+
+## Tick sync (sign in)
+
+Optional sign-in so a person's ticks follow them across devices. Signed out, ticks stay in that browser as before.
+
+- **Service:** a Cloudflare Worker (`tools/aikido/sync-worker/worker.js`) with one KV namespace (binding `SYNC`), on the free plan. Deploy from that folder with `npx wrangler deploy`. Run it locally with `npx wrangler dev --local --port 8787`; a page served from localhost uses that (`SYNC_LOCAL` in `sitegen/config.py`).
+- **Page side:** `SYNC_URL` in `sitegen/config.py` is the deployed Worker's URL. When it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
+- **Accounts:** name and password. A new name creates the account; an existing name needs the same password. There's no email and no invite code.
+- **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. For each tick key the most recent change wins, on both the Worker and the page. Ticks with no timestamp (from before sync) count as oldest.
+- **What's stored in KV:** `user:<name>` holds a salted PBKDF2 hash (never the password), `session:<token>` holds a name, and `ticks:<name>` holds `{key: [value, ms]}`.
+- **Secrets:** none in the repo or the page. Passwords exist only as hashes in KV, and session tokens only in KV and each browser (`aikido-sync-session`). The account id in `wrangler.toml` is not a secret.
+- **Allowed origins:** tyger.com and localhost:8000 (`ORIGINS` in `worker.js`).
+- **Forgotten password:** run `npx wrangler kv key delete --binding SYNC --remote "user:<name>"` from the sync-worker folder. The person's next sign-in sets a new password, and their ticks are kept.
+- **Removing someone completely:** also delete `ticks:<name>`.

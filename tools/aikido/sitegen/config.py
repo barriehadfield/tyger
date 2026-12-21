@@ -78,3 +78,8 @@ def tk_attr(keys):
 
 def lab_cat(lab):
     return "iw" if lab in IWAMA else "kai" if lab in KAI else "oth"
+
+
+# Tick sync service (tools/aikido/sync-worker). An empty SYNC_URL hides the Sign in button.
+SYNC_URL = "https://aikido-sync.tyger.workers.dev"
+SYNC_LOCAL = "http://127.0.0.1:8787"   # used instead when the page is served from localhost

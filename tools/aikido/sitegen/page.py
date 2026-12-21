@@ -4,7 +4,7 @@ import html
 import json
 import re
 
-from .config import ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
+from .config import SYNC_URL, SYNC_LOCAL, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
 from .sections import attack_index, technique_shell, fill_techniques
 from .text import GLOSS, esc, set_glossary
@@ -93,12 +93,19 @@ def build(path_xml, grades_xml, ref_xml, out):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
 </head>
-<body>
+<body data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
  <a class="brand" href="#techniques">Aikido<small>Iwama \u00b7 Kai</small></a>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
+ <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
+ <div id="acctbox" hidden>
+  <div class="out"><p>Sign in to keep your ticks in step across your devices. A new name makes a new account; use the same name and password on each device.</p>
+   <form><input name="n" autocomplete="username" placeholder="Name" required maxlength="40"><input name="p" type="password" autocomplete="current-password" placeholder="Password" required minlength="4"><button type="submit">Sign in</button></form></div>
+  <div class="in" hidden><p>Signed in as <b class="who"></b>. Ticks sync across your devices.</p><button type="button" class="syncnow">Sync now</button> <button type="button" class="signout">Sign out</button></div>
+  <p id="acctmsg" role="status"></p>
+ </div>
 </div>
 <div class="wrap">
 <nav class="side">{''.join(navh)}</nav>
