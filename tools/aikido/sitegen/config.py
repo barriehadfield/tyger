@@ -20,6 +20,14 @@ def load(name):
         return json.load(f)
 
 
+def page_js():
+    """page/js/*.js joined in name order inside one function, so they share variables (store, tick, jump, tip...).
+    Order matters: later files use names from earlier ones."""
+    d = os.path.join(PAGE, "js")
+    parts = [open(os.path.join(d, f), encoding="utf-8").read() for f in sorted(os.listdir(d)) if f.endswith(".js")]
+    return "(function(){\n" + "\n".join(parts) + "})();\n"
+
+
 def asset(name):
     with open(os.path.join(PAGE, name), encoding="utf-8") as f:
         return f.read()

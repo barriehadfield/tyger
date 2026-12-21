@@ -3,7 +3,8 @@
 //   POST /login   {name, password} -> {token, name, created}
 //                 A new name creates the account with that password; an existing name needs the same password.
 //   GET  /ticks   (Authorization: Bearer <token>) -> {ticks: {key: [value, updatedMs]}}
-//   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins
+//   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins.
+//                 Keys: aikido-chk-* ('0'/'1', ticks) and aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status).
 //   POST /logout  (Bearer) -> ends that device's session
 //
 // D1 is strongly consistent and each tick is its own row, so two devices syncing at once can't overwrite each other.
@@ -29,7 +30,7 @@ function sameText(a, b) {  // compare without stopping at the first difference
 
 function valid(incoming) {
   return Object.entries(incoming || {}).filter(([k, v]) =>
-    /^aikido-chk-[\w-]{1,120}$/.test(k) && Array.isArray(v) && (v[0] === '0' || v[0] === '1') && Number.isFinite(v[1])).slice(0, 2000);
+    /^aikido-(chk-[\w-]{1,120}|vid-[\w-]{11})$/.test(k) && Array.isArray(v) && ['0', '1', 'w', 's', 'x'].includes(v[0]) && Number.isFinite(v[1])).slice(0, 2000);
 }
 
 async function allTicks(env, name) {

@@ -9,7 +9,8 @@ Barrie Hadfield's personal site. GitHub Pages serves this repo (`barriehadfield/
 | `tools/aikido/build.py` | Builds `aikido/index.html`, then runs `check.py`. A failed check exits 1: don't push. |
 | `tools/aikido/data/*.xml` | The latest exports of the three doc tabs. Content, from the doc. |
 | `tools/aikido/data/*.json` | Hand-kept content tables (see "Where to change what"). |
-| `tools/aikido/page/page.css`, `page.js` | The page's CSS and JS, inlined at build time. |
+| `tools/aikido/page/page.css` | The page's CSS, inlined at build time. |
+| `tools/aikido/page/js/*.js` | The page's script, one file per feature (store, view, ticks, sync, menu, jumps, search, popups, nav, video dialog). The build joins them in name order inside one function, so they share variables and order matters (`page_js()` in `sitegen/config.py`). Format with `npx prettier --write "page/js/*.js"` from `tools/aikido`. |
 | `tools/aikido/sitegen/` | The generator code (`config`, `text`, `videos`, `doc`, `sections`, `page`, `attack_icons`). |
 | `tools/aikido/check.py` | Page, data and privacy checks; `--browser` adds Playwright checks at 390px and 1400px. |
 | `tools/aikido/check_channels.py` | Checks every video's label against its real YouTube channel (oEmbed, cached in `.cache/`). |
@@ -23,6 +24,9 @@ Commit to `main` and push. Pages rebuilds in about a minute. There's no build st
 ```
 python3 -I tools/aikido/build.py              # build + checks; must say "checks passed"
 python3 -I tools/aikido/check.py --browser    # before pushing layout or JS changes (one-time: npm install in tools/aikido)
+# The browser check (browser_check.mjs) covers: layout at 390/1400px, nav landing, view switch, search, ticks mirroring,
+# grade checklists, the video dialog (both sizes, no extra YouTube tab), and sign-in/sync against a fake service.
+# YouTube is blocked during it. Add a check there for any new behaviour.
 python3 -I tools/aikido/check_channels.py     # after adding videos
 git add -A && git commit -m "aikido: <what changed>" && git push
 ```
@@ -39,7 +43,7 @@ git add -A && git commit -m "aikido: <what changed>" && git push
 | Search ideas ("footwork" also finds tai sabaki) | `data/search.json` |
 | Extra glossary terms, words never linked | `data/glossary.json` |
 | Howcast playlist | `data/howcast.json` |
-| Look and behaviour | `page/page.css`, `page/page.js` |
+| Look and behaviour | `page/page.css`, `page/js/<feature>.js` |
 | Attack icons | `sitegen/attack_icons.py` |
 
 Run any Python here with `python3 -I`. The scripts put their own folder on the path, so the `sitegen` package still loads.
@@ -167,7 +171,7 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - Each technique has researched notes in `tools/aikido/data/technique_notes.json`: a summary, key points, an Iwama/Kai line and source links. They were written in December 2026 from web sources, with Iwama/TAE sources preferred. Kai has almost no written technical material online, so most Iwama/Kai lines are empty. Keep the text paraphrased and link the sources.
   - The Howcast "How to Do Aikido" video for each technique is added from `howcast` in `techniques.json` (videos in `data/howcast.json`). Howcast's attack videos go on the matching attack (`howcast` in `attacks.json`).
 - A glossary harvested from the Reference tab tables (`harvest`), plus `extra` in `data/glossary.json`. The first mention of each definition in a paragraph or cell gets a dashed underline, and each definition lists where it appears.
-  - Hovering (desktop) or tapping (phone) a term shows a popup with its short definition and a link named after where it goes (`target_label()`: "In Reference", "Footwork in Reference", "Stage 1 row"…). The definition links under technique and attack headings use the same names. Point glossary entries at the most specific place (a Reference row, the Footwork section, or a grade-table row), never at a bare stage heading. On a phone, a second tap follows the link. The popup is `#tip` in `page.js`, and terms carry the text in `data-d`.
+  - Hovering (desktop) or tapping (phone) a term shows a popup with its short definition and a link named after where it goes (`target_label()`: "In Reference", "Footwork in Reference", "Stage 1 row"…). The definition links under technique and attack headings use the same names. Point glossary entries at the most specific place (a Reference row, the Footwork section, or a grade-table row), never at a bare stage heading. On a phone, a second tap follows the link. The popup is `#tip` in `page/js/60-popups.js`, and terms carry the text in `data-d`.
   - An `extra` term with an empty id gets a popup with no link.
   - The technique notes are linked the same way (`link_plain`), plus the `notes_only` words (hanmi, uke, nage, tori…). These are too common to underline in the grade tables.
 - Videos are rendered one per line by `videos()`, with the tag and the (source).
@@ -271,7 +275,7 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Local preview:** it uses the live service like tyger.com, so the same account works in both.
 - **Test copy of the service:** run `npx wrangler d1 execute aikido-sync --local --file schema.sql` once, then `npx wrangler dev --local --port 8787`. Open the preview with `?localsync` to use it (`SYNC_LOCAL` in `sitegen/config.py`).
 - **When ticks move:** a tick saves 0.3s after the click. A page fetches changes when it opens and when its tab becomes visible again. There's no polling and no manual sync button.
-- **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is the `sync` block in `page/page.js`.
+- **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is `page/js/30-sync.js`.
 - **Accounts:** name and password. A new name creates the account; an existing name needs the same password. Names are stored in lower case. There's no email and no invite code.
 - **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. Each device sends all its ticks. Per tick, the newest timestamp wins, both in the database (`ON CONFLICT ... WHERE excluded.ts > ticks.ts`) and on the page. Ticks from before sync count as oldest.
 - **Secrets:** none in the repo or the page.
@@ -287,9 +291,15 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 
 The Links section at the end of the page (menu entry "Links") is built from `tools/aikido/data/links.json`: links sit in `groups` (each group becomes a heading and a menu entry); each link has `title`, `by`, `url` and an optional `note`. It's made by `links_section()` in `sitegen/sections.py`.
 
+## Video status
+
+Each video can be marked **watched** (green ✓), **favourite** (gold ★) or **not good** (red ✗). The mark is set only in the video dialog: one button in the dialog header cycles unmarked → watched → favourite → not good → unmarked. It then shows next to every listing of that video: the page's video links (`.vid[data-vs]`) and the dialog's list (`.vd-g button[data-vs]`).
+- Code: `page/js/25-video-marks.js` (`vstatus`, `setVid`, `paintVids`); styles under `/* video status marks */` in `page/page.css`.
+- Storage: `aikido-vid-<YouTube id>` = `'0'`/`'w'`/`'s'`/`'x'`, written through `tick()`, so it is timestamped and syncs like the ticks. The Worker accepts these keys (an 11-character id and one of those values only); a Worker change needs `npx wrangler deploy` in `tools/aikido/sync-worker`.
+
 ## Video dialog
 
-Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The code is the last block in `page/page.js`; the styles are under `/* video dialog */` in `page/page.css`.
+Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The code is `page/js/80-video-dialog.js`; the styles are under `/* video dialog */` in `page/page.css`.
 - **Player:** `youtube-nocookie.com`, with the link's `t=` as the start time. The iframe sends `referrerpolicy="strict-origin-when-cross-origin"`, so YouTube sees only `https://tyger.com`, never the `/aikido` path. The page itself stays no-referrer. YouTube's player refuses to play with no referrer at all.
 - **Tabs:**
   - **Technique tab:** one per technique the video is filed under, listing all of that technique's videos from the Techniques section.

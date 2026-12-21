@@ -221,5 +221,12 @@ html.vd-open{overflow:hidden}
  .vd-list{order:4;flex:none;display:block;overflow:visible;padding:10px 14px 0}.vd-jump{display:flex}.vd-g{margin:0 0 12px;scroll-margin-top:calc(56.25vw + 104px)}
  .vd-info{order:5;flex:none;overflow:visible;padding:4px 14px 0}
 }
-@media (max-width:379px){.vd-ctl .vd-yt{font-size:0}.vd-ctl .vd-yt::after{content:"\2197";font-size:13px}}
 ul.links{list-style:none;padding:0;max-width:760px}ul.links li{margin:0 0 14px}ul.links .by{color:var(--mute);font-size:14px}ul.links .note{color:var(--mute);font-size:14.5px}
+/* video status marks (set in the dialog, shown wherever the video is listed) */
+.vid[data-vs]>a.yt::after,.vd-g button[data-vs] .vd-t::after{margin-left:.4em;font-weight:700}
+.vid[data-vs=w]>a.yt::after,.vd-g button[data-vs=w] .vd-t::after{content:'\2713';color:#8fd694}
+.vid[data-vs=s]>a.yt::after,.vd-g button[data-vs=s] .vd-t::after{content:'\2605';color:#f5c542}
+.vid[data-vs=x]>a.yt::after,.vd-g button[data-vs=x] .vd-t::after{content:'\2717';color:#e57373}
+.vd-mark{flex:none;background:#333;border:1px solid var(--line);border-radius:16px;color:var(--mute);padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.vd-mark:hover{background:#444}.vd-mark[data-vs=w]{color:#8fd694;border-color:#4d7a51}.vd-mark[data-vs=s]{color:#f5c542;border-color:#8a7330}.vd-mark[data-vs=x]{color:#e57373;border-color:#8a4545}
+.vd-ctl .vd-yt{font-size:15px;padding:3px 10px}
