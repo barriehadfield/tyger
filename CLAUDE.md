@@ -175,6 +175,12 @@ The generator writes one self-contained HTML page with no external JS. Layout:
 Other behaviour:
 - Columns are classed by header text: a header starting "Iwama" or "For Iwama" is Iwama, and "Kai" or "For Kai" is Kai.
 - On phones (under 900px), wide tables become cards. Tables with 3 columns or fewer, or short 4–5 column tables, stay tables and scroll sideways.
+- "Happy with it" ticks, stored in localStorage, per browser:
+  - Each technique has one tick (`aikido-chk-tech-<key>`).
+  - A Steps checklist item about techniques is matched by the `match` regexes (`tech_for()`), gets `data-techs`, and shares that tick. Ticking it sets all its techniques, and it shows ticked only when they all are.
+  - Anything with class `tk` and `data-techs` gets a green ✓ when done: nav entries, chips, technique headings, grade-table rows and attack rows.
+  - Checklist items not about a technique keep their own key.
+  - Ticks saved under an item's old key (`data-old`) carry over once.
 - In-page jumps (links and search results) go through `jump()`. It pushes a history entry and saves the scroll position, so Back returns you to where you were. `pushState` throws a SecurityError in the Claude artifact sandbox, so it's wrapped in try/catch, and the artifact falls back to a plain `scrollIntoView` without history.
 - External links always open in a new tab, through `target="_blank"` at build time and a click handler as a backstop.
 - Keep the `claude:search` meta and the reduced-motion rule.

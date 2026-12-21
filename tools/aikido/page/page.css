@@ -72,12 +72,17 @@ table.t{border-collapse:collapse;width:100%;font-size:13.8px}
 .lbl.oth{background:rgba(179,157,219,.16);color:var(--oth)}
 ul.checks{list-style:none;padding-left:0}
 li.chk label{display:flex;gap:8px;cursor:pointer}
-li.chk input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:5px 0 0;border:1.5px solid #6a6a6a;border-radius:4px;background:#232323;display:grid;place-content:center;cursor:pointer}
-li.chk input:hover{border-color:var(--or)}
-li.chk input:checked{background:var(--or);border-color:var(--or)}
-li.chk input:checked::before{content:'';width:8px;height:4px;border:2px solid #222;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-li.chk input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-li.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+li.chk input,.happy input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:5px 0 0;border:1.5px solid #6a6a6a;border-radius:4px;background:#232323;display:grid;place-content:center;cursor:pointer}
+li.chk input:hover,.happy input:hover{border-color:var(--or)}
+li.chk input:checked,.happy input:checked{background:var(--or);border-color:var(--or)}
+li.chk input:checked::before,.happy input:checked::before{content:'';width:8px;height:4px;border:2px solid #222;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+li.chk input:focus-visible,.happy input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+li.chk input:checked+span{color:var(--mute)}
+.happy{display:inline-flex;gap:7px;align-items:center;margin:0 0 6px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}.happy input{margin:0}
+.happy:has(input:checked){color:#8fd694}
+.tk.done::after,.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}
+td.tk.done::after{display:inline}h3.tk.done::after{content:'\2713  happy with it';font-size:12px;font-weight:400;margin-left:10px}
+.tally-line{color:var(--mute)}.tally-line b{color:#8fd694}
 body.only-iw .vid-kai,body.only-kai .vid-iw,body.only-iw .c-kai,body.only-kai .c-iw,body.only-iw .t .c-kai,body.only-kai .t .c-iw{display:none!important}
 .hide{display:none!important}
 mark{background:rgba(255,165,0,.35);color:inherit;border-radius:2px}

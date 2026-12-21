@@ -62,7 +62,8 @@ def build(path_xml, grades_xml, ref_xml, out):
         if lvl > 3:
             continue
         label = title[1] if isinstance(title, tuple) else esc(title)
-        navh.append(f'<a class="l{lvl}" href="#{hid}">{label}</a>')
+        tk = f' data-techs="{hid[5:]}"' if lvl == 3 and hid.startswith("tech-") else ""
+        navh.append(f'<a class="l{lvl}{" tk" if tk else ""}"{tk} href="#{hid}">{label}</a>')
     # Quick links: Steps (the personal plan to a first grading) and Stages (the grade syllabus) side by side, labelled.
     titles = {hid: t for lvl, hid, t, tab in b.nav if isinstance(t, str)}
     step = lambda i: titles.get(f"path-step-{i}", "").split(":", 1)[-1].strip()

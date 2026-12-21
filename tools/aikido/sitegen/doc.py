@@ -2,7 +2,7 @@
 import re
 import xml.etree.ElementTree as ET
 
-from .config import SKIP_TERMS, EXTRA, TECHNIQUES
+from .config import SKIP_TERMS, EXTRA, TECHNIQUES, tech_for, tk_attr
 from .text import CTX, BACKLINKS, slug, esc, inline
 from .videos import videos
 
@@ -123,7 +123,10 @@ class Builder:
                 inner = "".join(self.block(c, prefix, tabtitle) if c.tag != "paragraph" else f"{videos(inline(c, prefix))}" for c in li)
                 if kind == "check":
                     key = slug("".join(li.itertext()))[:50]
-                    items.append(f'<li class="chk"><label><input type="checkbox" data-key="{prefix}-{key}"> <span>{inner}</span></label></li>')
+                    techs = tech_for("".join(li.itertext()))
+                    # an item about techniques is the same tick as 'happy with it' on those techniques
+                    attr = f'{tk_attr(techs)} data-old="{prefix}-{key}"' if techs else f' data-key="{prefix}-{key}"'
+                    items.append(f'<li class="chk"><label><input type="checkbox"{attr}> <span>{inner}</span></label></li>')
                 else:
                     items.append(f"<li>{inner}</li>")
             tagname = "ol" if kind == "ordered" else "ul"
@@ -182,6 +185,9 @@ class Builder:
                 rowid = self.uid(f"{sec[0]}-{slug(name)}")
                 rid = f' id="{rowid}" class="def"'
                 txt = ["".join(c.itertext()).strip() for c in cells]
+                techs = tech_for(name) or tech_for(first.split(".")[0])  # e.g. "Moving off the line: tai sabaki"
+                if techs and tds:
+                    tds[0] = tds[0].replace('<td class="', f'<td{tk_attr(techs)} class="tk ', 1)
                 ROWS.append(dict(id=rowid, name=name, first=txt[0], section=sec, iw=txt[1] if len(txt) > 1 else "", kai=txt[2] if len(txt) > 2 else ""))
             out.append(f"<tr{rid}>" + "".join(tds) + "</tr>")
         out.append("</tbody></table></div>\n")

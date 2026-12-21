@@ -62,5 +62,19 @@ ATTACK_ALIASES = [tuple(x) for x in _a["search_aliases"]]
 CATS = {"iw": "Iwama", "kai": "Kai", "oth": "Aikido"}
 
 
+TECH_RX = [(t[0], re.compile(t[3])) for _, items in TECHNIQUES for t in items]
+
+
+def tech_for(text):
+    """Technique keys whose `match` regex finds the text (lowercased, dashes as spaces)."""
+    t = re.sub(r"\s+", " ", re.sub(r"[-\u2010-\u2014]", " ", text.lower())).strip()
+    return [k for k, r in TECH_RX if r.search(t)]
+
+
+def tk_attr(keys):
+    """Mark an element as standing for these techniques; page.js adds a tick when they are all 'happy with it'."""
+    return f' data-techs="{" ".join(keys)}"' if keys else ""
+
+
 def lab_cat(lab):
     return "iw" if lab in IWAMA else "kai" if lab in KAI else "oth"

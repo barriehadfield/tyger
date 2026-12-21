@@ -7,9 +7,21 @@
   seg.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});store.set('aikido-view',v)}
  seg.forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
  setView(store.get('aikido-view')||'both');
- // checkboxes
- document.querySelectorAll('li.chk input').forEach(function(c){c.checked=store.get('aikido-chk-'+c.dataset.key)==='1';
+ // checkboxes. Plain items keep their own tick. Items about techniques (data-techs) share one tick per technique,
+ // 'happy with it': ticking sets all their techniques, and they show ticked when all are. A tick mark (.tk.done)
+ // then shows on that technique everywhere: nav, chips, headings, grade rows, attack rows.
+ var TK='aikido-chk-tech-',T=function(el){return el.dataset.techs.split(' ')},on=function(k){return store.get(TK+k)==='1'};
+ function paint(){document.querySelectorAll('input[data-techs]').forEach(function(c){c.checked=T(c).every(on)});
+  document.querySelectorAll('.tk[data-techs]').forEach(function(e){e.classList.toggle('done',T(e).every(on))});
+  var d=document.querySelectorAll('h3.tk.done').length,t=document.querySelectorAll('h3.tk').length;
+  document.querySelectorAll('.tally').forEach(function(e){e.textContent=d+' of '+t})}
+ document.querySelectorAll('input[data-techs]').forEach(function(c){
+  // carry over a tick saved before the item was linked to its techniques
+  if(c.dataset.old&&store.get('aikido-chk-'+c.dataset.old)==='1'){T(c).forEach(function(k){if(store.get(TK+k)===null)store.set(TK+k,'1')});store.set('aikido-chk-'+c.dataset.old,'0')}
+  c.onchange=function(){var v=c.checked?'1':'0';T(c).forEach(function(k){store.set(TK+k,v)});paint()}});
+ document.querySelectorAll('input[data-key]').forEach(function(c){c.checked=store.get('aikido-chk-'+c.dataset.key)==='1';
   c.onchange=function(){store.set('aikido-chk-'+c.dataset.key,c.checked?'1':'0')}});
+ paint();
  // mobile menu
  var nav=document.querySelector('nav.side');document.getElementById('menu').onclick=function(){nav.classList.toggle('open')};
  nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});

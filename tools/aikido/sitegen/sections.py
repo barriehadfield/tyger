@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
+from .config import tech_for, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -55,7 +55,7 @@ def attack_index():
             nav.append((3, f"attack-{key}", ("html", attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span>'), "attacks"))
             out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
             for tech, iw, kai, stage, rid in items:
-                out.append(f'<tr><td data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
+                out.append(f'<tr><td class="tk"{tk_attr(tech_for(tech))} data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
                            f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
                            f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
             out.append("</tbody></table></div>")
@@ -102,18 +102,21 @@ def technique_shell():
     out = ['<section class="tab" id="techniques"><header class="tabhead"><p class="kicker">Index</p><h1>Techniques</h1></header>',
            '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
            'Where a technique has more than one name, the colour shows whose name it is: '
-           '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>']
+           '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>',
+           '<p class="tally-line">Happy with <b class="tally">0</b> techniques. Tick \u201chappy with it\u201d under a technique, or the matching item in the Steps checklists. '
+           'A <span class="okmark">\u2713</span> then shows next to it everywhere on the site.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:
         gid = "tech-" + slug(group.split(":")[0])
         out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
-        out.append('<div class="chips">' + "".join(f'<a href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
+        out.append('<div class="chips">' + "".join(f'<a class="tk" data-techs="{k}" href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
         nav.append((2, gid, group.split(":")[0], "techniques"))
         for key, names, en, rx, hc in items:
             hid = f"tech-{key}"
             did = next((GLOSS[n.lower()][0] for n, o in names if n.lower() in GLOSS and GLOSS[n.lower()][0].startswith(("def-", "ref-", "grades-"))), None)
             deflink = f' · <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
-            out.append(f'<h3 id="{hid}"><a class="anchor" href="#{hid}">#</a>{tech_names(names)}</h3><p class="sub">{esc(en)}{deflink}</p>{tech_note(key, names)}\x05{key}\x05')
+            happy = f'<label class="happy"><input type="checkbox" data-techs="{key}"> happy with it</label>'
+            out.append(f'<h3 id="{hid}" class="tk" data-techs="{key}"><a class="anchor" href="#{hid}">#</a>{tech_names(names)}</h3><p class="sub">{esc(en)}{deflink}</p>{happy}{tech_note(key, names)}\x05{key}\x05')
             nav.append((3, hid, ("html", tech_names(names)), "techniques"))
     out.append("</section>")
     return "".join(out), nav
