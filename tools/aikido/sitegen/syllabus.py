@@ -145,12 +145,12 @@ def syllabus_section(parts):
                     or (h == "grades-grade-checklists" and t == "paragraph"))
     path = fold_sections(parts["path"])
     pills, panels = [], []
-    pills.append('<button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><i class="syl-p"></i></button>')
+    pills.append('<button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i></span></button>')
     panels.append(f'<div class="syl-stage syl-path" id="syllabus-0" data-stage="0" hidden><h2 class="vh">Getting started</h2>{path}</div>')
     for i, st in enumerate(STAGES, 1):
         cols = "".join(stage_column(i, c, name, hid, about, grades_in(st[c])) for c, name, hid, about in STYLES)
         iw, kai = st["iw"].replace(" kyu", ""), re.sub(r"(?i)^basics.*", "basics", st["kai"]).replace(" kyu", "")
-        pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span>Iwama {esc(iw)} · Kai {esc(kai)}</span><i class="syl-p"></i></button>')
+        pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span>Iwama {esc(iw)} · Kai {esc(kai)}</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i></span></button>')
         new = re.sub(r"</?div[^>]*>", " ", st["new"]).strip()
         panels.append(f'<div class="syl-stage" id="syllabus-{i}" data-stage="{i}" hidden><h2 class="vh">Stage {i} · Iwama {esc(st["iw"])} · Kai {esc(st["kai"])}</h2>'
                       f'<div class="syl-top"><p class="syl-new"><b>What’s new:</b> {new}</p>'

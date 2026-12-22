@@ -26,7 +26,7 @@ python3 -I tools/aikido/build.py              # build + checks; must say "checks
 python3 -I tools/aikido/check.py --browser    # before pushing layout or JS changes (one-time: npm install in tools/aikido)
 # The browser check (browser_check.mjs) covers: layout at 390/1400px, nav landing, view switch, search, ticks mirroring,
 # the video dialog (both sizes, no extra YouTube tab), the Syllabus tab (stages, cards, technique clicks, Back across
-# tabs), and sign-in/sync against a fake service.
+# tabs), levels and the Progress tab, the Help page, and sign-in/sync (levels and diary) against a fake service.
 # YouTube is blocked during it. Add a check there for any new behaviour.
 python3 -I tools/aikido/check_channels.py     # after adding videos
 git add -A && git commit -m "aikido: <what changed>" && git push
@@ -181,12 +181,18 @@ The generator writes one self-contained HTML page with no external JS. Layout:
 Other behaviour:
 - Columns are classed by header text: a header starting "Iwama" or "For Iwama" is Iwama, and "Kai" or "For Kai" is Kai.
 - On phones (under 900px), wide tables become cards. Tables with 3 columns or fewer, or short 4–5 column tables, stay tables and scroll sideways.
-- "Happy with it" ticks, stored in localStorage, per browser:
-  - Each technique has one tick (`aikido-chk-tech-<key>`).
-  - A Steps checklist item about techniques is matched by the `match` regexes (`tech_for()`), gets `data-techs`, and shares that tick. Ticking it sets all its techniques, and it shows ticked only when they all are.
-  - Anything with class `tk` and `data-techs` gets a green ✓ when done: nav entries, chips, technique headings and attack rows.
-  - Checklist items not about a technique keep their own key.
+- Levels (Learnt, Practised, Confident), stored in localStorage, per browser (`page/js/20-ticks.js`):
+  - Each technique has one level (`aikido-chk-tech-<key>` = `'0'` not started, `'1'` Learnt, `'2'` Practised, `'3'` Confident). A tick from before levels (`'1'`) reads as Learnt.
+  - The build still writes a checkbox for every item (`input[data-techs]` / `input[data-key]`). At load `lvlize()` hides it (`.lvl-in`) and puts the three-level control (`.lvl`) after it: three dots, or labelled segments (`.big`) on technique headings and in the dialog. Click a level to set it; click the current level to step back one.
+  - A Steps checklist item about techniques is matched by the `match` regexes (`tech_for()`), gets `data-techs`, and shares those levels. It shows the lowest. Going up raises the techniques below the new level; stepping back lowers only those at the lowest level.
+  - Anything with class `tk` and `data-techs` gets `data-lv` and a mark in the level colour: a ✓ on headings and rows, dots in the side menu.
+  - Checklist items not about a technique keep their own key; they get an id `item-<key>` so the Progress tab can jump to them.
   - Ticks saved under an item's old key (`data-old`) carry over once.
+  - Every change goes through `setLevel()`: it calls `tick()` (which dates the key in `aikido-sync-ts`) and adds a diary entry to `aikido-log` (`{k, v, p, t, c}`: key, level, previous, ms, 1 if a confirmation). The big controls show when (`Practised 6 weeks ago`) and a confirm button ("Still confident" / "Practised again today") that records today without changing the level. The site never lowers a level by itself.
+  - Due a revisit: Learnt after 14 days, Practised after 28, Confident after 91 (`LVDUE`), counted from the last set or confirm.
+  - The first time a browser runs this code, every existing tick goes into the diary as Learnt, on its `aikido-sync-ts` date.
+  - Colours: `--l1` #8fb3ff Learnt, `--l2` #f48fb1 Practised (pink: orange means Iwama), `--l3` #8fd694 Confident, `--due` #f0b35a.
+  - Video marks are separate and not in the diary.
 - In-page jumps (links and search results) go through `jump()`. It pushes a history entry and saves the scroll position, so Back returns you to where you were. `pushState` throws a SecurityError in the Claude artifact sandbox, so it's wrapped in try/catch, and the artifact falls back to a plain `scrollIntoView` without history.
 - External links always open in a new tab, through `target="_blank"` at build time and a click handler as a backstop.
 - Keep the `claude:search` meta and the reduced-motion rule.
@@ -280,6 +286,7 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Page side:** `SYNC_URL` in `sitegen/config.py`; when it's empty the Sign in button is hidden. The code is `page/js/30-sync.js`.
 - **Accounts:** name and password. A new name creates the account; an existing name needs the same password. Names are stored in lower case. There's no email and no invite code.
 - **Merging:** every tick change goes through `tick()`, which records a timestamp in `aikido-sync-ts`. Each device sends all its ticks. Per tick, the newest timestamp wins, both in the database (`ON CONFLICT ... WHERE excluded.ts > ticks.ts`) and on the page. Ticks from before sync count as oldest.
+- **Diary:** the PUT also carries `events` (diary entries the device hasn't sent; marked `s: 1` once sent) and `seq`. The Worker stores each once in the `events` table (unique on name, key, ms, confirm) and returns entries added since `seq` with the new `seq` (`aikido-log-seq`). A request without `events` (an older page) gets the old reply.
 - **Secrets:** none in the repo or the page.
   - Passwords are stored only as salted PBKDF2 hashes.
   - Session tokens live in the `sessions` table and each browser (`aikido-sync-session`).
@@ -293,9 +300,19 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 
 The Links section at the end of the page (menu entry "Links") is built from `tools/aikido/data/links.json`: links sit in `groups` (each group becomes a heading and a menu entry); each link has `title`, `by`, `url` and an optional `note`. It's made by `links_section()` in `sitegen/sections.py`.
 
-## Tabs: Techniques and Syllabus
+## Help page
 
-Two tabs, each with one job, switched in the top bar. Nothing is in both.
+**Whenever the site's behaviour changes (a feature added, changed or removed, new wording on a control, a new tab or shortcut), update the Help page in the same change so it stays an exact description of how the site works.** Check it before every push.
+
+- The text is `tools/aikido/page/help.html`, included by `sitegen/page.py` as `<section id="help">`. Write it for someone who has never seen the site: plain words, the real names of buttons and tabs, nothing the site doesn't do.
+- It opens from the **Help** button next to Sign in (a "?" on phones), at the address `#help`. It is shown like a tab (`showTab('help')` in `48-syllabus.js`) but isn't one of the three, and isn't remembered as the last tab. Contents links (`#help-*`) stay on it; Back returns to where you were.
+- It isn't in the search index. The browser check covers opening it, its contents links, Back and `#help`.
+
+## Tabs: Techniques, Syllabus and Progress
+
+Three tabs, each with one job, switched in the top bar. Nothing is in two of them.
+- **Progress** (`<section id="progress">`, address `#progress`, code `page/js/49-progress.js`): first "Look at this again", a card for the oldest thing due (no date counts as oldest) with Watch the videos / Go to it, the level control with its confirm button, and Skip (per visit, in memory); confirming or setting it makes it no longer due, so the next one shows. With nothing due it lists what comes due next. The number due shows as a badge (`.tab-n`) on the Progress tab button from anywhere. Then tiles with how many things are at each level and how many are due; "Due a revisit", oldest first; then the diary, newest first, grouped by day, with Everything / Level changes / Confirmations filters. A technique name opens its dialog (or jumps to it when it has no videos); other items jump to their place. The side menu is hidden on this tab, as on Syllabus.
+- Each stage pill has three lines under it (share of the stage at Learnt or above, Practised or above, Confident). A grade's count shows three numbers in those colours. A stage gets its ✓ only when everything in it is Confident.
 - **Techniques** (`.wrap`: side menu and `<main>`): everything laid out by what it is. Techniques, More videos by topic, Index by attack, Reference, Links.
 - **Syllabus** (`<section id="syllabus">`, outside `<main>`): everything about grades and progress, laid out by grade. A folded "About the two syllabuses" (`#syllabus-intro`: the Grades intro, how the styles differ, the grade map, what each syllabus looks for), then pills: Getting started (the Steps, `#syllabus-0`), Stages 1–6 (`#syllabus-1`…`6`), Dan (`#syllabus-7`, for reference, nothing to tick).
 - A stage shows what's new and where the clubs differ, then Iwama and Kai side by side. Each grade's items are cards. An item about one technique shows its meaning, the stage table's note for it ("At this stage") and that style's videos, first the ones the stage table picked, then the rest from the technique. Three show, and "+ N more" opens the dialog. A stage-table note joins the card sharing its technique, found from the row name or, failing that, the cell's bold lead ("7th kyu: jo suburi 1–3"). One that fits no card goes under "Also at this stage" in its column, with its own "happy with it" box: the technique's tick if it names one (its name then opens the dialog), else its own `syl-<stage>-<style>-<row>` key. Bare "Not on the syllabus" notes with no videos are left out.
@@ -304,7 +321,7 @@ Two tabs, each with one job, switched in the top bar. Nothing is in both.
 - Code: `page/js/48-syllabus.js`. `flash()` calls `showTab()` and `showStage()`, so any jump (a link, search, Back) into the other tab switches tab and stage. Tab switches go into history with the scroll position. Without an address, the page opens the tab and stage last used (`aikido-tab`, `aikido-stage`). Search indexes the Syllabus tab's headings, items and paragraphs, but its videos only through Techniques.
 - Reading text is folded (`details.fold`): in Getting started, any h2 section with nothing to tick (`fold_sections()` in `syllabus.py`: Start here, Sources); in a stage, everything after the "What's new" line ("More about this stage"). Sections with checkboxes stay open. Jumps and search open a fold they land in (`flash()`).
 - Getting started opens with "In the dojo": how class starts and ends (the `When | Called out | …` table, Iwama and Kai) and "Words you'll hear" (`Japanese | In English`). Both live in `data/path.xml` (moved from Reference). Every row has its own "happy with it" box (`row_check(plain=True)`, never a technique's tick). The words table still feeds the glossary: `harvest()` reads Reference and, for `Japanese` tables only, the Steps, and popups say "in Getting started".
-- Steps practice rows (Steps 1–4 tables) have a "happy with it" checkbox at the start of the row (`row_check()` in `doc.py`): a technique row shares that technique's tick, others have their own `path-row-*` key.
+- Steps practice rows (Steps 1–4 tables) have a level control at the start of the row (`row_check()` in `doc.py`): a technique row shares that technique's tick, others have their own `path-row-*` key.
 
 ## Video status
 
@@ -326,7 +343,7 @@ Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going
   - **"This row":** the stage table row, for a video outside Techniques.
   - **"This section":** used instead, when the video isn't in a table row; it lists all videos under the same heading.
 - **The list:** grouped Iwama / Kai / Other, with jump buttons. Clicking one swaps the player without closing the dialog.
-- **Notes:** for a technique, the notes area clones its meaning, researched notes and a "happy with it" box, which goes through `tick()`.
+- **Notes:** for a technique, the notes area clones its meaning, researched notes and the level control with its date and confirm button.
 - **Opening on YouTube instead:** Cmd/Ctrl/Shift-click still goes to YouTube, and the control bar ends with a YouTube ↗ button. On phones narrower than 380px it shows just ↗. Videos whose owners block embedding are listed in `<body data-noembed>`, from `check_channels.py`'s cache (status 401/403), and always open on YouTube. Run `check_channels.py` after adding videos so new ones are checked.
 - **Controls bar (`.vd-ctl`):** under the player there's a seek bar, back 5s, play/pause, one speed button that cycles 1× → ½× → ¼×, the video's status mark, mute and fullscreen. YouTube's own controls are hidden (`controls=0`). Shorts still show YouTube's overlay, which embeds can't turn off. Space and ←/→ work while the dialog is open. They drive YouTube's iframe API, loaded once from `youtube.com/iframe_api`; the embed URL carries `enablejsapi=1` and `origin`. They're needed because embedded Shorts have no usable seek bar or speed setting. Automated headless Chrome won't stream YouTube video after a seek, so test playback in a real browser.
 - **Glossary popup (`#tip`):** moves into the dialog while it's open, because a modal dialog sits above everything else.

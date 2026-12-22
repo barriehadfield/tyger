@@ -11,7 +11,15 @@ try {
 }
 function flash(el) {
   var inSyl = el.closest && el.closest('#syllabus');
-  showTab(inSyl ? 'syl' : 'lib');
+  showTab(
+    inSyl
+      ? 'syl'
+      : el.closest && el.closest('#progress')
+        ? 'prog'
+        : el.closest && el.closest('#help')
+          ? 'help'
+          : 'lib'
+  );
   var stage = inSyl && el.closest('.syl-stage');
   if (stage) showStage(stage.dataset.stage, true);
   // a whole stage: show it from the top, no highlight

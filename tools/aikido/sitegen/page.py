@@ -133,10 +133,11 @@ def build(path_xml, grades_xml, ref_xml, out):
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
  <a class="brand" href="#techniques">Aikido<small>Iwama \u00b7 Kai</small></a>
- <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button></div>
+ <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
+ <button id="helpbtn" type="button" aria-label="How this site works">Help</button>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
  <div id="acctbox" hidden>
   <div class="out"><p>Sign in to keep your ticks in step across your devices. A new name makes a new account; use the same name and password on each device.</p>
@@ -153,6 +154,8 @@ def build(path_xml, grades_xml, ref_xml, out):
 </main>
 </div>
 {syllabus}
+<section id="progress" class="prog" hidden><h1 class="vh">Progress</h1><div class="prog-in"></div></section>
+<section id="help" class="help" hidden>{asset('help.html')}</section>
 <button id="totop" aria-label="Back to top">\u2191</button>
 <dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><button type="button" class="vd-fwd" aria-label="Forward 5 seconds">5s \u21bb</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><button type="button" class="vd-rate" title="Speed: click to change (1\u00d7, \u00bd\u00d7, \u00bc\u00d7)" aria-label="Playback speed">1\u00d7</button><button type="button" class="vd-mark"></button><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
 <script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>

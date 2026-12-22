@@ -63,7 +63,7 @@ var sync = (function () {
         var k = localStorage.key(i);
         if (/^aikido-(chk|vid)-/.test(k)) {
           var v = store.get(k);
-          if (/^[01wsx]$/.test(v)) out[k] = [v, ts[k] || 1];
+          if (/^[0-3wsx]$/.test(v)) out[k] = [v, ts[k] || 1];
         }
       }
     } catch (e) {}
@@ -76,8 +76,38 @@ var sync = (function () {
       return Promise.resolve();
     }
     busy = true;
-    return call('PUT', '/ticks', { ticks: local() })
+    // the diary goes too: entries not yet sent, and back come entries from other devices since the last sync (seq)
+    var sent = logAll().filter(function (e) {
+      return !e.s;
+    });
+    return call('PUT', '/ticks', {
+      ticks: local(),
+      events: sent.slice(0, 1500).map(function (e) {
+        return [e.k, e.v, e.p, e.t, e.c];
+      }),
+      seq: +store.get('aikido-log-seq') || 0
+    })
       .then(function (j) {
+        if (j.events) {
+          var l = logAll(),
+            have = {},
+            id = function (k, t, c) {
+              return k + '|' + t + '|' + (c ? 1 : 0);
+            };
+          l.forEach(function (e) {
+            have[id(e.k, e.t, e.c)] = e;
+          });
+          sent.slice(0, 1500).forEach(function (e) {
+            e.s = 1;
+          });
+          j.events.forEach(function (r) {
+            var e = have[id(r[0], r[3], r[4])];
+            if (e) e.s = 1;
+            else l.push({ k: r[0], v: r[1], p: r[2], t: r[3], c: r[4], s: 1 });
+          });
+          store.set(LOG, JSON.stringify(l));
+          if (j.seq) store.set('aikido-log-seq', String(j.seq));
+        }
         var ts = jget(TS) || {},
           mine = local(),
           changed = false;

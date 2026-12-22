@@ -4,7 +4,10 @@
 //                 A new name creates the account with that password; an existing name needs the same password.
 //   GET  /ticks   (Authorization: Bearer <token>) -> {ticks: {key: [value, updatedMs]}}
 //   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins.
-//                 Keys: aikido-chk-* ('0'/'1', ticks) and aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status).
+//                 Keys: aikido-chk-* ('0'-'3': not started, learnt, practised, confident) and
+//                 aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status).
+//                 Also the diary: {events: [[key, level, previous, ms, confirm]], seq} adds new entries (each once:
+//                 name + key + ms + confirm) and returns entries added since seq, with the new seq.
 //   POST /logout  (Bearer) -> ends that device's session
 //
 // D1 is strongly consistent and each tick is its own row, so two devices syncing at once can't overwrite each other.
@@ -29,8 +32,20 @@ function sameText(a, b) {  // compare without stopping at the first difference
 }
 
 function valid(incoming) {
-  return Object.entries(incoming || {}).filter(([k, v]) =>
-    /^aikido-(chk-[\w-]{1,120}|vid-[\w-]{11})$/.test(k) && Array.isArray(v) && ['0', '1', 'w', 's', 'x'].includes(v[0]) && Number.isFinite(v[1])).slice(0, 2000);
+  return Object.entries(incoming || {}).filter(([k, v]) => Array.isArray(v) && Number.isFinite(v[1]) &&
+    (/^aikido-chk-[\w-]{1,120}$/.test(k) ? ['0', '1', '2', '3'].includes(v[0]) : /^aikido-vid-[\w-]{11}$/.test(k) && ['0', 'w', 's', 'x'].includes(v[0]))).slice(0, 2000);
+}
+
+const lvl = (v) => Number.isInteger(v) && v >= 0 && v <= 3;
+function validEvents(incoming) {
+  return (Array.isArray(incoming) ? incoming : []).filter((e) => Array.isArray(e) && /^aikido-chk-[\w-]{1,120}$/.test(e[0]) &&
+    lvl(e[1]) && lvl(e[2]) && Number.isFinite(e[3]) && e[3] >= 0 && (e[4] === 0 || e[4] === 1)).slice(0, 1500);
+}
+
+async function newEvents(env, name, seq) {
+  const { results } = await env.DB.prepare('SELECT id, key, value, prev, ts, confirm FROM events WHERE name = ? AND id > ? ORDER BY id LIMIT 5000')
+    .bind(name, Number.isFinite(seq) ? seq : 0).all();
+  return { events: results.map((r) => [r.key, r.value, r.prev, r.ts, r.confirm]), seq: results.length ? results[results.length - 1].id : seq || 0 };
 }
 
 async function allTicks(env, name) {
@@ -95,7 +110,12 @@ export default {
         'ON CONFLICT (name, key) DO UPDATE SET value = excluded.value, ts = excluded.ts WHERE excluded.ts > ticks.ts');
       const rows = valid(body.ticks);
       for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50).map(([k, v]) => up.bind(name, k, v[0], v[1])));
-      return json({ name, ticks: await allTicks(env, name) });
+      if (!('events' in body)) return json({ name, ticks: await allTicks(env, name) });
+      // the diary: each entry stored once, then everything added since the device's last sync
+      const add = env.DB.prepare('INSERT OR IGNORE INTO events (name, key, value, prev, ts, confirm) VALUES (?, ?, ?, ?, ?, ?)');
+      const evs = validEvents(body.events);
+      for (let i = 0; i < evs.length; i += 50) await env.DB.batch(evs.slice(i, i + 50).map((e) => add.bind(name, e[0], e[1], e[2], e[3], e[4])));
+      return json({ name, ticks: await allTicks(env, name), ...(await newEvents(env, name, Number(body.seq))) });
     }
     if (path === '/logout' && req.method === 'POST') {
       await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(auth).run();

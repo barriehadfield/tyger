@@ -391,21 +391,13 @@
       cb.type = 'checkbox';
       cb.dataset.techs = c.key;
       lab.appendChild(cb);
-      lab.appendChild(document.createTextNode(' happy with it'));
       info.appendChild(lab);
-      cb.checked = T(cb).every(on);
+      lvlize(cb, true);
       var own = srcItem && srcItem.querySelector('input[data-techs]');
       if (own && T(own).indexOf(c.key) >= 0)
         srcItem.querySelectorAll('.syl-note').forEach(function (n) {
           info.appendChild(n.cloneNode(true));
         });
-      cb.onchange = function () {
-        var v = cb.checked ? '1' : '0';
-        T(cb).forEach(function (k) {
-          tick(TK + k, v);
-        });
-        paint();
-      };
       var e = sub;
       while (e && !e.classList.contains('tnote') && !e.classList.contains('tw')) e = e.nextElementSibling;
       if (e && e.classList.contains('tnote')) {
@@ -439,13 +431,8 @@
     cb.type = 'checkbox';
     if (src.dataset.techs) cb.dataset.techs = src.dataset.techs;
     else cb.dataset.key = src.dataset.key;
-    cb.checked = src.checked;
-    cb.onchange = function () {
-      src.checked = cb.checked;
-      src.onchange();
-    };
     lab.appendChild(cb);
-    lab.appendChild(document.createTextNode(' happy with it'));
+    lvlize(cb, true);
     return lab;
   }
   // from the Syllabus tab: the technique's first video in that style (one that can be embedded), as if clicked there
