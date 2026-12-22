@@ -108,7 +108,7 @@ async function checkWelcome(b) {
   const st = () => pg.evaluate(() => [document.getElementById('welcome').open, document.querySelector('.wl-go').disabled]);
   let v = await st();
   if (!v[0] || !v[1]) fail(`welcome: should open with Proceed disabled ${JSON.stringify(v)}`);
-  await pg.keyboard.press('Escape');
+  for (let i = 0; i < 3; i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(50); }
   if (!(await st())[0]) fail('welcome: Esc closed it before the terms were accepted');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.getElementById('welcome').scrollWidth > document.getElementById('welcome').clientWidth + 1);
   if (wide) fail('welcome: wider than a 390px screen');

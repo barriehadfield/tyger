@@ -574,7 +574,7 @@ a.yt.yt-out::after {
  <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu…  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
- <label class="seg"><span>Style</span><select id="style" aria-label="Style"><option value="both">Both</option><option value="iw">Iwama</option><option value="kai">Kai</option></select></label>
+ <label class="seg"><span>Syllabus</span><select id="style" aria-label="Syllabus"><option value="both">Both</option><option value="iw">Iwama</option><option value="kai">Kai</option></select></label>
  <button id="helpbtn" type="button" aria-label="How this site works">Help</button>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
  <div id="acctbox" hidden>
@@ -766,7 +766,7 @@ a.yt.yt-out::after {
 </div>
 <p>The two are shown in their own colours wherever they appear: <span class="lbl iw">Iwama</span> in orange and <span class="lbl kai">Kai</span> in teal. Videos from anywhere else are tagged <span class="lbl oth">Aikido</span> and kept under <b>Other styles</b>. They're useful to compare, but they don't belong to either syllabus. The fuller comparison (lineage, what each style means by <i>takemusu</i>, how grading works) is in <a href="#grades-how-the-two-styles-differ">How the two styles differ</a>.</p>
 <h3>Switching between them</h3>
-<p>The <b>Style</b> dropdown in the top bar decides which style you see: Both, Iwama or Kai. It starts on Iwama, and remembers your choice.</p>
+<p>The <b>Syllabus</b> dropdown in the top bar decides which syllabus you see: Both, Iwama or Kai. It starts on Iwama, and remembers your choice.</p>
 <ul>
 <li><b>Both</b> shows everything side by side. Use it to compare.</li>
 <li><b>Iwama</b> or <b>Kai</b> hides the other style's columns, cards and videos everywhere: technique tables, the syllabus, the video dialog's lists. Videos from other styles stay.</li>
@@ -1001,22 +1001,31 @@ var welcome = (function () {
   var WELCOME = 1,
     dlg = document.getElementById('welcome');
   if (!dlg || !dlg.showModal) return { open: function () {} };
-  var ok = dlg.querySelector('#wl-ok'),
+  var done = false,
+    ok = dlg.querySelector('#wl-ok'),
     go = dlg.querySelector('.wl-go');
   function accepted() {
-    return (+store.get('aikido-welcome') || 0) >= WELCOME;
+    return done || (+store.get('aikido-welcome') || 0) >= WELCOME;
   }
   function sync() {
     go.disabled = !ok.checked;
   }
   ok.addEventListener('change', sync);
   go.addEventListener('click', function () {
+    done = true; // also for this visit, in case storage is blocked
     store.set('aikido-welcome', String(WELCOME));
     dlg.close();
   });
   // Esc can't skip the terms on a first visit
+  // (Chrome lets a second Esc close it anyway, so if it closes unaccepted, open it again at once)
   dlg.addEventListener('cancel', function (e) {
     if (!accepted()) e.preventDefault();
+  });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !accepted()) e.preventDefault();
+  });
+  dlg.addEventListener('close', function () {
+    if (!accepted()) dlg.showModal();
   });
   dlg.querySelector('.wl-fb').addEventListener('click', function () {
     if (accepted()) dlg.close();

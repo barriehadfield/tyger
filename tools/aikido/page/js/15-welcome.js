@@ -5,22 +5,31 @@ var welcome = (function () {
   var WELCOME = 1,
     dlg = document.getElementById('welcome');
   if (!dlg || !dlg.showModal) return { open: function () {} };
-  var ok = dlg.querySelector('#wl-ok'),
+  var done = false,
+    ok = dlg.querySelector('#wl-ok'),
     go = dlg.querySelector('.wl-go');
   function accepted() {
-    return (+store.get('aikido-welcome') || 0) >= WELCOME;
+    return done || (+store.get('aikido-welcome') || 0) >= WELCOME;
   }
   function sync() {
     go.disabled = !ok.checked;
   }
   ok.addEventListener('change', sync);
   go.addEventListener('click', function () {
+    done = true; // also for this visit, in case storage is blocked
     store.set('aikido-welcome', String(WELCOME));
     dlg.close();
   });
   // Esc can't skip the terms on a first visit
+  // (Chrome lets a second Esc close it anyway, so if it closes unaccepted, open it again at once)
   dlg.addEventListener('cancel', function (e) {
     if (!accepted()) e.preventDefault();
+  });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !accepted()) e.preventDefault();
+  });
+  dlg.addEventListener('close', function () {
+    if (!accepted()) dlg.showModal();
   });
   dlg.querySelector('.wl-fb').addEventListener('click', function () {
     if (accepted()) dlg.close();
