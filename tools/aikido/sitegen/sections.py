@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import CATS, lab_cat, load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_INCLUDE, TECH_NOTES
+from .config import CATS, lab_cat, load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -192,6 +192,11 @@ def fill_techniques(page):
                     seen[k].add(HOWCAST[n][0])
                     found[k]["oth"].append(howto_vid(n))
             f = found[k]
+            # videos picked to lead their column ('first' in techniques.json), in that order
+            first = TECH_FIRST.get(k, [])
+            if first:
+                rank = lambda v: next((i for i, x in enumerate(first) if f"v={x}" in v), len(first))
+                f = {c: sorted(vs, key=rank) for c, vs in f.items()}
             cell = lambda vs, s: "".join(f"<div>{v}</div>" for v in vs) or f'<span class="none">No {s} video</span>'
             tbl = ('<div class="tw"><table class="t tech"><thead><tr><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Other styles</th></tr></thead><tbody><tr>'
                    f'<td class="c-iw" data-label="Iwama">{cell(f["iw"], "Iwama")}</td><td class="c-kai" data-label="Kai">{cell(f["kai"], "Kai")}</td>'

@@ -5,7 +5,8 @@
 //   GET  /ticks   (Authorization: Bearer <token>) -> {ticks: {key: [value, updatedMs]}}
 //   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins.
 //                 Keys: aikido-chk-* ('0' not started, 'a' aware, '1' learnt, '2' practised, '3' confident) and
-//                 aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status).
+//                 aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status) and aikido-seen-<YouTube id> ('v', opened;
+//                 its time is the latest view).
 //                 Also the diary: {events: [[key, level, previous, ms, confirm]], seq} adds new entries (each once:
 //                 name + key + ms + confirm) and returns entries added since seq, with the new seq.
 //   POST /logout  (Bearer) -> ends that device's session
@@ -33,7 +34,9 @@ function sameText(a, b) {  // compare without stopping at the first difference
 
 function valid(incoming) {
   return Object.entries(incoming || {}).filter(([k, v]) => Array.isArray(v) && Number.isFinite(v[1]) &&
-    (/^aikido-chk-[\w-]{1,120}$/.test(k) ? ['0', 'a', '1', '2', '3'].includes(v[0]) : /^aikido-vid-[\w-]{11}$/.test(k) && ['0', 'w', 's', 'x'].includes(v[0]))).slice(0, 2000);
+    (/^aikido-chk-[\w-]{1,120}$/.test(k) ? ['0', 'a', '1', '2', '3'].includes(v[0])
+      : /^aikido-vid-[\w-]{11}$/.test(k) ? ['0', 'w', 's', 'x'].includes(v[0])
+      : /^aikido-seen-[\w-]{11}$/.test(k) && v[0] === 'v')).slice(0, 6000);
 }
 
 // diary levels: 0-3 as first written, 10-14 since Aware was added (10 + level)
@@ -71,7 +74,7 @@ export default {
     const path = new URL(req.url).pathname;
     let body = {};
     if (req.method === 'POST' || req.method === 'PUT') {
-      if (Number(req.headers.get('Content-Length') || 0) > 200000) return json({ error: 'too large' }, 413);
+      if (Number(req.headers.get('Content-Length') || 0) > 600000) return json({ error: 'too large' }, 413);
       try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
     }
 

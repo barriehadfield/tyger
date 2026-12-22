@@ -20,17 +20,38 @@ function paintVids() {
     else delete e.dataset.vs;
   });
 }
-// videos opened in the dialog, newest view per video: aikido-seen = {YouTube id: ms}; kept in this browser only
-var SEEN = 'aikido-seen';
+// videos opened in the dialog: aikido-seen-<YouTube id> = 'v', written through tick(), so its timestamp is the latest
+// view and it syncs like the marks. seenAll() gives {id: ms}.
+var SEEN = 'aikido-seen-';
 function seenAll() {
-  return jget(SEEN) || {};
+  var ts = jget(TS) || {},
+    out = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k.indexOf(SEEN) === 0 && store.get(k) === 'v') out[k.slice(SEEN.length)] = ts[k] || 0;
+    }
+  } catch (e) {}
+  return out;
 }
 function markSeen(id) {
-  if (!id) return;
-  var s = seenAll();
-  s[id] = Date.now();
-  store.set(SEEN, JSON.stringify(s));
+  if (id) tick(SEEN + id, 'v');
 }
+// views kept before they synced (aikido-seen = {id: ms}) become keys once, keeping their dates
+(function () {
+  var old = jget('aikido-seen');
+  if (!old) return;
+  var ts = jget(TS) || {};
+  Object.keys(old).forEach(function (id) {
+    if (!/^[\w-]{11}$/.test(id) || (ts[SEEN + id] || 0) >= old[id]) return;
+    store.set(SEEN + id, 'v');
+    ts[SEEN + id] = old[id];
+  });
+  store.set(TS, JSON.stringify(ts));
+  try {
+    localStorage.removeItem('aikido-seen');
+  } catch (e) {}
+})();
 function setVid(id, v) {
   if (!id) return;
   tick(VS + id, v);

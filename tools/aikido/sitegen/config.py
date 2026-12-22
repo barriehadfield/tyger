@@ -59,6 +59,8 @@ TECHNIQUES = [(g["title"], [(t["key"], [tuple(n) for n in t["names"]], t["englis
               for g in load("techniques.json")["groups"]]
 # ways of practising (suwari waza, jiyu waza...): they collect videos, but give way to a real technique in the same text
 FORM_KEYS = {t["key"] for g in load("techniques.json")["groups"] for t in g["techniques"] if t.get("form")}
+# technique key -> video ids shown first in their style's column, in this order ('first' in techniques.json)
+TECH_FIRST = {_t['key']: _t['first'] for _g in load("techniques.json")["groups"] for _t in _g["techniques"] if _t.get('first')}
 TECH_INCLUDE = {}  # video id -> technique keys, for videos whose title and row say too little ('full', 'in sections')
 for _g in load("techniques.json")["groups"]:
     for _t in _g["techniques"]:

@@ -507,7 +507,7 @@ var paintProg = (function () {
       el(
         'p',
         'prog-lead',
-        'The videos you\u2019ve marked in the video window, by mark, with the date you marked them; and every video you\u2019ve opened (Viewed, on this device). Click a title to play it.'
+        'The videos you\u2019ve marked in the video window, by mark, with the date you marked them; and every video you\u2019ve opened (Viewed). Click a title to play it.'
       )
     );
     var sum = el('div', 'prog-sum');

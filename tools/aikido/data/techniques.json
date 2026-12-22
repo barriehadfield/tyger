@@ -1,5 +1,5 @@
 {
- "_about": "The Techniques index. Each name says where it comes from: both (both clubs, shown in the Iwama colour), iw, kai or oth (other styles). 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names. 'form': true marks a way of practising (suwari waza, jiyu waza...) rather than a technique: it collects its videos, but a syllabus item takes its tick only when the item is about nothing else. 'include' lists video ids to file under that technique whatever their title or row says (titles like 'full' or 'in sections').",
+ "_about": "The Techniques index. Each name says where it comes from: both (both clubs, shown in the Iwama colour), iw, kai or oth (other styles). 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names. 'form': true marks a way of practising (suwari waza, jiyu waza...) rather than a technique: it collects its videos, but a syllabus item takes its tick only when the item is about nothing else. 'include' lists video ids to file under that technique whatever their title or row says (titles like 'full' or 'in sections'). A technique's optional \"first\" lists video ids shown first in their style's column, in that order.",
  "groups": [
   {
    "title": "Foundations: moving, falling, kneeling",
@@ -83,7 +83,10 @@
      ],
      "english": "Breath method: the breath exercise, unbalancing a partner who holds your wrists with whole-body power rather than arm strength",
      "match": "kokyu ho|breath exercise",
-     "howcast": []
+     "howcast": [],
+     "first": [
+      "4YzDVWWrTYs"
+     ]
     },
     {
      "key": "te-sabaki",

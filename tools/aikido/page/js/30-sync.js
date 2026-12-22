@@ -61,9 +61,9 @@ var sync = (function () {
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (/^aikido-(chk|vid)-/.test(k)) {
+        if (/^aikido-(chk|vid|seen)-/.test(k)) {
           var v = store.get(k);
-          if (/^[0-3awsx]$/.test(v)) out[k] = [v, ts[k] || 1];
+          if (/^[0-3awsxv]$/.test(v)) out[k] = [v, ts[k] || 1];
         }
       }
     } catch (e) {}

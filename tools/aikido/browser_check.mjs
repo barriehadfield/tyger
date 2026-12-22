@@ -549,6 +549,8 @@ async function checkSync(b) {
   await c.waitForTimeout(800);
   await a.reload(); await a.waitForTimeout(600);
   if (await a.evaluate((id) => document.querySelector(`.vid[data-u*="v=${id}"]`).dataset.vs, vid) !== 's') fail('sync: video status did not reach the other device');
+  // so does opening it (Viewed on the Progress tab)
+  if (await a.evaluate((id) => localStorage.getItem('aikido-seen-' + id), vid) !== 'v') fail('sync: a viewed video did not reach the other device');
   if ((await happy(a, 'sankyo').isChecked()) || !(await happy(a, 'yonkyo').isChecked())) fail('sync: changes on the second device did not reach the first');
   // the diary travels too, each entry once
   const log = await a.evaluate(() => JSON.parse(localStorage.getItem('aikido-log')));

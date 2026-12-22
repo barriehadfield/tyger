@@ -128,7 +128,7 @@ def set_glossary(g):
 
 
 def target_label(did):
-    """Name a glossary link after where it goes, e.g. 'in Reference' or 'Stage 1 row'."""
+    """Name a glossary link after where it goes, e.g. 'in Reference' or 'Stage 1'."""
     if did == "ref-footwork-entering-and-turning":
         return "Footwork in Reference"
     from .doc import DEF_WHERE
@@ -138,7 +138,7 @@ def target_label(did):
         return "in Reference"
     m = re.match(r"grades-stage-(\d)(-.+)?$", did)
     if m:
-        return f"Stage {m.group(1)} row" if m.group(2) else f"Stage {m.group(1)}"
+        return f"Stage {m.group(1)}"
     if did.startswith("tech-"):
         return "in Techniques"
     return "in the grades"
