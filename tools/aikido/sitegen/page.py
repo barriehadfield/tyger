@@ -7,7 +7,7 @@ import re
 
 from .config import TECHNIQUES, load, page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
-from .sections import attack_index, technique_shell, fill_techniques, links_section
+from .sections import attack_index, technique_shell, fill_techniques, links_section, seminars_section
 from .syllabus import syllabus_section
 from .text import GLOSS, esc, set_glossary
 from .videos import VIDS, URLCAT, URLLAB
@@ -89,13 +89,19 @@ def build(path_xml, grades_xml, ref_xml, out):
     # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links.
     # Syllabus tab (sitegen/syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     path_html, grades_html, ref_html = body
+    # Reference > Seminars (data/seminars.json), just before Sources and credits
+    sem_html, sem_nav, sem_tech = seminars_section()
+    at = ref_html.index('<h2 id="ref-sources-and-credits"')
+    ref_html = ref_html[:at] + sem_html + ref_html[at:]
+    refnav = [n for n in b.nav if n[3] == "ref"]
+    refnav.insert(next(i for i, n in enumerate(refnav) if n[1] == "ref-sources-and-credits"), sem_nav)
     links_html, links_nav = links_section()
     topics_html = ('<section class="tab" id="topics"><header class="tabhead"><p class="kicker">Videos</p><h1>More videos by topic</h1></header>'
                    + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
     # The Grades tab stays in the page (between \x07 markers) only until its videos are filed under techniques.
     body = [tech_html, topics_html, att_html, ref_html, links_html, "\x07" + grades_html + "\x07"]
     tabnav = lambda t: [n for n in b.nav if n[3] == t]
-    allnav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + tabnav("ref") + links_nav
+    allnav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + refnav + links_nav
     # menu group headings say what each part is; the grade checklists are where progress gets ticked off
     NAV_LABELS = {"grades": "Grade by grade", "ref": "Reference", "path": "My aikido path", "grades-grade-checklists": ("html", "Grade checklists <span class=\"okmark\">\u2713</span>")}
     allnav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in allnav]
@@ -105,6 +111,7 @@ def build(path_xml, grades_xml, ref_xml, out):
     syllabus = syllabus_section(b.parts)
     people = json.dumps(LAB_PEOPLE, ensure_ascii=False)
     concepts = json.dumps(CONCEPTS, ensure_ascii=False)
+    sems = json.dumps(sem_tech, ensure_ascii=False).replace("</", "<\\/")
     tpeople = json.dumps(TITLE_PEOPLE, ensure_ascii=False)
     navh = []
     for lvl, hid, title, tab in allnav:
@@ -158,7 +165,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <section id="help" class="help" hidden>{asset('help.html')}</section>
 <button id="totop" aria-label="Back to top">\u2191</button>
 <dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><button type="button" class="vd-fwd" aria-label="Forward 5 seconds">5s \u21bb</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><button type="button" class="vd-rate" title="Speed: click to change (1\u00d7, \u00bd\u00d7, \u00bc\u00d7)" aria-label="Playback speed">1\u00d7</button><button type="button" class="vd-mark"></button><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
-<script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>
+<script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};var SEMS={sems};</script>
 <script>{page_js()}</script>
 </body>
 </html>

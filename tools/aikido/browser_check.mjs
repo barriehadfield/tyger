@@ -54,7 +54,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -138,7 +138,7 @@ async function checkDialog(b) {
     let s = await st();
     if (!s.open) { fail(`dialog ${w}px: did not open`); await pg.context().close(); continue; }
     if (!/youtube-nocookie\.com\/embed\/[\w-]{11}\?.*controls=0.*enablejsapi=1|enablejsapi=1.*controls=0/.test(s.src)) fail(`dialog ${w}px: unexpected player src ${s.src}`);
-    if (s.title !== t || s.on !== t) fail(`dialog ${w}px: title or highlighted item is not the clicked video`);
+    if (s.on !== t || !/ukemi/.test(s.title || '')) fail(`dialog ${w}px: heading should be the technique and the highlighted item the clicked video ${JSON.stringify(s)}`);
     if (!/^All videos for ukemi/.test(s.head || '') || s.groups !== 3) fail(`dialog ${w}px: list not grouped by style for the technique`);
     const other = pg.locator('.vd-g button:not(.on)').first();
     const before = s.src; await other.click(); s = await st();
@@ -267,7 +267,7 @@ async function checkSyllabus(b) {
 async function checkDialogHistory(b) {
   const pg = await fresh(b);
   const st = () => pg.evaluate(() => ({ open: document.getElementById('vd').open, hash: location.hash,
-    title: document.querySelector('.vd-title b')?.textContent || '', note: !!document.querySelector('.vd-info .syl-note'),
+    title: (/embed\/([\w-]{11})/.exec(document.querySelector('.vd-player iframe')?.src || '') || [])[1] || '', note: !!document.querySelector('.vd-info .syl-note'),
     syl: !document.getElementById('syllabus').hidden }));
   const step = async (f) => { await f(); await pg.waitForTimeout(250); return st(); };
   await pg.click('.tabsw button[data-tab=lib]');
@@ -328,7 +328,7 @@ async function checkUnsure(b) {
   const r = await pg.evaluate(async () => ({ clip: await navigator.clipboard.readText(), open: document.getElementById('vd').open, txt: document.querySelector('main button.unsure.done')?.textContent }));
   if (r.clip !== u || r.open || r.txt !== 'link copied') fail(`unsure: click did not copy the link only ${JSON.stringify(r)}`);
   await q.evaluate((e) => e.closest('.vid').querySelector('a.yt').click());
-  if (!(await pg.locator('.vd-title button.unsure').count())) fail('unsure: no marker in the dialog title');
+  if (!(await pg.locator('.vd-ctl .vd-q button.unsure').count())) fail('unsure: no marker in the dialog control bar');
   await pg.context().close();
   return 'unsure markers';
 }
@@ -344,9 +344,9 @@ async function checkLevels(b) {
   const get = (k) => pg.evaluate((k) => localStorage.getItem('aikido-chk-tech-' + k), k);
   const log = () => pg.evaluate(() => JSON.parse(localStorage.getItem('aikido-log') || '[]'));
   const l0 = await log();
-  if (!(l0.length === 1 && l0[0].v === 1 && l0[0].t < Date.now() - 39 * 864e5)) fail(`levels: old tick not carried into the diary ${JSON.stringify(l0)}`);
+  if (!(l0.length === 1 && l0[0].v === 12 && l0[0].t < Date.now() - 39 * 864e5)) fail(`levels: old tick not carried into the diary ${JSON.stringify(l0)}`);
   const kg = pg.locator('#techniques .happy input[data-techs="kote-gaeshi"] ~ .lvl');
-  if (!(await kg.evaluate((e) => e.classList.contains('due') && e.dataset.lv === '1'))) fail('levels: an old Learnt tick should be Learnt and due a revisit');
+  if (!(await kg.evaluate((e) => e.classList.contains('due') && e.dataset.lv === '2'))) fail('levels: an old Learnt tick should be Learnt and due a revisit');
   // the Progress tab points you to it: a count on the tab, then the oldest due, one at a time
   if ((await pg.textContent('.tabsw [data-tab=prog] .tab-n')) !== '1') fail('levels: the Progress tab should show 1 due');
   await pg.click('.tabsw button[data-tab=prog]');
@@ -355,39 +355,48 @@ async function checkLevels(b) {
   if (!/Nothing to look at again/.test(await pg.textContent('.prog-rev')) || (await pg.isVisible('.tabsw .tab-n'))) fail('levels: confirming should clear what is due');
   await pg.click('.tabsw button[data-tab=lib]');
   const ik = pg.locator('#techniques .happy input[data-techs="ikkyo"]');
-  await lv(ik, 2); const a1 = await get('ikkyo');
-  await lv(ik, 2); const a2 = await get('ikkyo');
-  await lv(ik, 3); const a3 = await get('ikkyo');
-  if (`${a1}${a2}${a3}` !== '213') fail(`levels: set / step back gave ${a1},${a2},${a3}`);
+  // stored: Aware 'a', Learnt '1', Practised '2', Confident '3'
+  await lv(ik, 1); const a0 = await get('ikkyo');
+  await lv(ik, 3); const a1 = await get('ikkyo');
+  await lv(ik, 3); const a2 = await get('ikkyo');
+  await lv(ik, 4); const a3 = await get('ikkyo');
+  if (`${a0}${a1}${a2}${a3}` !== 'a213') fail(`levels: set / step back gave ${a0},${a1},${a2},${a3}`);
   const ok = pg.locator('#techniques .happy input[data-techs="ikkyo"] ~ .lvl-ok');
   if ((await ok.textContent()) !== 'Still confident') fail('levels: confirm button wording');
   await ok.click();
   const last = (await log()).pop();
-  if (!(last.c === 1 && last.v === 3 && (await get('ikkyo')) === '3')) fail('levels: confirm should record without changing the level');
+  if (!(last.c === 1 && last.v === 14 && (await get('ikkyo')) === '3')) fail('levels: confirm should record without changing the level');
   // an item about ikkyo, kote gaeshi and shiho nage shows the lowest, raises without lowering
   const multi = pg.locator('input[data-old^="path-i-can-do-the-iwama-ikkyo"]');
   const mlv = () => multi.locator('xpath=following-sibling::span[contains(@class,"lvl")][1]').getAttribute('data-lv');
   await pg.click('.tabsw button[data-tab=syl]'); await pg.click('.syl-pills button[data-stage="0"]');
   if ((await mlv()) !== '0') fail('levels: multi-technique item should show the lowest level');
-  await lv(multi, 2);
-  if (`${await get('ikkyo')}${await get('kote-gaeshi')}${await get('shiho-nage')}${await mlv()}` !== '3222') fail('levels: multi-technique item should raise without lowering');
+  await lv(multi, 3);
+  if (`${await get('ikkyo')}${await get('kote-gaeshi')}${await get('shiho-nage')}${await mlv()}` !== '3223') fail('levels: multi-technique item should raise without lowering');
   // pill lines and grade counts
   await pg.click('.tabsw button[data-tab=syl]'); await pg.click('.syl-pills button[data-stage="2"]');
   const pill = await pg.$eval('.syl-pills button[data-stage="2"]', (b) => [...b.querySelectorAll('.syl-p')].map((p) => parseFloat(p.style.width)));
-  if (!(pill.length === 3 && pill[0] > 0 && pill[0] >= pill[1] && pill[1] >= pill[2])) fail(`levels: pill lines ${pill}`);
-  if (!(await pg.$$eval('#syllabus-2 .syl-n', (l) => l.some((n) => n.querySelectorAll('b').length === 3)))) fail('levels: grade counts should show three numbers');
+  if (!(pill.length === 4 && pill[0] > 0 && pill[0] >= pill[1] && pill[1] >= pill[2] && pill[2] >= pill[3])) fail(`levels: pill lines ${pill}`);
+  if (!(await pg.$$eval('#syllabus-2 .syl-n', (l) => l.some((n) => n.querySelectorAll('b').length === 4)))) fail('levels: grade counts should show four numbers');
   // the Progress tab: address, due list, newest first, names open the dialog
   await pg.click('.tabsw button[data-tab=prog]');
-  const pr = await pg.evaluate(() => ({ hash: location.hash, due: [...document.querySelectorAll('.prog-due .prog-n')].map((e) => e.textContent),
-    first: document.querySelector('.prog-diary .prog-ev .ch')?.textContent, days: document.querySelectorAll('.prog-day').length }));
-  if (pr.hash !== '#progress' || pr.due.length || !/Practised/.test(pr.first) || pr.days !== 2) fail(`levels: Progress tab ${JSON.stringify(pr)}`);
-  await pg.locator('.prog-diary .prog-n').first().click(); await pg.waitForTimeout(300);
+  // by level, Aware first, each with the date it got there; a tile shows only its level; the full history is folded
+  const pr = await pg.evaluate(() => ({ hash: location.hash, levels: [...document.querySelectorAll('.prog-lv-h b')].map((e) => e.textContent),
+    first: document.querySelector('.prog-lv .prog-n')?.textContent, date: document.querySelector('.prog-lv .prog-ev .tm')?.textContent,
+    names: [...document.querySelectorAll('#progress .prog-n')].map((e) => e.textContent).filter((t) => /Learnt|Practised|Confident/.test(t)),
+    days: document.querySelectorAll('.prog-hist .prog-day').length }));
+  if (pr.hash !== '#progress' || pr.levels.join() !== 'Practised,Confident' || !pr.first || !/\d/.test(pr.date || '') || pr.names.length || pr.days !== 2)
+    fail(`levels: Progress tab ${JSON.stringify(pr)}`);
+  await pg.click('.prog-tile.l3');
+  if ((await pg.$$eval('.prog-lv-h b', (l) => l.map((e) => e.textContent).join())) !== 'Practised') fail('levels: the Practised tile should show only Practised');
+  await pg.click('.prog-tile.l3');
+  await pg.locator('.prog-lv .prog-n').first().click(); await pg.waitForTimeout(300);
   if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('levels: a diary entry should open its dialog');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   if (!(await pg.evaluate(() => location.hash === '#progress' && !document.getElementById('progress').hidden))) fail('levels: closing the dialog should leave you on the Progress tab');
   // opened straight from its address
   await pg.goto(url + '#progress'); await pg.reload();
-  if (!(await pg.locator('.prog-diary .prog-ev').count())) fail('levels: Progress tab empty when opened from #progress');
+  if (!(await pg.locator('.prog-lv .prog-ev').count())) fail('levels: Progress tab empty when opened from #progress');
   await pg.context().close();
   return 'levels and progress';
 }
@@ -410,6 +419,35 @@ async function checkHelp(b) {
     await pg.context().close();
   }
   return 'help';
+}
+
+// Seminars: Reference > Seminars lists classes with chapters; a chapter time opens its class at that moment with
+// the chapter list beside it; a technique's video window lists its seminar moments ("In seminars").
+async function checkSeminars(b) {
+  const pg = await fresh(b);
+  const src = () => pg.evaluate(() => document.querySelector('#vd .vd-player iframe')?.src || '');
+  const n = await pg.$$eval('#ref-seminars ~ .sems .sem', (l) => l.length);
+  if (n < 5) fail(`seminars: only ${n} seminars in Reference`);
+  const a = pg.locator('.sems a.semt').nth(3);
+  const [v, t] = [await a.getAttribute('data-v'), await a.getAttribute('data-t')];
+  await pg.click('a[href="#ref-seminars"]'); await a.scrollIntoViewIfNeeded();
+  await pg.locator('.sems .sem-ch').first().locator('summary').click(); await a.click(); await pg.waitForTimeout(300);
+  const s1 = await src();
+  if (!s1.includes('/embed/' + v) || !s1.includes('start=' + t)) fail(`seminars: chapter link should start ${v} at ${t}: ${s1}`);
+  const ch = await pg.evaluate(() => ({ shown: !document.querySelector('#vd .vd-chap').hidden, n: document.querySelectorAll('#vd .vd-chap-l button').length,
+    now: document.querySelector('#vd .vd-chap-now')?.textContent || '', on: document.querySelector('#vd .vd-chap-l button.on')?.dataset.i }));
+  if (!ch.shown || ch.n < 2 || !/^Chapter 4 of /.test(ch.now) || ch.on !== '3') fail(`seminars: chapter bar under the video ${JSON.stringify(ch)}`);
+  await pg.keyboard.press('Escape');
+  await pg.evaluate(() => document.querySelector('#tech-shiho-nage ~ .tw a.yt').scrollIntoView());
+  await pg.locator('#tech-shiho-nage ~ .tw a.yt').first().click(); await pg.waitForTimeout(300);
+  const sm = pg.locator('#vd .vd-sems .vd-sm');
+  if (!(await sm.count())) fail('seminars: shiho nage should list moments in seminars');
+  else {
+    await sm.first().click(); await pg.waitForTimeout(300);
+    if (!/start=\d+/.test(await src())) fail('seminars: a seminar moment should play from its time');
+  }
+  await pg.context().close();
+  return 'seminars';
 }
 
 async function checkSync(b) {
@@ -468,7 +506,7 @@ async function checkSync(b) {
   // the diary travels too, each entry once
   const log = await a.evaluate(() => JSON.parse(localStorage.getItem('aikido-log')));
   const ids = log.map((e) => e.k + e.t + e.c);
-  if (!log.some((e) => e.k === 'aikido-chk-tech-yonkyo' && e.v === 1) || new Set(ids).size !== ids.length) fail(`sync: diary not merged once ${JSON.stringify(log)}`);
+  if (!log.some((e) => e.k === 'aikido-chk-tech-yonkyo' && e.v === 11) || new Set(ids).size !== ids.length) fail(`sync: diary not merged once ${JSON.stringify(log)}`);
   const d = await fresh(b, 1400, fake);
   if (!/password is wrong/.test(await signin(d, 'tester', 'nope1'))) fail('sync: wrong password accepted');
   await a.click('#acct'); await a.click('#acctbox .signout');

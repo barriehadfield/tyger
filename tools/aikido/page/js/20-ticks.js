@@ -1,5 +1,5 @@
 // Levels: each technique (aikido-chk-tech-<key>) and each item with its own key (aikido-chk-<key>) is at a level:
-// '0' not started, '1' Learnt, '2' Practised, '3' Confident (a tick from before levels, '1', reads as Learnt).
+// '0' not started, 'a' Aware, '1' Learnt, '2' Practised, '3' Confident (a tick from before levels, '1', reads as Learnt).
 // Items about techniques (data-techs) share their techniques' levels: setting one sets them all, and the item shows
 // the lowest. Every change goes through setLevel(), which also writes the diary (LOG) for the Progress tab.
 // The page's checkboxes stay as hidden records of each item (checked = at least Learnt); the three-level control
@@ -8,13 +8,20 @@ var TK = 'aikido-chk-tech-',
   T = function (el) {
     return el.dataset.techs.split(' ');
   },
-  LVNAME = ['Not started', 'Learnt', 'Practised', 'Confident'],
-  // how long a level holds before it's due a revisit: Learnt 2 weeks, Practised 4 weeks, Confident 3 months
-  LVDUE = [0, 14, 28, 91],
+  LVNAME = ['Not started', 'Aware', 'Learnt', 'Practised', 'Confident'],
+  NLV = 4,
+  // how long a level holds before it's due a revisit: Aware and Learnt 2 weeks, Practised 4 weeks, Confident 3 months
+  LVDUE = [0, 14, 14, 28, 91],
+  // stored as: Aware 'a', Learnt '1', Practised '2', Confident '3' (Aware came later, so older values keep their meaning)
+  LVCODE = ['0', 'a', '1', '2', '3'],
   DAY = 864e5;
 function lvk(k) {
-  var v = +store.get(k);
-  return v > 0 && v < 4 ? v : 0;
+  var i = LVCODE.indexOf(store.get(k));
+  return i > 0 ? i : 0;
+}
+// diary entries keep their levels as written: 0-3 before Aware (1 Learnt … 3 Confident), 10-14 since (10 + level)
+function logLv(x) {
+  return x >= 10 ? x - 10 : x > 0 ? x + 1 : 0;
 }
 function keysOf(el) {
   return el.dataset.techs
@@ -55,7 +62,7 @@ function since(k) {
   var t = (jget(TS) || {})[k];
   return t > 1e12 ? t : 0;
 }
-// the diary: {k: key, v: level, p: previous level, t: ms, c: 1 if a confirmation}; only ever added to
+// the diary: {k: key, v: level, p: previous level (both as logLv() reads them), t: ms, c: 1 if a confirmation}; only ever added to
 function logAll() {
   return jget(LOG) || [];
 }
@@ -72,8 +79,8 @@ function setLevel(ks, v0, confirm) {
     else if (v0 > cur) v = Math.max(p, v0);
     else v = p === cur ? v0 : p;
     if (p === v && !confirm) return;
-    tick(k, String(v));
-    l.push({ k: k, v: v, p: p, t: t, c: confirm ? 1 : 0 });
+    tick(k, LVCODE[v]);
+    l.push({ k: k, v: 10 + v, p: 10 + p, t: t, c: confirm ? 1 : 0 });
   });
   store.set(LOG, JSON.stringify(l));
   paint();
@@ -102,14 +109,20 @@ function ago(t) {
           ? Math.round(d / 7) + ' weeks ago'
           : Math.round(d / 30.4) + ' months ago';
 }
-var LVOK = ['', 'Looked at it again today', 'Practised again today', 'Still confident'];
+var LVOK = [
+  '',
+  'Looked at it again today',
+  'Looked at it again today',
+  'Practised again today',
+  'Still confident'
+];
 // the control: three buttons after the item's checkbox, then (big ones) when and a confirm button
 function lvlize(c, big) {
   if (c.nextElementSibling && c.nextElementSibling.classList.contains('lvl')) return;
   var x = document.createElement('span');
   x.className = 'lvl' + (big ? ' big' : '');
   x.setAttribute('role', 'group');
-  [1, 2, 3].forEach(function (n) {
+  [1, 2, 3, 4].forEach(function (n) {
     var b = document.createElement('button');
     b.type = 'button';
     b.dataset.l = n;
@@ -212,7 +225,7 @@ if (!store.get(LOG)) {
   try {
     for (var i = 0; i < localStorage.length; i++) {
       var k0 = localStorage.key(i);
-      if (/^aikido-chk-/.test(k0) && lvk(k0)) l0.push({ k: k0, v: lvk(k0), p: 0, t: since(k0), c: 0 });
+      if (/^aikido-chk-/.test(k0) && lvk(k0)) l0.push({ k: k0, v: 10 + lvk(k0), p: 10, t: since(k0), c: 0 });
     }
   } catch (e) {}
   store.set(LOG, JSON.stringify(l0));

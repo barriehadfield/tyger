@@ -1,0 +1,1568 @@
+{
+ "_about": "Seminars, listed in Reference under Seminars. Each class's 'chapters' ([seconds, name]) come from its YouTube description: run seminars.py after adding a class (it fetches only new ones). A chapter that names a technique ('match' in techniques.json) is also listed in that technique's video dialog under 'In seminars'.",
+ "seminars": [
+  {
+   "name": "Dorset May 2024",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "fAvL5jUoUUk",
+     "title": "Class 1",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "1st Suburi"
+      ],
+      [
+       847,
+       "Zengo giri"
+      ],
+      [
+       1084,
+       "Migi awase"
+      ]
+     ]
+    },
+    {
+     "id": "bLMmU_kTU_4",
+     "title": "Class 2",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Tai no henko"
+      ],
+      [
+       686,
+       "Morotedori kokyuho"
+      ],
+      [
+       892,
+       "Morotedori kokyunage"
+      ],
+      [
+       1209,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "8sE8NlKNR6A",
+     "title": "Class 3",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Kaiten nage ukemi drill"
+      ],
+      [
+       158,
+       "Katatedori kaiten nage (uchi)"
+      ],
+      [
+       421,
+       "Ki no nagare"
+      ],
+      [
+       512,
+       "Extended ki no nagare form"
+      ],
+      [
+       542,
+       "Variation into ikkyo"
+      ],
+      [
+       699,
+       "Variation into rokkyo"
+      ],
+      [
+       842,
+       "Hiya gaeshi awase"
+      ],
+      [
+       895,
+       "Transitions in the system"
+      ],
+      [
+       2179,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "yHxzAkG7LB4",
+     "title": "Class 4: ushiro ryote dori",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Ushiro ryotedori attack"
+      ],
+      [
+       171,
+       "Attack variations - pulling back"
+      ],
+      [
+       355,
+       "Attack variations - hands together"
+      ],
+      [
+       475,
+       "Attack variations - arms held up"
+      ],
+      [
+       532,
+       "Ryotedori sankyo"
+      ],
+      [
+       590,
+       "Ki no nagare attack"
+      ],
+      [
+       800,
+       "Ushiro ryokata attack"
+      ],
+      [
+       918,
+       "Kokyunage"
+      ],
+      [
+       998,
+       "Ki no nagare"
+      ],
+      [
+       1139,
+       "Suwari waza kokyuho"
+      ],
+      [
+       1379,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "JFADkwyxt5E",
+     "title": "Class 5",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "1st bokken suburi"
+      ],
+      [
+       357,
+       "Yokomen uchi"
+      ],
+      [
+       655,
+       "Go no awase"
+      ],
+      [
+       915,
+       "Kumitachi version"
+      ],
+      [
+       1122,
+       "Ki no nagare attack"
+      ],
+      [
+       1265,
+       "Ki no nagare variation"
+      ],
+      [
+       1575,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "eDQmHKa5-Yw",
+     "title": "Class 6",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Kaiten nage ukemi drill"
+      ],
+      [
+       168,
+       "Katatedori kaiten nage (uchi)"
+      ],
+      [
+       406,
+       "Ki no nagare"
+      ],
+      [
+       543,
+       "Variation into ikkyo"
+      ],
+      [
+       695,
+       "Variation into rokkyo"
+      ],
+      [
+       894,
+       "Transitions in the system"
+      ],
+      [
+       991,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "BCEHlgQhWsU",
+     "title": "Class 7",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Tai no henko"
+      ],
+      [
+       160,
+       "Shoulder release exercise"
+      ],
+      [
+       211,
+       "Tai no henko (strong grip)"
+      ],
+      [
+       245,
+       "Morotedori kokyuho"
+      ],
+      [
+       464,
+       "Tsuki attack"
+      ],
+      [
+       523,
+       "Tsuki exercise"
+      ],
+      [
+       613,
+       "Tsuki movement drill"
+      ],
+      [
+       722,
+       "Tsuki kotegaeshi"
+      ],
+      [
+       892,
+       "Tsuki kokyunage"
+      ],
+      [
+       996,
+       "Tsuki kaiten nage"
+      ],
+      [
+       1109,
+       "Tsuki kokyunage 2"
+      ],
+      [
+       1193,
+       "Suwari waza kokyuho"
+      ],
+      [
+       1363,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "ygy8BSZ5FFU",
+     "title": "Class 8",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Basic tsuki exercises"
+      ],
+      [
+       135,
+       "Tsuki - hiya gaeshi"
+      ],
+      [
+       203,
+       "Tsuki - hiya gaesgi - hasso"
+      ],
+      [
+       308,
+       "Ken tai jo 1st form"
+      ],
+      [
+       360,
+       "Ken tai jo (3 variations)"
+      ],
+      [
+       590,
+       "Ken tai jo 2nd form"
+      ],
+      [
+       840,
+       "2nd form - Ki no nagare"
+      ],
+      [
+       938,
+       "Solo form"
+      ],
+      [
+       1081,
+       "Questions"
+      ],
+      [
+       1247,
+       "End"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dorset Nov 2023",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "O9bagTRbwWA",
+     "title": "Class 1: ken",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "1st Suburi"
+      ],
+      [
+       505,
+       "Zengo giri"
+      ],
+      [
+       753,
+       "5th Suburi"
+      ],
+      [
+       836,
+       "7th Suburi"
+      ],
+      [
+       986,
+       "Migi awase"
+      ],
+      [
+       1515,
+       "Go no awase"
+      ],
+      [
+       1865,
+       "Nagare footwork"
+      ],
+      [
+       2061,
+       "Variation finish"
+      ],
+      [
+       2179,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "Ddnj37Bwl6g",
+     "title": "Class 2: ikkyo, nikkyo, sankyo",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Shomen uchi ikkyo"
+      ],
+      [
+       421,
+       "Kata dori nikyo"
+      ],
+      [
+       772,
+       "Shomen uchi sankyo"
+      ],
+      [
+       1040,
+       "Suwari waza kokyuho"
+      ],
+      [
+       1152,
+       "End"
+      ],
+      [
+       1515,
+       "Go no awase"
+      ],
+      [
+       1865,
+       "Nagare footwork"
+      ],
+      [
+       2061,
+       "Variation finish"
+      ],
+      [
+       2179,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "qwx1CgGhUsw",
+     "title": "Class 3: jo suburi and awase",
+     "chapters": []
+    },
+    {
+     "id": "dvh2ZpeZqmg",
+     "title": "Class 4: kumitachi",
+     "chapters": []
+    },
+    {
+     "id": "2sT7jvfb5HE",
+     "title": "Class 5: shihonage",
+     "chapters": []
+    },
+    {
+     "id": "GQWL-SYAjFQ",
+     "title": "Class 6: kumijo 1 and 6",
+     "chapters": []
+    },
+    {
+     "id": "VJdY5AkMs84",
+     "title": "Class 7: kokyu nage and kote gaeshi",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Edinburgh 2023",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "6zeVroFE-94",
+     "title": "Day 1",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Rei + Introduction"
+      ],
+      [
+       86,
+       "Bokken: 1st Suburi"
+      ],
+      [
+       558,
+       "Taijutsu: Tai no Henko"
+      ],
+      [
+       861,
+       "Bokken: Zengo giri"
+      ],
+      [
+       1110,
+       "Taijutsu: Morotedori Kokyuho"
+      ],
+      [
+       1478,
+       "Bokken: Shihonage Solo Form"
+      ],
+      [
+       1580,
+       "Taijutsu: Shihonage Omote"
+      ],
+      [
+       1955,
+       "Taijutsu: Shihonage Ura"
+      ],
+      [
+       2193,
+       "Taijutsu: Shihonage Henka"
+      ],
+      [
+       2416,
+       "Taijutsu: Shihonage ki no nagare"
+      ],
+      [
+       2645,
+       "Taijutsu: Jiyuwaza"
+      ],
+      [
+       2769,
+       "Suwariwaza Kokyuho"
+      ],
+      [
+       2965,
+       "Jo: Basic Tsuki"
+      ],
+      [
+       3088,
+       "Jo: Gedan Gaeshi"
+      ],
+      [
+       3226,
+       "Jo: Tsuki Awase (Chudan)"
+      ],
+      [
+       3568,
+       "Jo: Tsuki Awase (Jodan)"
+      ],
+      [
+       3794,
+       "Jo: Yokomen Awase"
+      ],
+      [
+       4068,
+       "Jo: Tsuki Awase (Gedan)"
+      ],
+      [
+       4255,
+       "Taijutsu: Shomenuchi Ikkyo"
+      ],
+      [
+       4658,
+       "Taijutsu: Shomenuchi Nikkyo"
+      ],
+      [
+       4838,
+       "Taijutsu: Shomenuchi Sankyo"
+      ],
+      [
+       5155,
+       "Taijutsu: Sankyo Henka"
+      ],
+      [
+       5569,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "B6kxw4PKyiA",
+     "title": "Day 2",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Bokken: 1st Suburi"
+      ],
+      [
+       170,
+       "Bokken: Zengo Giri"
+      ],
+      [
+       266,
+       "Bokken: Yokomen uchi"
+      ],
+      [
+       420,
+       "Bokken: 7th Suburi"
+      ],
+      [
+       565,
+       "Bokken: Go no awase (Right side)"
+      ],
+      [
+       958,
+       "Bokken: Two responses"
+      ],
+      [
+       1045,
+       "Bokken: Three responses"
+      ],
+      [
+       1110,
+       "Tachidori: The Attack"
+      ],
+      [
+       1190,
+       "Tachidori: Just Moving"
+      ],
+      [
+       1304,
+       "Tachidori: Entering in"
+      ],
+      [
+       1426,
+       "Tachidori: 1st Technique"
+      ],
+      [
+       1580,
+       "Tachidori: 2nd Technique"
+      ],
+      [
+       1809,
+       "Taijutsu: Tai no henko"
+      ],
+      [
+       2010,
+       "Taijutsu: Morotedori (Two entries)"
+      ],
+      [
+       2111,
+       "Taijutsu: Ni nin dori"
+      ],
+      [
+       2290,
+       "Taijutsu: Ni nin dori (2nd Form)"
+      ],
+      [
+       2467,
+       "Taijutsu: Ni nin dori (3rd Form)"
+      ],
+      [
+       2531,
+       "Taijutsu: Ni nin dori (4th Form)"
+      ],
+      [
+       2630,
+       "Taijutsu: Ryokata Kokyunage"
+      ],
+      [
+       2760,
+       "Jo: Tsuki"
+      ],
+      [
+       2873,
+       "Jo: Hasso Gaeshi"
+      ],
+      [
+       3112,
+       "Jo: Hayai Gaeshi/ Hasso"
+      ],
+      [
+       3308,
+       "Ken Tai Jo: Awase 1"
+      ],
+      [
+       3438,
+       "Ken Tai Jo: Awase 2"
+      ],
+      [
+       3527,
+       "Ken Tai Jo: Number 4"
+      ],
+      [
+       3660,
+       "Ken Tai Jo: Number 5"
+      ],
+      [
+       3754,
+       "Ken Tai Jo: Variation"
+      ],
+      [
+       3993,
+       "Taijutsu: Shomen uchi Iriminage"
+      ],
+      [
+       4216,
+       "Taijutsu: Katatedori Iriminage"
+      ],
+      [
+       4216,
+       "Taijutsu: Katatedori Iriminage"
+      ],
+      [
+       4364,
+       "Taijutsu: Tsuki Iriminage"
+      ],
+      [
+       4525,
+       "Taijutsu: Ukemi Exercise"
+      ],
+      [
+       4592,
+       "Taijutsu: Tsuki Iriminage"
+      ],
+      [
+       4649,
+       "Taijutsu: Jiyuwaza"
+      ],
+      [
+       4943,
+       "Taijutsu: Suwariwaza Kokyuho"
+      ],
+      [
+       5127,
+       "End"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dorset 2022",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "WU1DO7rFDPU",
+     "title": "Class 1: bokken and taijutsu",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       20,
+       "1st Suburi"
+      ],
+      [
+       743,
+       "Zengo Giri"
+      ],
+      [
+       997,
+       "5th Suburi"
+      ],
+      [
+       1163,
+       "Tai no Henko"
+      ],
+      [
+       1562,
+       "Morotedori Kokyuho"
+      ],
+      [
+       1742,
+       "Katatedori Nikyo"
+      ],
+      [
+       2085,
+       "Shomenuchi Sankyo"
+      ],
+      [
+       2452,
+       "Kosadori Kotegaeshi"
+      ],
+      [
+       2663,
+       "Jiyuwaza"
+      ],
+      [
+       2868,
+       "Suwariwaza Kokyuho"
+      ],
+      [
+       3015,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "JVJByGy_n8Q",
+     "title": "Class 2: taijutsu",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       20,
+       "Tai no henko (Ki no nagare)"
+      ],
+      [
+       257,
+       "Katatedori Shihonage (Omote)"
+      ],
+      [
+       557,
+       "Katatedori Shihonage (Ura)"
+      ],
+      [
+       645,
+       "Katatedori Shihonage (Henka)"
+      ],
+      [
+       750,
+       "Shihonage Ki no nagare (setup)"
+      ],
+      [
+       803,
+       "Shihonage Ki no nagare (throw)"
+      ],
+      [
+       865,
+       "Jiyuwaza Katatedori Ki no nagare"
+      ],
+      [
+       942,
+       "Kokyu ho (standing exercise)"
+      ],
+      [
+       1074,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "vIl3tWSmHrk",
+     "title": "Class 3: bokken",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       20,
+       "1st Suburi"
+      ],
+      [
+       206,
+       "7th Suburi"
+      ],
+      [
+       364,
+       "7th Suburi Ki no nagare"
+      ],
+      [
+       413,
+       "Go no Awase (Right side)"
+      ],
+      [
+       826,
+       "Variation (Left side)"
+      ],
+      [
+       901,
+       "Variation 2 (Left side)"
+      ],
+      [
+       1015,
+       "Sword Taking Variation"
+      ],
+      [
+       1091,
+       "End"
+      ]
+     ]
+    },
+    {
+     "id": "UT0eheyRR44",
+     "title": "Class 4: jo and ken tai jo",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       20,
+       "Jo Tsuki"
+      ],
+      [
+       111,
+       "Tsuki Awase (Chudan)"
+      ],
+      [
+       307,
+       "Tsuki Awase (Jodan)"
+      ],
+      [
+       498,
+       "Tsuki Awase (Gedan)"
+      ],
+      [
+       693,
+       "Awase Combined (Chudan-Gedan)"
+      ],
+      [
+       921,
+       "1st Jo Suburi"
+      ],
+      [
+       1023,
+       "2nd Jo Suburi"
+      ],
+      [
+       1053,
+       "1st +2nd Suburi Combined"
+      ],
+      [
+       1084,
+       "Gedan Gaeshi"
+      ],
+      [
+       1203,
+       "Awase 1 Ken Tai Jo (Thrust off line)"
+      ],
+      [
+       1251,
+       "Ken Tai Jo (Blending back)"
+      ],
+      [
+       1311,
+       "Ken Tai Jo (Controlling)"
+      ],
+      [
+       1433,
+       "Awase 2 Ken Tai Jo"
+      ],
+      [
+       1560,
+       "Continous Attack Ken Tai Jo"
+      ],
+      [
+       1746,
+       "End"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Summer Camp 2022",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "YtMkPj3soEk",
+     "title": "Godan demonstration",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       18,
+       "Rei (Bow in)"
+      ],
+      [
+       50,
+       "Taijutsu Section"
+      ],
+      [
+       262,
+       "Bukiwaza Section"
+      ],
+      [
+       355,
+       "Bukidori (Weapon taking)"
+      ],
+      [
+       425,
+       "Jiyuwaza Section (Game A - Richard as uke)"
+      ],
+      [
+       480,
+       "Jiyuwaza Section (Game A - Richard as nage)"
+      ],
+      [
+       545,
+       "Jiyuwaza Section (Game B - no roles)"
+      ],
+      [
+       610,
+       "Suwariwaza Kokyuho"
+      ],
+      [
+       670,
+       "Rei (Bow out)"
+      ],
+      [
+       700,
+       "Congratulation + End"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Weesp yudansha seminar",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "hjDGDhM2hxQ",
+     "title": "Atemi and oyo waza",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Weesp seminar 2022",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "Bayyyx6Ptkg",
+     "title": "Teaching moment: only go if it works",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Around the World in 24 Hours, June 2020",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "CWcdNOKZRvA",
+     "title": "Session 1: Introduction",
+     "chapters": []
+    },
+    {
+     "id": "1VHRLIzhjow",
+     "title": "Session 2: Weesp, NL",
+     "chapters": []
+    },
+    {
+     "id": "EmjQKyQYIEA",
+     "title": "Session 3: Weesp, NL",
+     "chapters": []
+    },
+    {
+     "id": "hX9VWFbEAQ4",
+     "title": "Session 4: Gothenburg",
+     "chapters": []
+    },
+    {
+     "id": "Z6PYs9UkbKQ",
+     "title": "Session 5: Andalucia",
+     "chapters": []
+    },
+    {
+     "id": "zHXiRf36AO4",
+     "title": "Session 6: Andalucia, stretching class",
+     "chapters": []
+    },
+    {
+     "id": "0kuBy7s7kRk",
+     "title": "Session 7: Copenhagen",
+     "chapters": []
+    },
+    {
+     "id": "MYKe10bBUKU",
+     "title": "Session 8: Amsterdam",
+     "chapters": []
+    },
+    {
+     "id": "4iScW5ZcfzA",
+     "title": "Session 9: California, part 1",
+     "chapters": []
+    },
+    {
+     "id": "IMs92FlRo9w",
+     "title": "Session 9: California, part 2",
+     "chapters": []
+    },
+    {
+     "id": "tPDeOveDxxI",
+     "title": "Session 10: Zurich",
+     "chapters": []
+    },
+    {
+     "id": "YKxZDPVU1bs",
+     "title": "Session 11: Andalucia, Lewis Bernaldo de Quiros",
+     "chapters": []
+    },
+    {
+     "id": "Ve7D5P8u3aQ",
+     "title": "Session 12: Q&A Panel",
+     "chapters": []
+    },
+    {
+     "id": "eLRmccI82C0",
+     "title": "Session 13: Buenos Aires",
+     "chapters": []
+    },
+    {
+     "id": "Ph37juHaPW8",
+     "title": "Session 14: California",
+     "chapters": []
+    },
+    {
+     "id": "m1N591KgedQ",
+     "title": "Session 15: Zurich",
+     "chapters": []
+    },
+    {
+     "id": "sU4ABg--k5c",
+     "title": "Session 16: California",
+     "chapters": []
+    },
+    {
+     "id": "JzVIG-bWRFs",
+     "title": "Session 17: Melbourne",
+     "chapters": []
+    },
+    {
+     "id": "5AOhpj8qFjs",
+     "title": "Session 18: Auckland",
+     "chapters": []
+    },
+    {
+     "id": "YxhUyl1NplI",
+     "title": "Session 19: Zurich",
+     "chapters": []
+    },
+    {
+     "id": "XoPEXbag6lM",
+     "title": "Session 20: Wolverhampton, UK",
+     "chapters": []
+    },
+    {
+     "id": "fOKhaQi66hA",
+     "title": "Session 21: Copenhagen",
+     "chapters": []
+    },
+    {
+     "id": "TGvhjbHOE5A",
+     "title": "Session 22: TAE Teachers",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Dorset 2019",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "OmRsTzR4q2s",
+     "title": "Ken 1 hints",
+     "chapters": []
+    },
+    {
+     "id": "2XR6eyBdhQs",
+     "title": "Body and ken move as one naturally",
+     "chapters": []
+    },
+    {
+     "id": "dxv_tVOj-As",
+     "title": "Hints on ken 7",
+     "chapters": []
+    },
+    {
+     "id": "un_HVrYWHyI",
+     "title": "Tai no henko",
+     "chapters": []
+    },
+    {
+     "id": "Q5aqbrvEO1w",
+     "title": "Morotedori kokyu ho",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Summer Camp 2018, Fiesch",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "7_E8vNoze0s",
+     "title": "Varied weapon practice",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Dorset 2018",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "JEuFerrZeOg",
+     "title": "Class 1: jo suburi and partnered awase",
+     "chapters": [
+      [
+       0,
+       "Intro"
+      ],
+      [
+       24,
+       "Rei (Bow in)"
+      ],
+      [
+       64,
+       "Choku Tsuki (1st Suburi)"
+      ],
+      [
+       244,
+       "Kaeshi Tsuki (2nd Suburi)"
+      ],
+      [
+       348,
+       "Ushiro Tsuki (3rd Suburi)"
+      ],
+      [
+       510,
+       "Tsuki Gedan Gaeshi (4th Suburi)"
+      ],
+      [
+       640,
+       "Tsuki Jodan Gaeshi (5th Suburi)"
+      ],
+      [
+       755,
+       "Tsuki Hayagaeshi"
+      ],
+      [
+       954,
+       "Hasso Gaeshi"
+      ],
+      [
+       1188,
+       "Chudan Tskui Partner Awase - Hidari (Left side blend)"
+      ],
+      [
+       1493,
+       "Hayagaeshi Partner Awase (Blending back)"
+      ],
+      [
+       1694,
+       "Hayagaeshi Awase Sequence - second attack finishing Gedan Gaeshi"
+      ],
+      [
+       1864,
+       "Hayagaeshi Awase Sequence - slow ki no nagare (flowing)"
+      ],
+      [
+       1993,
+       "Kihon or ki no nagare (You choose)"
+      ],
+      [
+       2090,
+       "Hasso against Hayagaeshi (blocking or striking)"
+      ]
+     ]
+    },
+    {
+     "id": "-ns7vIYNBgU",
+     "title": "Class 2",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Malmsheim, February 2018",
+   "label": "TAE",
+   "classes": [
+    {
+     "id": "k9hY97T5CZQ",
+     "title": "Ukemi with bokken",
+     "chapters": []
+    },
+    {
+     "id": "KeOyT3ISAns",
+     "title": "Really feel where you are",
+     "chapters": []
+    },
+    {
+     "id": "uLTiq9W9uKA",
+     "title": "The hip really opens up",
+     "chapters": []
+    },
+    {
+     "id": "o5_UdceHwCU",
+     "title": "The hands are working together",
+     "chapters": []
+    },
+    {
+     "id": "8s-YygDaNpw",
+     "title": "The arms and the centre",
+     "chapters": []
+    },
+    {
+     "id": "W42fyWlzj0Y",
+     "title": "Holding the line",
+     "chapters": []
+    },
+    {
+     "id": "2KVHWJoK4Ok",
+     "title": "Keep your attention wide open",
+     "chapters": []
+    },
+    {
+     "id": "NSNCMt73hKI",
+     "title": "Where the power needs to go",
+     "chapters": []
+    },
+    {
+     "id": "7QISwE99-lw",
+     "title": "Change your feeling of contact",
+     "chapters": []
+    },
+    {
+     "id": "oyU-wPhvk04",
+     "title": "What is that movement?",
+     "chapters": []
+    },
+    {
+     "id": "q-g8grapQB0",
+     "title": "Working with an arc",
+     "chapters": []
+    },
+    {
+     "id": "tddiaYDwBvE",
+     "title": "Spiral up / cutting back",
+     "chapters": []
+    },
+    {
+     "id": "gj2d_sgAT5E",
+     "title": "Ikkyo nikkyo sankyo",
+     "chapters": []
+    },
+    {
+     "id": "6VX1PZ6rxo0",
+     "title": "Tai no henko of ushirowaza",
+     "chapters": []
+    },
+    {
+     "id": "KLrFuhRYses",
+     "title": "Work in someone's shadow",
+     "chapters": []
+    },
+    {
+     "id": "k-gYedyAPMg",
+     "title": "The second circle",
+     "chapters": []
+    },
+    {
+     "id": "vUUgMdtdyw8",
+     "title": "Your back is still free",
+     "chapters": []
+    },
+    {
+     "id": "LXj9A4H2oes",
+     "title": "A yin and a yang",
+     "chapters": []
+    },
+    {
+     "id": "5KhV2nuGM5w",
+     "title": "Open up the space behind you",
+     "chapters": []
+    },
+    {
+     "id": "0MhlKWMrA1A",
+     "title": "Mobilise your centre",
+     "chapters": []
+    },
+    {
+     "id": "VHLYZAeA6ac",
+     "title": "Using your hips is not trivial",
+     "chapters": []
+    },
+    {
+     "id": "nuH9bmWTdXo",
+     "title": "You have to be in your body",
+     "chapters": []
+    },
+    {
+     "id": "zLpMenvUu2g",
+     "title": "Like pushing against a wall",
+     "chapters": []
+    },
+    {
+     "id": "AXz2j-aR2SU",
+     "title": "Now I have the centre",
+     "chapters": []
+    },
+    {
+     "id": "JXq9psIcZTs",
+     "title": "The problem in aikido",
+     "chapters": []
+    },
+    {
+     "id": "tSDrTq9n-WY",
+     "title": "The shoulder is like a gate",
+     "chapters": []
+    },
+    {
+     "id": "lDAubKXJer4",
+     "title": "The ground is underneath",
+     "chapters": []
+    },
+    {
+     "id": "O-YTq3cLqJ4",
+     "title": "You can see how easy this is",
+     "chapters": []
+    },
+    {
+     "id": "27Wvn4mVUCI",
+     "title": "How to take someone's structure",
+     "chapters": []
+    },
+    {
+     "id": "GTtRwIa80zA",
+     "title": "This spiral in the hands",
+     "chapters": []
+    },
+    {
+     "id": "t97rxBB8q44",
+     "title": "You need to be relaxing",
+     "chapters": []
+    },
+    {
+     "id": "VFjKRSup3yY",
+     "title": "Use your feet with your hands",
+     "chapters": []
+    },
+    {
+     "id": "1QerL11yrjw",
+     "title": "Create a misalignment",
+     "chapters": []
+    },
+    {
+     "id": "vCPFOl15PCE",
+     "title": "Much deeper connection",
+     "chapters": []
+    },
+    {
+     "id": "1vONuXG7Nfc",
+     "title": "Its just sword",
+     "chapters": []
+    },
+    {
+     "id": "Lu6wln7upMY",
+     "title": "Dont let them disappear",
+     "chapters": []
+    },
+    {
+     "id": "UzI46ojHbCo",
+     "title": "Try and stay more together",
+     "chapters": []
+    },
+    {
+     "id": "4lf630u8HUk",
+     "title": "Aikido is something else",
+     "chapters": []
+    },
+    {
+     "id": "OR6toxFPwM4",
+     "title": "Do whatever you want",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Try Harder!",
+   "label": "TAOD",
+   "classes": [
+    {
+     "id": "1ZNbn-U1rEE",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "April seminar, class 1",
+   "label": "TAOD",
+   "classes": [
+    {
+     "id": "esH7jfgpgwc",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Anniversary seminar, class 3: atemi solo drills",
+   "label": "TAOD",
+   "classes": [
+    {
+     "id": "tFukUiosPoE",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Koshukai 2020, with Arjan de Haan",
+   "label": "TAOD",
+   "classes": [
+    {
+     "id": "raKynARjbGg",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "St Bees seminar, June 2026",
+   "label": "WCA",
+   "classes": [
+    {
+     "id": "HAzTYKN0VAI",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Lancaster seminar, March 2025",
+   "label": "WCA",
+   "classes": [
+    {
+     "id": "z4ykFQTfbkE",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Edinburgh seminar, May 2025",
+   "label": "WCA",
+   "classes": [
+    {
+     "id": "Y16FKOvRzKM",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Motril seminar, April 2026",
+   "label": "WCA",
+   "classes": [
+    {
+     "id": "SKWVcgTlh4s",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "Bolinas seminar, September 2026",
+   "label": "WCA",
+   "classes": [
+    {
+     "id": "oHwAdHpd3W4",
+     "title": "",
+     "chapters": []
+    }
+   ]
+  }
+ ]
+}

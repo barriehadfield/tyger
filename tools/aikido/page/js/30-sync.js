@@ -63,7 +63,7 @@ var sync = (function () {
         var k = localStorage.key(i);
         if (/^aikido-(chk|vid)-/.test(k)) {
           var v = store.get(k);
-          if (/^[0-3wsx]$/.test(v)) out[k] = [v, ts[k] || 1];
+          if (/^[0-3awsx]$/.test(v)) out[k] = [v, ts[k] || 1];
         }
       }
     } catch (e) {}

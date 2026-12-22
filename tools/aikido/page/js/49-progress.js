@@ -24,24 +24,27 @@ var paintProg = (function () {
       var k = 'aikido-chk-' + c.dataset.key;
       if (NAMES[k] || c.closest('#vd, #progress')) return;
       var it = c.closest('.syl-item, .syl-also-i, li, tr'),
-        nm = it && it.querySelector('.syl-form, h4');
-      if (!nm && it && it.tagName === 'TR')
-        nm = {
-          textContent: [].slice
-            .call(it.cells, 0, 2)
-            .map(function (td) {
-              return td.textContent.trim();
-            })
-            .filter(Boolean)
-            .join(': ')
-        };
+        nm = it && it.querySelector('.syl-form, h4'),
+        name;
+      if (nm) name = plain(nm);
+      else if (it && it.tagName === 'TR')
+        name = [].slice.call(it.cells, 0, 2).map(plain).filter(Boolean).join(': ');
+      else name = plain(it || c.parentNode);
       NAMES[k] = {
-        name: ((nm || it || c.parentNode).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+        name: name.slice(0, 80),
         where: place(c),
         go: it && it.id
       };
     });
     return NAMES;
+  }
+  // an element's words, without the level control (its buttons, date and confirm) inside it
+  function plain(e) {
+    var x = e.cloneNode(true);
+    x.querySelectorAll('.lvl, .lvl-when, .lvl-ok, input, .vid, .anchor').forEach(function (y) {
+      y.remove();
+    });
+    return x.textContent.replace(/\s+/g, ' ').trim();
   }
   function place(el) {
     var st = el.closest('.syl-stage'),
@@ -72,7 +75,7 @@ var paintProg = (function () {
     var s = el('span', 'lvl');
     s.dataset.lv = l;
     s.setAttribute('aria-label', LVNAME[l]);
-    for (var i = 1; i <= 3; i++) {
+    for (var i = 1; i <= NLV; i++) {
       var b = el('button', i <= l ? 'on' : '');
       b.disabled = true;
       s.appendChild(b);
@@ -215,101 +218,38 @@ var paintProg = (function () {
     b.textContent = n;
     t.title = n ? n + ' to look at again' : '';
   }
-  function render() {
-    var th = things(),
-      keys = Object.keys(th),
-      n = [0, 0, 0],
-      dl = dueList(),
-      due = dl.due;
-    keys.forEach(function (k) {
-      var l = lvk(k);
-      for (var i = 0; i < l; i++) n[i]++;
+  // when a key reached its current level: its latest diary entry that set that level (not a confirmation)
+  function reached(k, l) {
+    var t = 0;
+    logAll().forEach(function (e) {
+      if (e.k === k && !e.c && logLv(e.v) === l && e.t > t) t = e.t;
     });
-    box.textContent = '';
-    box.appendChild(
-      el(
-        'p',
-        'prog-lead',
-        'Your training diary: every level you set or confirm, newest first. Anything not confirmed for a while is listed as due a revisit: Learnt after 2 weeks, Practised after 4, Confident after 3 months.'
-      )
-    );
-    box.appendChild(nextCard(dl));
-    var sum = el('div', 'prog-sum');
-    [
-      [n[0], 'Learnt or above', 'l1'],
-      [n[1], 'Practised or above', 'l2'],
-      [n[2], 'Confident', 'l3'],
-      [due.length, 'Due a revisit', 'ld']
-    ].forEach(function (x) {
-      var t = el('div', 'prog-tile ' + x[2]);
-      t.appendChild(el('div', 'n', x[0]));
-      t.appendChild(el('div', 'l', x[1] + ' · of ' + keys.length));
-      sum.appendChild(t);
-    });
-    box.appendChild(sum);
-    if (due.length) {
-      var db = el('div', 'prog-due');
-      db.appendChild(el('h2', '', 'All due a revisit'));
-      due.forEach(function (d) {
-        var r = el('div', 'prog-ev');
-        r.appendChild(el('span', 'tm', d.t ? ago(d.t).replace(' ago', '') : 'no date'));
-        var w = el('span', 'what');
-        w.appendChild(nameBtn(th[d.k]));
-        w.appendChild(el('span', 'where', ' · ' + LVNAME[d.l] + ' ' + short(d.t) + ' · ' + th[d.k].where));
-        if (skipped[d.k]) r.classList.add('skipped');
-        r.appendChild(w);
-        r.appendChild(dots(d.l));
-        db.appendChild(r);
-      });
-      box.appendChild(db);
-    }
-    var fl = el('div', 'prog-filters');
-    fl.setAttribute('role', 'group');
-    fl.setAttribute('aria-label', 'Show');
-    [
-      ['all', 'Everything'],
-      ['lv', 'Level changes'],
-      ['ok', 'Confirmations']
-    ].forEach(function (f) {
-      var b = el('button', f[0] === filter ? 'on' : '', f[1]);
-      b.type = 'button';
-      b.onclick = function () {
-        filter = f[0];
-        render();
-      };
-      fl.appendChild(b);
-    });
-    box.appendChild(fl);
+    return t || since(k);
+  }
+  function history(th) {
     var evs = logAll()
       .filter(function (e) {
-        return th[e.k] && (filter === 'all' || (filter === 'ok') === !!e.c);
+        return th[e.k];
       })
       .sort(function (a, b) {
         return b.t - a.t;
       });
-    if (!evs.length) {
-      box.appendChild(
-        el(
-          'p',
-          'prog-empty',
-          logAll().length
-            ? 'Nothing here with this filter.'
-            : 'Nothing yet. Set a level on any technique or item (Learnt, Practised, Confident) and it appears here, dated.'
-        )
-      );
-      return;
-    }
-    var day = null,
-      list = el('div', 'prog-diary');
+    var d = el('details', 'prog-hist');
+    d.appendChild(
+      el('summary', '', 'Full history: every change and confirmation, by day (' + evs.length + ')')
+    );
+    var day = null;
     evs.slice(0, limit).forEach(function (e) {
-      var d = e.t ? dayName(e.t) : 'Before dates were kept';
-      if (d !== day) {
-        day = d;
-        list.appendChild(el('h3', 'prog-day', d));
+      var dn = e.t ? dayName(e.t) : 'Before dates were kept';
+      if (dn !== day) {
+        day = dn;
+        d.appendChild(el('h3', 'prog-day', dn));
       }
       var r = el('div', 'prog-ev'),
         what = el('span', 'what'),
-        ch = el('span', 'ch');
+        ch = el('span', 'ch'),
+        v = logLv(e.v),
+        p = logLv(e.p);
       r.appendChild(
         el(
           'span',
@@ -320,24 +260,138 @@ var paintProg = (function () {
       what.appendChild(nameBtn(th[e.k]));
       what.appendChild(el('span', 'where', ' · ' + th[e.k].where));
       r.appendChild(what);
-      if (e.c) ch.appendChild(document.createTextNode('confirmed ' + LVNAME[e.v]));
+      if (e.c) ch.appendChild(document.createTextNode('confirmed ' + LVNAME[v]));
       else {
-        ch.appendChild(document.createTextNode((e.p ? LVNAME[e.p] : '—') + ' → '));
-        ch.appendChild(el('b', 'l' + e.v, e.v ? LVNAME[e.v] : 'not started'));
+        ch.appendChild(document.createTextNode((p ? LVNAME[p] : '—') + ' → '));
+        ch.appendChild(el('b', 'l' + v, v ? LVNAME[v] : 'not started'));
       }
       r.appendChild(ch);
-      list.appendChild(r);
+      d.appendChild(r);
     });
-    box.appendChild(list);
     if (evs.length > limit) {
       var more = el('button', 'prog-more', 'Show older entries (' + (evs.length - limit) + ' more)');
       more.type = 'button';
       more.onclick = function () {
         limit += 300;
         render();
+        box.querySelector('.prog-hist').open = true;
       };
-      box.appendChild(more);
+      d.appendChild(more);
     }
+    return d;
+  }
+  function render() {
+    var th = things(),
+      keys = Object.keys(th),
+      n = [0, 0, 0, 0, 0],
+      dl = dueList(),
+      due = dl.due,
+      at = [[], [], [], [], []];
+    keys.forEach(function (k) {
+      var l = lvk(k);
+      n[l]++;
+      if (l) at[l].push({ k: k, l: l, t: reached(k, l) });
+    });
+    var hist = box.querySelector('.prog-hist'),
+      histOpen = hist && hist.open;
+    box.textContent = '';
+    box.appendChild(
+      el(
+        'p',
+        'prog-lead',
+        'Where you are with each technique and item: its level, and the date it got there. Anything not looked at for a while comes up to look at again: Aware and Learnt after 2 weeks, Practised after 4, Confident after 3 months.'
+      )
+    );
+    box.appendChild(nextCard(dl));
+    // the tiles: how many at each level (click one to show only that level), and how many are due
+    var sum = el('div', 'prog-sum');
+    [1, 2, 3, 4].forEach(function (l) {
+      var t = el('button', 'prog-tile l' + l + (filter === l ? ' on' : ''));
+      t.type = 'button';
+      t.appendChild(el('div', 'n', n[l]));
+      t.appendChild(el('div', 'l', LVNAME[l]));
+      t.onclick = function () {
+        filter = filter === l ? 'all' : l;
+        render();
+      };
+      sum.appendChild(t);
+    });
+    var dt = el('button', 'prog-tile ld' + (filter === 'due' ? ' on' : ''));
+    dt.type = 'button';
+    dt.onclick = function () {
+      filter = filter === 'due' ? 'all' : 'due';
+      render();
+    };
+    dt.appendChild(el('div', 'n', due.length));
+    dt.appendChild(el('div', 'l', 'Due a revisit'));
+    sum.appendChild(dt);
+    box.appendChild(sum);
+    // by level, Aware first; in each, newest to reach it first (or, with Due picked, what's due, oldest first)
+    var any = false;
+    if (filter === 'due') {
+      at = [[], [], [], [], []];
+      due.forEach(function (d) {
+        at[d.l].push({ k: d.k, l: d.l, t: d.t, old: 1 });
+      });
+    }
+    [1, 2, 3, 4].forEach(function (l) {
+      if (filter !== 'all' && filter !== 'due' && filter !== l) return;
+      var list = at[l].sort(function (a, b) {
+        return filter === 'due' ? a.t - b.t : b.t - a.t;
+      });
+      if (!list.length) return;
+      any = true;
+      var g = el('section', 'prog-lv');
+      var h = el('h2', 'prog-lv-h');
+      h.appendChild(dots(l));
+      h.appendChild(el('b', 'l' + l, LVNAME[l]));
+      h.appendChild(el('span', '', ' ' + list.length));
+      g.appendChild(h);
+      list.forEach(function (x) {
+        var r = el('div', 'prog-ev'),
+          what = el('span', 'what');
+        r.appendChild(el('span', 'tm', x.t ? short(x.t) : '—'));
+        what.appendChild(nameBtn(th[x.k]));
+        what.appendChild(el('span', 'where', ' · ' + th[x.k].where));
+        r.appendChild(what);
+        var w = el('span', 'ch', x.t ? ago(x.t) : 'date not recorded');
+        if (
+          dl.due.some(function (d) {
+            return d.k === x.k;
+          })
+        ) {
+          w.textContent += ' · due';
+          w.classList.add('due');
+        }
+        r.appendChild(w);
+        g.appendChild(r);
+      });
+      box.appendChild(g);
+    });
+    if (!any)
+      box.appendChild(
+        el(
+          'p',
+          'prog-empty',
+          filter === 'all'
+            ? 'Nothing yet. Set a level on any technique or item (Aware, Learnt, Practised, Confident) and it appears here, dated.'
+            : filter === 'due'
+              ? 'Nothing is due a revisit.'
+              : 'Nothing at ' + LVNAME[filter] + ' yet.'
+        )
+      );
+    if (filter !== 'all') {
+      var all = el('button', 'prog-more', 'Show every level');
+      all.type = 'button';
+      all.onclick = function () {
+        filter = 'all';
+        render();
+      };
+      box.appendChild(all);
+    }
+    var hh = history(th);
+    if (histOpen) hh.open = true;
+    box.appendChild(hh);
   }
   // names without videos (or items) jump to their place; techniques with videos open the dialog (48-syllabus.js)
   box.addEventListener('click', function (e) {

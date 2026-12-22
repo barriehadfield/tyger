@@ -105,6 +105,9 @@ var UNITS = [],
               .split(/[.:\u25b8]/)[0]
               .slice(0, 60)
           : '';
+      // a seminar chapter: name it by its seminar and class
+      var sc = el.closest('.sem-c');
+      if (sc) name = sub + ' \u00b7 ' + sc.querySelector('a.yt').textContent;
       UNITS.push({ el: el, raw: raw, t: norm(raw), where: where, name: name });
     });
   try {
@@ -306,7 +309,7 @@ function show() {
           esc(x.name || x.where.split(' \u203a ').pop()) +
           '</span><span class="kd">' +
           esc(x.where.split(' \u203a ')[0].slice(0, 28)) +
-          '</span><span class="ds wrap">' +
+          '</span><span class="ds dsw">' +
           snip(x.raw, ts) +
           '</span>';
       h.push('<li role="option" data-i="' + i + '">' + li + '</li>');

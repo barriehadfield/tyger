@@ -4,7 +4,7 @@
 //                 A new name creates the account with that password; an existing name needs the same password.
 //   GET  /ticks   (Authorization: Bearer <token>) -> {ticks: {key: [value, updatedMs]}}
 //   PUT  /ticks   (Bearer) {ticks: {...}} -> merged ticks; for each key the newer timestamp wins.
-//                 Keys: aikido-chk-* ('0'-'3': not started, learnt, practised, confident) and
+//                 Keys: aikido-chk-* ('0' not started, 'a' aware, '1' learnt, '2' practised, '3' confident) and
 //                 aikido-vid-<YouTube id> ('0'/'w'/'s'/'x', video status).
 //                 Also the diary: {events: [[key, level, previous, ms, confirm]], seq} adds new entries (each once:
 //                 name + key + ms + confirm) and returns entries added since seq, with the new seq.
@@ -33,10 +33,11 @@ function sameText(a, b) {  // compare without stopping at the first difference
 
 function valid(incoming) {
   return Object.entries(incoming || {}).filter(([k, v]) => Array.isArray(v) && Number.isFinite(v[1]) &&
-    (/^aikido-chk-[\w-]{1,120}$/.test(k) ? ['0', '1', '2', '3'].includes(v[0]) : /^aikido-vid-[\w-]{11}$/.test(k) && ['0', 'w', 's', 'x'].includes(v[0]))).slice(0, 2000);
+    (/^aikido-chk-[\w-]{1,120}$/.test(k) ? ['0', 'a', '1', '2', '3'].includes(v[0]) : /^aikido-vid-[\w-]{11}$/.test(k) && ['0', 'w', 's', 'x'].includes(v[0]))).slice(0, 2000);
 }
 
-const lvl = (v) => Number.isInteger(v) && v >= 0 && v <= 3;
+// diary levels: 0-3 as first written, 10-14 since Aware was added (10 + level)
+const lvl = (v) => Number.isInteger(v) && ((v >= 0 && v <= 3) || (v >= 10 && v <= 14));
 function validEvents(incoming) {
   return (Array.isArray(incoming) ? incoming : []).filter((e) => Array.isArray(e) && /^aikido-chk-[\w-]{1,120}$/.test(e[0]) &&
     lvl(e[1]) && lvl(e[2]) && Number.isFinite(e[3]) && e[3] >= 0 && (e[4] === 0 || e[4] === 1)).slice(0, 1500);

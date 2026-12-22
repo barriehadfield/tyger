@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_INCLUDE, TECH_NOTES
+from .config import CATS, lab_cat, load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_INCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -162,7 +162,7 @@ def fill_techniques(page):
         if tr > page.rfind("</table>", 0, m.start()):
             td = re.search(r"<t[dh][^>]*>(.*?)</t[dh]>", page[tr:m.start()], re.S)
             row = norm(td.group(1)) if td else ""
-        if "seminar" in row:
+        if "seminar" in row or "data-sem=" in m.group(0):
             continue
         hits = TECH_INCLUDE.get(vid.group(1)) or [k for k, r in techs if r.search(title)]
         if not hits:
@@ -188,3 +188,49 @@ def fill_techniques(page):
                    f'<td data-label="Other styles">{cell(f["oth"], "other-style")}</td></tr></tbody></table></div>')
             page = page.replace(f"\x05{k}\x05", tbl, 1)
     return page
+
+
+def hms(s):
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def seminars_section():
+    """Reference > Seminars, from data/seminars.json: each seminar, its classes (whole videos, tagged like any other)
+    and, folded under each class, its chapters from the YouTube description, each opening the video at that moment.
+    Also returns {technique key: [[video id, seconds, chapter, where]]} for 'In seminars' in the video dialog.
+    Class videos carry data-sem, so fill_techniques() doesn't file whole classes under a technique."""
+    d = load("seminars.json")
+    sid = "ref-seminars"
+    out = [f'<h2 id="{sid}"><a class="anchor" href="#{sid}">#</a>Seminars</h2>',
+           '<p>Whole seminar classes, for watching through. Where the video’s description lists what is taught when, '
+           'the class has its chapters: click a time to start the video there. A chapter that names a technique also appears '
+           'in that technique’s video window, under <b>In seminars</b>.</p><div class="sems">']
+    by_tech = {}
+    for s in d["seminars"]:
+        cat = lab_cat(s["label"])
+        out.append(f'<div class="sem"><h3 class="sem-h">{esc(s["name"])}</h3>')
+        for c in s["classes"]:
+            u = f'https://www.youtube.com/watch?v={c["id"]}'
+            title = c["title"] or s["name"]
+            out.append(f'<div class="sem-c"><span class="vid vid-{cat}" data-u="{u}" data-sem="{c["id"]}"><a class="yt" href="{u}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>'
+                       f' <span class="lbl {cat}" data-u="{u}">{CATS[cat]}</span> <span class="src">({esc(s["label"])})</span></span>')
+            ch = c.get("chapters") or []
+            if ch:
+                out.append(f'<details class="sem-ch"><summary>{len(ch)} chapters</summary><ol>')
+                for secs, name in ch:
+                    out.append(f'<li><a class="semt" href="{u}&amp;t={secs}s" data-v="{c["id"]}" data-t="{secs}" target="_blank" rel="noopener noreferrer">{hms(secs)}</a> {esc(name)}</li>')
+                    if re.fullmatch(r"(?i)\s*(intro(duction)?|end|rei\b.*|bow.*|outro|q\s*&\s*a|questions)\s*", name):
+                        continue
+                    keys = tech_for(name)
+                    # "suburi" and "awase" alone read as sword; in a jo context (the chapter, or a jo-only class) they're jo
+                    jo = re.search(r"(?i)\bjo\b|tsuki|gaeshi|chudan|gedan", name) or (
+                        re.search(r"(?i)\bjo\b", c["title"]) and not re.search(r"(?i)bokken|\bken\b", c["title"]))
+                    if jo and "ken-suburi" in keys:
+                        keys = [k for k in keys if k != "ken-suburi"] + ([] if "jo-suburi" in keys else ["jo-suburi"])
+                    for k in keys:
+                        by_tech.setdefault(k, []).append([c["id"], secs, name, s["name"] + (" · " + c["title"] if c["title"] else "")])
+                out.append("</ol></details>")
+            out.append("</div>")
+        out.append("</div>")
+    out.append("</div>")
+    return "".join(out), (2, sid, "Seminars", "ref"), by_tech

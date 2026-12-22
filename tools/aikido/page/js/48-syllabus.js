@@ -92,9 +92,9 @@ function ytId(u) {
 // ticked count per grade, a progress line under each pill, and videos watched per card
 function paintSyl() {
   if (!SYLL) return;
-  // how many of these items have reached each level: [learnt or above, practised or above, confident]
+  // how many of these items have reached each level: [aware or above, learnt or above, practised or above, confident]
   function counts(box) {
-    var n = [0, 0, 0],
+    var n = [0, 0, 0, 0],
       all = box.querySelectorAll('input.lvl-in');
     all.forEach(function (c) {
       var l = lvOf(c);
@@ -110,10 +110,10 @@ function paintSyl() {
     c.n.forEach(function (v, i) {
       var b = document.createElement('b');
       b.className = 'l' + (i + 1);
-      b.title = v + ' ' + LVNAME[i + 1].toLowerCase() + (i < 2 ? ' or above' : '');
+      b.title = v + ' ' + LVNAME[i + 1].toLowerCase() + (i < NLV - 1 ? ' or above' : '');
       b.textContent = v;
       el.appendChild(b);
-      el.appendChild(document.createTextNode(i < 2 ? ' \u00b7 ' : ' of ' + c.all));
+      el.appendChild(document.createTextNode(i < NLV - 1 ? ' \u00b7 ' : ' of ' + c.all));
     });
   });
   SYLL.querySelectorAll('.syl-pills button').forEach(function (b) {
@@ -121,7 +121,7 @@ function paintSyl() {
     b.querySelectorAll('.syl-p').forEach(function (p, i) {
       p.style.width = c.all ? (100 * c.n[i]) / c.all + '%' : '0';
     });
-    b.classList.toggle('done', !!c.all && c.n[2] === c.all);
+    b.classList.toggle('done', !!c.all && c.n[NLV - 1] === c.all);
   });
   SYLL.querySelectorAll('.syl-vids[data-ids]').forEach(function (v) {
     var ids = v.dataset.ids.split(' '),

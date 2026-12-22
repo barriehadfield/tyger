@@ -35,7 +35,9 @@
       lt: l ? l.textContent : '',
       src: (s.querySelector('.src') || {}).textContent || '',
       dur: (s.querySelector('.dur') || {}).textContent || '',
-      c: /vid-iw/.test(s.className) ? 'iw' : /vid-kai/.test(s.className) ? 'kai' : 'oth'
+      c: /vid-iw/.test(s.className) ? 'iw' : /vid-kai/.test(s.className) ? 'kai' : 'oth',
+      // a seminar class: its seminar's name, shown before the title in the dialog's heading
+      sem: s.closest('.sem') ? s.closest('.sem').querySelector('.sem-h').textContent : ''
     };
   }
   function techHead(el) {
@@ -71,6 +73,18 @@
     document.querySelectorAll('#techniques .vid').forEach(function (v) {
       if (vid(v.dataset.u) === id) addTech(techHead(v));
     });
+    // a seminar class: the other classes of that seminar
+    var sem = s.closest('.sem');
+    if (sem) {
+      var sn = sem.querySelector('.sem-h').textContent;
+      out.push({
+        kind: 'sem',
+        label: 'This seminar',
+        title: sn,
+        vids: [].slice.call(sem.querySelectorAll('.vid'))
+      });
+      return out;
+    }
     if (!s.closest('#techniques')) {
       var tr = s.closest('tr'),
         vs = tr ? [].slice.call(tr.querySelectorAll('.vid')) : [],
@@ -156,6 +170,7 @@
       brate.classList.toggle('on', r !== 1);
     }
     if (yp.isMuted) bmute.textContent = yp.isMuted() ? '\ud83d\udd07' : '\ud83d\udd0a';
+    if (chapT.length) chapNow(c);
   }
   seek.oninput = function () {
     dragging = true;
@@ -221,6 +236,17 @@
     yp.setPlaybackRate(r === 1 ? 0.5 : r === 0.5 ? 0.25 : 1);
     setTimeout(upd, 150);
   };
+  var vdq = document.createElement('span');
+  vdq.className = 'vd-q';
+  q('.vd-mark').after(vdq);
+  // the heading beside the close button: the technique (in its styles' colours), or the seminar, row or section
+  function heading(html, text) {
+    ttl.textContent = '';
+    var b = document.createElement('b');
+    if (html) b.innerHTML = html;
+    else b.textContent = text;
+    ttl.appendChild(b);
+  }
   function play(it) {
     cur = it.u;
     if (VD) {
@@ -254,22 +280,10 @@
     });
     clearInterval(tick2);
     tick2 = setInterval(upd, 250);
-    ttl.textContent = '';
-    var b = document.createElement('b');
-    b.textContent = it.t;
-    ttl.appendChild(b);
-    var l = document.createElement('span');
-    l.className = it.lc;
-    l.textContent = it.lt;
-    ttl.appendChild(document.createTextNode(' '));
-    ttl.appendChild(l);
-    if (it.src) {
-      var sr = document.createElement('span');
-      sr.className = 'src';
-      sr.textContent = ' ' + it.src;
-      ttl.appendChild(sr);
-    }
-    if (UNSURE[vidId(it.u)]) ttl.appendChild(unsureBtn(it.u));
+    semChapters(it.u);
+    // the heading is what the window is about (heading()); a video filed where we're not sure gets its ? here
+    vdq.textContent = '';
+    if (UNSURE[vidId(it.u)]) vdq.appendChild(unsureBtn(it.u));
     yt.href = it.u;
     list.querySelectorAll('button').forEach(function (x) {
       x.classList.toggle('on', x.dataset.u === it.u);
@@ -381,9 +395,7 @@
     if (c.kind === 'tech') {
       var hd = c.head,
         sub = hd.nextElementSibling;
-      var nm = document.createElement('h3');
-      nm.innerHTML = c.label;
-      info.appendChild(nm);
+      heading(c.label);
       if (sub && sub.classList.contains('sub')) info.appendChild(sub.cloneNode(true));
       var lab = document.createElement('label');
       lab.className = 'happy';
@@ -411,13 +423,186 @@
       go.textContent = 'Open this technique on the page';
       info.appendChild(go);
     } else {
-      var p = document.createElement('p');
-      p.className = 'sub';
-      p.textContent = c.title;
-      info.appendChild(p);
+      heading('', c.title);
       if (srcBox) info.appendChild(happyBox(srcBox));
     }
+    // a technique's moments in seminars: under its videos, on the left
+    if (c.kind === 'tech') {
+      var sm = semMoments(c.key);
+      if (sm) {
+        list.appendChild(sm);
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'vd-semj';
+        sb.textContent = 'In seminars ' + SEMS[c.key].length;
+        sb.onclick = function () {
+          sm.scrollIntoView({ block: 'start' });
+        };
+        jump.appendChild(sb);
+      }
+    }
+    semChapters(cur);
   }
+  // Seminars (Reference > Seminars, SEMS from data/seminars.json). A seminar class playing shows its chapters
+  // (a click jumps there); a technique lists the seminar moments that teach it (a click plays that class from there).
+  function semSpan(id) {
+    return id && document.querySelector('.sems .vid[data-sem="' + id + '"]');
+  }
+  function hms(t) {
+    var h = Math.floor(t / 3600),
+      m = Math.floor((t % 3600) / 60),
+      s = ('0' + (t % 60)).slice(-2);
+    return h ? h + ':' + ('0' + m).slice(-2) + ':' + s : m + ':' + s;
+  }
+  function playAt(id, t) {
+    var s = semSpan(id);
+    if (!s) return;
+    var it = item(s);
+    it.u = s.dataset.u + '&t=' + t + 's';
+    play(it);
+  }
+  function semRow(t, name, sub, onclick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vd-sm';
+    var tm = document.createElement('span');
+    tm.className = 'tm';
+    tm.textContent = hms(t);
+    b.appendChild(tm);
+    var n = document.createElement('span');
+    n.className = 'nm';
+    n.textContent = name;
+    if (sub) {
+      var w = document.createElement('small');
+      w.textContent = sub;
+      n.appendChild(w);
+    }
+    b.appendChild(n);
+    b.onclick = onclick;
+    return b;
+  }
+  function semMoments(key) {
+    var l = (typeof SEMS !== 'undefined' && SEMS[key]) || [];
+    if (!l.length) return null;
+    var d = document.createElement('details');
+    d.className = 'vd-sems';
+    d.open = true;
+    var sm = document.createElement('summary');
+    sm.textContent = 'In seminars (' + l.length + ')';
+    d.appendChild(sm);
+    l.forEach(function (x) {
+      d.appendChild(
+        semRow(x[1], x[2], x[3], function () {
+          playAt(x[0], x[1]);
+        })
+      );
+    });
+    return d;
+  }
+  // a seminar class's chapters, under the video: which one is playing (and prev / next), and every chapter to jump to
+  var chap = document.createElement('div'),
+    chapT = [];
+  chap.className = 'vd-chap';
+  chap.hidden = true;
+  q('.vd-ctl').after(chap);
+  function seekTo(t) {
+    if (yp && yp.seekTo) {
+      yp.seekTo(t, true);
+      if (yp.playVideo) yp.playVideo();
+      setTimeout(upd, 150);
+    } else playAt(vid(cur), t);
+  }
+  function semChapters(u) {
+    var old = info.querySelector('.vd-semch');
+    if (old) old.remove();
+    chap.textContent = '';
+    chapT = [];
+    var s = semSpan(vid(u)),
+      lis = s ? s.parentNode.querySelectorAll('.sem-ch a.semt') : [];
+    chap.hidden = !lis.length;
+    if (!lis.length) return;
+    var head = document.createElement('div');
+    head.className = 'vd-chap-h';
+    var prev = document.createElement('button'),
+      next = document.createElement('button'),
+      now = document.createElement('span');
+    prev.type = next.type = 'button';
+    prev.className = 'vd-chap-p';
+    next.className = 'vd-chap-n';
+    prev.textContent = '\u2039';
+    next.textContent = '\u203a';
+    prev.setAttribute('aria-label', 'Previous chapter');
+    next.setAttribute('aria-label', 'Next chapter');
+    now.className = 'vd-chap-now';
+    head.appendChild(prev);
+    head.appendChild(now);
+    head.appendChild(next);
+    chap.appendChild(head);
+    var row = document.createElement('div');
+    row.className = 'vd-chap-l';
+    lis.forEach(function (a, i) {
+      var t = +a.dataset.t,
+        name = a.nextSibling ? a.nextSibling.textContent.trim() : '';
+      chapT.push([t, name]);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.i = i;
+      var tm = document.createElement('span');
+      tm.className = 'tm';
+      tm.textContent = hms(t);
+      b.appendChild(tm);
+      b.appendChild(document.createTextNode(' ' + name));
+      b.onclick = function () {
+        seekTo(t);
+      };
+      row.appendChild(b);
+    });
+    chap.appendChild(row);
+    prev.onclick = function () {
+      var i = chapAt();
+      // within the first few seconds of a chapter, go to the one before; otherwise back to this one's start
+      var c = yp && yp.getCurrentTime ? yp.getCurrentTime() : 0;
+      seekTo(chapT[i > 0 && c - chapT[i][0] < 4 ? i - 1 : Math.max(i, 0)][0]);
+    };
+    next.onclick = function () {
+      var i = chapAt();
+      if (i + 1 < chapT.length) seekTo(chapT[i + 1][0]);
+    };
+    chapNow(start(u));
+  }
+  function chapAt(c) {
+    if (c == null) c = yp && yp.getCurrentTime ? yp.getCurrentTime() : 0;
+    var i = -1;
+    chapT.forEach(function (x, j) {
+      if (x[0] <= c + 0.5) i = j;
+    });
+    return i;
+  }
+  function chapNow(c) {
+    if (!chapT.length) return;
+    var i = Math.max(chapAt(c), 0),
+      now = chap.querySelector('.vd-chap-now');
+    if (now.dataset.i === String(i)) return;
+    now.dataset.i = i;
+    now.textContent = 'Chapter ' + (i + 1) + ' of ' + chapT.length + ' \u00b7 ' + chapT[i][1];
+    chap.querySelector('.vd-chap-p').disabled = false;
+    chap.querySelector('.vd-chap-n').disabled = i + 1 >= chapT.length;
+    chap.querySelectorAll('.vd-chap-l button').forEach(function (b) {
+      var on = +b.dataset.i === i;
+      b.classList.toggle('on', on);
+      if (on) b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - 40;
+    });
+  }
+  // a chapter time in Reference > Seminars opens its class at that moment
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.semt');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || dlg.contains(a)) return;
+    var s = semSpan(a.dataset.v);
+    if (!s || NOEMBED.indexOf(a.dataset.v) >= 0) return;
+    e.preventDefault();
+    open(s);
+    playAt(a.dataset.v, +a.dataset.t);
+  });
   // the tick for the row or checklist item the video was opened from (Steps rows, checklist items)
   var srcBox = null;
   function boxFor(s) {
@@ -499,6 +684,7 @@
     else {
       list.textContent = '';
       info.textContent = '';
+      heading('', it.t);
     }
     dlg.querySelector('.vd-x').focus();
   }
