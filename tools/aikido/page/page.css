@@ -510,3 +510,9 @@ button.prog-tile{font:inherit;text-align:left;color:inherit;cursor:pointer}butto
 .prog-view-n{font-weight:400;font-size:13px;color:var(--mute);margin-left:2px}
 .prog-vids{margin:0;border:0;padding:0}
 .prog-showmore{margin:8px 0 4px;font-size:13px;padding:4px 12px}
+
+/* videos whose owners block embedding: they open on YouTube in a new tab */
+a.yt.yt-out::after {
+  content: ' \2197';
+  font-size: 0.85em;
+}

@@ -300,6 +300,15 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
 - **Removing someone completely:** also delete their rows from `ticks` and `sessions`.
 
+## Watching the channels for new videos
+
+`python3 -I tools/aikido/channels.py --refetch` lists everything on every channel we take videos from (Videos and Shorts tabs, through YouTube's browse API, one request every 2.5s, cached in `tools/aikido/.cache/channels/`), then writes every video not yet on the site to `tools/aikido/.cache/channels/new.md`. Without `--refetch` it reuses the cached lists; `--refetch TAE NR` refreshes just those labels. It stops at a challenge page.
+- The channels watched are the labels in `data/sources.json` with a `channel_id` (all of them except Howcast, which we use as one playlist). Get a channel's id from the canonical link on its page (`<link rel="canonical" href="https://www.youtube.com/channel/UC…">`), never the first `UC…` id the page mentions: that can be a recommended channel. To check the lists are right, every site video from a channel should be in its cached list.
+- "On the site" means its id appears anywhere in `data/*.xml` or `data/*.json`.
+- Videos looked at and turned down go in `data/skipped_videos.json` (id → why), so they aren't offered again.
+- Then pick what's worth adding by the rules under "Video rules" (focused, checked, not whole classes; seminar classes go in `data/seminars.json`), add them, run `check_channels.py`, and rebuild.
+- Added Dec 2026, from a web search for popular channels in our line: AAUK Aikido Alive UK (Björn Säw), IAH Iwama Aikido (Hitohiro Saito), TAAI Takemusu Aikido Association Italy (Corallini; the best source of archive Saito footage), AMS Aikido Media (Said Sebbagh), CVP Carlo Van Parys (Daniel Toutain archive), WIA Wanomichi (Daniel Toutain; mostly compilations), AUS Australia Aikido (hundreds of short technique clips; lineage not confirmed, so none used yet), ATG Atago Aikido (Giorgio Oscari, archive Saito), IALG Iwama Aikido Legacy (Daniel Brasse, archive Saito). Still not watched: IwamaRyuAcademy, Aikido Blog .net, Aikido of San Leandro, AikidoIwamaRu, Takemusu Aikido Society Dublin.
+
 ## Links section
 
 The Links section at the end of the page (menu entry "Links") is built from `tools/aikido/data/links.json`: links sit in `groups` (each group becomes a heading and a menu entry); each link has `title`, `by`, `url` and an optional `note`. It's made by `links_section()` in `sitegen/sections.py`.
@@ -339,6 +348,7 @@ Three tabs, each with one job, switched in the top bar. Nothing is in two of the
 ## Video status
 
 Each video can be marked **watched** (green ✓), **favourite** (gold ★) or **not useful** (red ✗). The mark is set only in the video dialog, on the "Now playing" line under the controls (`.vd-np`: the playing video's title, its ? if unsure, and three labelled buttons `.vd-marks`; clicking the one that's on clears it). It then shows before the name in every listing of that video (on the page it replaces the ▸ play triangle): the page's video links (`.vid[data-vs]`) and the dialog's list (`.vd-g button[data-vs]`).
+- **Removing what Barrie marked Not useful:** read the marks from the sync database (from `tools/aikido/sync-worker`: `npx wrangler d1 execute aikido-sync --remote --json --command "SELECT key, ts FROM ticks WHERE name='barrie' AND key LIKE 'aikido-vid-%' AND value='x'"`), remove each video's links from the XML (with the separator or label beside it, so no stray "·" or "TAK:" is left; keep any text that still says something), and add the id to `data/skipped_videos.json` so `channels.py` doesn't offer it again.
 - Code: `page/js/25-video-marks.js` (`vstatus`, `setVid`, `paintVids`); styles under `/* video status marks */` in `page/page.css`.
 - Storage: `aikido-vid-<YouTube id>` = `'0'`/`'w'`/`'s'`/`'x'`, written through `tick()`, so it is timestamped and syncs like the ticks. The Worker accepts these keys (an 11-character id and one of those values only); a Worker change needs `npx wrangler deploy` in `tools/aikido/sync-worker`.
 

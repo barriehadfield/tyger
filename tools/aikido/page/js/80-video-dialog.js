@@ -6,6 +6,14 @@
   var dlg = document.getElementById('vd');
   if (!dlg || !dlg.showModal) return;
   var NOEMBED = (document.body.dataset.noembed || '').split(' ');
+  // Mark those links so it's clear before clicking that they open on YouTube in a new tab
+  [].forEach.call(document.querySelectorAll('.vid a.yt'), function (l) {
+    var m = l.href.match(/(?:v=|youtu\.be\/)([\w-]{11})/);
+    if (m && NOEMBED.indexOf(m[1]) >= 0) {
+      l.classList.add('yt-out');
+      l.title = 'Opens on YouTube (its owner doesn\u2019t allow it to play here)';
+    }
+  });
   var q = function (s) {
       return dlg.querySelector(s);
     },
