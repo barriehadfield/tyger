@@ -155,8 +155,9 @@ The build reads a label when it sits directly before the videos, as `LABEL: [vid
 The modules keep build state in module globals, so a build runs once per process. Build stages pass markers through the text: `\x01n\x01` (video), `\x02LAB\x02` (label), `\x03…\x03` (credit), `\x04url\x04` (source label slot) and `\x05key\x05` (technique video table). `check.py` fails if any are left.
 
 The generator writes one self-contained HTML page with no external JS. Layout:
-- Left nav, top bar and a "Both / Iwama / Kai" switch.
-- The switch hides `.c-iw` / `.c-kai` columns and `.vid-iw` / `.vid-kai` video lines. The choice is saved in localStorage, inside try/catch.
+- Left nav, top bar and a **Style** dropdown (`#style`: Both / Iwama / Kai, `page/js/10-view.js`).
+- A new visitor starts on Iwama (`aikido-view` unset); the browser check sets Both for its tests (`fresh()`) and checks the default separately.
+- The dropdown hides `.c-iw` / `.c-kai` columns and `.vid-iw` / `.vid-kai` video lines. The choice is saved in localStorage, inside try/catch.
 - A search box with three result groups:
   - **Names**: Japanese and English names from `name_index`.
   - **On the page**: full text of every table row, list item and paragraph. It's indexed in the browser from the page itself, so it never drifts from the content.
@@ -168,6 +169,8 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - Each attack has an icon from `tools/aikido/sitegen/attack_icons.py` (`ATTACK_ICONS`, inline SVG keyed like the attacks). It's shown on the heading, the chip and the left nav (`svg.aicon.nav`).
 - A "Techniques" index built from the hand-curated `data/techniques.json`, grouped into foundations, pins, throws, weapons (ken and jo), ways of practising and weapon taking. In this site "technique" means anything with videos.
   - A technique marked `"form": true` is a way of practising (suwari waza, jiyu waza, buki dori, aiki taiso…). It collects its videos like any technique, but `tech_for()` drops it when a real technique also matches, so "suwari waza kata tori nikkyo" is nikkyo's tick, not suwari waza's. `fill_techniques()` files a video by its row only when the row names one technique (plus at most one form).
+  - The side menu shows a short form (`tech_names(short=True)`): the first name in each colour, and purple names only when there is no other ("rokkyo / hiji shime"). Headings and chips show them all.
+  - The Techniques intro counts techniques with a level, and how many at each (`.tally`, `.tally-lv`, in `paint()`).
   - Each technique lists all its names, coloured by origin: Iwama orange (also used when both clubs share the name), Kai teal, other styles purple.
   - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `match` regex matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `match` when a video lands in the wrong place. To keep one particular video out of a technique, add its id to that technique's `exclude` list. To file one under a technique whatever its title or row says (titles like "full" or "in sections"), add its id to that technique's `include` list.
   - Each technique has researched notes in `tools/aikido/data/technique_notes.json`: a summary, key points, an Iwama/Kai line and source links. They were written in December 2026 from web sources, with Iwama/TAE sources preferred. Kai has almost no written technical material online, so most Iwama/Kai lines are empty. Keep the text paraphrased and link the sources.
@@ -315,6 +318,7 @@ Reference > Seminars (`#ref-seminars`, built by `seminars_section()` in `sitegen
 
 - The text is `tools/aikido/page/help.html`, included by `sitegen/page.py` as `<section id="help">`. Write it for someone who has never seen the site: plain words, the real names of buttons and tabs, nothing the site doesn't do.
 - It opens from the **Help** button next to Sign in (a "?" on phones), at the address `#help`. It is shown like a tab (`showTab('help')` in `48-syllabus.js`) but isn't one of the three, and isn't remembered as the last tab. Contents links (`#help-*`) stay on it; Back returns to where you were.
+- It ends with **Feedback**: an invitation to report problems, wrongly filed videos and better videos, with a mailto link to barrie@tyger.com (Barrie asked for this address on the page). The lead paragraph points to it.
 - It isn't in the search index. The browser check covers opening it, its contents links, Back and `#help`.
 
 ## Tabs: Techniques, Syllabus and Progress

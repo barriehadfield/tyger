@@ -1,17 +1,15 @@
-// Both / Iwama / Kai column switch, remembered per browser.
-// column toggle
-var seg = document.querySelectorAll('.seg button');
+// The Style dropdown (Both / Iwama / Kai): which style's columns and videos show, remembered per browser.
+var styleSel = document.getElementById('style');
 function setView(v) {
+  if (['both', 'iw', 'kai'].indexOf(v) < 0) v = 'both';
   document.body.classList.remove('only-iw', 'only-kai');
   if (v !== 'both') document.body.classList.add('only-' + v);
-  seg.forEach(function (b) {
-    b.classList.toggle('on', b.dataset.v === v);
-  });
+  styleSel.value = v;
+  styleSel.dataset.v = v;
   store.set('aikido-view', v);
 }
-seg.forEach(function (b) {
-  b.onclick = function () {
-    setView(b.dataset.v);
-  };
-});
-setView(store.get('aikido-view') || 'both');
+styleSel.onchange = function () {
+  setView(styleSel.value);
+};
+// a new visitor sees Iwama only (Barrie's main path); Both and Kai are a choice away
+setView(store.get('aikido-view') || 'iw');

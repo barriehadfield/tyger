@@ -199,8 +199,26 @@ function paint() {
   });
   var d = document.querySelectorAll('h3.tk.done').length,
     t = document.querySelectorAll('h3.tk').length;
+  var per = [0, 0, 0, 0, 0];
+  document.querySelectorAll('h3.tk').forEach(function (e) {
+    per[+e.dataset.lv || 0]++;
+  });
   document.querySelectorAll('.tally').forEach(function (e) {
     e.textContent = d + ' of ' + t;
+  });
+  // the count at each level, in its colour: ": 2 Aware · 1 Learnt …"
+  document.querySelectorAll('.tally-lv').forEach(function (e) {
+    e.textContent = '';
+    var first = true;
+    [1, 2, 3, 4].forEach(function (l) {
+      if (!per[l]) return;
+      e.appendChild(document.createTextNode(first ? ': ' : ' \u00b7 '));
+      var b = document.createElement('b');
+      b.className = 'l' + l;
+      b.textContent = per[l] + ' ' + LVNAME[l];
+      e.appendChild(b);
+      first = false;
+    });
   });
   paintVids();
   paintSyl();

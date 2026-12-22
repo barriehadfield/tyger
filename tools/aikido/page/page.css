@@ -31,12 +31,11 @@ a.yt:hover,a.x:hover{text-decoration:underline}
 #dd mark{background:none;color:var(--or);font-weight:700}
 #dd .ds.dsw{white-space:normal}
 #q{width:100%;background:#1b1b1b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{background:none;border:0;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer}
-.seg button.on{background:#444;color:var(--ink)}
-.seg button[data-v=iw]{color:var(--or)}.seg button[data-v=kai]{color:var(--kai)}
-.seg button[data-v=iw].on{background:rgba(255,165,0,.2)}.seg button[data-v=kai].on{background:rgba(79,209,197,.2)}
-.seg button:not(.on):hover{background:#333}
+.seg{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
+.seg select{appearance:none;-webkit-appearance:none;background:#333 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a8a8a8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:7px 28px 7px 11px;cursor:pointer}
+.seg select:hover{border-color:#666}.seg select:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.seg select[data-v=iw]{color:var(--or);border-color:rgba(255,165,0,.5)}.seg select[data-v=kai]{color:var(--kai);border-color:rgba(79,209,197,.5)}
+.seg option{background:#333;color:var(--ink)}
 #acct{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);padding:7px 12px;font:inherit;cursor:pointer;margin-left:10px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
 #acct:hover{background:#333}#acct.in{color:#8fd694}#acct.in::before{content:'\2713  '}
 #acctbox{position:fixed;top:58px;right:12px;z-index:60;width:300px;max-width:calc(100vw - 24px);background:#2a2a2a;border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px}
@@ -159,7 +158,7 @@ footer{color:var(--mute);font-size:12px;margin-top:60px;border-top:1px solid var
  #acct{margin-left:6px;padding:6px 9px}#acct.in span{display:none}#acct.in::before{content:'\2713'}
  .brand{margin-right:0}
  .seg{margin-left:auto}
- .seg button{padding:6px 10px}
+ .seg select{padding:6px 26px 6px 9px}
  nav.side{top:100px;height:calc(100vh - 100px)}
  main [id]{scroll-margin-top:112px}
  h1{font-size:24px}
@@ -473,3 +472,6 @@ button.prog-tile{font:inherit;text-align:left;color:inherit;cursor:pointer}butto
 .prog-lv-h{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 4px;color:var(--ink)}.prog-lv-h .lvl button{cursor:default}.prog-lv-h span{color:var(--mute);font-weight:400}
 .prog-ev .ch.due{color:var(--due)}
 .prog-hist{margin:26px 0 0;border-top:1px solid var(--line);padding-top:12px}.prog-hist>summary{cursor:pointer;color:var(--mute);font-size:14px}
+.help-fb-lead{color:var(--mute)}
+.help a.help-mail{display:inline-block;border:1px solid var(--or);border-radius:8px;padding:8px 14px;color:var(--or);text-decoration:none;font-weight:600}.help a.help-mail:hover{background:rgba(255,165,0,.12)}
+.tally-line .tally-lv .l1{color:var(--l1)}.tally-line .tally-lv .l2{color:var(--l2)}.tally-line .tally-lv .l3{color:var(--l3)}.tally-line .tally-lv .l4{color:var(--l4)}.tally-line b.tally{color:var(--ink)}

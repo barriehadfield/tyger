@@ -38,11 +38,11 @@ try {
   if (off.length) fail(`nav links landing in the wrong place: ${off.slice(0, 5).join(', ')}`);
   // the Iwama / Kai switch hides the other style everywhere
   for (const v of ['iw', 'kai']) {
-    await pg.click(`.seg button[data-v=${v}]`);
+    await pg.selectOption('#style', v);
     const vis = await pg.evaluate((v) => [...document.querySelectorAll(v === 'iw' ? '.c-kai, .vid-kai' : '.c-iw, .vid-iw')].filter((e) => e.offsetParent !== null).length, v);
     if (vis) fail(`view ${v}: ${vis} other-style cells or videos still visible`);
   }
-  await pg.click('.seg button[data-v=both]');
+  await pg.selectOption('#style', 'both');
   // typing in search must not scroll the page, and common searches find something
   await pg.evaluate(() => window.scrollTo(0, 3000));
   const y0 = await pg.evaluate(() => scrollY);
@@ -54,7 +54,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -68,10 +68,23 @@ async function lv(loc, n) {
 }
 
 // A fresh browser profile with YouTube blocked (fast, offline, deterministic) and, optionally, a fake sync service.
+// a new visitor sees Iwama only
+async function checkStyleDefault(b) {
+  const ctx = await b.newContext();
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  const pg = await ctx.newPage();
+  await pg.goto(url);
+  const v = await pg.evaluate(() => [document.getElementById('style').value, document.body.classList.contains('only-iw')]);
+  if (v[0] !== 'iw' || !v[1]) fail(`style: a new visitor should get Iwama ${JSON.stringify(v)}`);
+  await ctx.close();
+  return 'style default';
+}
 async function fresh(b, w = 1400, sync = null) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 900, hasTouch: w < 900 });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (r) => r.abort());
   if (sync) await ctx.route(/aikido-sync\.tyger\.workers\.dev/, sync);
+  // the checks expect both styles showing (a new visitor gets Iwama: checked in checkStyleDefault)
+  await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`${w}px: page error: ${e.message}`));
   await pg.goto(url);
@@ -410,6 +423,7 @@ async function checkHelp(b) {
     const s = await pg.evaluate(() => ({ hash: location.hash, help: !document.getElementById('help').hidden, syl: !document.getElementById('syllabus').hidden,
       wide: document.documentElement.scrollWidth > innerWidth + 1, on: document.getElementById('helpbtn').classList.contains('on') }));
     if (s.hash !== '#help' || !s.help || s.syl || s.wide || !s.on) fail(`help ${w}px: ${JSON.stringify(s)}`);
+    if (!(await pg.locator('#help-feedback a[href^="mailto:barrie@tyger.com"]').count())) fail(`help ${w}px: no feedback email link`);
     await pg.click('.help-toc a[href="#help-levels"]'); await pg.waitForTimeout(300);
     if (await pg.evaluate(() => document.getElementById('help').hidden || document.getElementById('help-levels').getBoundingClientRect().top > 300)) fail(`help ${w}px: contents link did not go to Levels`);
     await pg.goBack(); await pg.goBack(); await pg.waitForTimeout(300);

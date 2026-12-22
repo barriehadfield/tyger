@@ -112,7 +112,16 @@ ORIGIN_CLS = {"both": "niw",  # a name both clubs use shows in the Iwama colour
               "iw": "niw", "kai": "nkai", "oth": "noth"}
 
 
-def tech_names(names):
+def tech_names(names, short=False):
+    """All a technique's names in their origin colours; short (the side menu) keeps only the first name in each colour,
+    and other styles' names only when there is nothing else: "rokkyo / hiji shime"."""
+    if short:
+        seen, keep = set(), []
+        for n, o in names:
+            if ORIGIN_CLS[o] not in seen:
+                seen.add(ORIGIN_CLS[o])
+                keep.append((n, o))
+        names = [x for x in keep if ORIGIN_CLS[x[1]] != "noth"] or keep[:1]
     return " / ".join(f'<span class="{ORIGIN_CLS[o]}">{esc(n)}</span>' for n, o in names)
 
 
@@ -122,8 +131,9 @@ def technique_shell():
            '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
            'Where a technique has more than one name, the colour shows whose name it is: '
            '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>',
-           '<p class="tally-line">Happy with <b class="tally">0</b> techniques. Tick \u201chappy with it\u201d under a technique, or the matching item in the Syllabus. '
-           'A <span class="okmark">\u2713</span> then shows next to it everywhere on the site.</p>']
+           '<p class="tally-line">You\u2019ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>. '
+           'Set one with the Aware, Learnt, Practised and Confident buttons under a technique, or on the matching item in the Syllabus. '
+           'Its colour then shows next to it everywhere on the site, and the Progress tab lists everything by level.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:
         gid = "tech-" + slug(group.split(":")[0])
@@ -136,7 +146,7 @@ def technique_shell():
             deflink = f' · <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
             happy = f'<label class="happy"><input type="checkbox" data-techs="{key}"> happy with it</label>'
             out.append(f'<h3 id="{hid}" class="tk" data-techs="{key}"><a class="anchor" href="#{hid}">#</a>{tech_names(names)}</h3><p class="sub">{esc(en)}{deflink}</p>{happy}{tech_note(key, names)}\x05{key}\x05')
-            nav.append((3, hid, ("html", tech_names(names)), "techniques"))
+            nav.append((3, hid, ("html", tech_names(names, short=True)), "techniques"))
     out.append("</section>")
     return "".join(out), nav
 

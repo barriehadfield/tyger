@@ -143,7 +143,7 @@ def build(path_xml, grades_xml, ref_xml, out):
  <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
- <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
+ <label class="seg"><span>Style</span><select id="style" aria-label="Style"><option value="both">Both</option><option value="iw">Iwama</option><option value="kai">Kai</option></select></label>
  <button id="helpbtn" type="button" aria-label="How this site works">Help</button>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
  <div id="acctbox" hidden>
