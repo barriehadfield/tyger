@@ -86,7 +86,8 @@
           vids: vs
         });
       } else {
-        var h = sectionHead(s);
+        // (the Syllabus tab is outside <main>: its videos get their technique, and their table row, but no section list)
+        var h = s.closest('#syllabus') ? null : sectionHead(s);
         if (h) {
           var all = [].slice.call(document.querySelectorAll('main .vid')),
             nx = nextHead(h);
@@ -150,9 +151,10 @@
     var st = yp.getPlayerState && yp.getPlayerState();
     bplay.textContent = st === 1 || st === 3 ? '\u275a\u275a' : '\u25b6';
     var r = yp.getPlaybackRate && yp.getPlaybackRate();
-    ctl.querySelectorAll('[data-r]').forEach(function (b) {
-      b.classList.toggle('on', +b.dataset.r === r);
-    });
+    if (r) {
+      brate.textContent = RATES[r] || r + '\u00d7';
+      brate.classList.toggle('on', r !== 1);
+    }
     if (yp.isMuted) bmute.textContent = yp.isMuted() ? '\ud83d\udd07' : '\ud83d\udd0a';
   }
   seek.oninput = function () {
@@ -170,6 +172,11 @@
   };
   q('.vd-back').onclick = function () {
     if (yp && yp.seekTo) yp.seekTo(Math.max(0, yp.getCurrentTime() - 5), true);
+  };
+  q('.vd-fwd').onclick = function () {
+    if (!yp || !yp.seekTo) return;
+    var d = yp.getDuration() || Infinity;
+    yp.seekTo(Math.min(d - 0.5, yp.getCurrentTime() + 5), true);
   };
   bplay.onclick = function () {
     if (!yp || !yp.getPlayerState) return;
@@ -205,16 +212,21 @@
       yp.seekTo(Math.max(0, yp.getCurrentTime() + (e.key === 'ArrowLeft' ? -5 : 5)), true);
     }
   });
-  ctl.querySelectorAll('[data-r]').forEach(function (b) {
-    b.onclick = function () {
-      if (yp && yp.setPlaybackRate) {
-        yp.setPlaybackRate(+b.dataset.r);
-        setTimeout(upd, 150);
-      }
-    };
-  });
+  // one speed button: each click moves 1x -> 1/2x -> 1/4x -> 1x
+  var brate = q('.vd-rate'),
+    RATES = { 1: '1\u00d7', 0.5: '\u00bd\u00d7', 0.25: '\u00bc\u00d7' };
+  brate.onclick = function () {
+    if (!yp || !yp.setPlaybackRate) return;
+    var r = yp.getPlaybackRate ? yp.getPlaybackRate() : 1;
+    yp.setPlaybackRate(r === 1 ? 0.5 : r === 0.5 ? 0.25 : 1);
+    setTimeout(upd, 150);
+  };
   function play(it) {
     cur = it.u;
+    if (VD) {
+      VD.u = it.u;
+      vdSave(false);
+    }
     player.textContent = '';
     yp = null;
     seek.value = 0;
@@ -257,6 +269,7 @@
       sr.textContent = ' ' + it.src;
       ttl.appendChild(sr);
     }
+    if (UNSURE[vidId(it.u)]) ttl.appendChild(unsureBtn(it.u));
     yt.href = it.u;
     list.querySelectorAll('button').forEach(function (x) {
       x.classList.toggle('on', x.dataset.u === it.u);
@@ -267,7 +280,14 @@
   var bmark = q('.vd-mark');
   function markBtn() {
     var s = vstatus(vidId(cur)) || '0';
-    bmark.textContent = VICON[s] + ' ' + VLABEL[s];
+    // just the mark, in the control bar under the video, so it reads as this video's (the name is in the tooltip)
+    bmark.textContent = VICON[s];
+    bmark.title =
+      (s === '0' ? 'Not marked' : VLABEL[s]) + ': click to change (watched, favourite, not good, clear)';
+    bmark.setAttribute(
+      'aria-label',
+      'This video: ' + (s === '0' ? 'not marked' : VLABEL[s]) + '. Click to change'
+    );
     if (s !== '0') bmark.dataset.vs = s;
     else delete bmark.dataset.vs;
   }
@@ -278,6 +298,10 @@
   };
   function show(i) {
     var c = ctxs[i];
+    if (VD) {
+      VD.t = i;
+      vdSave(false);
+    }
     tabs.querySelectorAll('button').forEach(function (b, j) {
       b.classList.toggle('on', j === i);
     });
@@ -370,6 +394,11 @@
       lab.appendChild(document.createTextNode(' happy with it'));
       info.appendChild(lab);
       cb.checked = T(cb).every(on);
+      var own = srcItem && srcItem.querySelector('input[data-techs]');
+      if (own && T(own).indexOf(c.key) >= 0)
+        srcItem.querySelectorAll('.syl-note').forEach(function (n) {
+          info.appendChild(n.cloneNode(true));
+        });
       cb.onchange = function () {
         var v = cb.checked ? '1' : '0';
         T(cb).forEach(function (k) {
@@ -394,10 +423,75 @@
       p.className = 'sub';
       p.textContent = c.title;
       info.appendChild(p);
+      if (srcBox) info.appendChild(happyBox(srcBox));
     }
   }
-  function open(s) {
+  // the tick for the row or checklist item the video was opened from (Steps rows, checklist items)
+  var srcBox = null;
+  function boxFor(s) {
+    var r = s.closest('tr, li.chk');
+    return r && r.querySelector('input[data-techs], input[data-key]');
+  }
+  function happyBox(src) {
+    var lab = document.createElement('label');
+    lab.className = 'happy';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    if (src.dataset.techs) cb.dataset.techs = src.dataset.techs;
+    else cb.dataset.key = src.dataset.key;
+    cb.checked = src.checked;
+    cb.onchange = function () {
+      src.checked = cb.checked;
+      src.onchange();
+    };
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(' happy with it'));
+    return lab;
+  }
+  // from the Syllabus tab: the technique's first video in that style (one that can be embedded), as if clicked there
+  openTech = function (key, c, from) {
+    var vs = techVids(key).filter(function (v) {
+        return NOEMBED.indexOf(vid(v.dataset.u)) < 0;
+      }),
+      v =
+        vs.filter(function (x) {
+          return x.classList.contains('vid-' + c);
+        })[0] || vs[0];
+    if (v) open(v, from);
+  };
+  // the syllabus card the dialog was opened from, if any: its "At this stage" notes show with the technique
+  var srcItem = null;
+  // History: an open dialog is its own entry (#video-<id>), so Back closes it and, once closed, Back reopens it.
+  // The entry keeps where it came from: the clicked listing (v, by position among .vid), the syllabus card (si),
+  // the video playing (u) and the tab (t). Closing it adds an entry for the page as it was, without the dialog.
+  var VD = null;
+  function idx(sel, el) {
+    return el ? [].indexOf.call(document.querySelectorAll(sel), el) : -1;
+  }
+  function vdSave(push) {
+    if (!canHist || !VD) return;
+    var st = { y: window.scrollY, tab: TAB, vd: VD };
+    try {
+      if (push) history.pushState(st, '', '#video-' + vid(VD.u));
+      else history.replaceState(st, '', '#video-' + vid(VD.u));
+    } catch (_) {}
+  }
+  function open(s, from, again) {
+    if (!again) {
+      VD = {
+        v: idx('.vid[data-u]', s),
+        si: idx('.syl-item', (from || s).closest('.syl-item')),
+        u: s.dataset.u,
+        t: 0,
+        back: location.pathname + location.search + (/^#video-/.test(location.hash) ? '' : location.hash)
+      };
+      vdSave(true);
+    }
+    srcItem = again
+      ? document.querySelectorAll('.syl-item')[again.si] || null
+      : (from || s).closest('.syl-item');
     var it = item(s);
+    srcBox = boxFor(s);
     ctxs = contexts(s);
     tabs.textContent = '';
     ctxs.forEach(function (c, i) {
@@ -411,10 +505,10 @@
     });
     tabs.hidden = ctxs.length < 2;
     dlg.appendChild(tip);
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     document.documentElement.classList.add('vd-open');
-    play(it);
-    if (ctxs.length) show(0);
+    play(again && again.u !== it.u ? item(byU(again.u) || s) : it);
+    if (ctxs.length) show(again ? Math.min(again.t, ctxs.length - 1) : 0);
     else {
       list.textContent = '';
       info.textContent = '';
@@ -430,7 +524,36 @@
     e.preventDefault();
     open(s);
   });
+  function byU(u) {
+    return [].filter.call(document.querySelectorAll('.vid[data-u]'), function (v) {
+      return v.dataset.u === u;
+    })[0];
+  }
+  // Back/Forward onto a dialog entry reopens it; onto any other entry closes it
+  vdState = function (vd) {
+    var s = vd && document.querySelectorAll('.vid[data-u]')[vd.v];
+    if (dlg.open && !s) {
+      VD = null;
+      dlg.close();
+    }
+    if (s) {
+      VD = vd;
+      open(s, null, vd);
+    } else VD = null;
+  };
+  // closing by hand (X, Escape, a click outside, a link) adds an entry for the page without the dialog, at once,
+  // before any jump the link makes; closing from Back/Forward doesn't
+  function leave() {
+    if (VD && canHist) {
+      try {
+        history.pushState({ y: window.scrollY, tab: TAB }, '', VD.back);
+      } catch (_) {}
+    }
+    VD = null;
+  }
+  dlg.addEventListener('cancel', leave);
   dlg.addEventListener('close', function () {
+    VD = null;
     clearInterval(tick2);
     yp = null;
     player.textContent = '';
@@ -440,13 +563,33 @@
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg) {
+      leave();
       dlg.close();
       return;
     }
     var a = e.target.closest('a[href^="#"]');
-    if (a && !(a.classList.contains('term') && touch && tipFor !== a)) dlg.close();
+    // a link inside: the jump it makes is the next entry, and Back from there reopens this dialog
+    if (a && !(a.classList.contains('term') && touch && tipFor !== a)) {
+      VD = null;
+      dlg.close();
+    }
   });
+  var hv = /^#video-([\w-]{11})$/.exec(location.hash);
+  if (hv) {
+    var s0 = [].filter.call(document.querySelectorAll('main .vid[data-u], .vid[data-u]'), function (v) {
+      return vid(v.dataset.u) === hv[1];
+    })[0];
+    var st0 = (canHist && history.state) || {};
+    if (st0.vd && document.querySelectorAll('.vid[data-u]')[st0.vd.v]) vdState(st0.vd);
+    else if (s0) {
+      try {
+        history.replaceState({ y: 0, tab: TAB }, '', location.pathname + location.search);
+      } catch (_) {}
+      open(s0);
+    }
+  }
   q('.vd-x').onclick = function () {
+    leave();
     dlg.close();
   };
 })();

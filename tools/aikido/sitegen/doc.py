@@ -17,22 +17,37 @@ def para_html(p, prefix, in_cell=False):
     return body
 
 
-ROWDEF = {}
+ROWDEF = {}     # (tab prefix, table index, row index) -> glossary anchor id
+DEF_WHERE = {}  # glossary anchor id -> tab prefix it sits in ('ref' or 'path')
 EN_NAMES = []   # (english, def id, japanese)
 ROWS = []       # stage-table rows: dict(id, name, first, section, iw, kai)
+# for the Syllabus tab (sitegen/syllabus.py), collected while the Grades tab is built:
+SYL = {}        # syllabus heading id -> [(grade, [checklist <li> html])], from the grade checklists
+SYL_REF = {}    # syllabus heading id -> [(grade, html)], the "for reference" rows (Dan grades)
+STAGES = []     # grade map rows: dict(n, iw, kai, new)
+STAGE_ROWS = {} # stage number -> [dict(id, name, techs, iw, kai)], each style's cell html (notes, then videos)
 GLOSS_TABLE_HEADS = {"Japanese", "Technique", "Term", "Form", "Principle", "Level", "Iwama"}
 
 
-def harvest(ref_xml):
-    """Collect term -> definition anchors from the reference tab's tables."""
-    root = ET.fromstring(open(ref_xml).read())
+def harvest(ref_xml, path_xml=None):
+    """Collect term -> definition anchors from the Reference tab's tables, and from the Steps (the words you'll
+    hear in class sit in Getting started)."""
     g, used = {}, set()
+    for prefix, f in (("ref", ref_xml), ("path", path_xml)):
+        if f:
+            harvest_tab(prefix, ET.fromstring(open(f).read()), g, used)
+    for t, v in EXTRA.items():
+        g.setdefault(t, v)
+    return add_technique_terms(g)
+
+
+def harvest_tab(prefix, root, g, used):
     for ti, tb in enumerate(root.iter("table")):
         rows = [r for r in tb if r.tag == "row"]
         if len(rows) < 2:
             continue
         heads = ["".join(c.itertext()).strip() for c in rows[0] if c.tag == "cell"]
-        if not heads or heads[0] not in GLOSS_TABLE_HEADS:
+        if not heads or heads[0] not in GLOSS_TABLE_HEADS or (prefix == "path" and heads[0] != "Japanese"):
             continue
         termcols = [0] + ([1] if heads[:2] in (["Iwama", "Kai"], ["Iwama", "Takemusu"]) else [])
         defcol = next((i for i, h in enumerate(heads) if h in ("In English", "What it does", "What it means", "Meaning", "What it is", "English")), None)
@@ -45,7 +60,8 @@ def harvest(ref_xml):
             while did in used:
                 did, i = f"{base}-{i}", i + 1
             used.add(did)
-            ROWDEF[(ti, ri)] = did
+            ROWDEF[(prefix, ti, ri)] = did
+            DEF_WHERE[did] = prefix
             short = cells[defcol] if defcol is not None and defcol < len(cells) else (cells[2] if len(cells) > 2 else "")
             if heads[:2] in (["Iwama", "Kai"], ["Iwama", "Takemusu"]) and len(cells) > 2:
                 short = cells[2]
@@ -62,8 +78,9 @@ def harvest(ref_xml):
                     if len(t) < 4 or t in SKIP_TERMS or not re.search(r"[a-z]", t) or t.startswith("open") or t.startswith("close"):
                         continue
                     g.setdefault(t, (did, short[:140]))
-    for t, v in EXTRA.items():
-        g.setdefault(t, v)
+
+
+def add_technique_terms(g):
     # a technique name's popup uses the technique's own description (meaning first), from techniques.json
     for _, items in TECHNIQUES:
         for key, names, en, rx, hc in items:
@@ -78,6 +95,7 @@ class Builder:
         self.nav = []  # (level, id, title, tab)
         self.used = set()
         self.tcount = {}
+        self.parts = {}
 
     def uid(self, base):
         u, i = base, 2
@@ -145,7 +163,8 @@ class Builder:
         colcls = []
         for h in heads:
             colcls.append("c-iw" if re.match(r"(For )?Iwama", h) else "c-kai" if re.match(r"(For )?(Kai|Takemusu)", h) else "")
-        compact = len(hcells) <= 3 or (len(hcells) <= 5 and all(len("".join(c.itertext())) < 110 for r in rows for c in r if c.tag == "cell"))
+        # the class etiquette table (When | …) becomes cards on phones even though it's short
+        compact = len(hcells) <= 3 or (len(hcells) <= 5 and heads[:1] != ["When"] and all(len("".join(c.itertext())) < 110 for r in rows for c in r if c.tag == "cell"))
         out = [f'<div class="tw"><table class="t{" compact" if compact else ""}{" wide" if compact and len(hcells) >= 4 else ""}">']
         if is_header:
             out.append("<thead><tr>" + "".join(
@@ -161,7 +180,7 @@ class Builder:
             cells = [c for c in r if c.tag == "cell"]
             tds = []
             first = "".join(cells[0].itertext()).strip() if cells else ""
-            did = ROWDEF.get((ti, ri)) if prefix == "ref" and is_header else None
+            did = ROWDEF.get((prefix, ti, ri)) if is_header else None
             CTX["row_def"] = did
             for i, c in enumerate(cells):
                 cls = colcls[i] if i < len(colcls) else ""
@@ -172,9 +191,11 @@ class Builder:
                     bl = BACKLINKS.get(did, {})
                     if bl:
                         inner += '<div class="seen">Appears in: ' + " \u00b7 ".join(f'<a class="x" href="#{k}">{esc(v.split(":")[0] if re.match(r"(Stage|Step) \d", v) else v)}</a>' for k, v in list(bl.items())[:12]) + "</div>"
-                if (i == 1 and heads[:2] == ["Grade", "Items"] and CTX["section"] and CTX["section"][0] == "grades-grade-checklists"
-                        and not re.search(r"for reference", first, re.I)):
-                    inner = self.grade_checklist(inner, first)
+                if i == 1 and heads[:2] == ["Grade", "Items"] and CTX["section"] and CTX["section"][0] == "grades-grade-checklists":
+                    if re.search(r"for reference", first, re.I):
+                        SYL_REF.setdefault(self.syllabus(), []).append((first, inner))
+                    else:
+                        inner = self.grade_checklist(inner, first)
                 if i == stagecol:
                     txt = "".join(c.itertext()).strip()
                     inner = re.sub(r"\d", lambda m: f'<a class="x" href="#grades-stage-{m.group(0)}">{m.group(0)}</a>', esc(txt))
@@ -195,15 +216,37 @@ class Builder:
                     mark = '<span class="tkm">\u2713</span>'
                     tds[0] = tds[0].replace("</strong>", "</strong>" + mark, 1) if "</strong>" in tds[0] else tds[0].replace('<div class="cp">', '<div class="cp">' + mark, 1)
                 ROWS.append(dict(id=rowid, name=name, first=txt[0], section=sec, iw=txt[1] if len(txt) > 1 else "", kai=txt[2] if len(txt) > 2 else ""))
+                cell = lambda i: re.sub(r"^<td[^>]*>|</td>$", "", tds[i]) if i < len(tds) else ""
+                STAGE_ROWS.setdefault(int(sec[0].split("-")[2]), []).append(dict(id=rowid, name=name, techs=techs, iw=cell(1), kai=cell(2)))
+            if sec and sec[0] == "grades-grade-map" and heads[:3] == ["Stage", "Iwama", "Kai"] and len(tds) > 3:
+                plain = ["".join(c.itertext()).strip() for c in cells]
+                STAGES.append(dict(n=plain[0], iw=plain[1], kai=plain[2], new=re.sub(r"^<td[^>]*>|</td>$", "", tds[3])))
+            if prefix == "path" and heads and heads[0] in ("When", "Japanese") and tds:
+                # etiquette and class words: their own tick, never a technique's (seiza here is not shikko)
+                tds[0] = self.row_check(tds[0], " ".join(["".join(c.itertext()).strip() for c in cells[:2]]), plain=True)
+            if prefix == "path" and heads and heads[0] in ("Practise", "Order") and tds:
+                tds[0] = self.row_check(tds[0], "".join(cells[1].itertext()) if heads[0] == "Order" and len(cells) > 1 else first)
             out.append(f"<tr{rid}>" + "".join(tds) + "</tr>")
         out.append("</tbody></table></div>\n")
         return "".join(out)
+
+    def row_check(self, td, name, plain=False):
+        """A 'happy with it' checkbox at the start of a Steps practice row. A row about techniques shares their
+        tick (data-techs); any other row (warm-up, sword, staff) has its own key."""
+        techs = [] if plain else tech_for(name)
+        key = f"path-row-{slug(name)[:50]}"
+        attr = f'{tk_attr(techs)} data-old="{key}"' if techs else f' data-key="{key}"'
+        box = f'<label class="rowchk"><input type="checkbox"{attr} aria-label="Happy with it"></label>'
+        if '<div class="cp">' in td:
+            return td.replace('<div class="cp">', '<div class="cp">' + box, 1)
+        i = td.index(">") + 1
+        return td[:i] + box + td[i:]
 
     def grade_checklist(self, inner, grade):
         """A grade's items ('a · b · c', or 'a; b') as checkboxes. An item about techniques shares their
         'happy with it' tick (data-techs); any other item has its own key, per syllabus and grade."""
         body = "".join(re.findall(r'<div class="cp">(.*?)</div>', inner, re.S)) or inner
-        syllabus = next((hid for lvl, hid, t, tab in reversed(self.nav) if lvl == 3), "grades")
+        syllabus = self.syllabus()
         lis = []
         tags = []
         body = re.sub(r"<[^>]+>", lambda m: tags.append(m.group(0)) or f"\x06{len(tags) - 1}\x06", body)  # don't split inside tags
@@ -213,16 +256,29 @@ class Builder:
             if not plain:
                 continue
             techs = tech_for(plain)
-            attr = tk_attr(techs) if techs else f' data-key="{syllabus}-{slug(grade)}-{slug(plain)[:40]}"'
+            key = f"{syllabus}-{slug(grade)}-{slug(plain)[:40]}"
+            # data-old carries over a tick saved under the item's own key before it was linked to a technique
+            attr = f'{tk_attr(techs)} data-old="{key}"' if techs else f' data-key="{key}"'
             lis.append(f'<li class="chk"><label><input type="checkbox"{attr}> <span>{piece.strip()}</span></label></li>')
+        SYL.setdefault(syllabus, []).append((grade, lis))
         return '<ul class="checks gchk">' + "".join(lis) + "</ul>"
+
+    def syllabus(self):
+        """The syllabus (h3) the current checklist table sits under."""
+        return next((hid for lvl, hid, t, tab in reversed(self.nav) if lvl == 3), "grades")
 
     def tab(self, xmlpath, prefix, title, lead_skip=False):
         root = ET.fromstring(open(xmlpath).read())
         h = [f'<section class="tab" id="{prefix}"><header class="tabhead"><p class="kicker">{esc(title[0])}</p><h1>{esc(title[1])}</h1></header>\n']
         self.used.add(prefix)
         self.nav.append((1, prefix, title[1], prefix))
+        # parts: each block with the h2 it sits under (None before the first), for moving content between tabs
+        self.parts[prefix], cur = [], None
         for el in root:
-            h.append(self.block(el, prefix, title))
+            b = self.block(el, prefix, title)
+            m = re.match(r'<h2 id="([^"]+)"', b)
+            cur = m.group(1) if m else cur
+            self.parts[prefix].append((cur, el.tag, b))
+            h.append(b)
         h.append("</section>\n")
         return "".join(h)

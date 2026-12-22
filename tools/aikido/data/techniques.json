@@ -1,5 +1,5 @@
 {
- "_about": "The Techniques index. Each name says where it comes from: both (both clubs, shown in the Iwama colour), iw, kai or oth (other styles). 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names.",
+ "_about": "The Techniques index. Each name says where it comes from: both (both clubs, shown in the Iwama colour), iw, kai or oth (other styles). 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names. 'form': true marks a way of practising (suwari waza, jiyu waza...) rather than a technique: it collects its videos, but a syllabus item takes its tick only when the item is about nothing else. 'include' lists video ids to file under that technique whatever their title or row says (titles like 'full' or 'in sections').",
  "groups": [
   {
    "title": "Foundations: moving, falling, kneeling",
@@ -334,7 +334,7 @@
       ]
      ],
      "english": "Hip throw: loading the partner across your hips and turning them over",
-     "match": "koshi nage",
+     "match": "koshi ?nage",
      "howcast": [
       16
      ]
@@ -428,8 +428,199 @@
    ]
   },
   {
+   "title": "Weapons: ken and jo",
+   "techniques": [
+    {
+     "key": "ken-suburi",
+     "names": [
+      [
+       "ken suburi",
+       "iw"
+      ],
+      [
+       "bokken suburi",
+       "kai"
+      ]
+     ],
+     "english": "Sword cuts: the solo exercises with the wooden sword (bokken), from the stance (kamae) and first cut through the numbered suburi and the awase. Kai starts from the middle guard (chudan kamae) and the basic strikes",
+     "match": "\\bken suburi|bokken suburi|\\bken kamae|bokken chudan|chudan kamae|\\b(1st|first) suburi|\\bsuburi\\b.*\\b(ken|bokken|sword)\\b|\\b(ken|bokken|sword)\\b.*\\bsuburi\\b|^sword\\b(?!.*(against|taking|staff))|^(?!.*(\\bjo\\b|\\b13\\b)).*\\bawase\\b|bokken (basics|grip)|how to hold and swing|side and diagonal cuts|first cuts|numbered cuts",
+     "howcast": []
+    },
+    {
+     "key": "kumitachi",
+     "names": [
+      [
+       "kumitachi",
+       "both"
+      ]
+     ],
+     "english": "Paired sword: set forms for two partners with wooden swords, attacking and answering in a fixed order",
+     "match": "kumi ?tachi|ki musubi no tachi|paired sword|ken tai ken|paired kesa|ken partner practice",
+     "howcast": []
+    },
+    {
+     "key": "jo-suburi",
+     "names": [
+      [
+       "jo suburi",
+       "both"
+      ]
+     ],
+     "english": "Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)",
+     "match": "\\bjo suburi|\\bjo kamae|^staff\\b(?!.*(against|taking|sword))|(?<!level )choku tsuki|kaeshi tsuki|ushiro tsuki|\\bjo basics|five thrusts|basic thrust|turning thrust|rear thrust|\\bjo suburi",
+     "howcast": [],
+     "exclude": [
+      "P0Y67Pv_T_4",
+      "jcv0_tr93lA",
+      "NI7Pr1IGKIE",
+      "LlNGHmW6bzA",
+      "QDTnemyayqE",
+      "tbk7LhOZJiw",
+      "DH-399ICNJM",
+      "zKjrJwylk8k"
+     ]
+    },
+    {
+     "key": "jo-kata",
+     "names": [
+      [
+       "31 jo kata",
+       "iw"
+      ],
+      [
+       "13 jo kata",
+       "iw"
+      ],
+      [
+       "roku no jo",
+       "both"
+      ]
+     ],
+     "english": "Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata; both have roku no jo, the six-movement form",
+     "match": "\\b31 jo|\\b13 jo|sanjuichi|jusan|roku no jo|jo no kata|\\bjo kata|\\b31 count|\\b13 count|six count kata|five count kata",
+     "howcast": []
+    },
+    {
+     "key": "kumijo",
+     "names": [
+      [
+       "kumijo",
+       "both"
+      ],
+      [
+       "ken tai jo",
+       "iw"
+      ]
+     ],
+     "english": "Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)",
+     "match": "kumi ?jo|ken tai jo|sword against staff|ken vs\\.? jo|jo vs\\.? ken|\\bjo awase|jo tsuki awase|\\b13\\b.*\\bawase\\b|\\bawase\\b.*\\bjo\\b|partnered jo|31 kumijo",
+     "howcast": [],
+     "include": [
+      "nO49WHpK1KE",
+      "CZeXfZjg-2M",
+      "SHZnOcn5MO0",
+      "ZrbY7gmSDis"
+     ],
+     "exclude": [
+      "iZ74d-a9mXQ",
+      "ab2uRiI85kA",
+      "_p9E9pU0SUM",
+      "r34ce2S06G0",
+      "sNOq6MDQNNU"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ways of practising: kneeling, from behind, free",
+   "techniques": [
+    {
+     "key": "aiki-taiso",
+     "names": [
+      [
+       "aiki taiso",
+       "both"
+      ]
+     ],
+     "english": "Aiki exercises: the warm-up that opens a class, loosening the joints and rehearsing the body movements of the techniques",
+     "match": "aiki ?taiso|warm ?up|warming up",
+     "howcast": [],
+     "form": true
+    },
+    {
+     "key": "suwari-waza",
+     "names": [
+      [
+       "suwari waza",
+       "both"
+      ]
+     ],
+     "english": "Seated techniques: both partners kneel and the technique is done from the knees, moving in shikko",
+     "match": "suwari ?waza|kneeling techniques",
+     "howcast": [],
+     "form": true
+    },
+    {
+     "key": "hanmi-handachi",
+     "names": [
+      [
+       "hanmi handachi",
+       "both"
+      ]
+     ],
+     "english": "Half-sitting, half-standing: you kneel while your partner attacks standing",
+     "match": "hanmi ?handachi|you kneel, they stand",
+     "howcast": [],
+     "form": true
+    },
+    {
+     "key": "ushiro-waza",
+     "names": [
+      [
+       "ushiro waza",
+       "both"
+      ]
+     ],
+     "english": "Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)",
+     "match": "ushiro ?waza|attacks from behind|ushiro (ryote|ryo te|eri|kubi|katate|tekubi|ryokata|hiji)",
+     "howcast": [],
+     "form": true
+    },
+    {
+     "key": "jiyu-waza",
+     "names": [
+      [
+       "jiyu waza",
+       "both"
+      ],
+      [
+       "randori",
+       "oth"
+      ]
+     ],
+     "english": "Free techniques: uke attacks and you answer with any suitable technique. Later grades add more than one attacker",
+     "match": "jiyu ?waza|free practice|randori|taninzu|multiple attackers|two attackers|ninin ?dori",
+     "howcast": [],
+     "form": true
+    }
+   ]
+  },
+  {
    "title": "Taking weapons: buki dori",
    "techniques": [
+    {
+     "key": "buki-dori",
+     "names": [
+      [
+       "buki dori",
+       "both"
+      ]
+     ],
+     "english": "Weapon taking: taking a sword, staff or knife from an attacker. The three kinds follow below",
+     "match": "buki ?dori|taking a weapon|weapon taking",
+     "howcast": [],
+     "form": true
+    },
     {
      "key": "tachi-dori",
      "names": [

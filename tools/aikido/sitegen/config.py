@@ -57,6 +57,13 @@ HOWCAST = {int(k): tuple(v) for k, v in _h["videos"].items()}
 
 TECHNIQUES = [(g["title"], [(t["key"], [tuple(n) for n in t["names"]], t["english"], t["match"], t["howcast"]) for t in g["techniques"]])
               for g in load("techniques.json")["groups"]]
+# ways of practising (suwari waza, jiyu waza...): they collect videos, but give way to a real technique in the same text
+FORM_KEYS = {t["key"] for g in load("techniques.json")["groups"] for t in g["techniques"] if t.get("form")}
+TECH_INCLUDE = {}  # video id -> technique keys, for videos whose title and row say too little ('full', 'in sections')
+for _g in load("techniques.json")["groups"]:
+    for _t in _g["techniques"]:
+        for _v in _t.get("include", []):
+            TECH_INCLUDE.setdefault(_v, []).append(_t["key"])
 TECH_EXCLUDE = {t["key"]: set(t.get("exclude", [])) for g in load("techniques.json")["groups"] for t in g["techniques"]}
 TECH_NOTES = load("technique_notes.json") if os.path.exists(os.path.join(DATA, "technique_notes.json")) else {}
 
@@ -74,9 +81,12 @@ TECH_RX = [(t[0], re.compile(t[3])) for _, items in TECHNIQUES for t in items]
 
 
 def tech_for(text):
-    """Technique keys whose `match` regex finds the text (lowercased, dashes as spaces)."""
+    """Technique keys whose `match` regex finds the text (lowercased, dashes as spaces). A way of practising
+    (FORM_KEYS) counts only when no real technique matches: 'suwari waza nikkyo' is nikkyo."""
     t = re.sub(r"\s+", " ", re.sub(r"[-\u2010-\u2014]", " ", text.lower())).strip()
-    return [k for k, r in TECH_RX if r.search(t)]
+    keys = [k for k, r in TECH_RX if r.search(t)]
+    real = [k for k in keys if k not in FORM_KEYS]
+    return real or keys
 
 
 def tk_attr(keys):

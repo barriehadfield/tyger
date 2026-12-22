@@ -5,9 +5,10 @@ import html
 import json
 import re
 
-from .config import page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
+from .config import TECHNIQUES, load, page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
 from .sections import attack_index, technique_shell, fill_techniques, links_section
+from .syllabus import syllabus_section
 from .text import GLOSS, esc, set_glossary
 from .videos import VIDS, URLCAT, URLLAB
 
@@ -20,6 +21,32 @@ def noembed():
     except (OSError, ValueError):
         return ""
     return " ".join(sorted(k for k, v in cache.items() if v.get("channel") is None and v.get("status") in (401, 403)))
+
+
+def unsure():
+    """Videos whose filing is unsure (data/unsure.json): marked with a ? that copies the link."""
+    return " ".join(sorted(load("unsure.json")["videos"]))
+
+
+def moved_links(page):
+    """Point links at things that moved to the Syllabus tab: a stage or one of its rows -> that stage's panel,
+    the rest of Grade by grade -> the syllabus intro, the Steps tab -> Getting started."""
+    ids = set(re.findall(r'\sid="([^"]+)"', page))
+    def to(t):
+        if t in ids:
+            return t
+        m = re.match(r"grades-stage-(\d)", t)
+        if m:
+            return f"syllabus-{m.group(1)}"
+        if t == "grades":
+            return "syllabus-1"
+        if t.startswith("grades-"):
+            return "syllabus-intro"
+        if t == "path" or t.startswith("path-"):
+            return "syllabus-0"
+        return t
+    page = re.sub(r'href="#([^"]*)"', lambda m: f'href="#{to(m.group(1))}"', page)
+    return re.sub(r'"h": "#([^"]*)"', lambda m: f'"h": "#{to(m.group(1))}"', page)
 
 
 def name_index(nav):
@@ -51,7 +78,7 @@ def name_index(nav):
 
 
 def build(path_xml, grades_xml, ref_xml, out):
-    set_glossary(harvest(ref_xml))
+    set_glossary(harvest(ref_xml, path_xml))
     b = Builder()
     body = []
     body.append(b.tab(path_xml, "path", ("Start here", "My aikido path")))
@@ -59,16 +86,23 @@ def build(path_xml, grades_xml, ref_xml, out):
     body.append(b.tab(ref_xml, "ref", ("Reference", "Both styles")))
     att_html, att_nav = attack_index()
     tech_html, tech_nav = technique_shell()
-    # Page order: Techniques, Index by attack, Grade by grade, Reference, then My aikido path last.
+    # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links.
+    # Syllabus tab (sitegen/syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     path_html, grades_html, ref_html = body
     links_html, links_nav = links_section()
-    body = [tech_html, att_html, grades_html, ref_html, path_html, links_html]
+    topics_html = ('<section class="tab" id="topics"><header class="tabhead"><p class="kicker">Videos</p><h1>More videos by topic</h1></header>'
+                   + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
+    # The Grades tab stays in the page (between \x07 markers) only until its videos are filed under techniques.
+    body = [tech_html, topics_html, att_html, ref_html, links_html, "\x07" + grades_html + "\x07"]
     tabnav = lambda t: [n for n in b.nav if n[3] == t]
-    allnav = tech_nav + att_nav + tabnav("grades") + tabnav("ref") + tabnav("path") + links_nav
+    allnav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + tabnav("ref") + links_nav
     # menu group headings say what each part is; the grade checklists are where progress gets ticked off
     NAV_LABELS = {"grades": "Grade by grade", "ref": "Reference", "path": "My aikido path", "grades-grade-checklists": ("html", "Grade checklists <span class=\"okmark\">\u2713</span>")}
     allnav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in allnav]
     names = json.dumps(name_index(allnav), ensure_ascii=False).replace("</", "<\\/")
+    # technique names -> key: a click on any of them opens the technique's videos in the dialog
+    technames = json.dumps({n.lower(): k for g, items in TECHNIQUES for k, nm, *_ in items for n, o in nm}, ensure_ascii=False)
+    syllabus = syllabus_section(b.parts)
     people = json.dumps(LAB_PEOPLE, ensure_ascii=False)
     concepts = json.dumps(CONCEPTS, ensure_ascii=False)
     tpeople = json.dumps(TITLE_PEOPLE, ensure_ascii=False)
@@ -80,16 +114,6 @@ def build(path_xml, grades_xml, ref_xml, out):
         tk = f' data-techs="{hid[5:]}"' if lvl == 3 and hid.startswith("tech-") else ""
         extra = f" {title[2]}" if isinstance(title, tuple) and len(title) > 2 else ""
         navh.append(f'<a class="l{lvl}{" tk" if tk else ""}{extra}"{tk} href="#{hid}">{label}</a>')
-    # Quick links: Steps (the personal plan to a first grading) and Stages (the grade syllabus) side by side, labelled.
-    titles = {hid: t for lvl, hid, t, tab in b.nav if isinstance(t, str)}
-    step = lambda i: titles.get(f"path-step-{i}", "").split(":", 1)[-1].strip()
-    iw_kyu = {1: "6th", 2: "5th", 3: "4th", 4: "3rd", 5: "2nd", 6: "1st"}
-    route = ('<div class="route">'
-             '<div class="rg"><a class="rl" href="#path"><b>Steps</b> my plan to a first grading</a><div class="rc">'
-             + "".join(f'<a href="#path-step-{i}">Step {i} <span>{esc(step(i))}</span></a>' for i in range(1, 6))
-             + '</div></div><div class="rg"><a class="rl" href="#grades"><b>Stages</b> the grade syllabus, Iwama beside Kai</a><div class="rc">'
-             + "".join(f'<a href="#grades-stage-{i}">Stage {i} <span>Iwama {iw_kyu[i]} kyu</span></a>' for i in range(1, 7))
-             + '<a href="#grades-grade-checklists">Checklists</a></div></div></div>')
     today = datetime.date.today().strftime("%-d %B %Y")
     page = f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -105,10 +129,12 @@ def build(path_xml, grades_xml, ref_xml, out):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
 </head>
-<body data-noembed="{noembed()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
+<body data-noembed="{noembed()}" data-unsure="{unsure()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
  <a class="brand" href="#techniques">Aikido<small>Iwama \u00b7 Kai</small></a>
+ <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button></div>
+ <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Show columns"><button data-v="both">Both</button><button data-v="iw">Iwama</button><button data-v="kai">Kai</button></div>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
@@ -122,14 +148,14 @@ def build(path_xml, grades_xml, ref_xml, out):
 <div class="wrap">
 <nav class="side">{''.join(navh)}</nav>
 <main>
-{route}
 {''.join(body)}
 <footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Private page: not linked from tyger.com and not indexed.</footer>
 </main>
 </div>
+{syllabus}
 <button id="totop" aria-label="Back to top">\u2191</button>
-<dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><span class="vd-rates"><button type="button" data-r="1">1\u00d7</button><button type="button" data-r="0.5">\u00bd\u00d7</button><button type="button" data-r="0.25">\u00bc\u00d7</button></span><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-mark" title="Click to change: watched, favourite, not good, or clear"></button><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
-<script>var NAMES={names};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>
+<dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><button type="button" class="vd-fwd" aria-label="Forward 5 seconds">5s \u21bb</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><button type="button" class="vd-rate" title="Speed: click to change (1\u00d7, \u00bd\u00d7, \u00bc\u00d7)" aria-label="Playback speed">1\u00d7</button><button type="button" class="vd-mark"></button><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
+<script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};</script>
 <script>{page_js()}</script>
 </body>
 </html>
@@ -150,5 +176,7 @@ def build(path_xml, grades_xml, ref_xml, out):
         return f' <span class="src">({lab})</span>' if lab else ""
     page = re.sub(r"\x04([^\x04]*)\x04", fin_src, page)
     page = fill_techniques(page)
+    page = re.sub(r"\x07.*?\x07", "", page, flags=re.S)
+    page = moved_links(page)
     open(out, "w").write(page)
     print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")

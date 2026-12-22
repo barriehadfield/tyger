@@ -54,7 +54,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkChecklists(b), await checkDialog(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -71,48 +71,46 @@ async function fresh(b, w = 1400, sync = null) {
   return pg;
 }
 
-// "Happy with it" ticks are shared: a Steps item, the technique heading, the menu, grade rows, checklists and the tally.
+// "Happy with it" ticks are shared: Steps items and rows, syllabus cards, the technique, the menu ✓ and the tally.
 async function checkTicks(b) {
   const pg = await fresh(b);
+  await pg.goto(url + '#syllabus-0');
   const state = (k) => pg.evaluate((k) => ({
-    happy: document.querySelector(`.happy input[data-techs="${k}"]`).checked,
+    happy: document.querySelector(`#techniques .happy input[data-techs="${k}"]`).checked,
     nav: document.querySelector(`nav.side a.tk[data-techs="${k}"]`).classList.contains('done'),
-    rows: document.querySelectorAll(`td.tkrow.done[data-techs~="${k}"]`).length,
-    lists: [...document.querySelectorAll(`ul.gchk input[data-techs="${k}"]`)].every((c) => c.checked),
+    cards: [...document.querySelectorAll(`#syllabus .syl-item input[data-techs="${k}"]`)].map((c) => c.checked),
     tally: document.querySelector('.tally').textContent }), k);
   await pg.locator('input[data-old="path-tai-no-henko-static"]').check();
   let s = await state('tai-no-henko');
-  if (!(s.happy && s.nav && s.rows > 0 && s.lists && s.tally === '1 of 31')) fail(`ticks: Steps tick not mirrored ${JSON.stringify(s)}`);
+  if (!(s.happy && s.nav && s.cards.length && s.cards.every(Boolean) && /^1 of \d+$/.test(s.tally))) fail(`ticks: Steps tick not mirrored ${JSON.stringify(s)}`);
   const multi = pg.locator('input[data-old^="path-i-can-do-the-iwama-ikkyo"]');
   await multi.check();
   for (const k of ['ikkyo', 'kote-gaeshi', 'shiho-nage']) if (!(await state(k)).happy) fail(`ticks: multi-technique item did not tick ${k}`);
-  await pg.locator('.happy input[data-techs="ikkyo"]').uncheck();
+  await pg.click('.tabsw button[data-tab=lib]');
+  await pg.locator('#techniques .happy input[data-techs="ikkyo"]').uncheck();
   if (await multi.isChecked()) fail('ticks: multi-technique item still ticked after unticking one of its techniques');
-  const key = await pg.$eval('ul.gchk input[data-key]', (c) => c.dataset.key);
-  await pg.locator(`input[data-key="${key}"]`).check();
+  await pg.click('.tabsw button[data-tab=syl]');
+  // Steps practice rows: a technique row shares its tick, other rows have their own
+  const rows = await pg.$$eval('#syllabus-0 .rowchk input', (l) => l.length);
+  if (rows < 15) fail(`ticks: only ${rows} Steps practice rows have a checkbox`);
+  await pg.locator('#path-step-2 ~ .tw .rowchk input[data-techs="tai-sabaki"]').first().check();
+  if (!(await state('tai-sabaki')).happy) fail('ticks: Steps row tick not shared with the technique');
+  // class etiquette and words: a box on every row, each its own tick, never a technique's (seiza is not shikko)
+  const ety = await pg.evaluate(() => { const t = [...document.querySelectorAll('#syllabus-0 table')].filter((t) => /^(When|Japanese)$/.test(t.querySelector('th')?.textContent.trim()));
+    const b = t.flatMap((x) => [...x.querySelectorAll('tbody tr')].map((r) => r.querySelector('input[data-key]')));
+    return { tables: t.length, rows: b.length, boxed: b.filter(Boolean).length, keys: new Set(b.filter(Boolean).map((i) => i.dataset.key)).size }; });
+  if (ety.tables !== 2 || ety.boxed !== ety.rows || ety.keys !== ety.rows) fail(`ticks: etiquette rows ${JSON.stringify(ety)}`);
+  await pg.locator('#syllabus-0 table input[data-key="path-row-start-1-seiza"]').check();
+  if (await pg.locator('#techniques .happy input[data-techs="shikko"]').isChecked()) fail('ticks: etiquette seiza ticked the shikko technique');
+  // an item with its own tick (no technique) keeps it after a reload
+  const [key, st] = await pg.$eval('.syl-stage[data-stage="1"] ~ .syl-stage .syl-item input[data-key]', (c) => [c.dataset.key, c.closest('.syl-stage').dataset.stage]);
+  await pg.click(`.syl-pills button[data-stage="${st}"]`);
+  await pg.locator(`#syllabus input[data-key="${key}"]`).check();
   await pg.reload();
   s = await state('tai-no-henko');
-  if (!s.happy || !(await pg.locator(`input[data-key="${key}"]`).isChecked())) fail('ticks: not kept after reload');
+  if (!s.happy || !(await pg.locator(`#syllabus input[data-key="${key}"]`).isChecked()) || !(await pg.locator('input[data-key="path-row-start-1-seiza"]').isChecked())) fail('ticks: not kept after reload');
   await pg.context().close();
   return 'ticks';
-}
-
-// Every grade row in the checklists has checkboxes; the "for reference" rows have none.
-async function checkChecklists(b) {
-  const pg = await fresh(b);
-  const r = await pg.evaluate(() => {
-    // the checklist tables are the ones headed Grade | Items
-    const tables = [...document.querySelectorAll('table')].filter((t) => /^Grade\s*Items/.test(t.tHead?.textContent.trim() || ''));
-    const body = tables.flatMap((t) => [...t.tBodies[0].rows]);
-    return { boxes: document.querySelectorAll('ul.gchk input').length,
-      bare: body.filter((tr) => !/reference/i.test(tr.cells[0].textContent) && !tr.querySelector('ul.gchk')).map((tr) => tr.cells[0].textContent),
-      refBoxes: body.filter((tr) => /reference/i.test(tr.cells[0].textContent) && tr.querySelector('input')).length };
-  });
-  if (r.boxes < 90) fail(`checklists: only ${r.boxes} checkboxes`);
-  if (r.bare.length) fail(`checklists: grade rows without checkboxes: ${r.bare.join(', ')}`);
-  if (r.refBoxes) fail('checklists: a "for reference" row has checkboxes');
-  await pg.context().close();
-  return `${r.boxes} checklist boxes`;
 }
 
 // The video dialog: opens on a video link, lists the technique's videos by style, swaps videos, closes cleanly.
@@ -143,11 +141,13 @@ async function checkDialog(b) {
       if (ov > 1) fail(`dialog ${w}px: scrolls sideways by ${ov}px`);
       const h = (await pg.locator('.vd-ctl').boundingBox()).height;
       if (h > 90) fail(`dialog ${w}px: control bar wraps (${Math.round(h)}px tall)`);
+      const row = await pg.$$eval('.vd-back, .vd-play, .vd-fwd', (l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+      if (new Set(row).size !== 1) fail(`dialog ${w}px: back, play and forward are not on one row`);
     } else {
       // video status: one button cycles unmarked → watched → favourite → not good → unmarked, shown on every listing
       const vid = (s.src.match(/embed\/([\w-]{11})/) || [])[1];
       const marks = () => pg.evaluate((id) => ({ btn: document.querySelector('.vd-mark').textContent,
-        page: [...document.querySelectorAll(`.vid[data-u*="v=${id}"]`)].map((e) => e.dataset.vs || '-').join(''),
+        page: [...document.querySelectorAll(`main .vid[data-u*="v=${id}"]`)].map((e) => e.dataset.vs || '-').join(''),
         list: document.querySelector('.vd-g button.on').dataset.vs || '-' }), vid);
       for (const want of ['w', 's', 'x', '-']) {
         await pg.click('.vd-mark'); const m = await marks();
@@ -161,10 +161,16 @@ async function checkDialog(b) {
     const closed = await pg.waitForFunction(() => !document.getElementById('vd').open && !document.querySelector('.vd-player iframe'), null, { timeout: 2000 }).then(() => true, () => false);
     if (!closed) fail(`dialog ${w}px: Escape did not close it and stop the video`);
     if (w > 900) {
-      // a video in a stage row gets a technique tab and a "This row" tab
-      const row = pg.locator('#grades-stage-1-the-blending-turn a.yt').first();
+      // a technique chip opens the dialog rather than scrolling to the technique
+      await pg.locator('#techniques .chips a[data-tech="ikkyo"]').click();
+      s = await st();
+      if (!s.open || !/^All videos for ikkyo/.test(s.head || '')) fail('dialog: technique chip did not open its videos');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      // a video in a Steps practice row gets a technique tab and a "This row" tab
+      await pg.goto(url + '#syllabus-0');
+      const row = pg.locator('#path-step-1 ~ .tw tr').filter({ has: pg.locator('.vid + .vid, .vid ~ .vid') }).locator('a.yt').first();
       await row.scrollIntoViewIfNeeded(); await row.click(); s = await st();
-      if (!(s.tabs.length >= 2 && s.tabs.includes('This row'))) fail(`dialog: stage-row video tabs ${JSON.stringify(s.tabs)}`);
+      if (!(s.tabs.length >= 2 && s.tabs.includes('This row'))) fail(`dialog: Steps row video tabs ${JSON.stringify(s.tabs)}`);
       await pg.keyboard.press('Escape');
       // videos that can't be embedded are left to open on YouTube
       const ne = await pg.evaluate(() => { const id = (document.body.dataset.noembed || '').split(' ')[0];
@@ -176,6 +182,148 @@ async function checkDialog(b) {
     await pg.context().close();
   }
   return 'video dialog';
+}
+
+// The Syllabus tab: everything about grades lives here, by stage, Iwama beside Kai, as technique cards whose
+// ticks, videos and notes are the technique's own. Techniques open in the dialog; Back works across tabs.
+async function checkSyllabus(b) {
+  for (const w of [1400, 390]) {
+    const pg = await fresh(b, w);
+    const vis = () => pg.evaluate(() => ({ syl: !document.getElementById('syllabus').hidden, lib: !document.querySelector('.wrap').hidden,
+      stage: document.querySelector('.syl-pills button.on')?.dataset.stage }));
+    const moved = await pg.$$eval('main #grades, main #path, main .route, nav.side a[href^="#grades"], nav.side a[href^="#path"]', (l) => l.length);
+    if (moved) fail('syllabus: grade or Steps content still in the Techniques tab');
+    await pg.click('.tabsw button[data-tab=syl]');
+    let v = await vis();
+    if (!v.syl || v.lib) { fail(`syllabus ${w}px: tab did not switch`); await pg.context().close(); continue; }
+    const r = await pg.evaluate(() => [...document.querySelectorAll('.syl-stage')].map((s) => ({
+      n: s.dataset.stage, iw: s.querySelectorAll('.c-iw .syl-item').length, kai: s.querySelectorAll('.c-kai .syl-item').length })));
+    const empty = r.filter((x) => x.n > 0 && x.n < 7 && (!x.iw || !x.kai)).map((x) => x.n);
+    const items = r.reduce((a, x) => a + x.iw + x.kai, 0);
+    const heads = await pg.$$eval('.syl-ch b', (l) => [...new Set(l.map((e) => e.textContent))].join());
+    if (heads !== 'Iwama,Kai') fail(`syllabus: column headings are ${heads}`);
+    const bare = await pg.$$eval('.syl-also-i', (l) => l.filter((e) => !e.querySelector('input[type=checkbox]')).length);
+    if (bare) fail(`syllabus: ${bare} "Also at this stage" items without a checkbox`);
+    if (r.length !== 8 || empty.length || items < 95) fail(`syllabus: ${r.length} panels, ${items} items, stages missing items ${JSON.stringify(empty)}`);
+    await pg.click('.syl-pills button[data-stage="2"]');
+    if ((await vis()).stage !== '2' || (await pg.locator('#syllabus-2').isHidden())) fail(`syllabus ${w}px: stage pill did not switch`);
+    const ov = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (ov > 1) fail(`syllabus ${w}px: page scrolls sideways by ${ov}px`);
+    const card = pg.locator('#syllabus-2 .c-iw .syl-item').filter({ has: pg.locator('.syl-t[data-tech="ikkyo"]') });
+    const c = await card.evaluate((e) => ({ note: !!e.querySelector('.syl-note'), vids: e.querySelectorAll('.syl-vl .vid').length,
+      iwOnly: [...e.querySelectorAll('.syl-vl .vid')].every((x) => x.classList.contains('vid-iw')), prog: e.querySelector('.syl-prog').textContent }));
+    if (!c.note || c.vids !== 3 || !/^0 of \d+ watched$/.test(c.prog)) fail(`syllabus: ikkyo card ${JSON.stringify(c)}`);
+    if (w > 900) {
+      await card.locator('input').check();
+      if (!(await pg.locator('#techniques .happy input[data-techs="ikkyo"]').isChecked())) fail('syllabus: card tick not shared with the technique');
+      // the technique's name opens the dialog, with this stage's notes
+      await card.locator('.syl-t').click();
+      let d = await pg.evaluate(() => ({ open: document.getElementById('vd').open, head: document.querySelector('.vd-lh')?.textContent || '',
+        note: !!document.querySelector('.vd-info .syl-note'), tabs: [...document.querySelectorAll('.vd-tabs button')].map((x) => x.textContent) }));
+      if (!d.open || !/^All videos for ikkyo/.test(d.head) || !d.note) fail(`syllabus: name did not open the technique with its stage notes ${JSON.stringify(d)}`);
+      // marking a video updates the card's watched count
+      await pg.click('.vd-mark'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      const prog = await card.locator('.syl-prog').textContent();
+      if (!/^1 of \d+ watched$/.test(prog)) fail(`syllabus: watched count after marking a video: ${prog}`);
+      // a card's video opens the dialog with only the technique tab
+      await card.locator('.syl-vl a.yt').first().click();
+      d = await pg.evaluate(() => ({ open: document.getElementById('vd').open, tabs: [...document.querySelectorAll('.vd-tabs button')].map((x) => x.textContent) }));
+      if (!d.open || d.tabs.some((t) => /section/i.test(t))) fail(`syllabus: card video dialog ${JSON.stringify(d)}`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      // a glossary term that names a technique opens it too
+      const term = await pg.evaluate(() => [...document.querySelectorAll('#syllabus-2 a.term')].filter((a) => a.offsetParent).findIndex((a) => TECHNAMES[a.textContent.trim().toLowerCase()]));
+      if (term >= 0) {
+        await pg.locator('#syllabus-2 a.term:visible').nth(term).click();
+        if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('syllabus: technique term did not open the dialog');
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      }
+      // the attack index's stage link goes to the stage; Back returns
+      await pg.click('.tabsw button[data-tab=lib]');
+      await pg.locator('#attacks td[data-label="Where"] a').first().click(); await pg.waitForTimeout(150);
+      v = await vis();
+      if (!v.syl || v.lib) fail('syllabus: attack index stage link did not open the Syllabus tab');
+      await pg.goBack(); await pg.waitForTimeout(250);
+      v = await vis();
+      if (!v.lib || v.syl) fail(`syllabus: Back did not return to Techniques ${JSON.stringify(v)}`);
+    }
+    await pg.context().close();
+  }
+  const pg = await fresh(b);
+  await pg.goto(url + '#syllabus-5');
+  if (await pg.evaluate(() => document.querySelector('.syl-pills button.on')?.dataset.stage !== '5' || document.getElementById('syllabus').hidden)) fail('syllabus: #syllabus-5 did not open stage 5');
+  await pg.context().close();
+  return 'syllabus tab';
+}
+
+// The video dialog in history: opening is an entry (#video-<id>), Back closes it, Back after closing reopens it
+// with the same video, tab and syllabus card; a #video-<id> address opens it on load.
+async function checkDialogHistory(b) {
+  const pg = await fresh(b);
+  const st = () => pg.evaluate(() => ({ open: document.getElementById('vd').open, hash: location.hash,
+    title: document.querySelector('.vd-title b')?.textContent || '', note: !!document.querySelector('.vd-info .syl-note'),
+    syl: !document.getElementById('syllabus').hidden }));
+  const step = async (f) => { await f(); await pg.waitForTimeout(250); return st(); };
+  await pg.click('.tabsw button[data-tab=lib]');
+  const link = pg.locator('#tech-ukemi ~ .tw a.yt').first();
+  await link.scrollIntoViewIfNeeded();
+  let s = await step(() => link.click());
+  const t0 = s.title;
+  if (!s.open || !/^#video-[\w-]{11}$/.test(s.hash)) fail(`history: opening a video did not give it an address ${JSON.stringify(s)}`);
+  s = await step(() => pg.goBack());
+  if (s.open || /video/.test(s.hash)) fail(`history: Back did not close the dialog ${JSON.stringify(s)}`);
+  s = await step(() => pg.goForward());
+  if (!s.open || s.title !== t0) fail(`history: Forward did not reopen the dialog ${JSON.stringify(s)}`);
+  s = await step(() => pg.keyboard.press('Escape'));
+  if (s.open || /video/.test(s.hash)) fail(`history: Escape left a video address ${JSON.stringify(s)}`);
+  s = await step(() => pg.goBack());
+  if (!s.open || s.title !== t0) fail(`history: Back after closing did not reopen the same video ${JSON.stringify(s)}`);
+  // another video from the list: the entry follows it
+  s = await step(() => pg.locator('.vd-g button:not(.on)').first().click());
+  const t1 = s.title;
+  await step(() => pg.locator('.vd-x').click());
+  s = await step(() => pg.goBack());
+  if (!s.open || s.title !== t1 || t1 === t0) fail(`history: reopened dialog is not on the video last played ${JSON.stringify({ t0, t1, s })}`);
+  // from a syllabus card: reopens in the Syllabus tab with the card's stage notes
+  await step(() => pg.keyboard.press('Escape'));
+  await step(() => pg.click('.tabsw button[data-tab=syl]'));
+  await step(() => pg.click('.syl-pills button[data-stage="2"]'));
+  await step(() => pg.locator('#syllabus-2 .c-iw .syl-t[data-tech="ikkyo"]').first().click());
+  await step(() => pg.keyboard.press('Escape'));
+  s = await step(() => pg.goBack());
+  if (!s.open || !s.note || !s.syl) fail(`history: dialog from a syllabus card did not reopen with its notes ${JSON.stringify(s)}`);
+  // a link inside the dialog ("Open this technique on the page"): Back returns to the dialog
+  s = await step(() => pg.locator('.vd-info > a.x').last().click());
+  if (s.open) fail('history: the technique link did not close the dialog');
+  s = await step(() => pg.goBack());
+  if (!s.open || !s.note) fail(`history: Back from the technique link did not reopen the dialog ${JSON.stringify(s)}`);
+  s = await step(() => pg.goForward());
+  if (s.open || s.hash !== '#tech-ikkyo') fail(`history: Forward did not return to the technique ${JSON.stringify(s)}`);
+  // an address with #video-<id> opens it
+  const id = await pg.evaluate(() => /v=([\w-]{11})/.exec(document.querySelector('#tech-ukemi ~ .tw .vid').dataset.u)[1]);
+  await pg.goto(url + '#video-' + id); await pg.reload(); await pg.waitForTimeout(300);
+  s = await st();
+  if (!s.open) fail('history: a #video- address did not open the dialog on load');
+  await pg.context().close();
+  return 'dialog history';
+}
+
+// Unsure videos: a "?" after each listing (page and dialog title); clicking it copies the link and opens nothing.
+async function checkUnsure(b) {
+  const pg = await fresh(b);
+  await pg.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const ids = await pg.evaluate(() => (document.body.dataset.unsure || '').split(' ').filter(Boolean));
+  if (!ids.length) { await pg.context().close(); return 'unsure (none listed)'; }
+  const miss = await pg.evaluate((ids) => ids.filter((id) => ![...document.querySelectorAll(`.vid[data-u*="v=${id}"]`)].some((v) => v.querySelector('button.unsure'))), ids);
+  if (miss.length) fail(`unsure: ${miss.length} listed videos have no marker on the page`);
+  const q = pg.locator('main .vid button.unsure').first();
+  const u = await q.evaluate((e) => e.closest('.vid').dataset.u);
+  await q.scrollIntoViewIfNeeded(); await q.click(); await pg.waitForTimeout(150);
+  const r = await pg.evaluate(async () => ({ clip: await navigator.clipboard.readText(), open: document.getElementById('vd').open, txt: document.querySelector('main button.unsure.done')?.textContent }));
+  if (r.clip !== u || r.open || r.txt !== 'link copied') fail(`unsure: click did not copy the link only ${JSON.stringify(r)}`);
+  await q.evaluate((e) => e.closest('.vid').querySelector('a.yt').click());
+  if (!(await pg.locator('.vd-title button.unsure').count())) fail('unsure: no marker in the dialog title');
+  await pg.context().close();
+  return 'unsure markers';
 }
 
 // Sign-in and sync between two browsers, against a fake sync service (never the live one).

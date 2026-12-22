@@ -41,7 +41,9 @@ var UNITS = [],
   var sec = '',
     sub = '';
   document
-    .querySelectorAll('main h2, main h3, main tbody tr, main li, main p, main .vid')
+    .querySelectorAll(
+      'main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
+    )
     .forEach(function (el) {
       var tg = el.tagName;
       function ht() {
@@ -91,7 +93,7 @@ var UNITS = [],
         return;
       }
       if (el.closest('#dd,nav')) return;
-      if (tg !== 'TR' && el.parentElement.closest('main tbody tr, main li')) return;
+      if (tg !== 'TR' && el.parentElement.closest('tbody tr, li')) return;
       if (tg === 'P' && el.closest('li')) return;
       var raw = el.textContent.replace(/\s+/g, ' ').trim();
       if (raw.length < 3) return;

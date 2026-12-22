@@ -25,6 +25,12 @@ function showTip(el) {
     a.href = h;
     a.className = 'x';
     a.textContent = (el.dataset.to || 'Full definition').replace(/^in /, 'In ') + ' →';
+    // a technique's name: the link opens its videos and notes instead (48-syllabus.js)
+    var k = TECHNAMES[el.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
+    if (k && techVids(k).length) {
+      a.dataset.tech = k;
+      a.textContent = 'Videos and notes →';
+    }
     tip.appendChild(document.createElement('br'));
     tip.appendChild(a);
   }

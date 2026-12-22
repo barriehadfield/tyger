@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import load, tech_for, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_NOTES
+from .config import load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_INCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -34,7 +34,7 @@ def attack_index():
     if missing:
         raise SystemExit(f"attacks not in ATTACK_GROUPS: {missing}")
     out = ['<section class="tab" id="attacks"><header class="tabhead"><p class="kicker">Index</p><h1>By attack</h1></header>',
-           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. The technique jumps to its row in the grade tables. From 3rd kyu, Iwama also asks for the main throws from attacks you choose. '
+           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. A technique opens its videos; the stage opens it in the Syllabus. From 3rd kyu, Iwama also asks for the main throws from attacks you choose. '
            'Names are coloured like the Techniques section: <span class="niw">Iwama</span> and <span class="nkai">Kai</span>.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:
@@ -55,9 +55,11 @@ def attack_index():
             nav.append((3, f"attack-{key}", ("html", aicon(key, "aicon nav") + '<span>' + attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span></span>', "ai"), "attacks"))
             out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
             for tech, iw, kai, stage, rid in items:
-                out.append(f'<tr><td class="tk"{tk_attr(tech_for(tech))} data-label="Technique"><a class="x" href="#{rid}">{esc(tech)}</a></td>'
+                ks = tech_for(tech)
+                dt = f' data-tech="{ks[0]}"' if len(ks) == 1 else ""
+                out.append(f'<tr><td class="tk"{tk_attr(ks)} data-label="Technique"><a class="x"{dt} href="#syllabus-{stage}">{esc(tech)}</a></td>'
                            f'<td class="c-iw" data-label="Iwama">{esc(iw) or "\u2013"}</td><td class="c-kai" data-label="Kai">{esc(kai) or "\u2013"}</td>'
-                           f'<td data-label="Where"><a class="x" href="#{rid}">Stage {stage}</a></td></tr>')
+                           f'<td data-label="Where"><a class="x" href="#syllabus-{stage}">Stage {stage}</a></td></tr>')
             out.append("</tbody></table></div>")
     out.append("</section>")
     return "".join(out), nav
@@ -120,13 +122,13 @@ def technique_shell():
            '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
            'Where a technique has more than one name, the colour shows whose name it is: '
            '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>',
-           '<p class="tally-line">Happy with <b class="tally">0</b> techniques. Tick \u201chappy with it\u201d under a technique, or the matching item in the Steps checklists. '
+           '<p class="tally-line">Happy with <b class="tally">0</b> techniques. Tick \u201chappy with it\u201d under a technique, or the matching item in the Syllabus. '
            'A <span class="okmark">\u2713</span> then shows next to it everywhere on the site.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:
         gid = "tech-" + slug(group.split(":")[0])
         out.append(f'<h2 id="{gid}"><a class="anchor" href="#{gid}">#</a>{esc(group)}</h2>')
-        out.append('<div class="chips">' + "".join(f'<a class="tk" data-techs="{k}" href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
+        out.append('<div class="chips">' + "".join(f'<a class="tk" data-techs="{k}" data-tech="{k}" href="#tech-{k}">{tech_names(nm)}</a>' for k, nm, en, rx, hc in items) + '</div>')
         nav.append((2, gid, group.split(":")[0], "techniques"))
         for key, names, en, rx, hc in items:
             hid = f"tech-{key}"
@@ -162,10 +164,13 @@ def fill_techniques(page):
             row = norm(td.group(1)) if td else ""
         if "seminar" in row:
             continue
-        hits = [k for k, r in techs if r.search(title)]
+        hits = TECH_INCLUDE.get(vid.group(1)) or [k for k, r in techs if r.search(title)]
         if not hits:
+            # the row names one technique (and perhaps one way of practising, as in 'suwari waza nikkyo')
             rows = [k for k, r in techs if r.search(row)]
-            hits = rows if len(rows) == 1 else []
+            real = [k for k in rows if k not in FORM_KEYS]
+            forms = [k for k in rows if k in FORM_KEYS]
+            hits = (real if len(real) == 1 else []) + (forms if len(forms) == 1 else [])
         for k in hits:
             if vid.group(1) not in seen[k] and vid.group(1) not in TECH_EXCLUDE.get(k, ()):
                 seen[k].add(vid.group(1))

@@ -1,7 +1,8 @@
 // In-page jumps: history-aware scrolling, the flash highlight, and external links in new tabs.
 // in-page jumps go into browser history so Back returns to where you were.
 // pushState throws in the Claude artifact sandbox, so fall back to a plain scroll there.
-var canHist = true;
+var canHist = true,
+  vdState = null; // set by the video dialog: reopens (state.vd) or closes it on Back/Forward
 try {
   history.scrollRestoration = 'manual';
   history.replaceState({ y: window.scrollY }, '');
@@ -9,6 +10,12 @@ try {
   canHist = false;
 }
 function flash(el) {
+  var inSyl = el.closest && el.closest('#syllabus');
+  showTab(inSyl ? 'syl' : 'lib');
+  var stage = inSyl && el.closest('.syl-stage');
+  if (stage) showStage(stage.dataset.stage, true);
+  // a whole stage: show it from the top, no highlight
+  if (stage === el) return window.scrollTo(0, 0);
   for (
     var d = el.closest && el.closest('details');
     d;
@@ -25,7 +32,8 @@ function jump(id) {
   if (!el) return;
   if (canHist) {
     try {
-      history.replaceState({ y: window.scrollY }, '');
+      // keep an open dialog's details on the entry we leave (vd), so Back reopens it
+      history.replaceState({ y: window.scrollY, tab: TAB, vd: (history.state || {}).vd }, '');
       history.pushState({ id: id }, '', '#' + id);
     } catch (_) {
       canHist = false;
@@ -35,7 +43,9 @@ function jump(id) {
 }
 window.addEventListener('popstate', function (e) {
   var st = e.state || {};
+  if (vdState) vdState(st.vd);
   if (typeof st.y === 'number') {
+    if (st.tab) showTab(st.tab);
     window.scrollTo(0, st.y);
     return;
   }

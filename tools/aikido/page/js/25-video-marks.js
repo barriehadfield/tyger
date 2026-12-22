@@ -24,4 +24,5 @@ function setVid(id, v) {
   if (!id) return;
   tick(VS + id, v);
   paintVids();
+  paintSyl();
 }

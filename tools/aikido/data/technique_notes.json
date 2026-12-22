@@ -990,5 +990,443 @@
     "url": "https://theaikidowarrior.com/training-notes-ushiro-katatedori-kubishime-ikkyo/"
    }
   ]
+ },
+ "ken-suburi": {
+  "summary": "Ken suburi (sword swinging) are the solo cutting exercises with the bokken. In Iwama there are seven, numbered rather than named, and Morihiro Saito said he put them together from what the founder taught so that students would have a solid base before any paired sword work. They are practised alongside the paired awase drills and sit at the root of the whole aiki ken syllabus.",
+  "key_points": [
+   "The first suburi (ichi no tachi) is a plain vertical cut. Saito recalled years in early Iwama spent doing little more than this, striking until exhausted, including on a striking stand (tanren uchi).",
+   "The rest build on it: the second and third add a step back into a guard before cutting, the fourth and fifth step forward with cuts, and the sixth and seventh finish with a thrust.",
+   "Saito was firm that kumitachi and kumijo should not be attempted until the seven suburi are properly learned.",
+   "He taught that the same blending feeling (awase) runs through taijutsu, ken and jo, and that the hips, not the arms, drive the cut; weapons work shows quickly whether the hips are being used.",
+   "On the TAE syllabus the sword starts at 6th kyu with ken kamae and the first suburi, adds 1-3 and 1-5, reaches all seven by 3rd kyu, then right and left awase at 1st kyu and go no awase, shichi no awase and happo giri by shodan."
+  ],
+  "iwama_kai": "Kai comes through Toshinobu Suzuki, who trained under the founder from 1958 and took his group independent of the Aikikai in 1975, not through Saito. Kai doesn't publish its weapons forms, so the Iwama numbering here may not match what Kai teaches.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=763"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Organisation of aikido weapons",
+    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
+   },
+   {
+    "title": "Aiki-ken",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aiki-ken"
+   },
+   {
+    "title": "History",
+    "publisher": "Takemusu Aikido Kai",
+    "url": "https://takemusuaikidokai.org/history/"
+   }
+  ]
+ },
+ "kumitachi": {
+  "summary": "Kumitachi (paired sword) are set forms for two partners with bokken, one attacking (uchitachi) and one answering (uketachi). Morihiro Saito's Iwama curriculum has five numbered kumitachi plus a sixth, ki musubi no tachi, a blending form. Saito described them as coming from an older sword school and reshaped by the founder to carry aiki, and the Iwama sword syllabus is generally traced mainly to Kashima Shinto-ryu.",
+  "key_points": [
+   "Suburi come first: Saito said kumitachi practised without good suburi are of little use and that each session should open with suburi.",
+   "They are cooperative, not a contest for the upper hand, and a stable hip is a central aim; Saito said practising them without that stability misses the point.",
+   "Each kumitachi has variations (henka) where one partner exploits an opening and the form ends early; Saito said the founder called these first-attack and second-attack variations.",
+   "Ki musubi no tachi starts with both partners raising and lowering the sword together, matching each other's movement and breath, before the strike and counter.",
+   "TAE grades kumitachi 1-5 at nidan, asks for three of the five shown basic, flowing and with variation at sandan, and places ki musubi no tachi at yondan."
+  ],
+  "iwama_kai": "Kai comes through Toshinobu Suzuki, who trained under the founder from 1958 and took his group independent of the Aikikai in 1975, not through Saito. Kai doesn't publish its weapons forms, so the Iwama numbering here may not match what Kai teaches.",
+  "sources": [
+   {
+    "title": "Before Practice: kumitachi (Morihiro Saito)",
+    "publisher": "OMLC Aikido pages",
+    "url": "https://omlc.org/aikido/talk/saito/kumitachi.html"
+   },
+   {
+    "title": "Sixth kumitachi: Ki Musubi no Tachi",
+    "publisher": "OMLC Aikido pages",
+    "url": "https://omlc.org/aikido/weapons/bokken/kumitachi6.html"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "Aiki-ken",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aiki-ken"
+   },
+   {
+    "title": "History",
+    "publisher": "Takemusu Aikido Kai",
+    "url": "https://takemusuaikidokai.org/history/"
+   }
+  ]
+ },
+ "jo-suburi": {
+  "summary": "Jo suburi are the solo exercises with the jo, a wooden staff of about four feet. The Iwama set of twenty was arranged by Morihiro Saito, who drew the movements out of the kata and paired forms the founder showed him, because the founder taught without names or numbers and that did not suit group classes. They come in five groups: thrusts, strikes, one-handed, hasso (figure-eight) and flowing.",
+  "key_points": [
+   "The groups are tsuki (1-5, starting with choku tsuki, kaeshi tsuki and ushiro tsuki), uchikomi (6-10), katate one-handed movements (11-13), hasso gaeshi (14-18) and nagare (19-20).",
+   "Saito said the founder only demonstrated the jo quickly and expected students to pick it up by watching, which is why he named and ordered the movements himself.",
+   "Iwama write-ups stress kiai on each thrust or strike, breathing out through the movement, and checking posture at the start and finish.",
+   "The movements reappear in the 31 jo kata, the kumijo and taijutsu, so the line of attack and which side the feet are on matter from the start.",
+   "On the TAE syllabus jo begins at 6th kyu with jo kamae and choku tsuki, then suburi 1-5, 1-10 by 3rd kyu and all twenty by 1st kyu, with happo tsuki added at shodan."
+  ],
+  "iwama_kai": "Kai comes through Toshinobu Suzuki, who trained under the founder from 1958 and took his group independent of the Aikikai in 1975, not through Saito. Kai doesn't publish its weapons forms, so the Iwama numbering here may not match what Kai teaches.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "Jo Suburi (Saito Style)",
+    "publisher": "OMLC Aikido pages",
+    "url": "https://omlc.org/aikido/jo/saito-suburi.html"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Aiki-jō",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aiki-j%C5%8D"
+   },
+   {
+    "title": "History",
+    "publisher": "Takemusu Aikido Kai",
+    "url": "https://takemusuaikidokai.org/history/"
+   }
+  ]
+ },
+ "jo-kata": {
+  "summary": "The jo kata are set solo sequences with the staff. Iwama has the 31 jo kata (sanjuichi no jo), which Saito learned from the founder, and the 13 jo kata (jusan no jo), which Saito himself put together from partial forms he remembered. Roku no jo is a short repeating six-movement form, and it appears in the Iwama syllabus as well as at Kai.",
+  "key_points": [
+   "Saito said the form was about 24 movements in the early days and that he divided it into 31 to make it easier to learn; the name 31 jo kata was picked up by others rather than chosen by the founder.",
+   "He also said Koichi Tohei, who trained in Iwama earlier, learned a version before it was finished, which is one reason other lines' long jo kata differ from Iwama's.",
+   "The 13 jo kata is Saito's own arrangement, built by imitating parts of kata the founder had shown him, of which he remembered only about half.",
+   "Roku no jo runs from tsuki no kamae: a thrust, a high parry moving back, a stepping strike to the head, drawing the jo back to the rear left and a low counter, then round again.",
+   "TAE grades roku no jo (jo roku no kata) at 4th kyu, the 31 jo kata at 1st kyu and the 13 jo kata at shodan; the 31 is normally learned before the 13."
+  ],
+  "iwama_kai": "Kai comes through Toshinobu Suzuki, who trained under the founder from 1958 and took his group independent of the Aikikai in 1975, not through Saito. Kai doesn't publish its weapons forms, so the Iwama numbering here may not match what Kai teaches.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=763"
+   },
+   {
+    "title": "The 6 Jo Kata",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/the-6-jo-kata/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Organisation of aikido weapons",
+    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
+   },
+   {
+    "title": "History",
+    "publisher": "Takemusu Aikido Kai",
+    "url": "https://takemusuaikidokai.org/history/"
+   }
+  ]
+ },
+ "kumijo": {
+  "summary": "Kumijo (paired staff) are set forms for two partners with jo, and ken tai jo are paired forms of sword against staff. Iwama has ten kumijo, the 31 kumijo that answers the 31 jo kata movement by movement, and the 13 kata no awase. In ken tai jo the sword always attacks and the staff answers, which makes them a study of distance between body, sword and staff.",
+  "key_points": [
+   "Saito said the 31 kumijo was a recent creation of his, worked out in partner practice after students asked him for a demonstration; he also built the 13 jo awase on the founder's movements, so these are new training methods rather than new techniques.",
+   "The ten kumijo are usually described as seven codified by Saito from the founder's partner drills, with three more added in 1983 for a demonstration.",
+   "Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo.",
+   "Numbering of ken tai jo varies between Iwama groups: TAE grades seven at yondan, while an older Takemusu Aiki write-up counts three introductory awase and ten sets.",
+   "TAE places 10 kumijo, 13 kata no awase and the 31 kumijo in stages at sandan, and the 31 kumijo fully connected (ki no nagare) at yondan."
+  ],
+  "iwama_kai": "Kai comes through Toshinobu Suzuki, who trained under the founder from 1958 and took his group independent of the Aikikai in 1975, not through Saito. Kai doesn't publish its weapons forms, so the Iwama numbering here may not match what Kai teaches.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Ken tai jo",
+    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
+    "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
+   },
+   {
+    "title": "Short history of aikido weapons",
+    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
+    "url": "https://aikidoaus.com.au/library/short-history-of-aikido-weapons/"
+   },
+   {
+    "title": "Aiki-jō",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aiki-j%C5%8D"
+   },
+   {
+    "title": "History",
+    "publisher": "Takemusu Aikido Kai",
+    "url": "https://takemusuaikidokai.org/history/"
+   }
+  ]
+ },
+ "aiki-taiso": {
+  "summary": "Aiki taiso is the solo warm-up at the start of class: loosening the joints, stretching, and rehearsing the body movements that techniques use. In the Iwama tradition the partnered basics carry much of this job. Saito's classes always opened with tai no henko and morote dori kokyu ho and closed with suwari waza kokyu ho, which he saw as the founder's own pattern at Iwama. The TAE syllabus doesn't grade the warm-up itself.",
+  "key_points": [
+   "Pranin recalls every Saito class starting with tai no henko and morote dori kokyu ho and ending with suwari waza kokyu ho; Bill Witt describes the same opening and the kokyu dosa finish.",
+   "Hitohiro Saito remembers Iwama practice beginning straight away with tai no henko. He also says the founder only did long warm-ups in his last years and had taught more technique before that.",
+   "Hitohiro Saito urges hard training in tai no henko and morote dori kokyu ho, and regrets that people neglect tai no henko.",
+   "Hoa Newens, who studied with Saito, argues that basic drills (ukemi, shikko, footwork, tai sabaki) belong in every class after the warm-up, and that stretching for flexibility is a matter for your own training rather than class time.",
+   "What TAE examines from 6th kyu is ukemi, tai sabaki, tai no henko, morote dori kokyu ho and suwari waza kokyu ho, not the warm-up exercises."
+  ],
+  "iwama_kai": "",
+  "sources": [
+   {
+    "title": "Remembering Morihiro Saito Sensei, Part 1",
+    "publisher": "Aikido Journal, Stanley Pranin",
+    "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
+   },
+   {
+    "title": "Interview with Hitohiro Saito",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+   },
+   {
+    "title": "Interview with Bill Witt",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
+   },
+   {
+    "title": "Aikido Training Needs an Overhaul",
+    "publisher": "Aikido Journal, Hoa Newens",
+    "url": "https://aikidojournal.com/2024/01/09/aikido-training-needs-an-overhaul-by-hoa-newens/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   }
+  ]
+ },
+ "suwari-waza": {
+  "summary": "Suwari waza are techniques done with both partners kneeling, moving about in shikko. The Iwama curriculum treats it as basic training: it is learned early because it teaches the principles of body movement, and it starts from full seiza rather than up on the toes. The form you meet every class is suwari waza kokyu ho at the end of practice.",
+  "key_points": [
+   "The Iwama curriculum has three postures: suwari waza (both kneeling), hanmi handachi (nage kneeling, uke standing) and tachi waza (both standing). Kneeling work comes first to set correct movement early.",
+   "Iwama suwari waza starts from sitting fully in seiza, where some other styles start raised on the toes (kiza).",
+   "Saito's classes finished with suwari waza kokyu ho, so it gets practised far more than any other kneeling technique.",
+   "On the TAE syllabus, suwari waza kokyu ho is examined at every grade from 6th kyu, and suwari waza ikkyo (omote and ura) is added at 1st kyu and Shodan.",
+   "Most pins and the basic throws work from the knees (ikkyo to gokyo, irimi nage, shiho nage, kote gaeshi). Hip throws, tenchi nage and aiki otoshi don't, and kaiten nage only works from outside uke's arm."
+  ],
+  "iwama_kai": "Kai examines far more kneeling technique at kyu level: its syllabus starts with suwari waza ryote tori kokyu ho at 6th kyu and adds seated ikkyo, nikkyo, sankyo, yonkyo, rokkyo and several throws by 1st kyu. Iwama's TAE syllabus examines only suwari waza kokyu ho and, from 1st kyu, suwari waza ikkyo.",
+  "sources": [
+   {
+    "title": "Technical Curriculum of Iwama Aikido",
+    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Iwama style",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Iwama_style"
+   },
+   {
+    "title": "Remembering Morihiro Saito Sensei, Part 1",
+    "publisher": "Aikido Journal, Stanley Pranin",
+    "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Grading syllabus, 7th to 1st kyu",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "hanmi-handachi": {
+  "summary": "Hanmi handachi means half-sitting, half-standing: nage kneels and moves in shikko while uke attacks standing. Because nage is low, uke usually has to be brought down to nage's level before the technique can finish. In the Iwama curriculum it is the middle one of the three postures, between suwari waza and tachi waza.",
+  "key_points": [
+   "Bill Witt recalls Saito teaching hanmi handachi irimi nage from shomen uchi, and insisting that you always fold your partner up.",
+   "Bring uke down first in almost every technique. From below, uke's wrist is hard to reach, and a kick makes it harder still.",
+   "Some techniques need nage to stand up to finish, such as shiho nage against a two-hand or both-shoulder grab. Hip throws, aiki otoshi and juji garami don't suit the form.",
+   "Shoulder grabs (kata dori, ryokata dori) are the realistic attacks here, and you usually have to break the grip before sankyo or yonkyo.",
+   "Not a kyu-grade item on the TAE syllabus: three hanmi handachi techniques are examined at Shodan and again at Nidan."
+  ],
+  "iwama_kai": "Kai brings it in during the kyu grades with set techniques: ryote tori aiki nage from 2nd kyu, then ryokata tori tenchi nage and katate tori gyaku hanmi shihonage at 1st kyu. On Iwama's TAE syllabus it first appears at Shodan, as three techniques.",
+  "sources": [
+   {
+    "title": "Technical Curriculum of Iwama Aikido",
+    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Interview with Bill Witt",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
+   },
+   {
+    "title": "Aikido Basics: Hanmi handachiwaza",
+    "publisher": "Stefan Stenudd, stenudd.com",
+    "url": "https://www.stenudd.com/aikido/aikidobasics-hanmihandachiwaza.htm"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Grading syllabus, 7th to 1st kyu",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "ushiro-waza": {
+  "summary": "Ushiro waza are techniques against attacks from behind. The commonest is both wrists held from behind (ushiro ryote dori), but the shoulders, the collar or a wrist and the collar together can also be held from behind. In the Iwama curriculum they repeat the frontal techniques but count as more advanced, because of the extra difficulty of a grip from the rear. Saito taught them first from a static hold and then in flowing ki no nagare form.",
+  "key_points": [
+   "Almost any frontal technique has an ushiro version. What makes it harder is that you can't see the grip and uke's body is behind you.",
+   "In Saito's basic form uke is already holding both wrists from behind before nage moves. The omote ikkyo version is shown in his Takemusu Aiki vol. 1.",
+   "In moving practice uke starts in front and goes round behind, so nage's first job is to move off the line, not stand in uke's way.",
+   "Holds on both shoulders or the collar are hard to escape, so break the grip before applying the technique.",
+   "On the TAE syllabus, three ushiro waza from freely chosen attacks are examined at 1st kyu, Shodan and Nidan. At Sandan there is a free ushiro waza section at both kihon and ki no nagare level, which should show the difference between the two."
+  ],
+  "iwama_kai": "Kai sets named techniques from a rear two-wrist grab: ushiro ryote tori sankyo, sokumen irimi nage and tenchi nage at 2nd kyu, then aiki nage at 1st kyu. Iwama's TAE syllabus first asks for ushiro waza at 1st kyu, as three techniques from freely chosen attacks.",
+  "sources": [
+   {
+    "title": "Technical Curriculum of Iwama Aikido",
+    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Training notes: Ushiro ryotedori ikkyo (1), static application",
+    "publisher": "The Aikido Warrior Dojo",
+    "url": "https://theaikidowarrior.com/training-notes-ushiro-ryotedori-ikkyo-1-static-application"
+   },
+   {
+    "title": "Aikido Basics: Tachiwaza, ushiro attacks",
+    "publisher": "Stefan Stenudd, stenudd.com",
+    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-ushiro.htm"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Grading syllabus, 7th to 1st kyu",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "jiyu-waza": {
+  "summary": "Jiyu waza is free practice: uke attacks and you answer with whatever technique suits, and at higher grades there are two or more attackers (randori in some styles). In Iwama it sits at the far end of training. Saito held that hard, static basics come first and ki no nagare is the last level, and that starting with flow leaves you stuck when someone holds you strongly. On the TAE syllabus it first appears at 1st kyu.",
+  "key_points": [
+   "Saito: practice starts hard and ki no nagare is the last level; a student who begins with flowing practice can't cope with a strong grip and doesn't become well trained.",
+   "The Iwama curriculum lists jiyu waza last of seven training methods in order of difficulty, after kihon, henka, oyo, sutemi, kaeshi and iko waza.",
+   "TAE grades: one attacker at 1st kyu and two attackers at Shodan and Nidan. Nidan also has buki dori as free practice against two attackers armed with ken and jo.",
+   "At Sandan, TAE's free taijutsu and ushiro waza each call for 6 to 10 techniques at both kihon and ki no nagare level, showing the difference and the transitions. Ni nin dori comes into the Yondan free demonstration.",
+   "The Takemusu Iwama dictionary gives randori as free-style practice, often against several attackers."
+  ],
+  "iwama_kai": "Iwama examines jiyu waza from 1st kyu (one attacker), with two attackers at Shodan; the Kai kyu syllabus has no free-practice item. Kai Norwich's blog argues for testing technique against increasingly aggressive, non-compliant partners.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   },
+   {
+    "title": "Technical Curriculum of Iwama Aikido",
+    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
+   },
+   {
+    "title": "The principles of effective self defence",
+    "publisher": "Takemusu Aikido Kai Norwich (blog)",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+   }
+  ]
+ },
+ "buki-dori": {
+  "summary": "Buki dori is unarmed defence against a weapon, ending with the weapon taken away: tachi dori (sword), jo dori (staff) and tanto dori (knife, called tanken dori in TAE and the Takemusu Iwama dictionary). Saito counted all three as part of aikido and called defending bare-handed against the sword valuable training, since a blade can kill. In Iwama the weapons and the body techniques are meant to relate to each other, so the same movements turn up in both.",
+  "key_points": [
+   "The Iwama curriculum counts 10 tachi dori, 11 jo dori and 10 tanto dori techniques. The knife set is built on the ordinary taijutsu. There are also 10 jo nage, where you hold the jo and your partner grabs it.",
+   "Bill Witt notes that Saito's techniques for taking a sword or a stick are the same as the taijutsu.",
+   "Saito wanted weapons and taijutsu neither too close nor too far apart, with the weapon techniques showing up in taijutsu form. He recommended plenty of tachi dori practice.",
+   "TAE grades: one each against ken and jo at 3rd kyu, two each at 2nd kyu, and three each against ken, jo and tanken at 1st kyu and Shodan.",
+   "At Nidan, TAE examines buki dori as free practice against two attackers armed with ken and jo."
+  ],
+  "iwama_kai": "Kai's kyu syllabus has only bokken dori (sword taking), at 1st kyu, with sokumen irimi nage and kote gaeshi, and no staff or knife taking. Iwama starts buki dori at 3rd kyu against sword and staff and adds the knife at 1st kyu.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   },
+   {
+    "title": "Technical Curriculum of Iwama Aikido",
+    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Interview with Bill Witt",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Grading syllabus, 7th to 1st kyu",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
  }
 }

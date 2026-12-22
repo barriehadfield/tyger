@@ -131,6 +131,9 @@ def target_label(did):
     """Name a glossary link after where it goes, e.g. 'in Reference' or 'Stage 1 row'."""
     if did == "ref-footwork-entering-and-turning":
         return "Footwork in Reference"
+    from .doc import DEF_WHERE
+    if DEF_WHERE.get(did) == "path" or did.startswith("path-"):
+        return "in Getting started"
     if did.startswith(("def-", "ref-")):
         return "in Reference"
     m = re.match(r"grades-stage-(\d)(-.+)?$", did)
@@ -138,8 +141,6 @@ def target_label(did):
         return f"Stage {m.group(1)} row" if m.group(2) else f"Stage {m.group(1)}"
     if did.startswith("tech-"):
         return "in Techniques"
-    if did.startswith("path-"):
-        return "in My path"
     return "in the grades"
 
 

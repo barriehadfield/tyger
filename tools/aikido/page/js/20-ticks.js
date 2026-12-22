@@ -25,6 +25,7 @@ function paint() {
     e.textContent = d + ' of ' + t;
   });
   paintVids();
+  paintSyl();
 }
 // every tick change goes through tick(): saved here, timestamped, and sent to the sync service when signed in
 var TS = 'aikido-sync-ts',
@@ -62,5 +63,6 @@ document.querySelectorAll('input[data-techs]').forEach(function (c) {
 document.querySelectorAll('input[data-key]').forEach(function (c) {
   c.onchange = function () {
     tick('aikido-chk-' + c.dataset.key, c.checked ? '1' : '0');
+    paint();
   };
 });
