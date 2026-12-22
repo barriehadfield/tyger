@@ -148,6 +148,10 @@
      "match": "\\bsankyo",
      "howcast": [
       21
+     ],
+     "include": [
+      "0b-TGfZ0Xl0",
+      "a3rU0wOLPAE"
      ]
     },
     {
@@ -443,8 +447,18 @@
       ]
      ],
      "english": "Sword cuts: the solo exercises with the wooden sword (bokken), from the stance (kamae) and first cut through the numbered suburi and the awase. Kai starts from the middle guard (chudan kamae) and the basic strikes",
-     "match": "\\bken suburi|bokken suburi|\\bken kamae|bokken chudan|chudan kamae|\\b(1st|first) suburi|\\bsuburi\\b.*\\b(ken|bokken|sword)\\b|\\b(ken|bokken|sword)\\b.*\\bsuburi\\b|^sword\\b(?!.*(against|taking|staff))|^(?!.*(\\bjo\\b|\\b13\\b)).*\\bawase\\b|bokken (basics|grip)|how to hold and swing|side and diagonal cuts|first cuts|numbered cuts",
-     "howcast": []
+     "match": "\\bken suburi|bokken suburi|\\bken kamae|bokken chudan|chudan kamae|\\b(1st|first) suburi|\\bsuburi\\b.*\\b(ken|bokken|sword)\\b|\\b(ken|bokken|sword)\\b.*\\bsuburi\\b|^sword\\b(?!.*(against|taking|staff))|bokken (basics|grip)|how to hold and swing|side and diagonal cuts|first cuts|numbered cuts",
+     "howcast": [],
+     "exclude": [
+      "5VQRkcy_P0Y",
+      "9Ysa97c4o54",
+      "E2KbDrP0PfQ",
+      "Kxv_t--dOho",
+      "UHTzNuKjujg",
+      "f6d3m_1Dgfw",
+      "rLUyFlyzvjc",
+      "xnxIMuBVoDE"
+     ]
     },
     {
      "key": "kumitachi",
@@ -455,8 +469,18 @@
       ]
      ],
      "english": "Paired sword: set forms for two partners with wooden swords, attacking and answering in a fixed order",
-     "match": "kumi ?tachi|ki musubi no tachi|paired sword|ken tai ken|paired kesa|ken partner practice",
-     "howcast": []
+     "match": "kumi ?tachi|ki musubi no tachi|paired sword|ken tai ken|paired kesa|ken partner practice|^(?!.*(\\bjo\\b|\\b13\\b)).*\\bawase\\b",
+     "howcast": [],
+     "include": [
+      "5VQRkcy_P0Y",
+      "9Ysa97c4o54",
+      "E2KbDrP0PfQ",
+      "Kxv_t--dOho",
+      "UHTzNuKjujg",
+      "f6d3m_1Dgfw",
+      "rLUyFlyzvjc",
+      "xnxIMuBVoDE"
+     ]
     },
     {
      "key": "jo-suburi",
@@ -516,10 +540,11 @@
      "match": "kumi ?jo|ken tai jo|sword against staff|ken vs\\.? jo|jo vs\\.? ken|\\bjo awase|jo tsuki awase|\\b13\\b.*\\bawase\\b|\\bawase\\b.*\\bjo\\b|partnered jo|31 kumijo",
      "howcast": [],
      "include": [
-      "nO49WHpK1KE",
       "CZeXfZjg-2M",
       "SHZnOcn5MO0",
-      "ZrbY7gmSDis"
+      "ZrbY7gmSDis",
+      "gM390ZRT7Ho",
+      "nO49WHpK1KE"
      ],
      "exclude": [
       "iZ74d-a9mXQ",

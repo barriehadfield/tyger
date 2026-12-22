@@ -1,206 +1,212 @@
 {
-  "intro": "Useful pages outside this site, most of them sources for its notes and videos. They open in a new tab.",
-  "groups": [
+ "intro": "Useful pages outside this site, most of them sources for its notes and videos. They open in a new tab.",
+ "groups": [
+  {
+   "title": "Organisations and clubs",
+   "links": [
     {
-      "title": "Organisations and clubs",
-      "links": [
-        {
-          "title": "Traditional Aikido Europe",
-          "by": "Lewis Bernaldo de Quiros’s organisation",
-          "url": "https://traditionalaikido.eu/",
-          "note": "Home of the Iwama line this site follows: dojos, news, journal and the grading syllabus."
-        },
-        {
-          "title": "Seminars",
-          "by": "Traditional Aikido Europe",
-          "url": "https://traditionalaikido.eu/seminars.html",
-          "note": "Upcoming seminars across Europe. TAE advises three full seminars in the 18 months before a Dan test."
-        },
-        {
-          "title": "Takemusu Aikido Online Dojo",
-          "by": "the Iwama online dojo",
-          "url": "https://aikidoonline.org/",
-          "note": "Live online classes, daily training, weapons (bukiwaza), workshops, recordings and a blog. Offers a free week of classes."
-        },
-        {
-          "title": "Takemusu Aikido Kai Norwich",
-          "by": "the Kai club",
-          "url": "https://www.takemusu-aikido-kai-norwich.com/",
-          "note": "Club site: classes, gradings and contacts."
-        },
-        {
-          "title": "Club blog",
-          "by": "Takemusu Aikido Kai Norwich",
-          "url": "https://www.takemusu-aikido-kai-norwich.com/blog",
-          "note": "Short pieces from the club, such as relaxation in practice."
-        },
-        {
-          "title": "Takemusu Iwama Aikido Europe",
-          "by": "TIA Europe",
-          "url": "https://takemusu-iwama-aikido.org/",
-          "note": "Another Iwama network in Europe, with articles on the technical curriculum."
-        }
-      ]
+     "title": "Traditional Aikido Europe",
+     "by": "Lewis Bernaldo de Quiros’s organisation",
+     "url": "https://traditionalaikido.eu/",
+     "note": "Home of the Iwama line this site follows: dojos, news, journal and the grading syllabus."
     },
     {
-      "title": "Syllabuses and guides",
-      "links": [
-        {
-          "title": "TAE Grading Syllabus, December 2025",
-          "by": "Traditional Aikido Europe",
-          "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf",
-          "note": "The Iwama kyu and Dan syllabus (PDF), and what each grade is testing."
-        },
-        {
-          "title": "Grading syllabus, 7th to 1st kyu",
-          "by": "Takemusu Aikido Kai Norwich",
-          "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf",
-          "note": "The Kai kyu syllabus (PDF), colour-coded by grade."
-        },
-        {
-          "title": "Takemusu Iwama Aikido Learning Guide",
-          "by": "the guide this site grew from, Iwama side",
-          "url": "https://claude.ai/artifact/JaGE5KRyxEeHPzqVShQPxJ"
-        },
-        {
-          "title": "Takemusu Aikido Kai Norwich: Learning Guide",
-          "by": "the guide this site grew from, Kai side",
-          "url": "https://docs.google.com/document/d/1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4/edit"
-        },
-        {
-          "title": "Technical curriculum of Iwama aikido",
-          "by": "Aikido Australia, Takemusu Aiki Association",
-          "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/",
-          "note": "The whole Iwama curriculum laid out in one place."
-        }
-      ]
+     "title": "Seminars",
+     "by": "Traditional Aikido Europe",
+     "url": "https://traditionalaikido.eu/seminars.html",
+     "note": "Upcoming seminars across Europe. TAE advises three full seminars in the 18 months before a Dan test."
     },
     {
-      "title": "Iwama video channels",
-      "links": [
-        {
-          "title": "Takemusu Aikido Online Dojo",
-          "by": "Lewis Bernaldo de Quiros",
-          "url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-          "note": "The Iwama online dojo, including the short technique clips."
-        },
-        {
-          "title": "Traditional Aikido Europe",
-          "by": "YouTube",
-          "url": "https://www.youtube.com/@TraditionalAikidoEurope/videos"
-        },
-        {
-          "title": "Takemusu Aikido Kyokai Nederland",
-          "by": "in the TAE network",
-          "url": "https://www.youtube.com/@TakemusuAikidoNL",
-          "note": "Clear, labelled basics with Lewis."
-        },
-        {
-          "title": "Aikido Virtual Dojo",
-          "by": "Miles Kessler",
-          "url": "https://www.youtube.com/@AikidoVirtualDojo/videos",
-          "note": "Iwama techniques shown front and rear."
-        },
-        {
-          "title": "Aikido Takemusu",
-          "by": "Philippe Voarino",
-          "url": "https://www.youtube.com/@AikidoTakemusu/videos"
-        },
-        {
-          "title": "Hara Kai",
-          "by": "Marco Rubatto",
-          "url": "https://www.youtube.com/@HaraKai/videos"
-        },
-        {
-          "title": "Chet Valley Aikido",
-          "by": "solo tutorials with Lewis",
-          "url": "https://www.youtube.com/@chetvalleyaikido"
-        },
-        {
-          "title": "West Cumbria Aikido",
-          "by": "seminar clips with Lewis",
-          "url": "https://www.youtube.com/@WestCumbriaAikido"
-        },
-        {
-          "title": "Nick Regnier",
-          "by": "YouTube",
-          "url": "https://www.youtube.com/@nickregnier1"
-        },
-        {
-          "title": "West Midlands Aikido Association",
-          "by": "archive footage of Morihiro Saito",
-          "url": "https://www.youtube.com/@westmidlandsaikidoassociat7856"
-        }
-      ]
+     "title": "Takemusu Aikido Online Dojo",
+     "by": "the Iwama online dojo",
+     "url": "https://aikidoonline.org/",
+     "note": "Live online classes, daily training, weapons (bukiwaza), workshops, recordings and a blog. Offers a free week of classes."
     },
     {
-      "title": "Kai and other video channels",
-      "links": [
-        {
-          "title": "Takemusu Aikido Norwich",
-          "by": "the Norwich dojo",
-          "url": "https://www.youtube.com/@takemusuaikidonorwich9874"
-        },
-        {
-          "title": "Takemusu Aikido Kai",
-          "by": "the Japan headquarters",
-          "url": "https://www.youtube.com/@takemusuaikidokai7328"
-        },
-        {
-          "title": "UK Takemusu Aikido Kai",
-          "by": "YouTube",
-          "url": "https://www.youtube.com/@uktakemusuaikidokai4488"
-        },
-        {
-          "title": "Aikido Silverdale",
-          "by": "Dunken Francis, New Zealand (other style)",
-          "url": "https://www.youtube.com/@AIKIDOSILVERDALE"
-        }
-      ]
+     "title": "Takemusu Aikido Kai Norwich",
+     "by": "the Kai club",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/",
+     "note": "Club site: classes, gradings and contacts."
     },
     {
-      "title": "Reading",
-      "links": [
-        {
-          "title": "Aikido Journal",
-          "by": "founded by Stanley Pranin",
-          "url": "https://aikidojournal.com/",
-          "note": "Interviews and history, including Morihiro and Hitohiro Saito."
-        },
-        {
-          "title": "Aikido Journal TV",
-          "by": "video archive",
-          "url": "https://www.aikidojournal.tv/",
-          "note": "Includes Morihiro Saito’s aiki jo series."
-        },
-        {
-          "title": "Stenudd’s aikido pages",
-          "by": "Stefan Stenudd",
-          "url": "https://www.stenudd.com/aikido/",
-          "note": "A technique-by-technique reference with clear explanations."
-        },
-        {
-          "title": "Aikido Takemusu",
-          "by": "Philippe Voarino",
-          "url": "https://www.aikidotakemusu.net/",
-          "note": "Articles on Saito Sensei’s teaching."
-        },
-        {
-          "title": "The Aikido Warrior Dojo",
-          "by": "training notes",
-          "url": "https://theaikidowarrior.com/"
-        },
-        {
-          "title": "Budo Japan",
-          "by": "articles and video on Japanese martial arts",
-          "url": "https://budojapan.com/"
-        },
-        {
-          "title": "Aikido glossary",
-          "by": "London Aikido Club",
-          "url": "https://www.londonaikikai.com/aikido-glossary/"
-        }
-      ]
+     "title": "Club blog",
+     "by": "Takemusu Aikido Kai Norwich",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/blog",
+     "note": "Short pieces from the club, such as relaxation in practice."
+    },
+    {
+     "title": "Chet Valley Aikido",
+     "by": "Chet Valley Aikido club",
+     "url": "https://chetvalleyaikido.mystrikingly.com/",
+     "note": "Club website; its YouTube channel has Lewis Bernaldo de Quiros's solo tutorials."
+    },
+    {
+     "title": "Takemusu Iwama Aikido Europe",
+     "by": "TIA Europe",
+     "url": "https://takemusu-iwama-aikido.org/",
+     "note": "Another Iwama network in Europe, with articles on the technical curriculum."
     }
-  ]
+   ]
+  },
+  {
+   "title": "Syllabuses and guides",
+   "links": [
+    {
+     "title": "TAE Grading Syllabus, December 2025",
+     "by": "Traditional Aikido Europe",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf",
+     "note": "The Iwama kyu and Dan syllabus (PDF), and what each grade is testing."
+    },
+    {
+     "title": "Grading syllabus, 7th to 1st kyu",
+     "by": "Takemusu Aikido Kai Norwich",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf",
+     "note": "The Kai kyu syllabus (PDF), colour-coded by grade."
+    },
+    {
+     "title": "Takemusu Iwama Aikido Learning Guide",
+     "by": "the guide this site grew from, Iwama side",
+     "url": "https://claude.ai/artifact/JaGE5KRyxEeHPzqVShQPxJ"
+    },
+    {
+     "title": "Takemusu Aikido Kai Norwich: Learning Guide",
+     "by": "the guide this site grew from, Kai side",
+     "url": "https://docs.google.com/document/d/1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4/edit"
+    },
+    {
+     "title": "Technical curriculum of Iwama aikido",
+     "by": "Aikido Australia, Takemusu Aiki Association",
+     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/",
+     "note": "The whole Iwama curriculum laid out in one place."
+    }
+   ]
+  },
+  {
+   "title": "Iwama video channels",
+   "links": [
+    {
+     "title": "Takemusu Aikido Online Dojo",
+     "by": "Lewis Bernaldo de Quiros",
+     "url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+     "note": "The Iwama online dojo, including the short technique clips."
+    },
+    {
+     "title": "Traditional Aikido Europe",
+     "by": "YouTube",
+     "url": "https://www.youtube.com/@TraditionalAikidoEurope/videos"
+    },
+    {
+     "title": "Takemusu Aikido Kyokai Nederland",
+     "by": "in the TAE network",
+     "url": "https://www.youtube.com/@TakemusuAikidoNL",
+     "note": "Clear, labelled basics with Lewis."
+    },
+    {
+     "title": "Aikido Virtual Dojo",
+     "by": "Miles Kessler",
+     "url": "https://www.youtube.com/@AikidoVirtualDojo/videos",
+     "note": "Iwama techniques shown front and rear."
+    },
+    {
+     "title": "Aikido Takemusu",
+     "by": "Philippe Voarino",
+     "url": "https://www.youtube.com/@AikidoTakemusu/videos"
+    },
+    {
+     "title": "Hara Kai",
+     "by": "Marco Rubatto",
+     "url": "https://www.youtube.com/@HaraKai/videos"
+    },
+    {
+     "title": "Chet Valley Aikido",
+     "by": "solo tutorials with Lewis",
+     "url": "https://www.youtube.com/@chetvalleyaikido"
+    },
+    {
+     "title": "West Cumbria Aikido",
+     "by": "seminar clips with Lewis",
+     "url": "https://www.youtube.com/@WestCumbriaAikido"
+    },
+    {
+     "title": "Nick Regnier",
+     "by": "YouTube",
+     "url": "https://www.youtube.com/@nickregnier1"
+    },
+    {
+     "title": "West Midlands Aikido Association",
+     "by": "archive footage of Morihiro Saito",
+     "url": "https://www.youtube.com/@westmidlandsaikidoassociat7856"
+    }
+   ]
+  },
+  {
+   "title": "Kai and other video channels",
+   "links": [
+    {
+     "title": "Takemusu Aikido Norwich",
+     "by": "the Norwich dojo",
+     "url": "https://www.youtube.com/@takemusuaikidonorwich9874"
+    },
+    {
+     "title": "Takemusu Aikido Kai",
+     "by": "the Japan headquarters",
+     "url": "https://www.youtube.com/@takemusuaikidokai7328"
+    },
+    {
+     "title": "UK Takemusu Aikido Kai",
+     "by": "YouTube",
+     "url": "https://www.youtube.com/@uktakemusuaikidokai4488"
+    },
+    {
+     "title": "Aikido Silverdale",
+     "by": "Dunken Francis, New Zealand (other style)",
+     "url": "https://www.youtube.com/@AIKIDOSILVERDALE"
+    }
+   ]
+  },
+  {
+   "title": "Reading",
+   "links": [
+    {
+     "title": "Aikido Journal",
+     "by": "founded by Stanley Pranin",
+     "url": "https://aikidojournal.com/",
+     "note": "Interviews and history, including Morihiro and Hitohiro Saito."
+    },
+    {
+     "title": "Aikido Journal TV",
+     "by": "video archive",
+     "url": "https://www.aikidojournal.tv/",
+     "note": "Includes Morihiro Saito’s aiki jo series."
+    },
+    {
+     "title": "Stenudd’s aikido pages",
+     "by": "Stefan Stenudd",
+     "url": "https://www.stenudd.com/aikido/",
+     "note": "A technique-by-technique reference with clear explanations."
+    },
+    {
+     "title": "Aikido Takemusu",
+     "by": "Philippe Voarino",
+     "url": "https://www.aikidotakemusu.net/",
+     "note": "Articles on Saito Sensei’s teaching."
+    },
+    {
+     "title": "The Aikido Warrior Dojo",
+     "by": "training notes",
+     "url": "https://theaikidowarrior.com/"
+    },
+    {
+     "title": "Budo Japan",
+     "by": "articles and video on Japanese martial arts",
+     "url": "https://budojapan.com/"
+    },
+    {
+     "title": "Aikido glossary",
+     "by": "London Aikido Club",
+     "url": "https://www.londonaikikai.com/aikido-glossary/"
+    }
+   ]
+  }
+ ]
 }

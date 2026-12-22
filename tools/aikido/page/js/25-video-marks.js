@@ -1,9 +1,9 @@
-// Video status, one per video (by YouTube id): watched, favourite or not good. It is set only in the video dialog,
+// Video status, one per video (by YouTube id): watched, favourite or not useful. It is set only in the video dialog,
 // stored like the ticks (aikido-vid-<id> = '0' | 'w' | 's' | 'x', written through tick()) so it syncs, and shown as a
 // small mark next to every listing of that video: page tables and lists, and the dialog's own list.
 var VS = 'aikido-vid-',
   VSTATES = ['0', 'w', 's', 'x'],
-  VLABEL = { 0: 'Mark video', w: 'Watched', s: 'Favourite', x: 'Not good' },
+  VLABEL = { 0: 'Mark video', w: 'Watched', s: 'Favourite', x: 'Not useful' },
   VICON = { 0: '\u25cb', w: '\u2713', s: '\u2605', x: '\u2717' };
 function vidId(u) {
   var m = /[?&]v=([\w-]{11})/.exec(u || '');

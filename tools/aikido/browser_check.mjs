@@ -166,11 +166,13 @@ async function checkDialog(b) {
     } else {
       // video status: one button cycles unmarked → watched → favourite → not good → unmarked, shown on every listing
       const vid = (s.src.match(/embed\/([\w-]{11})/) || [])[1];
-      const marks = () => pg.evaluate((id) => ({ btn: document.querySelector('.vd-mark').textContent,
+      const marks = () => pg.evaluate((id) => ({ btn: document.querySelector('.vd-marks button.on')?.dataset.s || '-',
         page: [...document.querySelectorAll(`main .vid[data-u*="v=${id}"]`)].map((e) => e.dataset.vs || '-').join(''),
         list: document.querySelector('.vd-g button.on').dataset.vs || '-' }), vid);
-      for (const want of ['w', 's', 'x', '-']) {
-        await pg.click('.vd-mark'); const m = await marks();
+      // Now playing: three labelled buttons; clicking the one that's on clears the mark
+      for (const [btn, want] of [['w', 'w'], ['s', 's'], ['x', 'x'], ['x', '-']]) {
+        await pg.click(`.vd-marks button[data-s=${btn}]`); const m = await marks();
+        if (m.btn !== want) fail(`dialog: mark button ${btn} should leave ${want} on, got ${m.btn}`);
         if (!m.page || [...m.page].some((c) => c !== want) || m.list !== want) fail(`dialog: video status ${want} not shown everywhere ${JSON.stringify(m)}`);
       }
       await lv(pg.locator('.vd-info .happy input'), 1);
@@ -242,7 +244,7 @@ async function checkSyllabus(b) {
         note: !!document.querySelector('.vd-info .syl-note'), tabs: [...document.querySelectorAll('.vd-tabs button')].map((x) => x.textContent) }));
       if (!d.open || !/^All videos for ikkyo/.test(d.head) || !d.note) fail(`syllabus: name did not open the technique with its stage notes ${JSON.stringify(d)}`);
       // marking a video updates the card's watched count
-      await pg.click('.vd-mark'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      await pg.click('.vd-marks button[data-s=w]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
       const prog = await card.locator('.syl-prog').textContent();
       if (!/^1 of \d+ watched$/.test(prog)) fail(`syllabus: watched count after marking a video: ${prog}`);
       // a card's video opens the dialog with only the technique tab
@@ -341,7 +343,7 @@ async function checkUnsure(b) {
   const r = await pg.evaluate(async () => ({ clip: await navigator.clipboard.readText(), open: document.getElementById('vd').open, txt: document.querySelector('main button.unsure.done')?.textContent }));
   if (r.clip !== u || r.open || r.txt !== 'link copied') fail(`unsure: click did not copy the link only ${JSON.stringify(r)}`);
   await q.evaluate((e) => e.closest('.vid').querySelector('a.yt').click());
-  if (!(await pg.locator('.vd-ctl .vd-q button.unsure').count())) fail('unsure: no marker in the dialog control bar');
+  if (!(await pg.locator('.vd-np .vd-q button.unsure').count())) fail('unsure: no marker on the Now playing line');
   await pg.context().close();
   return 'unsure markers';
 }
@@ -512,7 +514,7 @@ async function checkSync(b) {
   await lv(happy(c, 'sankyo'), 0); await lv(happy(c, 'yonkyo'), 1); await c.waitForTimeout(800);
   // a video status set on one device reaches the other
   const v = c.locator('#tech-ikkyo ~ .tw a.yt').first(); const vid = (await v.getAttribute('href')).match(/v=([\w-]{11})/)[1];
-  await v.scrollIntoViewIfNeeded(); await v.click(); await c.click('.vd-mark'); await c.click('.vd-mark'); await c.keyboard.press('Escape');
+  await v.scrollIntoViewIfNeeded(); await v.click(); await c.click('.vd-marks button[data-s=s]'); await c.keyboard.press('Escape');
   await c.waitForTimeout(800);
   await a.reload(); await a.waitForTimeout(600);
   if (await a.evaluate((id) => document.querySelector(`.vid[data-u*="v=${id}"]`).dataset.vs, vid) !== 's') fail('sync: video status did not reach the other device');

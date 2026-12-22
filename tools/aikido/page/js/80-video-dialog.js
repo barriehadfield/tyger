@@ -236,9 +236,18 @@
     yp.setPlaybackRate(r === 1 ? 0.5 : r === 0.5 ? 0.25 : 1);
     setTimeout(upd, 150);
   };
-  var vdq = document.createElement('span');
-  vdq.className = 'vd-q';
-  q('.vd-mark').after(vdq);
+  // the line under the controls: what's playing, and the buttons that mark it
+  var np = document.createElement('div');
+  np.className = 'vd-np';
+  np.innerHTML =
+    '<div class="vd-npt"><span class="vd-npl">Now playing</span> <b></b> <span class="vd-q"></span></div>' +
+    '<div class="vd-marks" role="group" aria-label="Mark this video">' +
+    '<button type="button" data-s="w" aria-pressed="false">\u2713 Watched</button>' +
+    '<button type="button" data-s="s" aria-pressed="false">\u2605 Favourite</button>' +
+    '<button type="button" data-s="x" aria-pressed="false">\u2717 Not useful</button></div>';
+  q('.vd-ctl').after(np);
+  q('.vd-mark').remove();
+  var vdq = np.querySelector('.vd-q');
   // the heading beside the close button: the technique (in its styles' colours), or the seminar, row or section
   function heading(html, text) {
     ttl.textContent = '';
@@ -282,6 +291,7 @@
     tick2 = setInterval(upd, 250);
     semChapters(it.u);
     // the heading is what the window is about (heading()); a video filed where we're not sure gets its ? here
+    np.querySelector('.vd-npt b').textContent = it.t;
     vdq.textContent = '';
     if (UNSURE[vidId(it.u)]) vdq.appendChild(unsureBtn(it.u));
     yt.href = it.u;
@@ -290,26 +300,25 @@
     });
     markBtn();
   }
-  // the one place a video's status is set: each click moves to the next state, back round to unmarked
-  var bmark = q('.vd-mark');
+  // the one place a video's status is set: Watched, Favourite or Not useful; clicking the one that's on clears it
+  var marks = [].slice.call(np.querySelectorAll('.vd-marks button'));
   function markBtn() {
     var s = vstatus(vidId(cur)) || '0';
-    // just the mark, in the control bar under the video, so it reads as this video's (the name is in the tooltip)
-    bmark.textContent = VICON[s];
-    bmark.title =
-      (s === '0' ? 'Not marked' : VLABEL[s]) + ': click to change (watched, favourite, not good, clear)';
-    bmark.setAttribute(
-      'aria-label',
-      'This video: ' + (s === '0' ? 'not marked' : VLABEL[s]) + '. Click to change'
-    );
-    if (s !== '0') bmark.dataset.vs = s;
-    else delete bmark.dataset.vs;
+    marks.forEach(function (b) {
+      var on = b.dataset.s === s;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+      b.title = on
+        ? 'Marked ' + VLABEL[s].toLowerCase() + ': click to clear'
+        : 'Mark this video as ' + VLABEL[b.dataset.s].toLowerCase();
+    });
   }
-  bmark.onclick = function () {
-    var s = vstatus(vidId(cur)) || '0';
-    setVid(vidId(cur), VSTATES[(VSTATES.indexOf(s) + 1) % VSTATES.length]);
-    markBtn();
-  };
+  marks.forEach(function (b) {
+    b.onclick = function () {
+      setVid(vidId(cur), (vstatus(vidId(cur)) || '0') === b.dataset.s ? '0' : b.dataset.s);
+      markBtn();
+    };
+  });
   function show(i) {
     var c = ctxs[i];
     if (VD) {
@@ -504,7 +513,7 @@
     chapT = [];
   chap.className = 'vd-chap';
   chap.hidden = true;
-  q('.vd-ctl').after(chap);
+  np.after(chap);
   function seekTo(t) {
     if (yp && yp.seekTo) {
       yp.seekTo(t, true);
