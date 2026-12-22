@@ -248,7 +248,7 @@
   var np = document.createElement('div');
   np.className = 'vd-np';
   np.innerHTML =
-    '<div class="vd-npt"><span class="vd-npl">Now playing</span> <b></b> <span class="vd-q"></span></div>' +
+    '<div class="vd-npt"><b></b> <span class="vd-q"></span><span class="vd-ch">Channel: <a target="_blank" rel="noopener noreferrer"></a></span></div>' +
     '<div class="vd-marks" role="group" aria-label="Mark this video">' +
     '<button type="button" data-s="w" aria-pressed="false">\u2713 Watched</button>' +
     '<button type="button" data-s="s" aria-pressed="false">\u2605 Favourite</button>' +
@@ -301,6 +301,14 @@
     semChapters(it.u);
     // the heading is what the window is about (heading()); a video filed where we're not sure gets its ? here
     np.querySelector('.vd-npt b').textContent = it.t;
+    // the YouTube channel it comes from, opening in a new tab (from its source label)
+    var ch = CHANNELS[(it.src || '').replace(/[()\s]/g, '')],
+      chl = np.querySelector('.vd-ch');
+    chl.hidden = !ch;
+    if (ch) {
+      chl.lastChild.textContent = ch[0];
+      chl.lastChild.href = ch[1];
+    }
     vdq.textContent = '';
     if (UNSURE[vidId(it.u)]) vdq.appendChild(unsureBtn(it.u));
     yt.href = it.u;

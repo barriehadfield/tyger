@@ -55,7 +55,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkVideoProgress(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -98,6 +98,18 @@ async function checkVideoProgress(b) {
   if (n0 !== 10 || !/Show 3 more/.test(more) || n1 !== 13) fail(`progress videos: show more ${JSON.stringify({ n0, more, n1 })}`);
   await pg.context().close();
   return 'videos in progress';
+}
+// the video window names the video's YouTube channel, linked to open in a new tab
+async function checkChannel(b) {
+  const pg = await fresh(b);
+  await pg.locator('.vid a.yt').first().click();
+  await pg.waitForTimeout(300);
+  const c = await pg.evaluate(() => { const e = document.querySelector('#vd .vd-ch'); const a = e && e.querySelector('a'); return e && [e.hidden, a.textContent, a.href, a.target]; });
+  if (!c || c[0] || !c[1] || !/^https:\/\/www\.youtube\.com\/(channel\/UC|@)/.test(c[2]) || c[3] !== '_blank') fail(`channel line wrong: ${JSON.stringify(c)}`);
+  const none = await pg.evaluate(() => [...document.querySelectorAll('.vid .src')].filter((s) => !CHANNELS[s.textContent.replace(/[()\s]/g, '')]).map((s) => s.textContent));
+  if (none.length) fail(`labels with no channel link: ${[...new Set(none)].join(', ')}`);
+  await pg.context().close();
+  return 'channel line';
 }
 // a new visitor gets the welcome: Proceed only once the terms are ticked, Esc can't skip it, it doesn't come back; Help reopens it
 async function checkWelcome(b) {

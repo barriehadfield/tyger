@@ -5,7 +5,7 @@ import html
 import json
 import re
 
-from .config import TECHNIQUES, load, page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
+from .config import SOURCES, TECHNIQUES, load, page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
 from .sections import attack_index, technique_shell, fill_techniques, links_section, seminars_section
 from .syllabus import syllabus_section
@@ -113,6 +113,9 @@ def build(path_xml, grades_xml, ref_xml, out):
     concepts = json.dumps(CONCEPTS, ensure_ascii=False)
     sems = json.dumps(sem_tech, ensure_ascii=False).replace("</", "<\\/")
     tpeople = json.dumps(TITLE_PEOPLE, ensure_ascii=False)
+    # label -> [YouTube channel name, channel link], for the video window's "Channel" line
+    chans = json.dumps({k: [v["youtube"][0], v.get("channel_url") or "https://www.youtube.com/channel/" + v["channel_id"]]
+                        for k, v in SOURCES["labels"].items() if v.get("youtube") and (v.get("channel_id") or v.get("channel_url"))}, ensure_ascii=False)
     navh = []
     for lvl, hid, title, tab in allnav:
         if lvl > 3:
@@ -130,7 +133,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Takemusu aikido video guide</title>
+<title>Takemusu aikido video library</title>
 <meta name="claude:search" content="A private reference site for aikido training at two clubs, Iwama and Takemusu Aikido Kai. Grade-by-grade tables compare the two syllabuses with linked training videos, and every technique name links to its definition. Dark, searchable, works on phone and desktop, with a column switch for one style.">
 <link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
@@ -139,7 +142,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <body data-noembed="{noembed()}" data-unsure="{unsure()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
 <div class="top">
  <button id="menu" aria-label="Menu">\u2630</button>
- <a class="brand" href="#techniques"><span class="b-long">Takemusu aikido</span><span class="b-short">Aikido</span><small>video guide</small></a>
+ <a class="brand" href="#techniques"><span class="b-long">Takemusu aikido</span><span class="b-short">Aikido</span><small>video library</small></a>
  <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
@@ -166,7 +169,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 {asset('welcome.html')}
 <button id="totop" aria-label="Back to top">\u2191</button>
 <dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><button type="button" class="vd-fwd" aria-label="Forward 5 seconds">5s \u21bb</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><button type="button" class="vd-rate" title="Speed: click to change (1\u00d7, \u00bd\u00d7, \u00bc\u00d7)" aria-label="Playback speed">1\u00d7</button><button type="button" class="vd-mark" hidden></button><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
-<script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};var SEMS={sems};</script>
+<script>var NAMES={names};var TECHNAMES={technames};var LAB_PEOPLE={people};var TITLE_PEOPLE={tpeople};var CONCEPTS={concepts};var SEMS={sems};var CHANNELS={chans};</script>
 <script>{page_js()}</script>
 </body>
 </html>

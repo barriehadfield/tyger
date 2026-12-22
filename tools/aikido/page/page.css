@@ -553,3 +553,6 @@ a.yt.yt-out::after {
 .wl-scroll:focus{outline:none}
 .brand .b-short{display:none}
 @media (max-width:480px){.brand .b-long{display:none}.brand .b-short{display:inline}}
+
+/* Now playing: the channel the video comes from, linked */
+.vd-ch{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.vd-ch a{color:var(--or);text-decoration:none}.vd-ch a:hover{text-decoration:underline}

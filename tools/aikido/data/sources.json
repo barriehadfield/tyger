@@ -158,7 +158,8 @@
    "youtube": [
     "Howcast"
    ],
-   "people": "Howcast, New York Aikikai"
+   "people": "Howcast, New York Aikikai",
+   "channel_url": "https://www.youtube.com/@Howcast"
   },
   "ASD": {
    "style": "oth",
@@ -253,7 +254,8 @@
    "youtube": [
     "Wellsprings Aikido"
    ],
-   "people": "Wellsprings Aikido, Dorset"
+   "people": "Wellsprings Aikido, Dorset",
+   "channel_id": "UCsb454447PcvIL9rZoz38rQ"
   }
  },
  "_credit_names": "A credit written in words after a video, e.g. '(Nick Regnier)', and the label it means.",
