@@ -300,6 +300,10 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
 - **Removing someone completely:** also delete their rows from `ticks` and `sessions`.
 
+## Welcome dialog
+
+`page/welcome.html` (markup and the terms) and `page/js/15-welcome.js`. A first visit must tick the terms and press Proceed; `aikido-welcome` in localStorage holds the version accepted. To show it to everyone again (changed terms, or a "what's new" after launch), raise `WELCOME` in 15-welcome.js. Help › About and terms reopens it. Not synced: it shows before anyone can sign in, so syncing it would change nothing. The browser checks set `aikido-welcome` for every page except `checkWelcome`.
+
 ## Watching the channels for new videos
 
 `python3 -I tools/aikido/channels.py --refetch` lists everything on every channel we take videos from (Videos and Shorts tabs, through YouTube's browse API, one request every 2.5s, cached in `tools/aikido/.cache/channels/`), then writes every video not yet on the site to `tools/aikido/.cache/channels/new.md`. Without `--refetch` it reuses the cached lists; `--refetch TAE NR` refreshes just those labels. It stops at a challenge page.

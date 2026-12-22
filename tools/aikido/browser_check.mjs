@@ -23,6 +23,7 @@ try {
     await pg.close();
   }
   const pg = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  await pg.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
   await pg.goto(url);
   // every nav link lands its target just under the top bar
   const [n, off] = await pg.evaluate(async () => {
@@ -54,7 +55,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkVideoProgress(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -98,6 +99,32 @@ async function checkVideoProgress(b) {
   await pg.context().close();
   return 'videos in progress';
 }
+// a new visitor gets the welcome: Proceed only once the terms are ticked, Esc can't skip it, it doesn't come back; Help reopens it
+async function checkWelcome(b) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  const pg = await ctx.newPage();
+  await pg.goto(url);
+  const st = () => pg.evaluate(() => [document.getElementById('welcome').open, document.querySelector('.wl-go').disabled]);
+  let v = await st();
+  if (!v[0] || !v[1]) fail(`welcome: should open with Proceed disabled ${JSON.stringify(v)}`);
+  await pg.keyboard.press('Escape');
+  if (!(await st())[0]) fail('welcome: Esc closed it before the terms were accepted');
+  const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.getElementById('welcome').scrollWidth > document.getElementById('welcome').clientWidth + 1);
+  if (wide) fail('welcome: wider than a 390px screen');
+  await pg.click('#wl-ok');
+  await pg.click('.wl-go');
+  if ((await st())[0]) fail('welcome: Proceed did not close it');
+  await pg.reload();
+  if ((await st())[0]) fail('welcome: came back after being accepted');
+  await pg.evaluate(() => document.querySelector('.wl-again').click());
+  v = await st();
+  if (!v[0] || v[1]) fail(`welcome: Help should reopen it, already ticked ${JSON.stringify(v)}`);
+  await pg.keyboard.press('Escape');
+  if ((await st())[0]) fail('welcome: Esc should close it once accepted');
+  await ctx.close();
+  return 'welcome';
+}
 // a new visitor sees Iwama only
 async function checkStyleDefault(b) {
   const ctx = await b.newContext();
@@ -114,7 +141,7 @@ async function fresh(b, w = 1400, sync = null) {
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (r) => r.abort());
   if (sync) await ctx.route(/aikido-sync\.tyger\.workers\.dev/, sync);
   // the checks expect both styles showing (a new visitor gets Iwama: checked in checkStyleDefault)
-  await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); if (!localStorage.getItem('aikido-welcome')) localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`${w}px: page error: ${e.message}`));
   await pg.goto(url);
