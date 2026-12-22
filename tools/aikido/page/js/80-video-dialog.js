@@ -267,6 +267,7 @@
     seek.value = 0;
     tnow.textContent = '0:00';
     tdur.textContent = '';
+    markSeen(vidId(it.u));
     var id = vid(it.u),
       st = start(it.u),
       f = document.createElement('iframe');

@@ -4,7 +4,13 @@
 var paintProg = (function () {
   var box = document.querySelector('#progress .prog-in');
   if (!box) return null;
-  var filter = 'all',
+  var vfilter = 's',
+    // which half is showing: 'tech' (levels) or 'vid' (videos); remembered in this browser
+    pview = store.get('aikido-prog-view') === 'vid' ? 'vid' : 'tech',
+    // lists show their first SHOW entries; a list's "Show more" opens it fully (open[list name] = 1)
+    SHOW = 10,
+    opened = {},
+    filter = 'all',
     limit = 150,
     NAMES = null;
   // every thing that has a level, by storage key: {name, where, tech | go}
@@ -280,6 +286,46 @@ var paintProg = (function () {
     }
     return d;
   }
+  // the first SHOW rows of a list, then a button that shows the rest
+  function addRows(parent, rows, name) {
+    var all = opened[name] ? rows : rows.slice(0, SHOW);
+    all.forEach(function (r) {
+      parent.appendChild(r);
+    });
+    if (rows.length > all.length) {
+      var more = el('button', 'prog-more prog-showmore', 'Show ' + (rows.length - all.length) + ' more');
+      more.type = 'button';
+      more.onclick = function () {
+        opened[name] = 1;
+        render();
+      };
+      parent.appendChild(more);
+    }
+  }
+  // the switch between the two halves
+  function viewSwitch(nTech, nVid) {
+    var w = el('div', 'prog-view');
+    w.setAttribute('role', 'tablist');
+    [
+      ['tech', 'Techniques', nTech],
+      ['vid', 'Videos', nVid]
+    ].forEach(function (x) {
+      var b = el('button', pview === x[0] ? 'on' : '');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', pview === x[0]);
+      b.dataset.view = x[0];
+      b.appendChild(document.createTextNode(x[1] + ' '));
+      b.appendChild(el('span', 'prog-view-n', x[2]));
+      b.onclick = function () {
+        pview = x[0];
+        store.set('aikido-prog-view', pview);
+        render();
+      };
+      w.appendChild(b);
+    });
+    return w;
+  }
   function render() {
     var th = things(),
       keys = Object.keys(th),
@@ -295,6 +341,19 @@ var paintProg = (function () {
     var hist = box.querySelector('.prog-hist'),
       histOpen = hist && hist.open;
     box.textContent = '';
+    // videos viewed or marked
+    var vs = seenAll(),
+      ts0 = jget(TS) || {};
+    Object.keys(ts0).forEach(function (k) {
+      var m = /^aikido-vid-([\w-]{11})$/.exec(k);
+      if (m && vstatus(m[1])) vs[m[1]] = 1;
+    });
+    var nVid = Object.keys(vs).length;
+    box.appendChild(viewSwitch(keys.filter(lvk).length, nVid));
+    if (pview === 'vid') {
+      box.appendChild(videosPart());
+      return;
+    }
     box.appendChild(
       el(
         'p',
@@ -347,6 +406,7 @@ var paintProg = (function () {
       h.appendChild(el('b', 'l' + l, LVNAME[l]));
       h.appendChild(el('span', '', ' ' + list.length));
       g.appendChild(h);
+      var rows = [];
       list.forEach(function (x) {
         var r = el('div', 'prog-ev'),
           what = el('span', 'what');
@@ -364,8 +424,9 @@ var paintProg = (function () {
           w.classList.add('due');
         }
         r.appendChild(w);
-        g.appendChild(r);
+        rows.push(r);
       });
+      addRows(g, rows, 'lv' + l + filter);
       box.appendChild(g);
     });
     if (!any)
@@ -393,9 +454,112 @@ var paintProg = (function () {
     if (histOpen) hh.open = true;
     box.appendChild(hh);
   }
+  // Videos: the ones you've marked, by mark (with the date), and every one you've opened, newest first
+  var VIDS = null;
+  function pageVid(id) {
+    if (!VIDS) {
+      VIDS = {};
+      // techniques first, so a video opens with its technique's list
+      [].forEach.call(document.querySelectorAll('#techniques .vid[data-u], .vid[data-u]'), function (v) {
+        var m = /[?&]v=([\w-]{11})/.exec(v.dataset.u);
+        if (m && !VIDS[m[1]]) VIDS[m[1]] = v;
+      });
+    }
+    return VIDS[id];
+  }
+  function vidRow(id, t, mark) {
+    var v = pageVid(id);
+    if (!v) return null;
+    var r = el('div', 'prog-ev'),
+      what = el('span', 'what'),
+      a = v.querySelector('a.yt'),
+      lb = v.querySelector('.lbl'),
+      src = v.querySelector('.src');
+    r.appendChild(el('span', 'tm', t ? short(t) : '\u2014'));
+    var b = el('button', 'prog-n prog-v', a.textContent);
+    b.type = 'button';
+    b.dataset.v = id;
+    if (mark) b.dataset.vs = mark;
+    what.appendChild(b);
+    if (lb) what.appendChild(el('span', lb.className, lb.textContent));
+    if (src) what.appendChild(el('span', 'where', ' ' + src.textContent));
+    var h = v.closest('#techniques') && v.closest('.tw');
+    while (h && !(h.matches && h.matches('h3.tk'))) h = h.previousElementSibling;
+    if (h) what.appendChild(el('span', 'where', ' \u00b7 ' + h.textContent.replace(/^#/, '').trim()));
+    r.appendChild(what);
+    r.appendChild(el('span', 'ch', t ? ago(t) : ''));
+    return r;
+  }
+  function videosPart() {
+    var ts = jget(TS) || {},
+      by = { s: [], w: [], x: [] },
+      seen = seenAll();
+    Object.keys(ts).forEach(function (k) {
+      var m = /^aikido-vid-([\w-]{11})$/.exec(k);
+      var s = m && vstatus(m[1]);
+      if (s && by[s]) by[s].push({ id: m[1], t: ts[k] > 1e12 ? ts[k] : 0 });
+    });
+    var viewed = Object.keys(seen).map(function (id) {
+      return { id: id, t: seen[id] };
+    });
+    var g = el('section', 'prog-vids');
+    g.appendChild(
+      el(
+        'p',
+        'prog-lead',
+        'The videos you\u2019ve marked in the video window, by mark, with the date you marked them; and every video you\u2019ve opened (Viewed, on this device). Click a title to play it.'
+      )
+    );
+    var sum = el('div', 'prog-sum');
+    [
+      ['s', '\u2605 Favourite', by.s],
+      ['w', '\u2713 Watched', by.w],
+      ['x', '\u2717 Not useful', by.x],
+      ['v', 'Viewed', viewed]
+    ].forEach(function (x) {
+      var t = el('button', 'prog-tile vt-' + x[0] + (vfilter === x[0] ? ' on' : ''));
+      t.type = 'button';
+      t.appendChild(el('div', 'n', x[2].length));
+      t.appendChild(el('div', 'l', x[1]));
+      t.onclick = function () {
+        vfilter = x[0];
+        render();
+      };
+      sum.appendChild(t);
+    });
+    g.appendChild(sum);
+    var list = (vfilter === 'v' ? viewed : by[vfilter]).sort(function (a, b) {
+      return b.t - a.t;
+    });
+    var rows = [];
+    list.forEach(function (x) {
+      var r = vidRow(x.id, x.t, vfilter === 'v' ? vstatus(x.id) : vfilter);
+      if (r) rows.push(r);
+    });
+    addRows(g, rows, 'v' + vfilter);
+    if (!list.length)
+      g.appendChild(
+        el(
+          'p',
+          'prog-empty',
+          vfilter === 'v'
+            ? 'Nothing yet. Every video you open is listed here, newest first.'
+            : 'Nothing marked ' +
+                { s: 'favourite', w: 'watched', x: 'not useful' }[vfilter] +
+                ' yet. Mark a video under it in the video window.'
+        )
+      );
+    return g;
+  }
   // names without videos (or items) jump to their place; techniques with videos open the dialog (48-syllabus.js)
   box.addEventListener('click', function (e) {
     var b = e.target.closest('.prog-n');
+    // a video opens in the video window, from its place on the page
+    if (b && b.dataset.v) {
+      var v = pageVid(b.dataset.v);
+      if (v) v.querySelector('a.yt').click();
+      return;
+    }
     if (b && b.dataset.go) jump(b.dataset.go);
   });
   var paint = function () {

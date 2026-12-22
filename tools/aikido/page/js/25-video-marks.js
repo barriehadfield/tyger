@@ -20,9 +20,21 @@ function paintVids() {
     else delete e.dataset.vs;
   });
 }
+// videos opened in the dialog, newest view per video: aikido-seen = {YouTube id: ms}; kept in this browser only
+var SEEN = 'aikido-seen';
+function seenAll() {
+  return jget(SEEN) || {};
+}
+function markSeen(id) {
+  if (!id) return;
+  var s = seenAll();
+  s[id] = Date.now();
+  store.set(SEEN, JSON.stringify(s));
+}
 function setVid(id, v) {
   if (!id) return;
   tick(VS + id, v);
   paintVids();
   paintSyl();
+  if (typeof paintProg === 'function') paintProg();
 }

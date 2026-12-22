@@ -54,7 +54,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -68,6 +68,36 @@ async function lv(loc, n) {
 }
 
 // A fresh browser profile with YouTube blocked (fast, offline, deterministic) and, optionally, a fake sync service.
+// Progress lists videos by mark, and every video opened; a name there opens it in the video window
+async function checkVideoProgress(b) {
+  const pg = await fresh(b);
+  const link = pg.locator('#tech-ukemi ~ .tw a.yt').first();
+  const t = (await link.textContent()).trim();
+  await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForTimeout(300);
+  await pg.click('.vd-marks button[data-s=s]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  await pg.click('.tabsw button[data-tab=prog]');
+  await pg.click('.prog-view button[data-view=vid]');
+  const fav = await pg.evaluate(() => [document.querySelector('.prog-tile.vt-s .n')?.textContent, [...document.querySelectorAll('.prog-vids .prog-v')].map((e) => e.textContent)]);
+  if (fav[0] !== '1' || !fav[1].includes(t)) fail(`progress videos: favourite not listed ${JSON.stringify(fav)}`);
+  await pg.click('.prog-tile.vt-v');
+  if (!(await pg.$$eval('.prog-vids .prog-v', (l) => l.map((e) => e.textContent))).includes(t)) fail('progress videos: opened video not in Viewed');
+  await pg.locator('.prog-vids .prog-v').first().click(); await pg.waitForTimeout(300);
+  if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('progress videos: a video name should open the video window');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  // a list shows 10, then "Show N more" opens the rest; the switch is remembered
+  await pg.evaluate(() => { const ids = [...new Set([...document.querySelectorAll('#techniques .vid[data-u]')].map((v) => v.dataset.u.match(/v=([\w-]{11})/)[1]))].slice(0, 13);
+    const ts = JSON.parse(localStorage.getItem('aikido-sync-ts') || '{}'); ids.forEach((id, i) => { localStorage.setItem('aikido-vid-' + id, 'w'); ts['aikido-vid-' + id] = Date.now() - i * 1000; });
+    localStorage.setItem('aikido-sync-ts', JSON.stringify(ts)); });
+  await pg.reload(); await pg.click('.tabsw button[data-tab=prog]');
+  if (!(await pg.locator('.prog-view button[data-view=vid].on').count())) fail('progress videos: the Videos switch should be remembered');
+  await pg.click('.prog-tile.vt-w');
+  const n0 = await pg.locator('.prog-vids .prog-v').count(), more = await pg.textContent('.prog-showmore').catch(() => '');
+  await pg.click('.prog-showmore').catch(() => {});
+  const n1 = await pg.locator('.prog-vids .prog-v').count();
+  if (n0 !== 10 || !/Show 3 more/.test(more) || n1 !== 13) fail(`progress videos: show more ${JSON.stringify({ n0, more, n1 })}`);
+  await pg.context().close();
+  return 'videos in progress';
+}
 // a new visitor sees Iwama only
 async function checkStyleDefault(b) {
   const ctx = await b.newContext();
@@ -365,6 +395,7 @@ async function checkLevels(b) {
   // the Progress tab points you to it: a count on the tab, then the oldest due, one at a time
   if ((await pg.textContent('.tabsw [data-tab=prog] .tab-n')) !== '1') fail('levels: the Progress tab should show 1 due');
   await pg.click('.tabsw button[data-tab=prog]');
+  if (!(await pg.locator('.prog-view button[data-view=tech].on').count())) fail('levels: Progress should open on Techniques');
   if (!/kote gaeshi/.test(await pg.textContent('.prog-rev h2'))) fail('levels: Look at this again should show kote gaeshi');
   await pg.click('.prog-rev .lvl-ok');
   if (!/Nothing to look at again/.test(await pg.textContent('.prog-rev')) || (await pg.isVisible('.tabsw .tab-n'))) fail('levels: confirming should clear what is due');

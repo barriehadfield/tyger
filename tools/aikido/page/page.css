@@ -498,3 +498,15 @@ button.prog-tile{font:inherit;text-align:left;color:inherit;cursor:pointer}butto
 .happy:has(.lvl.big){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .happy .lvl.big{flex:0 0 100%;margin-left:-3px}
 .happy .lvl.big~.lvl-when{flex:none}
+/* Progress: videos by mark */
+.prog-vids{margin:28px 0 0;border-top:1px solid var(--line);padding-top:14px}.prog-vids-h{font-size:18px;margin:0 0 10px;color:var(--ink)}
+.prog-tile.vt-s .n{color:#f5c542}.prog-tile.vt-w .n{color:#8fd694}.prog-tile.vt-x .n{color:#e57373}.prog-tile.vt-v .n{color:var(--ink)}
+.prog-v[data-vs=w]::before{content:'\2713  ';color:#8fd694}.prog-v[data-vs=s]::before{content:'\2605  ';color:#f5c542}.prog-v[data-vs=x]::before{content:'\2717  ';color:#e57373}
+.prog-ev .what .lbl{margin-left:6px}
+/* Progress: Techniques | Videos */
+.prog-view{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+.prog-view button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;color:var(--mute);padding:8px 18px;cursor:pointer}
+.prog-view button.on{background:#444;color:var(--ink)}.prog-view button:not(.on):hover{background:#333}
+.prog-view-n{font-weight:400;font-size:13px;color:var(--mute);margin-left:2px}
+.prog-vids{margin:0;border:0;padding:0}
+.prog-showmore{margin:8px 0 4px;font-size:13px;padding:4px 12px}
