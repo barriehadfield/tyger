@@ -103,7 +103,9 @@ li.chk input:checked+span{color:var(--mute)}
 .tk.done::after,.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}.tk[data-lv="2"]::after,.tk[data-lv="2"] .tkm{color:var(--l2)}.tk[data-lv="3"]::after,.tk[data-lv="3"] .tkm{color:var(--l3)}
 .tkm{display:none;color:#8fd694;font-weight:700;margin:0 4px}td.tkrow.done .tkm{display:inline}td.tkrow.done::after{content:none}td.tk.done::after{display:inline}h3.tk.done::after{content:'\2713';font-size:12px;font-weight:400;margin-left:10px}
 .tally-line{color:var(--mute)}.tally-line b{color:#8fd694}
-body.only-iw .vid-kai,body.only-kai .vid-iw,body.only-iw .c-kai,body.only-kai .c-iw,body.only-iw .t .c-kai,body.only-kai .t .c-iw{display:none!important}
+/* the Syllabus tab's choice of syllabus (js/10-view.js) hides only that tab's other column */
+body.only-iw #syllabus .c-kai,body.only-kai #syllabus .c-iw,body.only-iw #syllabus .syl-sep,body.only-kai #syllabus .syl-sep{display:none!important}
+body #syllabus .syl-pick .syl-opt{display:inline-flex!important}
 .hide{display:none!important}
 mark{background:rgba(255,165,0,.35);color:inherit;border-radius:2px}
 .route{margin:18px 0 0}
@@ -544,9 +546,17 @@ a.yt.yt-out::after {
 .wl-ic{width:28px;height:28px;border-radius:8px;background:#3a3a3a;display:grid;place-items:center;color:var(--or);font-size:14px;font-weight:700}
 .wl-points b{color:#e2e2e2}
 .wl-points p{margin:0;font-size:14px}
-.wl-sys{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px!important}
-.wl-sy{display:inline-block;font-size:12.5px;font-weight:700;padding:0 7px;border-radius:5px;border:1px solid}
-.wl-sy.iw{color:var(--or);border-color:rgba(255,165,0,.5)}.wl-sy.kai{color:var(--kai);border-color:rgba(79,209,197,.5)}
+.wl-pick{border:1px solid var(--line);border-radius:10px;background:#272727;padding:12px 14px;display:grid;gap:8px}
+.wl-pick h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.wl-pick-sub{margin:0;font-size:12.5px;color:var(--mute)}
+.wl-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#2c2c2c}
+.wl-opt label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
+.wl-opt input{width:18px;height:18px;margin:0;flex:none}
+.wl-opt.iw input{accent-color:var(--or)}.wl-opt.kai input{accent-color:var(--kai)}
+.wl-ot{display:flex;flex-direction:column;min-width:0}.wl-ot b{font-size:14px;color:var(--mute);line-height:1.35}.wl-ot span{font-size:12px;color:var(--mute)}
+.wl-opt.iw:has(input:checked){border-color:rgba(255,165,0,.6);background:rgba(255,165,0,.06)}.wl-opt.iw:has(input:checked) b{color:var(--or)}
+.wl-opt.kai:has(input:checked){border-color:rgba(79,209,197,.6);background:rgba(79,209,197,.06)}.wl-opt.kai:has(input:checked) b{color:var(--kai)}
+.wl-opt a{color:var(--mute);font-size:12px;text-decoration:none;white-space:nowrap}.wl-opt a:hover{color:var(--ink);text-decoration:underline}
 .wl-terms{border:1px solid var(--line);border-radius:10px;background:#272727;padding:12px 14px;font-size:12.5px;color:var(--mute)}
 .wl-terms h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .wl-terms ol{margin:0;padding-left:18px;display:grid;gap:5px}
@@ -568,6 +578,21 @@ a.yt.yt-out::after {
 
 /* Now playing: the channel the video comes from, linked */
 .vd-ch{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.vd-ch a{color:var(--or);text-decoration:none}.vd-ch a:hover{text-decoration:underline}
+
+/* Syllabus tab: which syllabuses it shows */
+.syl-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 12px;padding:12px 14px;background:#303030;border:1px solid var(--line);border-radius:12px}
+.syl-pick-l{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
+.syl-opt{align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;font-size:14px;background:#2a2a2a}
+.syl-opt label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+.syl-opt input{width:16px;height:16px;margin:0;flex:none}
+.syl-opt.c-iw label{color:var(--or)}.syl-opt.c-iw input{accent-color:var(--or)}
+.syl-opt.c-kai label{color:var(--kai)}.syl-opt.c-kai input{accent-color:var(--kai)}
+.syl-opt a{color:var(--mute);font-size:12.5px;text-decoration:none;white-space:nowrap}.syl-opt a:hover{color:var(--ink);text-decoration:underline}
+.syl-opt:has(input:not(:checked)) label{color:var(--mute)}
+.syl-pills button i{font-style:normal}
+@media (max-width:900px){#helpbtn{margin-left:auto}}
+/* welcome: a picture of the level control, not a working one */
+.wl-lv{margin-top:8px!important}.wl-lv .lvl.big{margin-left:-3px}.wl-lv .lvl.big button{cursor:default;opacity:1}.wl-lv .lvl.big button:hover{background:none!important;color:var(--mute)}.wl-lv .lvl.big button.on:hover{color:var(--l1)}
 </style>
 </head>
 <body data-noembed="esH7jfgpgwc" data-unsure="2oxra5TnSNI LYyMQKvti9E PZYsWaDiAk4 egTd4kVeRYc f-zDXW-g8_U hjDGDhM2hxQ q9LE5hXfw7o" data-sync="https://aikido-sync.tyger.workers.dev" data-sync-local="http://127.0.0.1:8787">
@@ -577,7 +602,6 @@ a.yt.yt-out::after {
  <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu…  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
- <label class="seg"><span>Syllabus</span><select id="style" aria-label="Syllabus"><option value="both">Both</option><option value="iw">Iwama</option><option value="kai">Kai</option></select></label>
  <button id="helpbtn" type="button" aria-label="How this site works">Help</button>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
  <div id="acctbox" hidden>
@@ -650,10 +674,10 @@ a.yt.yt-out::after {
 <p>Every video is linked, not copied, and stays with the channel and teacher who made it. A link doesn’t mean its owner has seen or endorsed this guide. The syllabuses belong to Traditional Aikido Europe and <a class="term" href="#grades-how-the-two-styles-differ" data-d="Iwama: where the system leads. Kai: technique arising by itself in response to an attack" data-to="in the grades">Takemusu</a> Aikido Kai Norwich.</p>
 </section>
 <section class="tab" id="links"><header class="tabhead"><p class="kicker">Elsewhere</p><h1>Links</h1></header><p>Useful pages outside this site, most of them sources for its notes and videos. They open in a new tab.</p><h2 id="links-organisations-and-clubs"><a class="anchor" href="#links-organisations-and-clubs">#</a>Organisations and clubs</h2><ul class="links"><li><a href="https://traditionalaikido.eu/" target="_blank" rel="noopener noreferrer">Traditional Aikido Europe</a> <span class="by">Lewis Bernaldo de Quiros’s organisation</span><br><span class="note">Home of the Iwama line this site follows: dojos, news, journal and the grading syllabus.</span></li><li><a href="https://traditionalaikido.eu/seminars.html" target="_blank" rel="noopener noreferrer">Seminars</a> <span class="by">Traditional Aikido Europe</span><br><span class="note">Upcoming seminars across Europe. TAE advises three full seminars in the 18 months before a Dan test.</span></li><li><a href="https://aikidoonline.org/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Online Dojo</a> <span class="by">the Iwama online dojo</span><br><span class="note">Live online classes, daily training, weapons (bukiwaza), workshops, recordings and a blog. Offers a free week of classes.</span></li><li><a href="https://www.takemusu-aikido-kai-norwich.com/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai Norwich</a> <span class="by">the Kai club</span><br><span class="note">Club site: classes, gradings and contacts.</span></li><li><a href="https://www.takemusu-aikido-kai-norwich.com/blog" target="_blank" rel="noopener noreferrer">Club blog</a> <span class="by">Takemusu Aikido Kai Norwich</span><br><span class="note">Short pieces from the club, such as relaxation in practice.</span></li><li><a href="https://chetvalleyaikido.mystrikingly.com/" target="_blank" rel="noopener noreferrer">Chet Valley Aikido</a> <span class="by">Chet Valley Aikido club</span><br><span class="note">Club website; its YouTube channel has Lewis Bernaldo de Quiros's solo tutorials.</span></li><li><a href="https://takemusu-iwama-aikido.org/" target="_blank" rel="noopener noreferrer">Takemusu Iwama Aikido Europe</a> <span class="by">TIA Europe</span><br><span class="note">Another Iwama network in Europe, with articles on the technical curriculum.</span></li></ul><h2 id="links-syllabuses-and-guides"><a class="anchor" href="#links-syllabuses-and-guides">#</a>Syllabuses and guides</h2><ul class="links"><li><a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer">TAE Grading Syllabus, December 2025</a> <span class="by">Traditional Aikido Europe</span><br><span class="note">The Iwama kyu and Dan syllabus (PDF), and what each grade is testing.</span></li><li><a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer">Grading syllabus, 7th to 1st kyu</a> <span class="by">Takemusu Aikido Kai Norwich</span><br><span class="note">The Kai kyu syllabus (PDF), colour-coded by grade.</span></li><li><a href="https://claude.ai/artifact/JaGE5KRyxEeHPzqVShQPxJ" target="_blank" rel="noopener noreferrer">Takemusu Iwama Aikido Learning Guide</a> <span class="by">the guide this site grew from, Iwama side</span></li><li><a href="https://docs.google.com/document/d/1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4/edit" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai Norwich: Learning Guide</a> <span class="by">the guide this site grew from, Kai side</span></li><li><a href="https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/" target="_blank" rel="noopener noreferrer">Technical curriculum of Iwama aikido</a> <span class="by">Aikido Australia, Takemusu Aiki Association</span><br><span class="note">The whole Iwama curriculum laid out in one place.</span></li></ul><h2 id="links-iwama-video-channels"><a class="anchor" href="#links-iwama-video-channels">#</a>Iwama video channels</h2><ul class="links"><li><a href="https://www.youtube.com/@TAKEMUSUAIKIDO" target="_blank" rel="noopener noreferrer">Takemusu Aikido Online Dojo</a> <span class="by">Lewis Bernaldo de Quiros</span><br><span class="note">The Iwama online dojo, including the short technique clips.</span></li><li><a href="https://www.youtube.com/@TraditionalAikidoEurope/videos" target="_blank" rel="noopener noreferrer">Traditional Aikido Europe</a> <span class="by">YouTube</span></li><li><a href="https://www.youtube.com/@TakemusuAikidoNL" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kyokai Nederland</a> <span class="by">in the TAE network</span><br><span class="note">Clear, labelled basics with Lewis.</span></li><li><a href="https://www.youtube.com/@AikidoVirtualDojo/videos" target="_blank" rel="noopener noreferrer">Aikido Virtual Dojo</a> <span class="by">Miles Kessler</span><br><span class="note">Iwama techniques shown front and rear.</span></li><li><a href="https://www.youtube.com/@AikidoTakemusu/videos" target="_blank" rel="noopener noreferrer">Aikido Takemusu</a> <span class="by">Philippe Voarino</span></li><li><a href="https://www.youtube.com/@HaraKai/videos" target="_blank" rel="noopener noreferrer">Hara Kai</a> <span class="by">Marco Rubatto</span></li><li><a href="https://www.youtube.com/@chetvalleyaikido" target="_blank" rel="noopener noreferrer">Chet Valley Aikido</a> <span class="by">solo tutorials with Lewis</span></li><li><a href="https://www.youtube.com/@WestCumbriaAikido" target="_blank" rel="noopener noreferrer">West Cumbria Aikido</a> <span class="by">seminar clips with Lewis</span></li><li><a href="https://www.youtube.com/@nickregnier1" target="_blank" rel="noopener noreferrer">Nick Regnier</a> <span class="by">YouTube</span></li><li><a href="https://www.youtube.com/@westmidlandsaikidoassociat7856" target="_blank" rel="noopener noreferrer">West Midlands Aikido Association</a> <span class="by">archive footage of Morihiro Saito</span></li></ul><h2 id="links-kai-and-other-video-channels"><a class="anchor" href="#links-kai-and-other-video-channels">#</a>Kai and other video channels</h2><ul class="links"><li><a href="https://www.youtube.com/@takemusuaikidonorwich9874" target="_blank" rel="noopener noreferrer">Takemusu Aikido Norwich</a> <span class="by">the Norwich dojo</span></li><li><a href="https://www.youtube.com/@takemusuaikidokai7328" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai</a> <span class="by">the Japan headquarters</span></li><li><a href="https://www.youtube.com/@uktakemusuaikidokai4488" target="_blank" rel="noopener noreferrer">UK Takemusu Aikido Kai</a> <span class="by">YouTube</span></li><li><a href="https://www.youtube.com/@AIKIDOSILVERDALE" target="_blank" rel="noopener noreferrer">Aikido Silverdale</a> <span class="by">Dunken Francis, New Zealand (other style)</span></li></ul><h2 id="links-reading"><a class="anchor" href="#links-reading">#</a>Reading</h2><ul class="links"><li><a href="https://aikidojournal.com/" target="_blank" rel="noopener noreferrer">Aikido Journal</a> <span class="by">founded by Stanley Pranin</span><br><span class="note">Interviews and history, including Morihiro and Hitohiro Saito.</span></li><li><a href="https://www.aikidojournal.tv/" target="_blank" rel="noopener noreferrer">Aikido Journal TV</a> <span class="by">video archive</span><br><span class="note">Includes Morihiro Saito’s aiki jo series.</span></li><li><a href="https://www.stenudd.com/aikido/" target="_blank" rel="noopener noreferrer">Stenudd’s aikido pages</a> <span class="by">Stefan Stenudd</span><br><span class="note">A technique-by-technique reference with clear explanations.</span></li><li><a href="https://www.aikidotakemusu.net/" target="_blank" rel="noopener noreferrer">Aikido Takemusu</a> <span class="by">Philippe Voarino</span><br><span class="note">Articles on Saito Sensei’s teaching.</span></li><li><a href="https://theaikidowarrior.com/" target="_blank" rel="noopener noreferrer">The Aikido Warrior Dojo</a> <span class="by">training notes</span></li><li><a href="https://budojapan.com/" target="_blank" rel="noopener noreferrer">Budo Japan</a> <span class="by">articles and video on Japanese martial arts</span></li><li><a href="https://www.londonaikikai.com/aikido-glossary/" target="_blank" rel="noopener noreferrer">Aikido glossary</a> <span class="by">London Aikido Club</span></li></ul></section>
-<footer>Built 22 December 2026. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Private page: not linked from tyger.com and not indexed.</footer>
+<footer>Built 23 December 2026. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Private page: not linked from tyger.com and not indexed.</footer>
 </main>
 </div>
-<section id="syllabus" class="syl" hidden><details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses: how the styles differ, the grade map, what each looks for</summary><p>Every kyu grade at both clubs, side by side, up to the Shodan test. <strong>Iwama</strong> is the Online Dojo’s line, graded on the <a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer">TAE Grading Syllabus (December 2025)</a>: 6th to 1st kyu. <strong>Kai</strong><strong> is the Norwich</strong> club, <a href="https://www.takemusu-aikido-kai-norwich.com/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai Norwich</a>, graded on its <a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer">grading syllabus</a>: 7th to 1st kyu.</p>
+<section id="syllabus" class="syl" hidden><div class="syl-pick" role="group" aria-label="Syllabuses shown"><span class="syl-pick-l">Showing</span><span class="syl-opt c-iw"><label><input type="checkbox" value="iw"> Traditional Aikido Europe grading syllabus</label> <a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span><span class="syl-opt c-kai"><label><input type="checkbox" value="kai"> Takemusu Aikido Kai syllabus</label> <a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span></div><details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses: how the styles differ, the grade map, what each looks for</summary><p>Every kyu grade at both clubs, side by side, up to the Shodan test. <strong>Iwama</strong> is the Online Dojo’s line, graded on the <a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer">TAE Grading Syllabus (December 2025)</a>: 6th to 1st kyu. <strong>Kai</strong><strong> is the Norwich</strong> club, <a href="https://www.takemusu-aikido-kai-norwich.com/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai Norwich</a>, graded on its <a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer">grading syllabus</a>: 7th to 1st kyu.</p>
 <p>Each row is one technique. Each cell gives that club’s grade, what to look for, then videos from that style only. Where a style has no video of its own, the cell says so and the other column is the nearest match.</p>
 <p><strong>Stages and steps.</strong> Each Stage lines up one Iwama grade with the matching Kai grade or grades: what is examined, side by side, up to 1st kyu. <a class="x" href="#syllabus-1">Stage 1</a> is Iwama 6th kyu; <a class="x" href="#syllabus-6">Stage 6</a> is Iwama 1st kyu, the rehearsal for Shodan. For what to practise first as a beginner, see the five Steps in My path, which lead through <a class="x" href="#syllabus-1">Stage 1</a> into <a class="x" href="#syllabus-2">Stage 2</a>.</p>
 <h2 id="grades-how-the-two-styles-differ"><a class="anchor" href="#grades-how-the-two-styles-differ">#</a>How the two styles differ</h2>
@@ -675,7 +699,7 @@ a.yt.yt-out::after {
 <p>From the club’s <a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer">grading syllabus</a>. The sheet colours each item from the grade it first appears at: 7th kyu, then 6th–5th, 4th–3rd and 2nd–1st. The Basics row, the rolls from standing, breakfalls with a slap, <a class="term" href="#syllabus-1" data-d="Correct sitting, and knee walking: kneeling in seiza, and moving on the knees for suwari waza" data-to="Stage 1">shikko</a> <a class="term" href="#ref-footwork-entering-and-turning" data-d="Body change: the blending turn. A partner holds your wrist firmly and you turn to stand beside them, facing the same way. Kai&#x27;s tai no henka (also &#x27;body change&#x27;) is a 180-degree turn on the front foot, not quite the same exercise" data-to="Footwork in Reference">tai no henka</a> and the 1st Dan row aren’t on the sheet; they come from the club’s learning guide. The sheet also names each <a class="term" href="#def-jo-suburi-120" data-d="Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)" data-to="in Reference">jo suburi</a>; see Staff in Reference.</p>
 <h3 id="grades-iwama-tae-grading-syllabus"><a class="anchor" href="#grades-iwama-tae-grading-syllabus">#</a>Iwama: TAE Grading Syllabus</h3>
 <p><strong>What the Iwama syllabus looks for.</strong> 6th to 4th kyu: <a class="term" href="#syllabus-1" data-d="Receiving with the body: falling and rolling safely when you are thrown or pinned" data-to="Stage 1">ukemi</a> and footwork, a clear sense of direction (front and back, entering and turning), and solid <a class="term" href="#def-kihon" data-d="From a firm, static grip. Where training starts" data-to="in Reference">kihon</a> with and without weapons. Attacks are mostly grabs: katate, morote, ryote and <a class="term" href="#def-kata-dori" data-d="One shoulder" data-to="in Reference">kata dori</a>. Hands and feet move together, and the weight relaxes down into the ground. 3rd to 1st kyu: ukemi, footwork and balance stay the main focus. Add being whole and centred, and the partner principles of non-resistance, joining and following (<a class="term" href="#def-awase-migi-hidari-go-shichi" data-d="Short paired drills to learn timing" data-to="in Reference">awase</a>). By 1st kyu you should know the basic techniques clearly, and how whole-body power (<span class="term" tabindex="0" data-d="Breath; in aikido, whole-body power moving in time with the breath">kokyu</span> ryokyu) is made: from the ground, through the centre, out through the hands, not by forcing with one part of the body.</p>
-</details><div class="syl-pills" role="tablist" aria-label="Stage"><button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="1"><b>Stage 1</b><span>Iwama 6th · Kai basics</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="2"><b>Stage 2</b><span>Iwama 5th · Kai 7th</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="3"><b>Stage 3</b><span>Iwama 4th · Kai 6th</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="4"><b>Stage 4</b><span>Iwama 3rd · Kai 5th</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="5"><b>Stage 5</b><span>Iwama 2nd · Kai 4th and 3rd</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="6"><b>Stage 6</b><span>Iwama 1st · Kai 2nd and 1st</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="7"><b>Dan</b><span>for reference</span></button></div><div class="syl-stage syl-path" id="syllabus-0" data-stage="0" hidden><h2 class="vh">Getting started</h2><details class="fold"><summary><h2 id="path-start-here"><a class="anchor" href="#path-start-here">#</a>Start here</h2></summary><p><strong>Focus on falling, turning and one sword cut first.</strong> Both clubs need these before anything else, so early practice counts twice. Named techniques come at <a class="x" href="#path-step-4">Step 4</a>.</p>
+</details><div class="syl-pills" role="tablist" aria-label="Stage"><button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="1"><b>Stage 1</b><span><i class="c-iw">Iwama 6th</i><i class="syl-sep"> · </i><i class="c-kai">Kai basics</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="2"><b>Stage 2</b><span><i class="c-iw">Iwama 5th</i><i class="syl-sep"> · </i><i class="c-kai">Kai 7th</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="3"><b>Stage 3</b><span><i class="c-iw">Iwama 4th</i><i class="syl-sep"> · </i><i class="c-kai">Kai 6th</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="4"><b>Stage 4</b><span><i class="c-iw">Iwama 3rd</i><i class="syl-sep"> · </i><i class="c-kai">Kai 5th</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="5"><b>Stage 5</b><span><i class="c-iw">Iwama 2nd</i><i class="syl-sep"> · </i><i class="c-kai">Kai 4th and 3rd</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="6"><b>Stage 6</b><span><i class="c-iw">Iwama 1st</i><i class="syl-sep"> · </i><i class="c-kai">Kai 2nd and 1st</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button><button type="button" data-stage="7"><b>Dan</b><span>for reference</span></button></div><div class="syl-stage syl-path" id="syllabus-0" data-stage="0" hidden><h2 class="vh">Getting started</h2><details class="fold"><summary><h2 id="path-start-here"><a class="anchor" href="#path-start-here">#</a>Start here</h2></summary><p><strong>Focus on falling, turning and one sword cut first.</strong> Both clubs need these before anything else, so early practice counts twice. Named techniques come at <a class="x" href="#path-step-4">Step 4</a>.</p>
 <p><strong>Steps and stages.</strong> The five Steps here are my own plan for reaching a first grading: what to practise first, in an order that makes early practice count at both clubs. They are not grades. They cover <a class="x" href="#syllabus-1">Stage 1</a> and the start of <a class="x" href="#syllabus-2">Stage 2</a>. The six Stages after these Steps are the syllabus itself: each one lines up an Iwama grade with the matching Kai grade, from the foundations to 1st kyu. After the first grading the Steps end, and the Stages become the map.</p>
 <div class="tw"><table class="t compact"><thead><tr><th class="">Step</th><th class="">Focus</th><th class="">Where it counts</th></tr></thead><tbody><tr><td class="" data-label="Step"><div class="cp">1</div></td><td class="" data-label="Focus"><div class="cp">Fall, kneel and stand</div></td><td class="" data-label="Where it counts"><div class="cp">Both clubs</div></td></tr><tr><td class="" data-label="Step"><div class="cp">2</div></td><td class="" data-label="Focus"><div class="cp">Turn and connect</div></td><td class="" data-label="Where it counts"><div class="cp">Both clubs, in slightly different forms</div></td></tr><tr><td class="" data-label="Step"><div class="cp">3</div></td><td class="" data-label="Focus"><div class="cp">First sword cut and staff thrust</div></td><td class="" data-label="Where it counts"><div class="cp">Both clubs</div></td></tr><tr><td class="" data-label="Step"><div class="cp">4</div></td><td class="" data-label="Focus"><div class="cp">First techniques</div></td><td class="" data-label="Where it counts"><div class="cp">Iwama’s first three, then Kai’s</div></td></tr><tr><td class="" data-label="Step"><div class="cp">5</div></td><td class="" data-label="Focus"><div class="cp">Ready for a first grading</div></td><td class="" data-label="Where it counts"><div class="cp">Iwama 6th kyu. Kai 7th kyu can wait</div></td></tr></tbody></table></div>
 <p>Move on when a step feels settled and a teacher agrees, not by the calendar. Steps can overlap: you'll meet <a class="x" href="#path-step-4">Step 4</a> techniques in class from the start, and that's fine.</p>
@@ -753,7 +777,7 @@ a.yt.yt-out::after {
 <div class="help-in">
 <p class="help-kicker">Help</p>
 <h1>How this site works</h1>
-<p class="help-lead">This is a training companion for two styles of aikido. It holds the techniques and their videos, both grading syllabuses side by side, and a diary of how far you've got with each thing. This page explains every part of it.</p>
+<p class="help-lead">This is a training companion for two styles of aikido. It holds the techniques and their videos, the grading syllabuses (one, or both side by side), and a diary of how far you've got with each thing. This page explains every part of it.</p>
 <p class="help-fb-lead">Spotted a wrong video, or know a better one? <a href="#help-feedback">Tell me</a>. All feedback is welcome.</p>
 
 <nav class="help-toc" aria-label="On this page">
@@ -768,12 +792,12 @@ a.yt.yt-out::after {
 <div class="help-style kai"><h3>Kai</h3><p>Takemusu Aikido Kai, taught through Suzuki Toshinobu's line. Form is a vehicle for a spontaneous response, and blending comes in early. Weapons are trained alongside empty hand because the movements are the same. Grades follow the club's own syllabus, 7th kyu upwards.</p></div>
 </div>
 <p>The two are shown in their own colours wherever they appear: <span class="lbl iw">Iwama</span> in orange and <span class="lbl kai">Kai</span> in teal. Videos from anywhere else are tagged <span class="lbl oth">Aikido</span> and kept under <b>Other styles</b>. They're useful to compare, but they don't belong to either syllabus. The fuller comparison (lineage, what each style means by <i>takemusu</i>, how grading works) is in <a href="#grades-how-the-two-styles-differ">How the two styles differ</a>.</p>
-<h3>Switching between them</h3>
-<p>The <b>Syllabus</b> dropdown in the top bar decides which syllabus you see: Both, Iwama or Kai. It starts on Iwama, and remembers your choice.</p>
+<h3>Choosing a syllabus</h3>
+<p>At the top of the <b>Syllabus</b> tab, tick the syllabus you follow: the <b>Traditional Aikido Europe grading syllabus</b> (Iwama) or the <b>Takemusu Aikido Kai syllabus</b>, or both to see them side by side. Each links to the official document. You first choose in the welcome window, and the library remembers your choice.</p>
 <ul>
-<li><b>Both</b> shows everything side by side. Use it to compare.</li>
-<li><b>Iwama</b> or <b>Kai</b> hides the other style's columns, cards and videos everywhere: technique tables, the syllabus, the video dialog's lists. Videos from other styles stay.</li>
-<li>The site remembers your choice in this browser, so it opens the way you left it.</li>
+<li>The choice changes only the Syllabus tab: its stages, grades and cards.</li>
+<li>The Techniques tab, the video window, search and Progress always show every style's videos, each tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span>.</li>
+<li>At least one syllabus is always ticked.</li>
 </ul>
 </section>
 
@@ -782,7 +806,7 @@ a.yt.yt-out::after {
 <p>The top bar has three tabs, each with one job. <span class="help-seg tabs"><span>Techniques</span><span>Syllabus</span><span>Progress</span></span> This page is the <span class="help-b hb">Help</span> button beside them (a <span class="help-b hb">?</span> on phones).</p>
 <dl class="help-dl">
 <dt>Techniques</dt><dd>What each thing <em>is</em>: every technique with its meaning, notes and videos, plus attacks, reference and links.</dd>
-<dt>Syllabus</dt><dd>What to learn <em>when</em>: Getting started, then the stages grade by grade, Iwama and Kai side by side.</dd>
+<dt>Syllabus</dt><dd>What to learn <em>when</em>: Getting started, then the stages grade by grade, for the syllabus you choose at the top of the tab (or both side by side).</dd>
 <dt>Progress</dt><dd>How you're <em>doing</em>: what to look at again, and where each technique is: its level and the date it got there.</dd>
 </dl>
 <ul>
@@ -808,13 +832,14 @@ a.yt.yt-out::after {
 
 <section id="help-syllabus">
 <h2>The Syllabus tab</h2>
-<p>The row of pills across the top picks a stage. The four thin lines under each pill show your progress through it (see <a href="#help-levels">Levels</a>). A ✓ appears when everything in the stage is Confident.</p>
+<p>At the very top, <b>Showing</b> picks the syllabus: tick the <b>Traditional Aikido Europe grading syllabus</b>, the <b>Takemusu Aikido Kai syllabus</b>, or both. Each has a <b>syllabus ↗</b> link to the official document. Everything below follows that choice (see <a href="#help-styles">Choosing a syllabus</a>).</p>
+<p>The row of pills under it picks a stage. The four thin lines under each pill show your progress through it (see <a href="#help-levels">Levels</a>). A ✓ appears when everything in the stage is Confident.</p>
 <dl class="help-dl">
 <dt>Getting started</dt><dd>For your first months. <b>In the dojo</b> covers how class starts and ends and the words you'll hear. Then come <b>Steps 1–5</b>, the path to a first grading, with practice rows you can mark as you go.</dd>
-<dt>Stage 1 to 6</dt><dd>Each stage pairs the Iwama and Kai grades that cover the same ground (the pill says which, e.g. "Iwama 5th · Kai 7th"). It opens with <b>What's new</b>, a line on what this stage adds. <b>More about this stage</b> (folded) explains where the clubs differ.</dd>
-<dt>Dan</dt><dd>Black-belt requirements for both styles.</dd>
+<dt>Stage 1 to 6</dt><dd>Each stage pairs the Iwama and Kai grades that cover the same ground. The pill names the grade in each syllabus you show, e.g. "Iwama 5th", or "Iwama 5th · Kai 7th" with both. It opens with <b>What's new</b>, a line on what this stage adds. <b>More about this stage</b> (folded) explains where the clubs differ.</dd>
+<dt>Dan</dt><dd>Black-belt requirements, for reference.</dd>
 </dl>
-<p>Under each stage, Iwama and Kai sit side by side, grade by grade. Each grade shows how many of its items you have at each level. Every item is a card:</p>
+<p>Under each stage come the grades of the syllabus you show (with both ticked, Iwama and Kai sit side by side). Each grade shows how many of its items you have at each level. Every item is a card:</p>
 <ul>
 <li>Click the <b>technique name</b> to open its videos in that style.</li>
 <li><b>At this stage</b> says what this grade asks of the technique: which grab, which version.</li>
@@ -922,13 +947,13 @@ a.yt.yt-out::after {
 
 <section id="help-about">
 <h2>About and terms</h2>
-<p>This is a free library of Takemusu aikido videos on YouTube, organised by technique and by syllabus. The welcome you saw on your first visit sets out what it is and the terms of using it: train safely under an instructor, no liability, no endorsement, and copyright stays with each video's owner.</p>
+<p>This is a free library of Takemusu aikido videos on YouTube, organised by technique and by syllabus. The welcome you saw on your first visit sets out what it is, asks which syllabus you follow, and gives the terms of using it: train safely under an instructor, no liability, no endorsement, and copyright stays with each video's owner.</p>
 <p><button type="button" class="wl-again">Read the welcome and terms again</button></p>
 </section>
 </div>
 </section>
 <!-- The welcome dialog (#welcome): shown on a first visit, and again whenever WELCOME in page/js/15-welcome.js is raised.
-     Proceed needs the terms ticked. Help › About reopens it. Included by sitegen/page.py. -->
+     Proceed needs a syllabus chosen (it sets the Syllabus tab, js/10-view.js) and the terms ticked. Help › About reopens it. Included by sitegen/page.py. -->
 <dialog id="welcome" aria-labelledby="wl-t">
 <div class="wl-head">
 <p class="wl-kick">Welcome</p>
@@ -938,12 +963,17 @@ a.yt.yt-out::after {
 <p class="wl-lead">This free library gathers aikido teaching already on YouTube and organises it by technique and syllabus, so it’s easier to find good videos for whatever you’re working on.</p>
 <ul class="wl-points">
 <li><span class="wl-ic">▶</span><div><b>Links to videos on YouTube.</b><p>Over 1,200 videos from teachers and dojos in the Iwama and Kai lines. They play here through YouTube’s own player, so views and credit go to their makers.</p></div></li>
-<li><span class="wl-ic">⌗</span><div><b>Organised by technique and by syllabus.</b><p><b>Techniques</b> groups every video for one technique, such as shomen uchi ikkyo. <b>Syllabus</b> sets out what to learn for each grade, side by side. It covers these syllabuses so far:</p>
-<p class="wl-sys"><span class="wl-sy iw">Iwama · Traditional Aikido Europe, from 6th kyu</span><span class="wl-sy kai">Kai · Takemusu Aikido Kai, from 7th kyu</span></p></div></li>
+<li><span class="wl-ic">⌗</span><div><b>Organised by technique and by syllabus.</b><p><b>Techniques</b> groups every video for one technique, such as shomen uchi ikkyo. <b>Syllabus</b> sets out what to learn for each grade of the syllabus you follow.</p></div></li>
 <li><span class="wl-ic">⌕</span><div><b>Search everything.</b><p>Type a technique, attack, Japanese term, teacher, channel or grade (“5th kyu”) and jump straight to every place it appears. Press <b>/</b> from anywhere to start.</p></div></li>
-<li><span class="wl-ic">◔</span><div><b>Track how you’re getting on.</b><p>Mark each technique Aware, Learnt, Practised or Confident, and the Progress tab shows where you are and what’s due for another look. Open any video to compare it with every other version of the same technique.</p></div></li>
-<li><span class="wl-ic">✓</span><div><b>Signing in only saves your progress.</b><p>You can use everything without an account. Sign in with just a name and password if you want your levels and video marks kept and shared between your devices. No email, no tracking, nothing sold.</p></div></li>
+<li><span class="wl-ic">◔</span><div><b>Track how you’re getting on.</b><p>Mark each technique Aware, Learnt, Practised or Confident, and the Progress tab shows where you are and what’s due for another look. Open any video to compare it with every other version of the same technique.</p><p class="wl-lv" aria-hidden="true"><span class="lvl big" data-lv="1"><button type="button" class="on" disabled tabindex="-1">Aware</button><button type="button" disabled tabindex="-1">Learnt</button><button type="button" disabled tabindex="-1">Practised</button><button type="button" disabled tabindex="-1">Confident</button></span></p></div></li>
+<li><span class="wl-ic">✓</span><div><b>Sync your progress across devices.</b><p>Sign in with just a name and password, no email. It’s used only to keep your progress in step.</p></div></li>
 </ul>
+<div class="wl-pick" role="group" aria-labelledby="wl-pick-h">
+<h3 id="wl-pick-h">Which syllabus do you follow?</h3>
+<p class="wl-pick-sub">You can change this any time at the top of the Syllabus tab.</p>
+<div class="wl-opt iw"><label><input type="checkbox" value="iw"><span class="wl-ot"><b>Traditional Aikido Europe grading syllabus</b><span>Iwama line · 6th kyu to Dan</span></span></label><a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
+<div class="wl-opt kai"><label><input type="checkbox" value="kai"><span class="wl-ot"><b>Takemusu Aikido Kai syllabus</b><span>Kai line · 7th kyu to 1st kyu</span></span></label><a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
+</div>
 <div class="wl-terms">
 <h3>Before you go on</h3>
 <ol>
@@ -957,7 +987,7 @@ a.yt.yt-out::after {
 </div>
 <div class="wl-foot">
 <label class="wl-agree"><input id="wl-ok" type="checkbox"> <span>I’ve read and accept these terms.</span></label>
-<div class="wl-row"><small>You’ll see this once. It’s always in Help › About.</small><button type="button" class="wl-go" disabled>Proceed</button></div>
+<div class="wl-row"><small class="wl-need"></small><button type="button" class="wl-go" disabled>Proceed</button></div>
 </div>
 </dialog>
 
@@ -981,23 +1011,35 @@ var store = {
   }
 };
 
-// The Style dropdown (Both / Iwama / Kai): which style's columns and videos show, remembered per browser.
-var styleSel = document.getElementById('style');
+// Which syllabuses the Syllabus tab shows: the checkboxes at its top (syllabus.py picker()). Only that tab changes;
+// the Techniques tab, videos, search and Progress always show every style. At least one stays ticked.
+// Stored as before in aikido-view: 'both', 'iw' or 'kai'. A new visitor gets the Iwama (TAE) syllabus.
+var sylPick = [].slice.call(document.querySelectorAll('.syl-pick input'));
 function setView(v) {
   if (['both', 'iw', 'kai'].indexOf(v) < 0) v = 'both';
   document.body.classList.remove('only-iw', 'only-kai');
   if (v !== 'both') document.body.classList.add('only-' + v);
-  styleSel.value = v;
-  styleSel.dataset.v = v;
+  sylPick.forEach(function (b) {
+    b.checked = v === 'both' || v === b.value;
+  });
   store.set('aikido-view', v);
 }
-styleSel.onchange = function () {
-  setView(styleSel.value);
-};
-// a new visitor sees Iwama only (Barrie's main path); Both and Kai are a choice away
+sylPick.forEach(function (b) {
+  b.onchange = function () {
+    var on = sylPick.filter(function (x) {
+      return x.checked;
+    });
+    if (!on.length) b.checked = true; // never none
+    on = sylPick.filter(function (x) {
+      return x.checked;
+    });
+    setView(on.length > 1 ? 'both' : on[0].value);
+  };
+});
 setView(store.get('aikido-view') || 'iw');
 
-// Welcome dialog (#welcome, page/welcome.html): on a first visit it must be accepted (tick the terms, Proceed).
+// Welcome dialog (#welcome, page/welcome.html): on a first visit it must be accepted (choose a syllabus, tick the terms, Proceed).
+// Proceed saves the syllabus choice through setView() (js/10-view.js), as if chosen on the Syllabus tab.
 // aikido-welcome holds the version accepted. Raise WELCOME to show it to everyone again (new terms, or later a "what's new").
 // Help › About reopens it; once accepted it can simply be closed.
 var welcome = (function () {
@@ -1006,17 +1048,39 @@ var welcome = (function () {
   if (!dlg || !dlg.showModal) return { open: function () {} };
   var done = false,
     ok = dlg.querySelector('#wl-ok'),
-    go = dlg.querySelector('.wl-go');
+    go = dlg.querySelector('.wl-go'),
+    need = dlg.querySelector('.wl-need'),
+    picks = [].slice.call(dlg.querySelectorAll('.wl-pick input'));
   function accepted() {
     return done || (+store.get('aikido-welcome') || 0) >= WELCOME;
   }
+  // the syllabus choice: the ticked ones, as an aikido-view value ('both', 'iw', 'kai'), or '' for none
+  function choice() {
+    var on = picks.filter(function (b) {
+      return b.checked;
+    });
+    return on.length > 1 ? 'both' : on.length ? on[0].value : '';
+  }
   function sync() {
-    go.disabled = !ok.checked;
+    var p = choice();
+    go.disabled = !(ok.checked && p);
+    need.textContent =
+      !p && !ok.checked
+        ? 'Choose a syllabus and accept the terms to continue.'
+        : !p
+          ? 'Choose a syllabus to continue.'
+          : !ok.checked
+            ? 'Accept the terms to continue.'
+            : 'You’ll see this once. It’s always in Help › About.';
   }
   ok.addEventListener('change', sync);
+  picks.forEach(function (b) {
+    b.addEventListener('change', sync);
+  });
   go.addEventListener('click', function () {
     done = true; // also for this visit, in case storage is blocked
     store.set('aikido-welcome', String(WELCOME));
+    setView(choice()); // sets the Syllabus tab's checkboxes too
     dlg.close();
   });
   // Esc can't skip the terms on a first visit
@@ -1035,6 +1099,11 @@ var welcome = (function () {
   });
   function open() {
     ok.checked = accepted();
+    // first visit: nothing ticked, so everyone chooses; reopened later: the current choice
+    var v = accepted() ? store.get('aikido-view') || 'iw' : '';
+    picks.forEach(function (b) {
+      b.checked = v === 'both' || v === b.value;
+    });
     sync();
     if (!dlg.open) dlg.showModal();
     dlg.querySelector('.wl-scroll').scrollTop = 0;
@@ -2753,11 +2822,9 @@ function snip(raw, ts) {
   });
   return (st > 0 ? '\u2026' : '') + e + (st + 170 < raw.length ? '\u2026' : '');
 }
-var VIEWHIDE = function (v) {
-  return (
-    (document.body.classList.contains('only-iw') && v.kai) ||
-    (document.body.classList.contains('only-kai') && v.iw)
-  );
+// search always covers every style (the Syllabus tab's choice changes only that tab)
+var VIEWHIDE = function () {
+  return false;
 };
 function show() {
   var raw = q.value.trim(),

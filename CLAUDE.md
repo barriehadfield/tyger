@@ -155,7 +155,7 @@ The build reads a label when it sits directly before the videos, as `LABEL: [vid
 The modules keep build state in module globals, so a build runs once per process. Build stages pass markers through the text: `\x01n\x01` (video), `\x02LAB\x02` (label), `\x03…\x03` (credit), `\x04url\x04` (source label slot) and `\x05key\x05` (technique video table). `check.py` fails if any are left.
 
 The generator writes one self-contained HTML page with no external JS. Layout:
-- Left nav, top bar and a **Style** dropdown (`#style`: Both / Iwama / Kai, `page/js/10-view.js`).
+- Left nav and top bar. Which syllabuses the Syllabus tab shows is picked by checkboxes at the top of that tab (`syllabus.py` `picker()`, `page/js/10-view.js`, stored as `aikido-view`). It changes only the Syllabus tab: the Techniques tab, video window, search and Progress always show every style.
 - A new visitor starts on Iwama (`aikido-view` unset); the browser check sets Both for its tests (`fresh()`) and checks the default separately.
 - The dropdown hides `.c-iw` / `.c-kai` columns and `.vid-iw` / `.vid-kai` video lines. The choice is saved in localStorage, inside try/catch.
 - A search box with three result groups:

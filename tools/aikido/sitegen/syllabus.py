@@ -13,9 +13,23 @@ Built from what doc.py collects while building the Grades and Steps tabs (SYL, S
 Builder.parts). The Grades tab itself is then left out of the page (page.py)."""
 import re
 
-from .config import TECHNIQUES, tech_for, tk_attr
+from .config import TECHNIQUES, load, tech_for, tk_attr
 from .doc import SYL, SYL_REF, STAGES, STAGE_ROWS
 from .text import esc, slug
+
+# the syllabuses the Syllabus tab can show: (class, full name, link title in links.json for the official document)
+PICK = [("iw", "Traditional Aikido Europe grading syllabus", "TAE Grading Syllabus, December 2025"),
+        ("kai", "Takemusu Aikido Kai syllabus", "Grading syllabus, 7th to 1st kyu")]
+
+
+def picker():
+    """The checkboxes at the top of the Syllabus tab: which syllabuses it shows (page/js/10-view.js)."""
+    urls = {l["title"]: l["url"] for g in load("links.json")["groups"] for l in g["links"]}
+    opts = "".join(f'<span class="syl-opt c-{c}"><label><input type="checkbox" value="{c}"> {esc(name)}</label>'
+                   f' <a href="{esc(urls[t])}" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span>'
+                   for c, name, t in PICK)
+    return f'<div class="syl-pick" role="group" aria-label="Syllabuses shown"><span class="syl-pick-l">Showing</span>{opts}</div>'
+
 
 STYLES = [  # (class, name, syllabus heading id, what the syllabus is)
     ("iw", "Iwama", "grades-iwama-tae-grading-syllabus", "Traditional Aikido Europe grading syllabus"),
@@ -150,7 +164,7 @@ def syllabus_section(parts):
     for i, st in enumerate(STAGES, 1):
         cols = "".join(stage_column(i, c, name, hid, about, grades_in(st[c])) for c, name, hid, about in STYLES)
         iw, kai = st["iw"].replace(" kyu", ""), re.sub(r"(?i)^basics.*", "basics", st["kai"]).replace(" kyu", "")
-        pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span>Iwama {esc(iw)} · Kai {esc(kai)}</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
+        pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span><i class="c-iw">Iwama {esc(iw)}</i><i class="syl-sep"> · </i><i class="c-kai">Kai {esc(kai)}</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
         new = re.sub(r"</?div[^>]*>", " ", st["new"]).strip()
         panels.append(f'<div class="syl-stage" id="syllabus-{i}" data-stage="{i}" hidden><h2 class="vh">Stage {i} · Iwama {esc(st["iw"])} · Kai {esc(st["kai"])}</h2>'
                       f'<div class="syl-top"><p class="syl-new"><b>What’s new:</b> {new}</p>'
@@ -164,6 +178,6 @@ def syllabus_section(parts):
     pills.append(f'<button type="button" data-stage="{n}"><b>Dan</b><span>for reference</span></button>')
     panels.append(f'<div class="syl-stage" id="syllabus-{n}" data-stage="{n}" hidden><h2 class="vh">Dan grades, for reference</h2>'
                   f'<p class="syl-new">What each syllabus asks for at the first Dan grade. There is nothing to tick here.</p><div class="syl-cols">{cols}</div></div>')
-    return (f'<section id="syllabus" class="syl" hidden>'
+    return (f'<section id="syllabus" class="syl" hidden>{picker()}'
             f'<details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses: how the styles differ, the grade map, what each looks for</summary>{intro}</details>'
             f'<div class="syl-pills" role="tablist" aria-label="Stage">{"".join(pills)}</div>{"".join(panels)}</section>')

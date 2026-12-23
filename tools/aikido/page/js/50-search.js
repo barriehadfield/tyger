@@ -203,11 +203,9 @@ function snip(raw, ts) {
   });
   return (st > 0 ? '\u2026' : '') + e + (st + 170 < raw.length ? '\u2026' : '');
 }
-var VIEWHIDE = function (v) {
-  return (
-    (document.body.classList.contains('only-iw') && v.kai) ||
-    (document.body.classList.contains('only-kai') && v.iw)
-  );
+// search always covers every style (the Syllabus tab's choice changes only that tab)
+var VIEWHIDE = function () {
+  return false;
 };
 function show() {
   var raw = q.value.trim(),

@@ -91,7 +91,9 @@ li.chk input:checked+span{color:var(--mute)}
 .tk.done::after,.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}.tk[data-lv="2"]::after,.tk[data-lv="2"] .tkm{color:var(--l2)}.tk[data-lv="3"]::after,.tk[data-lv="3"] .tkm{color:var(--l3)}
 .tkm{display:none;color:#8fd694;font-weight:700;margin:0 4px}td.tkrow.done .tkm{display:inline}td.tkrow.done::after{content:none}td.tk.done::after{display:inline}h3.tk.done::after{content:'\2713';font-size:12px;font-weight:400;margin-left:10px}
 .tally-line{color:var(--mute)}.tally-line b{color:#8fd694}
-body.only-iw .vid-kai,body.only-kai .vid-iw,body.only-iw .c-kai,body.only-kai .c-iw,body.only-iw .t .c-kai,body.only-kai .t .c-iw{display:none!important}
+/* the Syllabus tab's choice of syllabus (js/10-view.js) hides only that tab's other column */
+body.only-iw #syllabus .c-kai,body.only-kai #syllabus .c-iw,body.only-iw #syllabus .syl-sep,body.only-kai #syllabus .syl-sep{display:none!important}
+body #syllabus .syl-pick .syl-opt{display:inline-flex!important}
 .hide{display:none!important}
 mark{background:rgba(255,165,0,.35);color:inherit;border-radius:2px}
 .route{margin:18px 0 0}
@@ -532,9 +534,17 @@ a.yt.yt-out::after {
 .wl-ic{width:28px;height:28px;border-radius:8px;background:#3a3a3a;display:grid;place-items:center;color:var(--or);font-size:14px;font-weight:700}
 .wl-points b{color:#e2e2e2}
 .wl-points p{margin:0;font-size:14px}
-.wl-sys{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px!important}
-.wl-sy{display:inline-block;font-size:12.5px;font-weight:700;padding:0 7px;border-radius:5px;border:1px solid}
-.wl-sy.iw{color:var(--or);border-color:rgba(255,165,0,.5)}.wl-sy.kai{color:var(--kai);border-color:rgba(79,209,197,.5)}
+.wl-pick{border:1px solid var(--line);border-radius:10px;background:#272727;padding:12px 14px;display:grid;gap:8px}
+.wl-pick h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.wl-pick-sub{margin:0;font-size:12.5px;color:var(--mute)}
+.wl-opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#2c2c2c}
+.wl-opt label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
+.wl-opt input{width:18px;height:18px;margin:0;flex:none}
+.wl-opt.iw input{accent-color:var(--or)}.wl-opt.kai input{accent-color:var(--kai)}
+.wl-ot{display:flex;flex-direction:column;min-width:0}.wl-ot b{font-size:14px;color:var(--mute);line-height:1.35}.wl-ot span{font-size:12px;color:var(--mute)}
+.wl-opt.iw:has(input:checked){border-color:rgba(255,165,0,.6);background:rgba(255,165,0,.06)}.wl-opt.iw:has(input:checked) b{color:var(--or)}
+.wl-opt.kai:has(input:checked){border-color:rgba(79,209,197,.6);background:rgba(79,209,197,.06)}.wl-opt.kai:has(input:checked) b{color:var(--kai)}
+.wl-opt a{color:var(--mute);font-size:12px;text-decoration:none;white-space:nowrap}.wl-opt a:hover{color:var(--ink);text-decoration:underline}
 .wl-terms{border:1px solid var(--line);border-radius:10px;background:#272727;padding:12px 14px;font-size:12.5px;color:var(--mute)}
 .wl-terms h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .wl-terms ol{margin:0;padding-left:18px;display:grid;gap:5px}
@@ -556,3 +566,18 @@ a.yt.yt-out::after {
 
 /* Now playing: the channel the video comes from, linked */
 .vd-ch{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.vd-ch a{color:var(--or);text-decoration:none}.vd-ch a:hover{text-decoration:underline}
+
+/* Syllabus tab: which syllabuses it shows */
+.syl-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 12px;padding:12px 14px;background:#303030;border:1px solid var(--line);border-radius:12px}
+.syl-pick-l{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
+.syl-opt{align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;font-size:14px;background:#2a2a2a}
+.syl-opt label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+.syl-opt input{width:16px;height:16px;margin:0;flex:none}
+.syl-opt.c-iw label{color:var(--or)}.syl-opt.c-iw input{accent-color:var(--or)}
+.syl-opt.c-kai label{color:var(--kai)}.syl-opt.c-kai input{accent-color:var(--kai)}
+.syl-opt a{color:var(--mute);font-size:12.5px;text-decoration:none;white-space:nowrap}.syl-opt a:hover{color:var(--ink);text-decoration:underline}
+.syl-opt:has(input:not(:checked)) label{color:var(--mute)}
+.syl-pills button i{font-style:normal}
+@media (max-width:900px){#helpbtn{margin-left:auto}}
+/* welcome: a picture of the level control, not a working one */
+.wl-lv{margin-top:8px!important}.wl-lv .lvl.big{margin-left:-3px}.wl-lv .lvl.big button{cursor:default;opacity:1}.wl-lv .lvl.big button:hover{background:none!important;color:var(--mute)}.wl-lv .lvl.big button.on:hover{color:var(--l1)}

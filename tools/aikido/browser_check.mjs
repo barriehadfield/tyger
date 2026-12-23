@@ -37,13 +37,23 @@ try {
     return [document.querySelectorAll('nav.side a').length, out];
   });
   if (off.length) fail(`nav links landing in the wrong place: ${off.slice(0, 5).join(', ')}`);
-  // the Iwama / Kai switch hides the other style everywhere
+  // the Syllabus tab's checkboxes hide the other syllabus's columns there, and nothing anywhere else; one always stays ticked
+  const pick = (v) => pg.evaluate((v) => { const bs = [...document.querySelectorAll('.syl-pick input')]; const want = (b) => v === 'both' || b.value === v; for (const b of bs) if (want(b) && !b.checked) b.click(); for (const b of bs) if (!want(b) && b.checked) b.click(); return bs.map((b) => b.checked); }, v);
   for (const v of ['iw', 'kai']) {
-    await pg.selectOption('#style', v);
-    const vis = await pg.evaluate((v) => [...document.querySelectorAll(v === 'iw' ? '.c-kai, .vid-kai' : '.c-iw, .vid-iw')].filter((e) => e.offsetParent !== null).length, v);
-    if (vis) fail(`view ${v}: ${vis} other-style cells or videos still visible`);
+    await pick(v);
+    const r = await pg.evaluate((v) => {
+      const o = v === 'iw' ? 'kai' : 'iw';
+      const main = [...document.querySelectorAll(`main .c-${o}, main .vid-${o}`)].filter((e) => e.offsetParent !== null).length;
+      const syl = [...document.querySelectorAll(`#syllabus .syl-col.c-${o}`)].filter((e) => getComputedStyle(e).display !== 'none').length;
+      const mine = [...document.querySelectorAll(`#syllabus .syl-col.c-${v}`)].filter((e) => getComputedStyle(e).display !== 'none').length;
+      return [main, syl, mine];
+    }, v);
+    if (!r[0]) fail(`syllabus ${v}: the Techniques tab hid the other style's videos`);
+    if (r[1] || !r[2]) fail(`syllabus ${v}: Syllabus tab columns wrong ${JSON.stringify(r)}`);
   }
-  await pg.selectOption('#style', 'both');
+  const last = await pg.evaluate(() => { const b = document.querySelector('.syl-pick input:checked'); b.click(); return [...document.querySelectorAll('.syl-pick input')].filter((x) => x.checked).length; });
+  if (last !== 1) fail(`syllabus picker: unticking the last one left ${last} ticked`);
+  await pick('both');
   // typing in search must not scroll the page, and common searches find something
   await pg.evaluate(() => window.scrollTo(0, 3000));
   const y0 = await pg.evaluate(() => scrollY);
@@ -124,11 +134,29 @@ async function checkWelcome(b) {
   if (!(await st())[0]) fail('welcome: Esc closed it before the terms were accepted');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.getElementById('welcome').scrollWidth > document.getElementById('welcome').clientWidth + 1);
   if (wide) fail('welcome: wider than a 390px screen');
+  // Proceed needs a syllabus as well as the terms; nothing is ticked to start with
+  if (await pg.locator('.wl-pick input:checked').count()) fail('welcome: a syllabus was ticked before the visitor chose');
   await pg.click('#wl-ok');
+  if (!(await st())[1]) fail('welcome: Proceed enabled with no syllabus chosen');
+  await pg.click('.wl-pick input[value=kai]');
+  if ((await st())[1]) fail('welcome: Proceed still disabled with a syllabus and the terms');
   await pg.click('.wl-go');
   if ((await st())[0]) fail('welcome: Proceed did not close it');
+  // the choice is set: saved, and the Syllabus tab shows only Kai
+  const sylNow = () => pg.evaluate(() => [localStorage.getItem('aikido-view'), [...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '), document.body.classList.contains('only-kai')]);
+  let sv = await sylNow();
+  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+' || !sv[2]) fail(`welcome: choosing Kai did not set the Syllabus tab ${JSON.stringify(sv)}`);
   await pg.reload();
   if ((await st())[0]) fail('welcome: came back after being accepted');
+  sv = await sylNow();
+  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+') fail(`welcome: the Kai choice was not kept after a reload ${JSON.stringify(sv)}`);
+  // reopened from Help, it shows the current choice; ticking both there sets both
+  await pg.evaluate(() => document.querySelector('.wl-again').click());
+  const shown = await pg.evaluate(() => [...document.querySelectorAll('.wl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (shown !== 'iw- kai+') fail(`welcome: reopened, it should show the current choice, got ${shown}`);
+  await pg.click('.wl-pick input[value=iw]'); await pg.click('.wl-go');
+  sv = await sylNow();
+  if (sv[0] !== 'both' || sv[1] !== 'iw+ kai+' || sv[2]) fail(`welcome: choosing both did not set both ${JSON.stringify(sv)}`);
   await pg.evaluate(() => document.querySelector('.wl-again').click());
   v = await st();
   if (!v[0] || v[1]) fail(`welcome: Help should reopen it, already ticked ${JSON.stringify(v)}`);
@@ -143,8 +171,8 @@ async function checkStyleDefault(b) {
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
   const pg = await ctx.newPage();
   await pg.goto(url);
-  const v = await pg.evaluate(() => [document.getElementById('style').value, document.body.classList.contains('only-iw')]);
-  if (v[0] !== 'iw' || !v[1]) fail(`style: a new visitor should get Iwama ${JSON.stringify(v)}`);
+  const v = await pg.evaluate(() => [[...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '), document.body.classList.contains('only-iw')]);
+  if (v[0] !== 'iw+ kai-' || !v[1]) fail(`syllabus: a new visitor should get the TAE syllabus only ${JSON.stringify(v)}`);
   await ctx.close();
   return 'style default';
 }

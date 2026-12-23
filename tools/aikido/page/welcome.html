@@ -1,5 +1,5 @@
 <!-- The welcome dialog (#welcome): shown on a first visit, and again whenever WELCOME in page/js/15-welcome.js is raised.
-     Proceed needs the terms ticked. Help › About reopens it. Included by sitegen/page.py. -->
+     Proceed needs a syllabus chosen (it sets the Syllabus tab, js/10-view.js) and the terms ticked. Help › About reopens it. Included by sitegen/page.py. -->
 <dialog id="welcome" aria-labelledby="wl-t">
 <div class="wl-head">
 <p class="wl-kick">Welcome</p>
@@ -9,12 +9,17 @@
 <p class="wl-lead">This free library gathers aikido teaching already on YouTube and organises it by technique and syllabus, so it’s easier to find good videos for whatever you’re working on.</p>
 <ul class="wl-points">
 <li><span class="wl-ic">▶</span><div><b>Links to videos on YouTube.</b><p>Over 1,200 videos from teachers and dojos in the Iwama and Kai lines. They play here through YouTube’s own player, so views and credit go to their makers.</p></div></li>
-<li><span class="wl-ic">⌗</span><div><b>Organised by technique and by syllabus.</b><p><b>Techniques</b> groups every video for one technique, such as shomen uchi ikkyo. <b>Syllabus</b> sets out what to learn for each grade, side by side. It covers these syllabuses so far:</p>
-<p class="wl-sys"><span class="wl-sy iw">Iwama · Traditional Aikido Europe, from 6th kyu</span><span class="wl-sy kai">Kai · Takemusu Aikido Kai, from 7th kyu</span></p></div></li>
+<li><span class="wl-ic">⌗</span><div><b>Organised by technique and by syllabus.</b><p><b>Techniques</b> groups every video for one technique, such as shomen uchi ikkyo. <b>Syllabus</b> sets out what to learn for each grade of the syllabus you follow.</p></div></li>
 <li><span class="wl-ic">⌕</span><div><b>Search everything.</b><p>Type a technique, attack, Japanese term, teacher, channel or grade (“5th kyu”) and jump straight to every place it appears. Press <b>/</b> from anywhere to start.</p></div></li>
-<li><span class="wl-ic">◔</span><div><b>Track how you’re getting on.</b><p>Mark each technique Aware, Learnt, Practised or Confident, and the Progress tab shows where you are and what’s due for another look. Open any video to compare it with every other version of the same technique.</p></div></li>
-<li><span class="wl-ic">✓</span><div><b>Signing in only saves your progress.</b><p>You can use everything without an account. Sign in with just a name and password if you want your levels and video marks kept and shared between your devices. No email, no tracking, nothing sold.</p></div></li>
+<li><span class="wl-ic">◔</span><div><b>Track how you’re getting on.</b><p>Mark each technique Aware, Learnt, Practised or Confident, and the Progress tab shows where you are and what’s due for another look. Open any video to compare it with every other version of the same technique.</p><p class="wl-lv" aria-hidden="true"><span class="lvl big" data-lv="1"><button type="button" class="on" disabled tabindex="-1">Aware</button><button type="button" disabled tabindex="-1">Learnt</button><button type="button" disabled tabindex="-1">Practised</button><button type="button" disabled tabindex="-1">Confident</button></span></p></div></li>
+<li><span class="wl-ic">✓</span><div><b>Sync your progress across devices.</b><p>Sign in with just a name and password, no email. It’s used only to keep your progress in step.</p></div></li>
 </ul>
+<div class="wl-pick" role="group" aria-labelledby="wl-pick-h">
+<h3 id="wl-pick-h">Which syllabus do you follow?</h3>
+<p class="wl-pick-sub">You can change this any time at the top of the Syllabus tab.</p>
+<div class="wl-opt iw"><label><input type="checkbox" value="iw"><span class="wl-ot"><b>Traditional Aikido Europe grading syllabus</b><span>Iwama line · 6th kyu to Dan</span></span></label><a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
+<div class="wl-opt kai"><label><input type="checkbox" value="kai"><span class="wl-ot"><b>Takemusu Aikido Kai syllabus</b><span>Kai line · 7th kyu to 1st kyu</span></span></label><a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
+</div>
 <div class="wl-terms">
 <h3>Before you go on</h3>
 <ol>
@@ -28,6 +33,6 @@
 </div>
 <div class="wl-foot">
 <label class="wl-agree"><input id="wl-ok" type="checkbox"> <span>I’ve read and accept these terms.</span></label>
-<div class="wl-row"><small>You’ll see this once. It’s always in Help › About.</small><button type="button" class="wl-go" disabled>Proceed</button></div>
+<div class="wl-row"><small class="wl-need"></small><button type="button" class="wl-go" disabled>Proceed</button></div>
 </div>
 </dialog>
