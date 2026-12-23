@@ -65,7 +65,7 @@ Barrie trains at two clubs and the site compares them side by side, grade by gra
 ### Naming rules (Barrie's instructions)
 
 - Call the two styles **Iwama** and **Kai**, everywhere. Both clubs are "Takemusu", so only "Kai" marks the Norwich side.
-- Never name the two teachers (no Michael or Peter). Use "Iwama teacher" and "Kai teacher".
+- Teachers can be named as teachers (in video titles and credits, e.g. "Lewis and Michael Ormerod, demonstration"). Never say or imply that one is Barrie's own teacher: no "my teacher", no linking a named teacher to Barrie. Where the site talks about the teaching at Barrie's clubs, say "Iwama teacher" and "Kai teacher".
 - Lewis Bernaldo de Quiros, Saito, Nemoto and other public teachers are fine to name.
 - Write in plain English and put the Japanese term first. Keep it a personal reference, not over-instructional.
 
@@ -175,6 +175,7 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `match` regex matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `match` when a video lands in the wrong place. To keep one particular video out of a technique, add its id to that technique's `exclude` list. To put particular videos at the top of their style's column, list their ids in that technique's `first` (in order). To file one under a technique whatever its title or row says (titles like "full" or "in sections"), add its id to that technique's `include` list.
   - Each technique has researched notes in `tools/aikido/data/technique_notes.json`: a summary, key points, an Iwama/Kai line and source links. They were written in December 2026 from web sources, with Iwama/TAE sources preferred. Kai has almost no written technical material online, so most Iwama/Kai lines are empty. Keep the text paraphrased and link the sources.
   - The Howcast "How to Do Aikido" video for each technique is added from `howcast` in `techniques.json` (videos in `data/howcast.json`). Howcast's attack videos go on the matching attack (`howcast` in `attacks.json`).
+- In Reference tables headed "Technique", each name that matches one technique (`tech_for`) links with `data-tech`, so it opens the video window; "aiki nage, aiki otoshi" links each name (`Doc.table` in `sitegen/doc.py`).
 - A glossary harvested from the Reference tab tables (`harvest`), plus `extra` in `data/glossary.json`. The first mention of each definition in a paragraph or cell gets a dashed underline, and each definition lists where it appears.
   - Hovering (desktop) or tapping (phone) a term shows a popup with its short definition and a link named after where it goes (`target_label()`: "In Reference", "Footwork in Reference", "Stage 1"…). The definition links under technique and attack headings use the same names. Point glossary entries at the most specific place (a Reference row, the Footwork section, or a grade-table row), never at a bare stage heading. On a phone, a second tap follows the link. The popup is `#tip` in `page/js/60-popups.js`, and terms carry the text in `data-d`.
   - An `extra` term with an empty id gets a popup with no link.
@@ -302,7 +303,7 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 
 ## Anonymous usage
 
-To learn which videos people find useful, the page sends video opens and marks to the sync Worker's `POST /usage` (no sign-in): `{a: <random 22-character id for this browser>, ev: [[kind, YouTube id, value, ms]]}`, kind `o` (opened in the video window) or `m` (marked `w`/`s`/`x`/`0`). Nothing else: no name, no IP stored, not linked to accounts. Stored in the D1 table `usage`.
+To learn which videos people find useful, the page sends video opens and marks to the sync Worker's `POST /usage` (no sign-in): `{a: <random 22-character id for this browser>, ev: [[kind, YouTube id, value, ms]]}`, kind `o` (viewed: played 10 seconds in the video window, or opened on YouTube) or `m` (marked `w`/`s`/`x`/`0`). Nothing else: no name, no IP stored, not linked to accounts. Stored in the D1 table `usage`.
 - Page: `page/js/27-usage.js`, called from `markSeen()` and `setVid()` in `25-video-marks.js`. Events queue in `aikido-usage-q` and go 4s after the last one (or when the tab is hidden), as `text/plain` so there's no CORS preflight. It sends only from tyger.com, or to the local test service with `?localsync`, so previews and the browser checks send nothing (`checkUsage` tests it against a fake service).
 - Off switch: Help › Usage and privacy (`#help-privacy`, `#usage-on`). Off sets `aikido-usage-off` = `'1'` and forgets the id and the queue. Global Privacy Control in the browser also turns it off. The welcome's last term mentions it in one sentence; keep the full explanation in Help.
 - Signed-in browsers also record a last-seen time on their session (`sessions.seen`, at most once an hour), so the report can show browsers per account.
@@ -342,6 +343,17 @@ Reference > Seminars (`#ref-seminars`, built by `seminars_section()` in `sitegen
 - It opens from the **Help** button next to Sign in (a "?" on phones), at the address `#help`. It is shown like a tab (`showTab('help')` in `48-syllabus.js`) but isn't one of the three, and isn't remembered as the last tab. Contents links (`#help-*`) stay on it; Back returns to where you were.
 - It ends with **Feedback**: an invitation to report problems, wrongly filed videos and better videos, with a mailto link to barrie@tyger.com (Barrie asked for this address on the page). The lead paragraph points to it.
 - It isn't in the search index. The browser check covers opening it, its contents links, Back and `#help`.
+
+## Technique cards
+
+On the Techniques tab each technique is one card (`page/js/28-techcards.js`, styles under `/* technique cards */`): its name (`h3.tc-top`) and meaning (`p.tc-mid`) on top, then `.tcard` with the level (dots in the level colours, name, when, "due a look"), one mark per video in the dialog's order (▸ not marked, ✓ watched, ★ favourite, ✗ not useful), "N to watch" with what's watched and not useful, the count per style, when one was last watched, and **▶ Watch**, which opens the video window at the first unmarked video that plays here (then the first unmarked, then a favourite).
+- The detail stays in the page but hidden (`main .tcx`: the "happy with it" level control, About, the video table), because the video window, search, Progress and the syllabus read their lists, notes and levels from it. Levels are set in the video window. A technique with no videos gets a `.tcard.tc-none`: "No videos yet" with a link to Feedback, and its level control and About moved into the card (nothing hidden).
+- Repainted from `paintVids()` and `markSeen()`, so any level, mark or view updates the cards.
+- **Viewed is the main measure.** A video counts as viewed after 10 seconds of play in the video window, or when it plays to the end (player state 0, for clips under 10 seconds) (`viewing()` in `80-video-dialog.js`, fed by the player poll), or when it's opened on YouTube (unembeddable ones). Opening alone doesn't count. At 10 seconds it is also marked Watched, unless it already has a mark or its mark was cleared by hand during this visit (`NOAUTO`, in memory). Card marks: dim ▸ to watch, bright ▸ viewed, ✓ ★ ✗ marks. "N to watch" counts videos neither viewed nor marked. Watch opens the first of those; with none left it reads **Watch again** and opens a favourite, else the one viewed longest ago.
+- The syllabus cards (B, chosen Dec 2026) keep their clickable level dots and the stage's three picked videos (each marked; unviewed ones show a dim ▸), and add the technique card's row (`.syl-row`: marks for every video in that style, "N to watch", Watch / Watch again via `pickVid` and `openVid(video, card)`, so the dialog keeps the stage notes). Each grade heading adds "N videos to watch" (`.syl-gv`). `pickVid`, `paintMarks` and `viewedLine` in `28-techcards.js` are shared by both.
+- The browser checks stand in for YouTube's iframe API with an always-playing player (`FAKE_YT`, `fakeYT(ctx)`), so the 10-second rule is tested.
+- A jump into hidden detail (`flash()` in `45-jumps.js`): a video opens in the video window; anything else lands on the technique's card.
+- The browser checks reveal `.tcx` in `fresh()` pages so the older checks can drive the page's own controls; `checkCards` tests the cards as visitors see them.
 
 ## Tabs: Techniques, Syllabus and Progress
 

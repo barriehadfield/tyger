@@ -65,7 +65,7 @@
       var tw = h.nextElementSibling;
       while (tw && !tw.classList.contains('tw')) tw = tw.nextElementSibling;
       var names = h.cloneNode(true);
-      names.querySelectorAll('.anchor').forEach(function (x) {
+      names.querySelectorAll('.anchor, .tc-lv').forEach(function (x) {
         x.remove();
       });
       out.push({
@@ -163,6 +163,31 @@
     t = Math.max(0, Math.floor(t || 0));
     return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
   }
+  // a video counts as viewed once it has played for 10 seconds (at any speed); videos that open on YouTube count when opened.
+  // At 10 seconds it is also marked Watched, unless it already has a mark, or you cleared its mark during this visit
+  // (NOAUTO, in memory only, so a reload lets it mark itself again)
+  var NOAUTO = {},
+    VIEWED_AFTER = 10,
+    played = 0,
+    playedAt = 0,
+    playedId = '',
+    counted = false;
+  function viewing(st) {
+    var now = Date.now();
+    if (st === 0 && !counted) played = VIEWED_AFTER; // played to the end (a clip shorter than 10 seconds, say)
+    if ((st === 1 || st === 0) && !counted && (playedAt || st === 0)) {
+      if (st === 1) played += Math.min(now - playedAt, 1000) / 1000;
+      if (played >= VIEWED_AFTER) {
+        counted = true;
+        markSeen(playedId);
+        if (!vstatus(playedId) && !NOAUTO[playedId]) {
+          setVid(playedId, 'w');
+          if (vidId(cur) === playedId) markBtn();
+        }
+      }
+    }
+    playedAt = st === 1 ? now : 0;
+  }
   function upd() {
     if (!yp || !yp.getDuration) return;
     var d = yp.getDuration() || 0,
@@ -171,6 +196,7 @@
     tnow.textContent = fmt(c);
     if (!dragging && d) seek.value = Math.round((c / d) * 1000);
     var st = yp.getPlayerState && yp.getPlayerState();
+    viewing(st);
     bplay.textContent = st === 1 || st === 3 ? '\u275a\u275a' : '\u25b6';
     var r = yp.getPlaybackRate && yp.getPlaybackRate();
     if (r) {
@@ -275,7 +301,9 @@
     seek.value = 0;
     tnow.textContent = '0:00';
     tdur.textContent = '';
-    markSeen(vidId(it.u));
+    played = playedAt = 0;
+    counted = false;
+    playedId = vidId(it.u);
     var id = vid(it.u),
       st = start(it.u),
       f = document.createElement('iframe');
@@ -332,7 +360,10 @@
   }
   marks.forEach(function (b) {
     b.onclick = function () {
-      setVid(vidId(cur), (vstatus(vidId(cur)) || '0') === b.dataset.s ? '0' : b.dataset.s);
+      var id = vidId(cur),
+        v = (vstatus(id) || '0') === b.dataset.s ? '0' : b.dataset.s;
+      if (v === '0') NOAUTO[id] = 1; // cleared by hand: don't mark it Watched again this visit
+      setVid(id, v);
       markBtn();
     };
   });
@@ -405,6 +436,7 @@
         }
         bt.onclick = function () {
           if (noemb) {
+            markSeen(vid(it.u));
             window.open(it.u, '_blank', 'noopener');
             return;
           }
@@ -657,6 +689,10 @@
         })[0] || vs[0];
     if (v) open(v, from);
   };
+  // a given video, as if clicked from the syllabus card `from` (the card's Watch button, 48-syllabus.js)
+  openVid = function (v, from) {
+    open(v, from);
+  };
   // the syllabus card the dialog was opened from, if any: its "At this stage" notes show with the technique
   var srcItem = null;
   // History: an open dialog is its own entry (#video-<id>), so Back closes it and, once closed, Back reopens it.
@@ -719,6 +755,7 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || dlg.contains(a)) return;
     var s = a.closest('.vid'),
       id = vid(a.href);
+    if (s && id && NOEMBED.indexOf(id) >= 0) markSeen(id); // opens on YouTube: counts as viewed
     if (!s || !id || NOEMBED.indexOf(id) >= 0) return;
     e.preventDefault();
     open(s);

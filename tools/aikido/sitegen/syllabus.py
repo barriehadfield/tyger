@@ -84,7 +84,7 @@ class Card:
         plain = re.sub(r"<[^>]+>", "", self.text)
         head = " · ".join(f'<button type="button" class="syl-t" data-tech="{k}">{esc(tech_name(k, self.c))}</button>' for k in self.techs)
         out = [f'<li class="syl-item{"" if self.techs else " plain"}"><label class="syl-tick"><input type="checkbox"{self.attr} aria-label="Happy with it: {esc(plain)}"></label><div class="syl-body">',
-               f'<div class="syl-head">{head}{" " if head else ""}<span class="syl-form">{self.text}</span><span class="syl-prog"></span></div>']
+               f'<div class="syl-head">{head}{" " if head else ""}<span class="syl-form">{self.text}</span></div>']
         if len(self.techs) == 1:
             out.append(f'<div class="syl-mean">{esc(meaning(self.techs[0]))}</div>')
         for n in self.notes:

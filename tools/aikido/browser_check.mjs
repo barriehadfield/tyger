@@ -7,6 +7,9 @@ import path from 'node:path';
 const file = process.argv[2] || path.join(import.meta.dirname, '..', '..', 'aikido', 'index.html');
 const url = pathToFileURL(path.resolve(file)).href;
 const fails = [];
+// YouTube is blocked in the checks; this stands in for its iframe API: a player that is always playing
+const FAKE_YT = `window.YT={Player:function(f,o){var t0=Date.now(),me=this;me.getDuration=function(){return 120};me.getCurrentTime=function(){return (Date.now()-t0)/1000};me.getPlayerState=function(){return 1};me.getPlaybackRate=function(){return 1};me.isMuted=function(){return false};['mute','unMute','pauseVideo','playVideo','seekTo','setPlaybackRate'].forEach(function(k){me[k]=function(){}});setTimeout(function(){o.events&&o.events.onReady&&o.events.onReady()},0)}};if(window.onYouTubeIframeAPIReady)window.onYouTubeIframeAPIReady();`;
+const fakeYT = (ctx) => ctx.route(/youtube\.com\/iframe_api/, (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }));
 const fail = (m) => fails.push(m);
 const b = await chromium.launch({ channel: 'chrome' });
 try {
@@ -65,7 +68,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkVideoProgress(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkCards(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -81,10 +84,10 @@ async function lv(loc, n) {
 // A fresh browser profile with YouTube blocked (fast, offline, deterministic) and, optionally, a fake sync service.
 // Progress lists videos by mark, and every video opened; a name there opens it in the video window
 async function checkVideoProgress(b) {
-  const pg = await fresh(b);
+  const pg = await fresh(b, 1400, null, true);
   const link = pg.locator('#tech-ukemi ~ .tw a.yt').first();
   const t = (await link.textContent()).trim();
-  await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForTimeout(300);
+  await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForTimeout(10800); // viewed after 10 seconds of play
   await pg.click('.vd-marks button[data-s=s]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   await pg.click('.tabsw button[data-tab=prog]');
   await pg.click('.prog-view button[data-view=vid]');
@@ -122,6 +125,75 @@ async function checkChannel(b) {
   return 'channel line';
 }
 // a new visitor gets the welcome: Proceed only once the terms are ticked, Esc can't skip it, it doesn't come back; Help reopens it
+// Technique cards: the detail is hidden, the card shows level, one mark per video and what's left; Watch opens the
+// first unmarked video; a search hit on a hidden video opens it
+async function checkCards(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await fakeYT(ctx);
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`cards: page error: ${e.message}`));
+  await pg.goto(url);
+  const card = '#tech-ikkyo ~ .tcard';
+  const st = () => pg.evaluate((c) => { const k = document.querySelector(c);
+    return { icons: [...k.querySelectorAll('.tc-m i')].map((i) => i.className.slice(4)), left: k.querySelector('.tc-n b').textContent, sub: k.querySelector('.tc-n span').textContent,
+      lv: document.querySelector('#tech-ikkyo .tc-lv b').textContent, last: k.querySelector('.tc-last').textContent, go: k.querySelector('.tc-go').textContent }; }, card);
+  const playing = () => pg.evaluate(() => document.querySelector('#vd iframe')?.src.match(/embed\/([\w-]{11})/)?.[1]);
+  const s0 = await st(), nv = s0.icons.length;
+  const hidden = await pg.evaluate(() => [...document.querySelectorAll('#tech-ikkyo ~ .tcx')].slice(0, 3).every((e) => e.offsetParent === null));
+  if (!hidden) fail('cards: the technique detail is still showing');
+  const nocard = await pg.evaluate(() => [...document.querySelectorAll('main h3.tk[id^="tech-"]')].filter((h) => !h.classList.contains('tc-top')).map((h) => h.id));
+  if (nocard.length) fail(`cards: techniques without a card: ${nocard.join(', ')}`);
+  if (!nv || s0.icons.some((i) => i !== 'p') || s0.left !== `${nv} to watch` || s0.lv !== 'Not started' || s0.go !== '\u25b6 Watch') fail(`cards: a fresh ikkyo card is wrong ${JSON.stringify(s0)}`);
+  // Watch opens the first video; opening alone isn't a view, 10 seconds of play is
+  await pg.click(`${card} .tc-go`); await pg.waitForTimeout(1500);
+  const first = await playing();
+  if (!first) fail('cards: Watch did not open the video window');
+  if (await pg.evaluate((id) => localStorage.getItem('aikido-seen-' + id), first)) fail('cards: a video counted as viewed before 10 seconds');
+  await pg.waitForTimeout(9500);
+  if ((await pg.evaluate((id) => localStorage.getItem('aikido-seen-' + id), first)) !== 'v') fail('cards: 10 seconds of play did not count as viewed');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  let s1 = await st();
+  if (s1.icons[0] !== 'w' || s1.left !== `${nv - 1} to watch` || s1.sub !== '1 viewed' || !/last viewed today/.test(s1.last)) fail(`cards: 10 seconds should view it and mark it Watched ${JSON.stringify(s1)}`);
+  // cleared by hand, it stays cleared for the rest of the visit, even after another 10 seconds
+  await pg.evaluate((id) => document.querySelector(`#tech-ikkyo ~ .tw .vid[data-u*="v=${id}"] a.yt`).click(), first); await pg.waitForTimeout(300);
+  await pg.click('.vd-marks button[data-s=w]'); await pg.waitForTimeout(10800);
+  if (await pg.evaluate((id) => localStorage.getItem('aikido-vid-' + id), first) !== '0') fail('cards: a Watched mark cleared by hand came back');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  s1 = await st();
+  if (s1.icons[0] !== 'v') fail(`cards: cleared, the video should show as viewed ${JSON.stringify(s1.icons.slice(0, 2))}`);
+  // Watch moves on to the next video not yet viewed; a favourite and a level set in the window show on the card
+  await pg.click(`${card} .tc-go`); await pg.waitForTimeout(400);
+  const second = await playing();
+  if (!second || second === first) fail(`cards: Watch should move on to the next unviewed video, got ${second}`);
+  await pg.click('.vd-marks button[data-s=s]');
+  await lv(pg.locator('.vd-info .happy input'), 3);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  s1 = await st();
+  if (s1.icons[1] !== 's' || s1.left !== `${nv - 2} to watch` || s1.sub !== '2 viewed \u00b7 1 favourite' || s1.lv !== 'Practised') fail(`cards: card did not follow the window ${JSON.stringify(s1)}`);
+  // all viewed: Watch again, which opens the favourite
+  await pg.evaluate(() => { const ts = JSON.parse(localStorage.getItem('aikido-sync-ts') || '{}');
+    document.querySelectorAll('#tech-ikkyo ~ .tw .vid[data-u]').forEach((v, i) => { const id = /v=([\w-]{11})/.exec(v.dataset.u)[1]; if (!localStorage.getItem('aikido-seen-' + id)) { localStorage.setItem('aikido-seen-' + id, 'v'); ts['aikido-seen-' + id] = Date.now() - 864e5 * (i + 1); } });
+    localStorage.setItem('aikido-sync-ts', JSON.stringify(ts)); });
+  await pg.reload(); await pg.waitForTimeout(300);
+  s1 = await st();
+  if (s1.left !== 'All viewed' || s1.go !== '\u25b6 Watch again') fail(`cards: all viewed should say Watch again ${JSON.stringify(s1)}`);
+  await pg.click(`${card} .tc-go`); await pg.waitForTimeout(400);
+  if ((await playing()) !== second) fail('cards: Watch again should open the favourite');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  // a technique named in a Reference table opens its video window
+  await pg.evaluate(() => document.querySelector('#def-kote-gaeshi a[data-tech]').click()); await pg.waitForTimeout(400);
+  if (!(await pg.evaluate(() => document.getElementById('vd').open && /kote gaeshi/i.test(document.querySelector('#vd').textContent)))) fail('cards: a Reference technique name did not open its video window');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  // a search hit on one of the hidden videos opens it in the window
+  await pg.fill('#q', 'ikkyo nikkyo sankyo'); await pg.waitForTimeout(300);
+  const vr = pg.locator('#dd li.grp:has-text("Videos") ~ li[role=option]').first();
+  if (await vr.count()) { await vr.click(); await pg.waitForTimeout(400); if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('cards: a search hit on a hidden video should open the video window'); }
+  await ctx.close();
+  return 'technique cards and viewing';
+}
+
 // Anonymous usage: opens and marks go to /usage with a random browser id; nothing from a preview; the Help switch stops it
 async function checkUsage(b) {
   const posts = [];
@@ -131,7 +203,7 @@ async function checkUsage(b) {
   await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`usage: page error: ${e.message}`));
-  const openOne = async (n) => { const l = pg.locator('main .tw a.yt:not(.yt-out):visible').nth(n); await l.scrollIntoViewIfNeeded(); await l.click(); await pg.waitForTimeout(300); return pg.evaluate(() => { const u = document.querySelector('#vd iframe')?.src || ''; return (u.match(/embed\/([\w-]{11})/) || [])[1]; }); };
+  const openOne = async (n) => { await pg.evaluate((n) => document.querySelectorAll('main .tw .vid a.yt:not(.yt-out)')[n].click(), n); await pg.waitForTimeout(300); return pg.evaluate(() => { const u = document.querySelector('#vd iframe')?.src || ''; return (u.match(/embed\/([\w-]{11})/) || [])[1]; }); };
   // a preview (no ?localsync, not tyger.com) keeps and sends nothing
   await pg.goto(url); await openOne(0); await pg.keyboard.press('Escape');
   if (await pg.evaluate(() => localStorage.getItem('aikido-usage-q') || localStorage.getItem('aikido-usage-id'))) fail('usage: a preview stored usage');
@@ -142,7 +214,7 @@ async function checkUsage(b) {
   await pg.waitForTimeout(4600);
   const ev = posts.flatMap((p) => p.ev);
   if (!posts.length || !/^[A-Za-z0-9_-]{22}$/.test(posts[0].a)) fail(`usage: nothing sent, or a bad browser id ${JSON.stringify(posts[0])}`);
-  if (!ev.some((e) => e[0] === 'o' && e[1] === id) || !ev.some((e) => e[0] === 'm' && e[1] === id && e[2] === 's')) fail(`usage: expected an open and a favourite for ${id}, got ${JSON.stringify(ev)}`);
+  if (ev.some((e) => e[0] === 'o') || !ev.some((e) => e[0] === 'm' && e[1] === id && e[2] === 's')) fail(`usage: expected just a favourite for ${id} (opening alone isn't a view), got ${JSON.stringify(ev)}`);
   if (Object.keys(posts[0]).sort().join() !== 'a,ev') fail(`usage: sent more than the id and events: ${Object.keys(posts[0])}`);
   if (await pg.evaluate(() => JSON.parse(localStorage.getItem('aikido-usage-q') || '[]').length)) fail('usage: sent events were not cleared');
   // switching it off in Help forgets the id and sends nothing more
@@ -215,11 +287,14 @@ async function checkStyleDefault(b) {
   await ctx.close();
   return 'style default';
 }
-async function fresh(b, w = 1400, sync = null) {
+async function fresh(b, w = 1400, sync = null, yt = false) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 900, hasTouch: w < 900 });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (r) => r.abort());
+  if (yt) await fakeYT(ctx);
   await ctx.route(/aikido-sync\.tyger\.workers\.dev/, sync || ((r) => r.abort()));
   // the checks expect both styles showing (a new visitor gets Iwama: checked in checkStyleDefault)
+  // the technique detail behind the cards (main .tcx) is hidden; these checks drive its controls directly
+  await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = 'main .tcx{display:revert!important}'; document.head.appendChild(s); }));
   await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); if (!localStorage.getItem('aikido-welcome')) localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`${w}px: page error: ${e.message}`));
@@ -369,8 +444,9 @@ async function checkSyllabus(b) {
     if (ov > 1) fail(`syllabus ${w}px: page scrolls sideways by ${ov}px`);
     const card = pg.locator('#syllabus-2 .c-iw .syl-item').filter({ has: pg.locator('.syl-t[data-tech="ikkyo"]') });
     const c = await card.evaluate((e) => ({ note: !!e.querySelector('.syl-note'), vids: e.querySelectorAll('.syl-vl .vid').length,
-      iwOnly: [...e.querySelectorAll('.syl-vl .vid')].every((x) => x.classList.contains('vid-iw')), prog: e.querySelector('.syl-prog').textContent }));
-    if (!c.note || c.vids !== 3 || !/^0 of \d+ watched$/.test(c.prog)) fail(`syllabus: ikkyo card ${JSON.stringify(c)}`);
+      iwOnly: [...e.querySelectorAll('.syl-vl .vid')].every((x) => x.classList.contains('vid-iw')), left: e.querySelector('.syl-row .tc-n b').textContent,
+      marks: e.querySelectorAll('.syl-row .tc-m i.tcm-p').length, go: e.querySelector('.syl-row .tc-go').textContent }));
+    if (!c.note || c.vids !== 3 || !c.iwOnly || c.left !== `${c.marks} to watch` || c.marks < 3 || c.go !== '\u25b6 Watch') fail(`syllabus: ikkyo card ${JSON.stringify(c)}`);
     if (w > 900) {
       await lv(card.locator('input'), 1);
       if (!(await pg.locator('#techniques .happy input[data-techs="ikkyo"]').isChecked())) fail('syllabus: card tick not shared with the technique');
@@ -379,10 +455,16 @@ async function checkSyllabus(b) {
       let d = await pg.evaluate(() => ({ open: document.getElementById('vd').open, head: document.querySelector('.vd-lh')?.textContent || '',
         note: !!document.querySelector('.vd-info .syl-note'), tabs: [...document.querySelectorAll('.vd-tabs button')].map((x) => x.textContent) }));
       if (!d.open || !/^All videos for ikkyo/.test(d.head) || !d.note) fail(`syllabus: name did not open the technique with its stage notes ${JSON.stringify(d)}`);
-      // marking a video updates the card's watched count
-      await pg.click('.vd-marks button[data-s=w]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
-      const prog = await card.locator('.syl-prog').textContent();
-      if (!/^1 of \d+ watched$/.test(prog)) fail(`syllabus: watched count after marking a video: ${prog}`);
+      // marking a video updates the card: one fewer to watch, its mark in the row and in front of the video
+      await pg.click('.vd-marks button[data-s=s]'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      const after = await card.evaluate((e) => ({ left: e.querySelector('.syl-row .tc-n b').textContent, sub: e.querySelector('.syl-row .tc-n span').textContent,
+        star: e.querySelectorAll('.syl-row .tc-m i.tcm-s').length, grade: e.closest('.syl-grade').querySelector('.syl-gv')?.textContent || '' }));
+      if (after.left !== `${c.marks - 1} to watch` || after.star !== 1 || !/^1 viewed · 1 favourite/.test(after.sub) || !/videos? to watch$/.test(after.grade)) fail(`syllabus: card after marking a video ${JSON.stringify(after)}`);
+      // Watch opens the next video not yet viewed, with the stage's notes
+      await card.locator('.syl-row .tc-go').click(); await pg.waitForTimeout(200);
+      const wd = await pg.evaluate(() => ({ open: document.getElementById('vd').open, note: !!document.querySelector('.vd-info .syl-note'), on: document.querySelector('.vd-marks button.on')?.dataset.s || '' }));
+      if (!wd.open || !wd.note || wd.on) fail(`syllabus: Watch should open an unmarked video with the stage notes ${JSON.stringify(wd)}`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
       // a card's video opens the dialog with only the technique tab
       await card.locator('.syl-vl a.yt').first().click();
       d = await pg.evaluate(() => ({ open: document.getElementById('vd').open, tabs: [...document.querySelectorAll('.vd-tabs button')].map((x) => x.textContent) }));
@@ -642,7 +724,7 @@ async function checkSync(b) {
     const m = await pg.textContent('#acctmsg'); await pg.keyboard.press('Escape'); return m;
   };
   const happy = (pg, k) => pg.locator(`.happy input[data-techs="${k}"]`);
-  const a = await fresh(b, 1400, fake), c = await fresh(b, 390, fake);
+  const a = await fresh(b, 1400, fake), c = await fresh(b, 390, fake, true);
   await lv(happy(a, 'sankyo'), 1);
   if (!/New account/.test(await signin(a, 'Tester', 'pass1'))) fail('sync: new account not created');
   if (!/^✓?\s*tester$|tester/.test(await a.textContent('#acct'))) fail('sync: button does not show the name');
@@ -651,11 +733,11 @@ async function checkSync(b) {
   await lv(happy(c, 'sankyo'), 0); await lv(happy(c, 'yonkyo'), 1); await c.waitForTimeout(800);
   // a video status set on one device reaches the other
   const v = c.locator('#tech-ikkyo ~ .tw a.yt').first(); const vid = (await v.getAttribute('href')).match(/v=([\w-]{11})/)[1];
-  await v.scrollIntoViewIfNeeded(); await v.click(); await c.click('.vd-marks button[data-s=s]'); await c.keyboard.press('Escape');
+  await v.scrollIntoViewIfNeeded(); await v.click(); await c.click('.vd-marks button[data-s=s]'); await c.waitForTimeout(10500); await c.keyboard.press('Escape'); // viewed after 10 seconds
   await c.waitForTimeout(800);
   await a.reload(); await a.waitForTimeout(600);
   if (await a.evaluate((id) => document.querySelector(`.vid[data-u*="v=${id}"]`).dataset.vs, vid) !== 's') fail('sync: video status did not reach the other device');
-  // so does opening it (Viewed on the Progress tab)
+  // so does viewing it (Viewed on the Progress tab)
   if (await a.evaluate((id) => localStorage.getItem('aikido-seen-' + id), vid) !== 'v') fail('sync: a viewed video did not reach the other device');
   if ((await happy(a, 'sankyo').isChecked()) || !(await happy(a, 'yonkyo').isChecked())) fail('sync: changes on the second device did not reach the first');
   // the diary travels too, each entry once

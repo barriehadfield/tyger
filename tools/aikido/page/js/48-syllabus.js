@@ -7,7 +7,8 @@ var TAB = 'lib',
   SYLL = document.getElementById('syllabus'),
   WRAP = document.querySelector('.wrap'),
   tabBtns = document.querySelectorAll('.tabsw button'),
-  openTech = null; // set by the video dialog: openTech(technique key, 'iw' | 'kai', element clicked)
+  openTech = null, // set by the video dialog: openTech(technique key, 'iw' | 'kai', element clicked)
+  openVid = null; // and openVid(video element, syllabus card): that video, as if clicked on the card
 function showTab(t) {
   if (!SYLL || t === TAB) return;
   var PROG = document.getElementById('progress'),
@@ -123,14 +124,34 @@ function paintSyl() {
     });
     b.classList.toggle('done', !!c.all && c.n[NLV - 1] === c.all);
   });
-  SYLL.querySelectorAll('.syl-vids[data-ids]').forEach(function (v) {
-    var ids = v.dataset.ids.split(' '),
-      seen = ids.filter(function (id) {
-        return vstatus(id);
-      }).length,
-      p = v.closest('.syl-item').querySelector('.syl-prog');
-    p.textContent = ids.length ? seen + ' of ' + ids.length + ' watched' : '';
-    p.classList.toggle('all', !!ids.length && seen === ids.length);
+  // each card's videos (as on the technique cards), and each grade's total still to watch
+  SYLL.querySelectorAll('.syl-grade').forEach(function (g) {
+    var todo = {};
+    g.querySelectorAll('.syl-vids').forEach(function (box) {
+      var row = box.querySelector('.syl-row');
+      box.querySelectorAll('.syl-vl .vid').forEach(function (v) {
+        v.classList.toggle('vw', vstate(v) === 'v');
+      });
+      if (!row || !box._vids) return;
+      var n = paintMarks(row.querySelector('.tc-m'), box._vids),
+        left = n[''];
+      box._vids.forEach(function (v) {
+        if (!vstate(v)) todo[v.dataset.u] = 1;
+      });
+      row.querySelector('.tc-n b').textContent = left ? left + ' to watch' : 'All viewed';
+      row.querySelector('.tc-n span').textContent =
+        n.viewed || n.x ? viewedLine(n) : box._vids.length === 1 ? '1 video' : box._vids.length + ' videos';
+      row.querySelector('.tc-go').textContent = left ? '\u25b6 Watch' : '\u25b6 Watch again';
+      row.querySelector('.tc-m').setAttribute('aria-label', n.viewed + ' of ' + box._vids.length + ' viewed');
+    });
+    var el = g.querySelector('.syl-n'),
+      k = Object.keys(todo).length;
+    if (el && el.childNodes.length) {
+      var gv = document.createElement('span');
+      gv.className = 'syl-gv';
+      gv.textContent = k ? k + (k > 1 ? ' videos' : ' video') + ' to watch' : 'All videos viewed';
+      el.appendChild(gv);
+    }
   });
 }
 // the technique's videos, as listed under it in Techniques
@@ -172,18 +193,30 @@ function fillCard(box) {
   });
   box.appendChild(shown);
   var total = techVids(key).length,
-    more = Math.max(0, list.length - 3),
     other = total - list.length;
-  if (more || other > 0) {
+  box._vids = list;
+  // like the technique card: a mark per video in this style, how many are left to watch, and Watch (Watch again)
+  if (list.length) {
+    var row = document.createElement('div');
+    row.className = 'syl-row';
+    row.innerHTML =
+      '<div class="tc-n"><b></b><span></span></div><div class="tc-m" aria-hidden="true"></div>' +
+      '<button type="button" class="tc-go">\u25b6 Watch</button>';
+    box.appendChild(row);
+    row.querySelector('.tc-go').addEventListener('click', function () {
+      var v = pickVid(list);
+      if (!v || !openVid) return;
+      var here = shown.querySelector('.vid[data-u="' + v.dataset.u + '"]');
+      openVid(here || v, box);
+    });
+  }
+  if (other > 0) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'syl-more';
     b.dataset.tech = key;
-    b.textContent =
-      (more ? '+ ' + more + ' more' : '') +
-      (more && other > 0 ? ', ' : '') +
-      (other > 0 ? (more ? '' : 'No more here, ') + other + ' in other styles' : '');
-    box.appendChild(b);
+    b.textContent = (list.length ? '' : 'None in this style, ') + other + ' in other styles';
+    (list.length ? box.querySelector('.syl-row .tc-n') : box).appendChild(b);
   }
   if (!list.length && !total) box.remove();
 }
@@ -250,7 +283,7 @@ document.addEventListener(
   function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var el = e.target.closest('[data-tech], a.term');
-    if (!el || el.closest('nav.side') || !openTech) return;
+    if (!el || el.closest('nav.side') || e.target.closest('.tc-go') || !openTech) return; // Watch picks its own video
     var key = techOf(el);
     if (!key || !techVids(key).length) return;
     if (touch && el.classList.contains('term') && tipFor !== el) return;

@@ -202,6 +202,18 @@ class Builder:
                 lab = f' data-label="{esc(heads[i])}"' if i < len(heads) and heads[i] else ""
                 tds.append(f'<td class="{cls}"{lab}>{inner}</td>')
             CTX["row_def"] = None
+            # a Reference row naming a technique: its name opens that technique's video window (48-syllabus.js);
+            # "aiki nage, aiki otoshi" links each name
+            if prefix != "grades" and heads[:1] == ["Technique"] and tds and "<a " not in tds[0]:
+                keys = {t[0] for _, ts in TECHNIQUES for t in ts}
+                def link(m):
+                    whole = tech_for(m.group(2))
+                    parts = [m.group(2)] if len(whole) == 1 else m.group(2).split(", ")
+                    ks = [tech_for(p) for p in parts]
+                    if not all(len(k) == 1 and k[0] in keys for k in ks):
+                        return m.group(0)
+                    return m.group(1) + ", ".join(f'<a class="x" data-tech="{k[0]}" href="#tech-{k[0]}">{p}</a>' for p, k in zip(parts, ks)) + m.group(3)
+                tds[0] = re.sub(r'(<div class="cp">)([^<]*)(</div>)', link, tds[0], count=1)
             rid = f' id="{did}" class="def"' if did else ""
             sec = CTX["section"]
             if prefix == "grades" and heads and heads[0] == "Technique" and sec and sec[0].startswith("grades-stage"):

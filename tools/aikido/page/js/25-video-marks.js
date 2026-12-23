@@ -19,6 +19,7 @@ function paintVids() {
     if (s) e.dataset.vs = s;
     else delete e.dataset.vs;
   });
+  paintCards(); // the technique cards (28-techcards.js): their marks, counts and levels
 }
 // videos opened in the dialog: aikido-seen-<YouTube id> = 'v', written through tick(), so its timestamp is the latest
 // view and it syncs like the marks. seenAll() gives {id: ms}.
@@ -37,6 +38,9 @@ function seenAll() {
 function markSeen(id) {
   if (id) tick(SEEN + id, 'v');
   if (id && usage) usage.note('o', id);
+  paintCards();
+  paintSyl();
+  if (typeof paintProg === 'function') paintProg();
 }
 // views kept before they synced (aikido-seen = {id: ms}) become keys once, keeping their dates
 (function () {

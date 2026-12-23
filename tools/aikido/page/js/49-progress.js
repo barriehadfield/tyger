@@ -21,7 +21,7 @@ var paintProg = (function () {
       var k = h.id.slice(5),
         card = document.querySelector('#syllabus .syl-item input[data-techs~="' + k + '"]');
       NAMES[TK + k] = {
-        name: h.textContent.replace(/^#/, '').trim(),
+        name: headName(h),
         where: card ? place(card) : 'Techniques',
         tech: k
       };

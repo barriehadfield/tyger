@@ -128,11 +128,11 @@ def tech_names(names, short=False):
 def technique_shell():
     """Section with a placeholder per technique; the videos are filled in by fill_techniques() once the page is final."""
     out = ['<section class="tab" id="techniques"><header class="tabhead"><p class="kicker">Index</p><h1>Techniques</h1></header>',
-           '<p>Every technique with all the videos on this site for it, grouped into pins, throws and the rest. '
+           '<p>Every technique, grouped into pins, throws and the rest, with your progress on its videos. Press <b>Watch</b> to see them all, with notes, in the video window. '
            'Where a technique has more than one name, the colour shows whose name it is: '
            '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>',
            '<p class="tally-line">You\u2019ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>. '
-           'Set one with the Aware, Learnt, Practised and Confident buttons under a technique, or on the matching item in the Syllabus. '
+           'Set one in the video window (press Watch on a technique), or on the matching item in the Syllabus. '
            'Its colour then shows next to it everywhere on the site, and the Progress tab lists everything by level.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:

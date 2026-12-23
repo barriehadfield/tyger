@@ -10,6 +10,19 @@ try {
   canHist = false;
 }
 function flash(el) {
+  // something in a technique's hidden detail (28-techcards.js): a video opens in the video window,
+  // anything else (its notes, its table) lands on the technique's card
+  var hid = el.closest && el.closest('main .tcx');
+  if (hid) {
+    var va = el.classList.contains('vid') && el.querySelector('a.yt');
+    if (va) {
+      showTab('lib');
+      return va.click();
+    }
+    var h = hid;
+    while (h && !(h.matches && h.matches('h3.tk'))) h = h.previousElementSibling;
+    if (h) el = h;
+  }
   var inSyl = el.closest && el.closest('#syllabus');
   showTab(
     inSyl

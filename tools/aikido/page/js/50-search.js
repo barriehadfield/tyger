@@ -67,7 +67,9 @@ var UNITS = [],
     .forEach(function (el) {
       var tg = el.tagName;
       function ht() {
-        return el.textContent.replace(/^\s*#/, '').trim();
+        return tg === 'H3' && el.querySelector('.tc-lv')
+          ? headName(el)
+          : el.textContent.replace(/^\s*#/, '').trim();
       }
       if (tg === 'H2') {
         sec = ht();
