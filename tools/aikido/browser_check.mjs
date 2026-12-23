@@ -65,7 +65,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkVideoProgress(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -122,6 +122,45 @@ async function checkChannel(b) {
   return 'channel line';
 }
 // a new visitor gets the welcome: Proceed only once the terms are ticked, Esc can't skip it, it doesn't come back; Help reopens it
+// Anonymous usage: opens and marks go to /usage with a random browser id; nothing from a preview; the Help switch stops it
+async function checkUsage(b) {
+  const posts = [];
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await ctx.route(/127\.0\.0\.1:8787/, (r) => { const q = r.request(); if (new URL(q.url()).pathname === '/usage') posts.push(JSON.parse(q.postData())); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }); });
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`usage: page error: ${e.message}`));
+  const openOne = async (n) => { const l = pg.locator('main .tw a.yt:not(.yt-out):visible').nth(n); await l.scrollIntoViewIfNeeded(); await l.click(); await pg.waitForTimeout(300); return pg.evaluate(() => { const u = document.querySelector('#vd iframe')?.src || ''; return (u.match(/embed\/([\w-]{11})/) || [])[1]; }); };
+  // a preview (no ?localsync, not tyger.com) keeps and sends nothing
+  await pg.goto(url); await openOne(0); await pg.keyboard.press('Escape');
+  if (await pg.evaluate(() => localStorage.getItem('aikido-usage-q') || localStorage.getItem('aikido-usage-id'))) fail('usage: a preview stored usage');
+  // with the test service: an open, then a favourite, arrive together
+  await pg.goto(url + '?localsync');
+  const id = await openOne(1);
+  await pg.click('.vd-marks button[data-s=s]'); await pg.keyboard.press('Escape');
+  await pg.waitForTimeout(4600);
+  const ev = posts.flatMap((p) => p.ev);
+  if (!posts.length || !/^[A-Za-z0-9_-]{22}$/.test(posts[0].a)) fail(`usage: nothing sent, or a bad browser id ${JSON.stringify(posts[0])}`);
+  if (!ev.some((e) => e[0] === 'o' && e[1] === id) || !ev.some((e) => e[0] === 'm' && e[1] === id && e[2] === 's')) fail(`usage: expected an open and a favourite for ${id}, got ${JSON.stringify(ev)}`);
+  if (Object.keys(posts[0]).sort().join() !== 'a,ev') fail(`usage: sent more than the id and events: ${Object.keys(posts[0])}`);
+  if (await pg.evaluate(() => JSON.parse(localStorage.getItem('aikido-usage-q') || '[]').length)) fail('usage: sent events were not cleared');
+  // switching it off in Help forgets the id and sends nothing more
+  await pg.goto(url + '?localsync#help-privacy'); await pg.waitForTimeout(300);
+  if (!(await pg.isChecked('#usage-on'))) fail('usage: the Help switch should start on');
+  await pg.click('#usage-on');
+  await pg.goto(url + '?localsync');
+  const n = posts.length;
+  await openOne(2); await pg.click('.vd-marks button[data-s=x]'); await pg.keyboard.press('Escape');
+  await pg.waitForTimeout(4600);
+  const left = await pg.evaluate(() => [localStorage.getItem('aikido-usage-off'), localStorage.getItem('aikido-usage-id'), localStorage.getItem('aikido-usage-q')]);
+  if (posts.length !== n || left[0] !== '1' || left[1] || left[2]) fail(`usage: still tracking after switching off ${JSON.stringify({ sent: posts.length - n, left })}`);
+  await pg.goto(url + '?localsync#help-privacy'); await pg.waitForTimeout(300);
+  if (await pg.isChecked('#usage-on')) fail('usage: the off switch was not remembered');
+  await ctx.close();
+  return 'usage';
+}
+
 async function checkWelcome(b) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
@@ -179,7 +218,7 @@ async function checkStyleDefault(b) {
 async function fresh(b, w = 1400, sync = null) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 900, hasTouch: w < 900 });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (r) => r.abort());
-  if (sync) await ctx.route(/aikido-sync\.tyger\.workers\.dev/, sync);
+  await ctx.route(/aikido-sync\.tyger\.workers\.dev/, sync || ((r) => r.abort()));
   // the checks expect both styles showing (a new visitor gets Iwama: checked in checkStyleDefault)
   await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); if (!localStorage.getItem('aikido-welcome')) localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
   const pg = await ctx.newPage();

@@ -300,6 +300,15 @@ Optional sign-in so a person's ticks follow them across devices. Signed out, tic
 - **Forgotten password:** from the sync-worker folder, run `npx wrangler d1 execute aikido-sync --remote --command "DELETE FROM users WHERE name='<name>'"`. The person's next sign-in sets a new password, and their ticks are kept.
 - **Removing someone completely:** also delete their rows from `ticks` and `sessions`.
 
+## Anonymous usage
+
+To learn which videos people find useful, the page sends video opens and marks to the sync Worker's `POST /usage` (no sign-in): `{a: <random 22-character id for this browser>, ev: [[kind, YouTube id, value, ms]]}`, kind `o` (opened in the video window) or `m` (marked `w`/`s`/`x`/`0`). Nothing else: no name, no IP stored, not linked to accounts. Stored in the D1 table `usage`.
+- Page: `page/js/27-usage.js`, called from `markSeen()` and `setVid()` in `25-video-marks.js`. Events queue in `aikido-usage-q` and go 4s after the last one (or when the tab is hidden), as `text/plain` so there's no CORS preflight. It sends only from tyger.com, or to the local test service with `?localsync`, so previews and the browser checks send nothing (`checkUsage` tests it against a fake service).
+- Off switch: Help › Usage and privacy (`#help-privacy`, `#usage-on`). Off sets `aikido-usage-off` = `'1'` and forgets the id and the queue. Global Privacy Control in the browser also turns it off. The welcome's last term mentions it in one sentence; keep the full explanation in Help.
+- Signed-in browsers also record a last-seen time on their session (`sessions.seen`, at most once an hour), so the report can show browsers per account.
+- **Report:** `python3 -I tools/aikido/usage_report.py` (`--videos` for every video, `--local [--persist-to=DIR]` for the test copy): accounts with browsers, last use, videos opened and marked, levels set; anonymous browsers, opens, marks; favourite / not useful / watched / most opened videos with titles. Read-only. Keep its output private.
+- Set up once on the live database (done by Barrie): `npx wrangler d1 execute aikido-sync --remote --file migrate-usage.sql`, then `npx wrangler deploy`, both in `tools/aikido/sync-worker`.
+
 ## Welcome dialog
 
 `page/welcome.html` (markup and the terms) and `page/js/15-welcome.js`. A first visit must tick the terms and press Proceed; `aikido-welcome` in localStorage holds the version accepted. To show it to everyone again (changed terms, or a "what's new" after launch), raise `WELCOME` in 15-welcome.js. Help › About and terms reopens it. Not synced: it shows before anyone can sign in, so syncing it would change nothing. The browser checks set `aikido-welcome` for every page except `checkWelcome`.

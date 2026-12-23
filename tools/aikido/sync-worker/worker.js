@@ -100,10 +100,28 @@ export default {
       return json({ token, name, created });
     }
 
+    // anonymous usage: no sign-in, no name, no IP kept. Only video opens and marks from a random browser id.
+    if (path === '/usage' && req.method === 'POST') {
+      const aid = String(body.a || '');
+      if (!/^[A-Za-z0-9_-]{22}$/.test(aid)) return json({ error: 'bad id' }, 400);
+      const now = Date.now();
+      const evs = (Array.isArray(body.ev) ? body.ev : []).slice(0, 200).filter((e) => Array.isArray(e) &&
+        (e[0] === 'o' || (e[0] === 'm' && ['0', 'w', 's', 'x'].includes(e[2]))) &&
+        /^[\w-]{11}$/.test(String(e[1])) && Number.isInteger(e[3]) && e[3] > now - 90 * 864e5 && e[3] < now + 864e5);
+      const add = env.DB.prepare('INSERT OR IGNORE INTO usage (aid, kind, vid, value, ts, got) VALUES (?, ?, ?, ?, ?, ?)');
+      for (let i = 0; i < evs.length; i += 50) await env.DB.batch(evs.slice(i, i + 50).map((e) => add.bind(aid, e[0], e[1], e[0] === 'm' ? e[2] : '', e[3], now)));
+      return json({ ok: true, n: evs.length });
+    }
+
     const auth = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
     const row = /^[0-9a-f]{64}$/.test(auth) ? await env.DB.prepare('SELECT name FROM sessions WHERE token = ?').bind(auth).first() : null;
     const name = row && row.name;
     if (!name) return json({ error: 'not signed in' }, 401);
+    // when each signed-in browser was last used (at most one write an hour); never stops a sync
+    try {
+      const now = Date.now();
+      await env.DB.prepare('UPDATE sessions SET seen = ? WHERE token = ? AND (seen IS NULL OR seen < ?)').bind(now, auth, now - 3600e3).run();
+    } catch {}
 
     if (path === '/ticks' && req.method === 'GET') {
       return json({ name, ticks: await allTicks(env, name) });

@@ -34,6 +34,26 @@ function norm(t) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+// an element's text as it reads: each video is just its title, set apart by " · ", with no style tags or (source)
+// labels run into the next title, and a space between blocks and cells
+function readable(el) {
+  var c = el.cloneNode(true);
+  c.querySelectorAll('.lbl, .src, .lvl, .lvl-when, .lvl-ok, input, button').forEach(function (x) {
+    x.remove();
+  });
+  c.querySelectorAll('.vid').forEach(function (x) {
+    x.insertAdjacentText('beforebegin', ' \u00b7 ');
+  });
+  c.querySelectorAll('td, th, div, li, p, br, dd, dt').forEach(function (x) {
+    x.insertAdjacentText('afterend', ' ');
+  });
+  return c.textContent
+    .replace(/\s+/g, ' ')
+    .replace(/(\s*\u00b7\s*)+/g, ' \u00b7 ')
+    .replace(/^\s*\u00b7\s*|\s*\u00b7\s*$/g, '')
+    .replace(/([\u25b8:])\s*\u00b7\s*/g, '$1 ')
+    .trim();
+}
 var UNITS = [],
   VIDS = [],
   fid = 0;
@@ -95,16 +115,18 @@ var UNITS = [],
       if (el.closest('#dd,nav')) return;
       if (tg !== 'TR' && el.parentElement.closest('tbody tr, li')) return;
       if (tg === 'P' && el.closest('li')) return;
-      var raw = el.textContent.replace(/\s+/g, ' ').trim();
+      var raw = readable(el);
       if (raw.length < 3) return;
       if (!el.id) el.id = 'f' + ++fid;
+      // a technique's video table: name the row by the technique, not by its first video
       var name =
-        tg === 'TR'
-          ? (el.querySelector('td,th') || el).textContent
-              .trim()
-              .split(/[.:\u25b8]/)[0]
-              .slice(0, 60)
-          : '';
+        tg === 'TR' && el.closest('table.tech')
+          ? sub
+          : tg === 'TR'
+            ? readable(el.querySelector('td,th') || el)
+                .split(/[.:\u25b8]/)[0]
+                .slice(0, 60)
+            : '';
       // a seminar chapter: name it by its seminar and class
       var sc = el.closest('.sem-c');
       if (sc) name = sub + ' \u00b7 ' + sc.querySelector('a.yt').textContent;
@@ -188,8 +210,17 @@ function snip(raw, ts) {
     });
   });
   // norm() keeps length except for removed quotes/accents; close enough for a snippet window
-  var st = Math.max(0, pos - 50),
-    out = raw.slice(st, st + 170);
+  var st = Math.max(0, pos - 40),
+    en = Math.min(raw.length, st + 140);
+  if (st > 0) {
+    var sp = raw.lastIndexOf(' ', st);
+    st = sp > st - 15 ? sp + 1 : st;
+  }
+  if (en < raw.length) {
+    var sp2 = raw.indexOf(' ', en);
+    en = sp2 > 0 && sp2 < en + 15 ? sp2 : en;
+  }
+  var out = raw.slice(st, en);
   var e = esc(out);
   ts.forEach(function (a) {
     a.forEach(function (x) {
@@ -201,7 +232,7 @@ function snip(raw, ts) {
       e = e.replace(re, '$1<mark>$2</mark>');
     });
   });
-  return (st > 0 ? '\u2026' : '') + e + (st + 170 < raw.length ? '\u2026' : '');
+  return (st > 0 ? '\u2026 ' : '') + e + (en < raw.length ? ' \u2026' : '');
 }
 // search always covers every style (the Syllabus tab's choice changes only that tab)
 var VIEWHIDE = function () {
@@ -306,7 +337,7 @@ function show() {
           '<span class="nm">' +
           esc(x.name || x.where.split(' \u203a ').pop()) +
           '</span><span class="kd">' +
-          esc(x.where.split(' \u203a ')[0].slice(0, 28)) +
+          esc(x.where.split(' \u203a ')[0]) +
           '</span><span class="ds dsw">' +
           snip(x.raw, ts) +
           '</span>';

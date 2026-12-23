@@ -36,6 +36,7 @@ function seenAll() {
 }
 function markSeen(id) {
   if (id) tick(SEEN + id, 'v');
+  if (id && usage) usage.note('o', id);
 }
 // views kept before they synced (aikido-seen = {id: ms}) become keys once, keeping their dates
 (function () {
@@ -55,6 +56,7 @@ function markSeen(id) {
 function setVid(id, v) {
   if (!id) return;
   tick(VS + id, v);
+  if (usage) usage.note('m', id, v);
   paintVids();
   paintSyl();
   if (typeof paintProg === 'function') paintProg();
