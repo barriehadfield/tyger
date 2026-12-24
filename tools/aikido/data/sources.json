@@ -30,7 +30,7 @@
    "youtube": [
     "Aikido Virtual Dojo"
    ],
-   "people": "Miles Kessler, Aikido Virtual Dojo",
+   "people": "Durward Burrell, Marcin Hernik, Aikido Vevey, Aikido Virtual Dojo",
    "channel_id": "UCq0_T8OpAbu0D1b0ZYCZBgA"
   },
   "MK": {
@@ -328,5 +328,17 @@
   "arjan": "Arjan de Haan",
   "saito": "Morihiro Saito",
   "nemoto": "Hiroki Nemoto"
+ },
+ "_video_styles": "Single videos tagged differently from their channel, by YouTube id: a guest teacher from another line, or one whose Iwama lineage isn't confirmed ('oth', shown as Aikido). From research/channels.md.",
+ "video_styles": {
+  "4iScW5ZcfzA": "oth",
+  "IMs92FlRo9w": "oth",
+  "3nac4sL9rEI": "oth",
+  "tPDeOveDxxI": "oth",
+  "m1N591KgedQ": "oth",
+  "hX9VWFbEAQ4": "oth",
+  "eLRmccI82C0": "oth",
+  "sU4ABg--k5c": "oth",
+  "JzVIG-bWRFs": "oth"
  }
 }

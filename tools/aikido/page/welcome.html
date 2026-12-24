@@ -1,38 +1,153 @@
-<!-- The welcome dialog (#welcome): shown on a first visit, and again whenever WELCOME in page/js/15-welcome.js is raised.
-     Proceed needs a syllabus chosen (it sets the Syllabus tab, js/10-view.js) and the terms ticked. Help › About reopens it. Included by sitegen/page.py. -->
-<dialog id="welcome" aria-labelledby="wl-t">
-<div class="wl-head">
-<p class="wl-kick">Welcome</p>
-<h2 id="wl-t">The Takemusu aikido video library<small>Every technique, multiple syllabuses, and the best videos for each</small></h2>
-</div>
-<div class="wl-scroll">
-<p class="wl-lead">This free library gathers aikido teaching already on YouTube and organises it by technique and syllabus, so it’s easier to find good videos for whatever you’re working on.</p>
-<ul class="wl-points">
-<li><span class="wl-ic">▶</span><div><b>Links to videos on YouTube.</b><p>Over 1,200 videos from teachers and dojos in the Iwama and Kai lines. They play here through YouTube’s own player, so views and credit go to their makers.</p></div></li>
-<li><span class="wl-ic">⌗</span><div><b>Organised by technique and by syllabus.</b><p><b>Techniques</b> groups every video for one technique, such as shomen uchi ikkyo. <b>Syllabus</b> sets out what to learn for each grade of the syllabus you follow.</p></div></li>
-<li><span class="wl-ic">⌕</span><div><b>Search everything.</b><p>Type a technique, attack, Japanese term, teacher, channel or grade (“5th kyu”) and jump straight to every place it appears. Press <b>/</b> from anywhere to start.</p></div></li>
-<li><span class="wl-ic">◔</span><div><b>Track how you’re getting on.</b><p>Mark each technique Aware, Learnt, Practised or Confident, and the Progress tab shows where you are and what’s due for another look. Open any video to compare it with every other version of the same technique.</p><p class="wl-lv" aria-hidden="true"><span class="lvl big" data-lv="1"><button type="button" class="on" disabled tabindex="-1">Aware</button><button type="button" disabled tabindex="-1">Learnt</button><button type="button" disabled tabindex="-1">Practised</button><button type="button" disabled tabindex="-1">Confident</button></span></p></div></li>
-<li><span class="wl-ic">✓</span><div><b>Sync your progress across devices.</b><p>Sign in with just a name and password, no email. It’s there to keep your progress in step.</p></div></li>
-</ul>
-<div class="wl-pick" role="group" aria-labelledby="wl-pick-h">
-<h3 id="wl-pick-h">Which syllabus do you follow?</h3>
-<p class="wl-pick-sub">You can change this any time at the top of the Syllabus tab.</p>
-<div class="wl-opt iw"><label><input type="checkbox" value="iw"><span class="wl-ot"><b>Traditional Aikido Europe grading syllabus</b><span>Iwama line · 6th kyu to Dan</span></span></label><a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
-<div class="wl-opt kai"><label><input type="checkbox" value="kai"><span class="wl-ot"><b>Takemusu Aikido Kai syllabus</b><span>Kai line · 7th kyu to 1st kyu</span></span></label><a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></div>
-</div>
-<div class="wl-terms">
-<h3>Before you go on</h3>
-<ol>
-<li><b>Train safely.</b> Aikido should be learnt from a qualified instructor in a dojo. These videos support that training; they don’t replace it. You practise at your own risk.</li>
-<li><b>No liability.</b> The library is offered as it is, with no warranty. We accept no liability for any injury, loss or damage arising from its use or from anything shown in the videos.</li>
-<li><b>No endorsement.</b> Including a video, teacher, dojo or organisation is not a recommendation or endorsement, and implies no connection with them. The library is independent and not affiliated with any of them.</li>
-<li><b>Copyright stays with its owners.</b> Every video, title, description and image belongs to its original copyright holder. We make no claim to any of it. Videos are shown through YouTube’s embedded player under YouTube’s terms, and their owners can stop that at any time.</li>
-<li><b>Help make it better.</b> Spotted a wrong video, know a better one, or think something should be corrected or removed? Email <a href="mailto:barrie@tyger.com">barrie@tyger.com</a> or use <a href="#help-feedback" class="wl-fb">Feedback in Help</a>. Every note is read and acted on. The library also counts anonymously which videos are found useful; switch that off in Help.</li>
+<!-- The welcome (#welcome): a three-step wizard, shown on a first visit and again whenever WELCOME in page/js/15-welcome.js
+     is raised. 1 what the library does (each feature with a live demo of its controls, js/16-welcome-demos.js),
+     2 which syllabus (or none: that hides the Syllabus tab, js/10-view.js), 3 the terms. Help › About reopens it.
+     Included by sitegen/page.py. -->
+<dialog id="welcome" aria-labelledby="wz-h1">
+<div class="wz-top">
+<div class="wz-brand">Takemusu aikido<span> video library</span></div>
+<ol class="wz-steps" aria-label="Steps">
+<li data-s="0"><i>1</i><span>What it does</span></li>
+<li data-s="1"><i>2</i><span>Your syllabus</span></li>
+<li data-s="2"><i>3</i><span>Before you go</span></li>
 </ol>
+<button type="button" class="wz-x" aria-label="Close" hidden>✕</button>
+</div>
+<div class="wz-body" tabindex="-1">
+
+<section class="wz-page" data-p="0">
+<p class="wz-kick">Welcome</p>
+<h2 id="wz-h1">The best aikido videos on YouTube, organised by <em>syllabus and technique</em></h2>
+<p class="wz-lede">Find the right video for what you’re learning, and keep track as you go.</p>
+<div class="wz-feats">
+
+<article class="wz-feat">
+<div class="wz-ft"><h3><em>About 650 videos</em> from 29 channels</h3>
+<p>Traditional Aikido Europe’s seminars, archive footage of Saito Sensei, the Kai headquarters in Japan, and dojos across Europe. Every channel is traced back to its teacher’s line, so you know whose aikido you’re watching. Videos play in YouTube’s own player, so views and credit go to their makers.</p></div>
+<div class="wz-demo" data-demo="lines" aria-hidden="true">
+<div class="wz-root">O-Sensei</div>
+<div class="wz-ln">
+<div class="wz-lb iw"><div class="wz-lh"><b>Morihiro Saito</b><span class="lbl iw">Iwama</span></div><div class="wz-lc"><div class="wz-chip"><b>TAE</b><span>Seminars, Europe</span><i>104</i></div><div class="wz-chip"><b>TAKN</b><span>Netherlands</span><i>96</i></div><div class="wz-chip"><b>AVD</b><span>Aikido Vevey</span><i>89</i></div><div class="wz-chip"><b>TAOD</b><span>Online Dojo</span><i>72</i></div><div class="wz-chip"><b>WCA</b><span>West Cumbria</span><i>33</i></div><div class="wz-chip"><b>NR</b><span>Nick Regnier</span><i>24</i></div><div class="wz-chip"><b>TAAI</b><span>Saito archive, Italy</span><i>21</i></div><div class="wz-chip"><b>HK</b><span>Hara Kai</span><i>20</i></div></div></div>
+<div class="wz-lb kai"><div class="wz-lh"><b>Suzuki Toshinobu</b><span class="lbl kai">Kai</span></div><div class="wz-lc"><div class="wz-chip"><b>TAK</b><span>Japan HQ</span><i>67</i></div><div class="wz-chip"><b>BR</b><span>Bristol</span><i>13</i></div><div class="wz-chip"><b>TAN</b><span>Norwich</span><i>9</i></div><div class="wz-chip"><b>UK</b><span>UK Kai</span><i>3</i></div></div></div>
+</div>
+<div class="wz-tot"><b>647</b> videos · <b>29</b> channels · each one in Reference › Sources</div>
+</div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3>Every technique, <em>every good video</em></h3>
+<p>Each technique is one card: its videos from Iwama, Kai and other styles, how many you’ve still to watch, and one button to start. A video counts as watched once it has played for ten seconds.</p></div>
+<div class="wz-demo" data-demo="card" aria-hidden="true">
+<div class="wz-tc">
+<div class="wz-tc-top"><span class="wz-nm">ikkyo</span><span class="wz-lvc"><span class="wz-d"><i></i><i></i><i></i><i></i></span><b>Not started</b></span></div>
+<div class="wz-mean">First pin, from every attack</div>
+<div class="wz-tc-row"><div class="wz-n"><b class="wz-left">8 to watch</b><span class="wz-sub">8 videos</span></div><div class="wz-marks"></div><span class="wz-go-b">▶ Watch</span></div>
+<p class="wz-tc-s"><span class="lbl iw">Iwama</span> 4 · <span class="lbl kai">Kai</span> 3 · <span class="lbl oth">Aikido</span> 1</p>
 </div>
 </div>
-<div class="wl-foot">
-<label class="wl-agree"><input id="wl-ok" type="checkbox"> <span>I’ve read and accept these terms.</span></label>
-<div class="wl-row"><small class="wl-need"></small><button type="button" class="wl-go" disabled>Proceed</button></div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3>Follow the TAE or Kai <em>syllabus</em></h3>
+<p>Choose the syllabus you train to: the Traditional Aikido Europe grading syllabus (Iwama, 6th kyu to Dan) or the Takemusu Aikido Kai syllabus (7th kyu to 1st kyu). The Syllabus tab then sets out what each grade asks for, with videos for every technique.</p></div>
+<div class="wz-demo" data-demo="syl" aria-hidden="true">
+<div class="wz-show">Syllabus <span class="wz-ck iw" data-c="iw"><i></i>TAE</span><span class="wz-ck kai" data-c="kai"><i></i>Kai</span></div>
+<div class="wz-sylv">
+<div class="wz-col iw"><b>5th kyu</b><span>tai no henko, ki no nagare</span><span>gyaku hanmi katate dori ikkyo</span><span>kosa dori kote gaeshi</span><span>ken suburi 1–3</span><span>jo suburi 1–5</span></div>
+<div class="wz-col kai"><b>7th kyu</b><span>katate tori ai hanmi ikkyo</span><span>shomen uchi irimi nage</span><span>shiho nage, sumi otoshi</span><span>bokken chudan kamae</span><span>jo suburi 1–3</span></div>
+</div>
+</div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3>Track how you’re <em>getting on</em></h3>
+<p>Mark each technique Aware, Learnt, Practised or Confident. Every grade fills up as you go, and the Progress tab shows what’s due for another look.</p></div>
+<div class="wz-demo" data-demo="levels" aria-hidden="true">
+<div class="wz-lvl"><span><i></i>Aware</span><span><i></i>Learnt</span><span><i></i>Practised</span><span><i></i>Confident</span></div>
+<div class="wz-pills">
+<div class="wz-p done"><b>Stage 1</b><span>Iwama 6th</span><div class="wz-ps"><i></i><i></i><i></i><i></i></div></div>
+<div class="wz-p on"><b>Stage 2</b><span>Iwama 5th</span><div class="wz-ps"><i></i><i></i><i></i><i></i></div></div>
+<div class="wz-p"><b>Stage 3</b><span>Iwama 4th</span><div class="wz-ps"><i></i><i></i><i></i><i></i></div></div>
+<div class="wz-p"><b>Stage 4</b><span>Iwama 3rd</span><div class="wz-ps"><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="wz-gn">5th kyu: <b class="l1">0</b> · <b class="l2">0</b> · <b class="l3">0</b> · <b class="l4">0</b> of 9</div>
+</div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3><em>Search</em> the whole library</h3>
+<p>Type a technique, an attack, a Japanese word, a teacher or a grade, and jump straight to it. Press <kbd>/</kbd> from anywhere to start.</p></div>
+<div class="wz-demo" data-demo="search" aria-hidden="true">
+<div class="wz-sq"><span class="wz-qt"></span><span class="wz-cur"></span><span class="wz-ph">Search: ikkyo, footwork, 5th kyu…</span></div>
+<div class="wz-dd">
+<div class="wz-g">Techniques</div><div class="wz-r"><b><mark>sankyo</mark></b><span>Third pin</span></div>
+<div class="wz-g">Syllabus</div><div class="wz-r"><b>4th kyu</b><span>katate dori <mark>sankyo</mark> omote, ura</span></div>
+<div class="wz-g">Videos</div><div class="wz-r"><b>Saito Sensei</b><span>shomen uchi <mark>sankyo</mark></span></div>
+</div>
+</div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3>The same progress <em>on every device</em></h3>
+<p>Sign in with a name and password, and your levels and watched videos follow you from laptop to phone. No email needed: signing in only does this.</p></div>
+<div class="wz-demo" data-demo="sync" aria-hidden="true">
+<div class="wz-sync">
+<div class="wz-dev"><div class="wz-dl">Laptop</div><div class="wz-row"><b>ikkyo</b><span class="wz-lvc a"><span class="wz-d"><i></i><i></i><i></i><i></i></span></span></div><div class="wz-row"><b>sankyo</b><span class="wz-lvc l2"><span class="wz-d"><i></i><i></i><i></i><i></i></span></span></div></div>
+<div class="wz-wire"><i></i><span>in step</span></div>
+<div class="wz-dev ph"><div class="wz-dl">Phone</div><div class="wz-row"><b>ikkyo</b><span class="wz-lvc b"><span class="wz-d"><i></i><i></i><i></i><i></i></span></span></div><div class="wz-row"><b>sankyo</b><span class="wz-lvc l2"><span class="wz-d"><i></i><i></i><i></i><i></i></span></span></div></div>
+</div>
+</div>
+</article>
+
+<article class="wz-feat">
+<div class="wz-ft"><h3>Shaped <em>by the people who use it</em></h3>
+<p>Your Favourite and Not useful marks are counted anonymously, and decide which videos stay in the library.</p></div>
+<div class="wz-demo" data-demo="rate" aria-hidden="true">
+<div class="wz-np"><div class="wz-npt"><b>shomen uchi sankyo</b></div>
+<div class="wz-mk"><button type="button" tabindex="-1" data-s="w">✓ Watched</button><button type="button" tabindex="-1" data-s="s">★ Favourite</button><button type="button" tabindex="-1" data-s="x">✗ Not useful</button></div></div>
+<div class="wz-np"><div class="wz-npt"><b>kote gaeshi</b></div>
+<div class="wz-mk"><button type="button" tabindex="-1" data-s="w">✓ Watched</button><button type="button" tabindex="-1" data-s="s">★ Favourite</button><button type="button" tabindex="-1" data-s="x">✗ Not useful</button></div></div>
+<p class="wz-rt">Counted anonymously, across everyone who uses the library</p>
+</div>
+</article>
+</div>
+<p class="wz-more">Next, choose which syllabus you follow.</p>
+<div class="wz-cue"><button type="button">Scroll to see more <span aria-hidden="true">↓</span></button></div>
+</section>
+
+<section class="wz-page" data-p="1" hidden>
+<p class="wz-kick">Step 2 of 3</p>
+<h2>Which syllabus do you follow?</h2>
+<p class="wz-lede">The Syllabus tab sets out what to learn for each grade. Choose one; you can change it any time in Help.</p>
+<div class="wz-opts wl-pick" role="group" aria-label="Syllabus">
+<label class="wz-opt iw"><input type="checkbox" value="iw"><span class="wz-box"></span><span class="wz-ot"><b>Traditional Aikido Europe grading syllabus</b><small>Iwama line · 6th kyu to Dan</small></span><a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></label>
+<label class="wz-opt kai"><input type="checkbox" value="kai"><span class="wz-box"></span><span class="wz-ot"><b>Takemusu Aikido Kai syllabus</b><small>Kai line · 7th kyu to 1st kyu</small></span><a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></label>
+<div class="wz-or">or</div>
+<label class="wz-opt none"><input type="checkbox" value="none"><span class="wz-box"></span><span class="wz-ot"><b>No syllabus</b><small>Just the techniques and videos. The Syllabus tab is hidden; you can bring it back in Help.</small></span></label>
+</div>
+<div class="wz-prev" aria-live="polite">
+<div class="wz-cap">Your tabs</div>
+<div class="wz-tabs"><span class="on">Techniques</span><span class="syl">Syllabus</span><span>Progress</span></div>
+<p class="wz-pt">Choose one to carry on.</p>
+</div>
+</section>
+
+<section class="wz-page" data-p="2" hidden>
+<p class="wz-kick">Step 3 of 3</p>
+<h2>Before you go</h2>
+<ul class="wz-terms">
+<li><i>⚠︎</i><p><b>Train safely.</b> Aikido should be learnt from a qualified instructor in a dojo. These videos support that training; they don’t replace it. You practise at your own risk.</p></li>
+<li><i>§</i><p><b>No liability.</b> The library is offered as it is, with no warranty. We accept no liability for any injury, loss or damage arising from its use or from anything shown in the videos.</p></li>
+<li><i>◯</i><p><b>No endorsement.</b> Including a video, teacher, dojo or organisation is not a recommendation or endorsement, and implies no connection with them. The library is independent and not affiliated with any of them.</p></li>
+<li><i>©</i><p><b>Copyright stays with its owners.</b> Every video, title, description and image belongs to its original copyright holder. We make no claim to any of it. Videos are shown through YouTube’s embedded player under YouTube’s terms, and their owners can stop that at any time.</p></li>
+<li><i>✎</i><p><b>Help make it better.</b> Spotted a wrong video, know a better one, or think something should be corrected or removed? Use <a href="#help-feedback" class="wl-fb">Feedback in Help</a>. Every note is read and acted on. The library also counts anonymously which videos are found useful; switch that off in Help.</p></li>
+</ul>
+<label class="wz-agree"><input id="wl-ok" type="checkbox"><span>I’ve read and accept these terms</span></label>
+</section>
+
+</div>
+<div class="wz-foot">
+<button type="button" class="wz-back" hidden>Back</button>
+<small class="wz-hint wl-need"></small>
+<button type="button" class="wz-next wl-go">Next</button>
 </div>
 </dialog>

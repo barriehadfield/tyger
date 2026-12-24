@@ -341,8 +341,10 @@
     if (UNSURE[vidId(it.u)]) vdq.appendChild(unsureBtn(it.u));
     yt.href = it.u;
     list.querySelectorAll('button').forEach(function (x) {
-      x.classList.toggle('on', x.dataset.u === it.u);
+      // by video id: a class started at a chapter time has &t= on its address
+      if (!x.closest('.vd-chap')) x.classList.toggle('on', !!x.dataset.u && vid(x.dataset.u) === vid(it.u));
     });
+    placeChap();
     markBtn();
   }
   // the one place a video's status is set: Watched, Favourite or Not useful; clicking the one that's on clears it
@@ -442,7 +444,7 @@
           }
           play(it);
         };
-        bt.classList.toggle('on', it.u === cur);
+        bt.classList.toggle('on', vid(it.u) === vid(cur));
         d.appendChild(bt);
       });
       list.appendChild(d);
@@ -557,12 +559,28 @@
     });
     return d;
   }
-  // a seminar class's chapters, under the video: which one is playing (and prev / next), and every chapter to jump to
-  var chap = document.createElement('div'),
-    chapT = [];
+  // a seminar class's chapters, folded open under that class in the list (so they scroll with it): which one is
+  // playing (and prev / next), and every chapter to jump to. Click the heading to shut it; it stays shut this visit.
+  var chap = document.createElement('details'),
+    chapT = [],
+    chapShut = false;
   chap.className = 'vd-chap';
+  chap.open = true;
   chap.hidden = true;
   np.after(chap);
+  chap.addEventListener('toggle', function () {
+    chapShut = !chap.open;
+  });
+  // under the class that's playing, if the list shows it; else under the video's title
+  function placeChap() {
+    if (chap.hidden) return;
+    var on = [].filter.call(list.querySelectorAll('.vd-g button'), function (x) {
+      return x.dataset.u && vid(x.dataset.u) === vid(cur);
+    })[0];
+    if (on) on.after(chap);
+    else np.after(chap);
+    chap.classList.toggle('in-list', !!on);
+  }
   function seekTo(t) {
     if (yp && yp.seekTo) {
       yp.seekTo(t, true);
@@ -579,8 +597,9 @@
       lis = s ? s.parentNode.querySelectorAll('.sem-ch a.semt') : [];
     chap.hidden = !lis.length;
     if (!lis.length) return;
-    var head = document.createElement('div');
+    var head = document.createElement('summary');
     head.className = 'vd-chap-h';
+    chap.open = !chapShut;
     var prev = document.createElement('button'),
       next = document.createElement('button'),
       now = document.createElement('span');
@@ -616,17 +635,20 @@
       row.appendChild(b);
     });
     chap.appendChild(row);
-    prev.onclick = function () {
+    prev.onclick = function (e) {
+      e.preventDefault(); // inside the heading: don't fold it
       var i = chapAt();
       // within the first few seconds of a chapter, go to the one before; otherwise back to this one's start
       var c = yp && yp.getCurrentTime ? yp.getCurrentTime() : 0;
       seekTo(chapT[i > 0 && c - chapT[i][0] < 4 ? i - 1 : Math.max(i, 0)][0]);
     };
-    next.onclick = function () {
+    next.onclick = function (e) {
+      e.preventDefault();
       var i = chapAt();
       if (i + 1 < chapT.length) seekTo(chapT[i + 1][0]);
     };
     chapNow(start(u));
+    placeChap();
   }
   function chapAt(c) {
     if (c == null) c = yp && yp.getCurrentTime ? yp.getCurrentTime() : 0;
@@ -648,7 +670,6 @@
     chap.querySelectorAll('.vd-chap-l button').forEach(function (b) {
       var on = +b.dataset.i === i;
       b.classList.toggle('on', on);
-      if (on) b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - 40;
     });
   }
   // a chapter time in Reference > Seminars opens its class at that moment

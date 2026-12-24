@@ -249,3 +249,77 @@ def seminars_section():
         out.append("</div>")
     out.append("</div>")
     return "".join(out), (2, sid, "Seminars", "ref"), by_tech
+
+
+def md_inline(t):
+    """The research notes' Markdown, inline: **bold**, [text](url), `code` (style keys read as the tag)."""
+    t = esc(t)
+    t = re.sub(r"`(iw|kai|oth)`", lambda m: CATS[m.group(1)], t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    # plain http sites (no https): the address as text, not a link
+    t = re.sub(r"\[([^\]]+)\]\(http://([^)\s]+)\)", r"\1 (\2)", t)
+    t = re.sub(r"http://(\S+)", r"\1", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    t = re.sub(r"(?<![\"=>])(https?://[^\s<),]+[^\s<),.])", r'<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    return t
+
+
+def md_block(text):
+    """Lines of text and "- " bullets (indented two spaces a level) into paragraphs and nested lists."""
+    out, depth = [], -1
+    for ln in text.split("\n"):
+        if not ln.strip():
+            continue
+        m = re.match(r"( *)- (.*)", ln)
+        if not m:
+            while depth >= 0:
+                out.append("</li></ul>")
+                depth -= 1
+            out.append(f"<p>{md_inline(ln.strip())}</p>")
+            continue
+        d = len(m.group(1)) // 2
+        if d > depth:
+            out.append("<ul><li>" * (d - depth))
+        else:
+            while depth > d:
+                out.append("</li></ul>")
+                depth -= 1
+            out.append("</li><li>")
+        depth = d
+        out.append(md_inline(m.group(2)))
+    while depth >= 0:
+        out.append("</li></ul>")
+        depth -= 1
+    return "".join(out)
+
+
+def channels_section():
+    """Reference > Sources and credits > Video channels (data/channels.json): for each YouTube channel, who runs it,
+    its lineage and style, and why it's here. Video counts are filled in at the end of the build (\\x0eLABEL\\x0e)."""
+    d = load("channels.json")
+    clean = lambda t: re.sub(r"\s*\(see \"Labels to check\"\)", "", t)
+    out = ['<h3 id="ref-video-channels"><a class="anchor" href="#ref-video-channels">#</a>Video channels</h3>',
+           '<p>Every video comes from one of these YouTube channels. Each is here because its teachers stand in one of the '
+           'lines the library follows, or show a technique clearly. A video is tagged by its teacher’s line: '
+           '<span class="lbl iw">Iwama</span> for Morihiro Saito’s line, <span class="lbl kai">Kai</span> for Takemusu '
+           'Aikido Kai, and <span class="lbl oth">Aikido</span> for every other line. Where a teacher’s Iwama lineage '
+           'can’t be confirmed, the video is tagged Aikido. Anything marked (?) is unconfirmed.</p>',
+           f'<details class="chan chan-st"><summary>What the three lines are</summary><div class="chan-b">'
+           f'{re.sub(r"<p>### (.+?)</p>", r"<h4>\1</h4>", md_block(re.sub(r"^### ", "- ### ", d["styles"], flags=re.M).replace("- ### ", "### ")))}</div></details>',
+           '<div class="chans">']
+    for c in d["channels"]:
+        cat = lab_cat(c["labels"][0])
+        ch = "\n".join(l for l in c["channel"].split("\n") if "consent wall" not in l)
+        ch = re.sub(r"\s*\*\*Videos in the library:\*\*[^\n]*", "", ch)
+        rows = [("Channel", ch), ("Who runs it", c["runs"]), ("Lineage", c["lineage"]), ("Style", c["style"]),
+                ("Why it’s here", c["why"]), ("Sources", c["sources"])]
+        body = "".join(f'<dt>{k}</dt><dd>{md_block(clean(v))}</dd>' for k, v in rows
+                       if v and not (k == "Sources" and v.strip().rstrip(".") in ("as linked above", "As linked above")))
+        labs = " ".join(f'<b>{esc(l)}</b>' for l in c["labels"])
+        cnt = "".join(f"\x0e{l}\x0e" for l in c["labels"])
+        out.append(f'<details class="chan" id="chan-{slug(c["labels"][0])}"><summary><span class="lbl {cat}">{CATS[cat]}</span> {labs} '
+                   f'<span class="chan-t">{md_inline(c["title"])}</span><span class="chan-n">{cnt}</span></summary>'
+                   f'<dl class="chan-b">{body}</dl></details>')
+    out.append("</div>")
+    return "".join(out)

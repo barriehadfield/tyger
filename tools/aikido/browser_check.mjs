@@ -182,6 +182,10 @@ async function checkCards(b) {
   await pg.click(`${card} .tc-go`); await pg.waitForTimeout(400);
   if ((await playing()) !== second) fail('cards: Watch again should open the favourite');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  // Sources and credits lists every video channel with its count; a video whose teacher's line isn't confirmed reads Aikido
+  const chans = await pg.evaluate(() => ({ n: document.querySelectorAll('#ref-video-channels ~ .chans details.chan').length,
+    avd: document.querySelector('#chan-avd .chan-n')?.textContent, ovr: document.querySelector('.vid[data-u*="v=4iScW5ZcfzA"] .lbl')?.textContent }));
+  if (chans.n < 28 || !/^\d+ videos$/.test(chans.avd || '') || chans.ovr !== 'Aikido') fail(`sources: video channels ${JSON.stringify(chans)}`);
   // a technique named in a Reference table opens its video window
   await pg.evaluate(() => document.querySelector('#def-kote-gaeshi a[data-tech]').click()); await pg.waitForTimeout(400);
   if (!(await pg.evaluate(() => document.getElementById('vd').open && /kote gaeshi/i.test(document.querySelector('#vd').textContent)))) fail('cards: a Reference technique name did not open its video window');
@@ -237,42 +241,86 @@ async function checkWelcome(b) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
   const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`welcome: page error: ${e.message}`));
   await pg.goto(url);
-  const st = () => pg.evaluate(() => [document.getElementById('welcome').open, document.querySelector('.wl-go').disabled]);
+  const st = () => pg.evaluate(() => ({ open: document.getElementById('welcome').open, step: [...document.querySelectorAll('.wz-page')].findIndex((p) => !p.hidden),
+    next: !document.querySelector('.wz-next').disabled, x: !document.querySelector('.wz-x').hidden }));
   let v = await st();
-  if (!v[0] || !v[1]) fail(`welcome: should open with Proceed disabled ${JSON.stringify(v)}`);
+  if (!v.open || v.step !== 0 || !v.next || v.x) fail(`welcome: should open at step 1, with Next and no close button ${JSON.stringify(v)}`);
   for (let i = 0; i < 3; i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(50); }
-  if (!(await st())[0]) fail('welcome: Esc closed it before the terms were accepted');
+  if (!(await st()).open) fail('welcome: Esc closed it before the terms were accepted');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.getElementById('welcome').scrollWidth > document.getElementById('welcome').clientWidth + 1);
   if (wide) fail('welcome: wider than a 390px screen');
-  // Proceed needs a syllabus as well as the terms; nothing is ticked to start with
-  if (await pg.locator('.wl-pick input:checked').count()) fail('welcome: a syllabus was ticked before the visitor chose');
-  await pg.click('#wl-ok');
-  if (!(await st())[1]) fail('welcome: Proceed enabled with no syllabus chosen');
-  await pg.click('.wl-pick input[value=kai]');
-  if ((await st())[1]) fail('welcome: Proceed still disabled with a syllabus and the terms');
-  await pg.click('.wl-go');
-  if ((await st())[0]) fail('welcome: Proceed did not close it');
+  // step 1: seven features, each with its demo; the channels one is still (12 channels), the syllabus one shows one at a time
+  const f = await pg.evaluate(() => ({ n: document.querySelectorAll('.wz-feat .wz-demo').length, syl: document.querySelectorAll('[data-demo=syl] .wz-col.on').length, chips: document.querySelectorAll('[data-demo=lines] .wz-chip').length, marks: document.querySelectorAll('[data-demo=card] .wz-marks i').length }));
+  // the scroll cue shows on landing, scrolls the page down when clicked, and goes once scrolled
+  const cueOn = () => pg.evaluate(() => getComputedStyle(document.querySelector('.wz-cue')).opacity === '1' && !document.querySelector('.wz-cue').classList.contains('off'));
+  if (!(await cueOn())) fail('welcome: no scroll cue on landing');
+  await pg.evaluate(() => document.querySelector('.wz-cue button').click()); await pg.waitForTimeout(900); // it bobs, so Playwright's click would wait for it to stop
+  if (!(await pg.evaluate(() => document.querySelector('.wz-body').scrollTop > 100))) fail('welcome: the scroll cue did not scroll down');
+  if (await pg.evaluate(() => !document.querySelector('.wz-cue').classList.contains('off'))) fail('welcome: the scroll cue stayed after scrolling');
+  if (f.n !== 7 || f.marks !== 8 || f.syl !== 1 || f.chips !== 12) fail(`welcome: feature demos ${JSON.stringify(f)}`);
+  // step 2: Next needs a choice; nothing is ticked to start with
+  await pg.click('.wz-next');
+  v = await st();
+  if (v.step !== 1 || v.next) fail(`welcome: step 2 should need a syllabus ${JSON.stringify(v)}`);
+  if (await pg.locator('.wz-opts input:checked').count()) fail('welcome: a syllabus was ticked before the visitor chose');
+  let picks0;
+  await pg.click('.wz-opt.kai');
+  if (!(await st()).next) fail('welcome: Next still disabled with a syllabus chosen');
+  // one choice only: ticking one clears the others
+  await pg.click('.wz-opt.iw');
+  picks0 = await pg.evaluate(() => [...document.querySelectorAll('.wz-opts input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (picks0 !== 'iw+ kai- none-') fail(`welcome: choosing TAE should clear Kai: ${picks0}`);
+  await pg.click('.wz-opt.kai');
+  await pg.click('.wz-opt.none');
+  let picks = await pg.evaluate(() => [...document.querySelectorAll('.wz-opts input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (picks !== 'iw- kai- none+') fail(`welcome: No syllabus should clear the others: ${picks}`);
+  await pg.click('.wz-opt.kai');
+  picks = await pg.evaluate(() => [...document.querySelectorAll('.wz-opts input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (picks !== 'iw- kai+ none-') fail(`welcome: a syllabus should clear No syllabus: ${picks}`);
+  // step 3: Start needs the terms; Back goes back
+  await pg.click('.wz-next');
+  v = await st();
+  if (v.step !== 2 || v.next) fail(`welcome: step 3 should need the terms ${JSON.stringify(v)}`);
+  await pg.click('.wz-back');
+  if ((await st()).step !== 1) fail('welcome: Back did not go back a step');
+  await pg.click('.wz-next'); await pg.click('.wz-agree');
+  if (!(await st()).next) fail('welcome: Start still disabled with the terms accepted');
+  await pg.click('.wz-next');
+  if ((await st()).open) fail('welcome: Start exploring did not close it');
   // the choice is set: saved, and the Syllabus tab shows only Kai
-  const sylNow = () => pg.evaluate(() => [localStorage.getItem('aikido-view'), [...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '), document.body.classList.contains('only-kai')]);
+  const sylNow = () => pg.evaluate(() => [localStorage.getItem('aikido-view'), [...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '),
+    document.body.classList.contains('only-kai'), getComputedStyle(document.querySelector('.tabsw button[data-tab=syl]')).display !== 'none']);
   let sv = await sylNow();
-  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+' || !sv[2]) fail(`welcome: choosing Kai did not set the Syllabus tab ${JSON.stringify(sv)}`);
+  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+' || !sv[2] || !sv[3]) fail(`welcome: choosing Kai did not set the Syllabus tab ${JSON.stringify(sv)}`);
   await pg.reload();
-  if ((await st())[0]) fail('welcome: came back after being accepted');
+  if ((await st()).open) fail('welcome: came back after being accepted');
   sv = await sylNow();
   if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+') fail(`welcome: the Kai choice was not kept after a reload ${JSON.stringify(sv)}`);
-  // reopened from Help, it shows the current choice; ticking both there sets both
-  await pg.evaluate(() => document.querySelector('.wl-again').click());
-  const shown = await pg.evaluate(() => [...document.querySelectorAll('.wl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
-  if (shown !== 'iw- kai+') fail(`welcome: reopened, it should show the current choice, got ${shown}`);
-  await pg.click('.wl-pick input[value=iw]'); await pg.click('.wl-go');
-  sv = await sylNow();
-  if (sv[0] !== 'both' || sv[1] !== 'iw+ kai+' || sv[2]) fail(`welcome: choosing both did not set both ${JSON.stringify(sv)}`);
+  // reopened from Help: step 1, closable, and step 2 shows the current choice; choosing TAE there sets TAE only
   await pg.evaluate(() => document.querySelector('.wl-again').click());
   v = await st();
-  if (!v[0] || v[1]) fail(`welcome: Help should reopen it, already ticked ${JSON.stringify(v)}`);
+  if (!v.open || v.step !== 0 || !v.x) fail(`welcome: Help should reopen it at step 1, closable ${JSON.stringify(v)}`);
+  await pg.click('.wz-next');
+  const shown = await pg.evaluate(() => [...document.querySelectorAll('.wz-opts input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (shown !== 'iw- kai+ none-') fail(`welcome: reopened, it should show the current choice, got ${shown}`);
+  await pg.click('.wz-opt.iw'); await pg.click('.wz-next'); await pg.click('.wz-next');
+  sv = await sylNow();
+  if (sv[0] !== 'iw' || sv[1] !== 'iw+ kai-' || sv[2]) fail(`welcome: choosing TAE did not set TAE ${JSON.stringify(sv)}`);
+  // No syllabus hides the Syllabus tab; Help's choice brings it back
+  await pg.evaluate(() => document.querySelector('.wl-again').click());
+  await pg.click('.wz-next'); await pg.click('.wz-opt.none'); await pg.click('.wz-next'); await pg.click('.wz-next');
+  sv = await sylNow();
+  if (sv[0] !== 'none' || sv[3]) fail(`welcome: No syllabus should hide the Syllabus tab ${JSON.stringify(sv)}`);
+  const hs = await pg.evaluate(() => [...document.querySelectorAll('.help-syl input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
+  if (hs !== 'iw- kai- none+') fail(`welcome: Help's syllabus choice should show No syllabus, got ${hs}`);
+  await pg.evaluate(() => document.querySelector('.help-syl input[value=iw]').click());
+  sv = await sylNow();
+  if (sv[0] !== 'iw' || !sv[3] || sv[1] !== 'iw+ kai-') fail(`welcome: Help's choice should bring the Syllabus tab back ${JSON.stringify(sv)}`);
+  await pg.evaluate(() => document.querySelector('.wl-again').click());
   await pg.keyboard.press('Escape');
-  if ((await st())[0]) fail('welcome: Esc should close it once accepted');
+  if ((await st()).open) fail('welcome: Esc should close it once accepted');
   await ctx.close();
   return 'welcome';
 }
@@ -672,6 +720,14 @@ async function checkSeminars(b) {
   const ch = await pg.evaluate(() => ({ shown: !document.querySelector('#vd .vd-chap').hidden, n: document.querySelectorAll('#vd .vd-chap-l button').length,
     now: document.querySelector('#vd .vd-chap-now')?.textContent || '', on: document.querySelector('#vd .vd-chap-l button.on')?.dataset.i }));
   if (!ch.shown || ch.n < 2 || !/^Chapter 4 of /.test(ch.now) || ch.on !== '3') fail(`seminars: chapter bar under the video ${JSON.stringify(ch)}`);
+  const inl = await pg.evaluate(() => { const c = document.querySelector('#vd .vd-chap'), p = c.previousElementSibling;
+    return { inList: c.classList.contains('in-list') && !!c.closest('.vd-list'), under: p?.classList.contains('on') && p.dataset.u.includes(c.closest('#vd') && /embed\/([\w-]{11})/.exec(document.querySelector('#vd iframe').src)[1]) }; });
+  if (!inl.inList || !inl.under) fail(`seminars: chapters should sit under the playing class in the list ${JSON.stringify(inl)}`);
+  // the heading folds it shut, and it stays shut for the next class
+  await pg.click('#vd .vd-chap-now'); await pg.waitForTimeout(100);
+  if (await pg.evaluate(() => document.querySelector('#vd .vd-chap').open)) fail('seminars: clicking the chapter heading should fold it');
+  await pg.evaluate(() => [...document.querySelectorAll('#vd .vd-g button[data-u]')].find((x) => !x.classList.contains('on')).click()); await pg.waitForTimeout(300);
+  if (await pg.evaluate(() => { const c = document.querySelector('#vd .vd-chap'); return !c.hidden && c.open; })) fail('seminars: chapters folded shut should stay shut for the next class');
   await pg.keyboard.press('Escape');
   await pg.evaluate(() => document.querySelector('#tech-shiho-nage ~ .tw a.yt').scrollIntoView());
   await pg.locator('#tech-shiho-nage ~ .tw a.yt').first().click(); await pg.waitForTimeout(300);
@@ -682,7 +738,20 @@ async function checkSeminars(b) {
     if (!/start=\d+/.test(await src())) fail('seminars: a seminar moment should play from its time');
   }
   await pg.context().close();
-  return 'seminars';
+  // while it plays, the guide moves on to the next chapter by itself
+  const pp = await fresh(b, 1400, null, true);
+  const t2 = await pp.evaluate(() => { const s = [...document.querySelectorAll('.sems .vid[data-sem]')].find((v) => { const t = [...v.parentNode.querySelectorAll('.sem-ch a.semt')].map((a) => +a.dataset.t); return t.length > 2 && t[0] === 0 && t[1] > 2 && t[1] < 25; });
+    if (!s) return 0; s.querySelector('a.yt').click(); return +s.parentNode.querySelectorAll('.sem-ch a.semt')[1].dataset.t; });
+  if (!t2) fail('seminars: no class with an early second chapter to test with');
+  else {
+    await pp.waitForTimeout(1000);
+    const c1 = await pp.textContent('#vd .vd-chap-now');
+    await pp.waitForTimeout(t2 * 1000 + 500);
+    const c2 = await pp.textContent('#vd .vd-chap-now');
+    if (!/^Chapter 1 of/.test(c1) || !/^Chapter 2 of/.test(c2)) fail(`seminars: the chapter guide should move on as the video plays: ${c1} then ${c2}`);
+  }
+  await pp.context().close();
+  return 'seminars and chapters';
 }
 
 async function checkSync(b) {

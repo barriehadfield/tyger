@@ -7,7 +7,7 @@ import re
 
 from .config import SOURCES, TECHNIQUES, load, page_js, SYNC_URL, SYNC_LOCAL, TOOLS, ATTACKS, ATTACK_ALIASES, CATS, CONCEPTS, LAB_PEOPLE, TITLE_PEOPLE, asset, lab_cat
 from .doc import Builder, EN_NAMES, ROWS, harvest
-from .sections import attack_index, technique_shell, fill_techniques, links_section, seminars_section
+from .sections import attack_index, technique_shell, fill_techniques, links_section, seminars_section, channels_section
 from .syllabus import syllabus_section
 from .text import GLOSS, esc, set_glossary
 from .videos import VIDS, URLCAT, URLLAB
@@ -93,8 +93,12 @@ def build(path_xml, grades_xml, ref_xml, out):
     sem_html, sem_nav, sem_tech = seminars_section()
     at = ref_html.index('<h2 id="ref-sources-and-credits"')
     ref_html = ref_html[:at] + sem_html + ref_html[at:]
+    # Reference > Sources and credits > Video channels (data/channels.json), at the end of Sources and credits
+    end = ref_html.rindex("</section>")
+    ref_html = ref_html[:end] + channels_section() + ref_html[end:]
     refnav = [n for n in b.nav if n[3] == "ref"]
     refnav.insert(next(i for i, n in enumerate(refnav) if n[1] == "ref-sources-and-credits"), sem_nav)
+    refnav.insert(next(i for i, n in enumerate(refnav) if n[1] == "ref-sources-and-credits") + 1, (3, "ref-video-channels", "Video channels", "ref"))
     links_html, links_nav = links_section()
     topics_html = ('<section class="tab" id="topics"><header class="tabhead"><p class="kicker">Videos</p><h1>More videos by topic</h1></header>'
                    + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
@@ -189,7 +193,20 @@ def build(path_xml, grades_xml, ref_xml, out):
         return f' <span class="src">({lab})</span>' if lab else ""
     page = re.sub(r"\x04([^\x04]*)\x04", fin_src, page)
     page = fill_techniques(page)
+    # single videos whose teacher isn't of their channel's line (data/sources.json video_styles), wherever they appear
+    for vid_id, c in SOURCES.get("video_styles", {}).items():
+        u = r'data-u="[^"]*[?&]v=' + re.escape(vid_id) + r'[^"]*"'
+        page = re.sub(r'(<span class="vid )vid-(?:iw|kai|oth)(" ' + u + ')', lambda m: m.group(1) + "vid-" + c + m.group(2), page)
+        page = re.sub(r'<span class="lbl (?:iw|kai|oth)" (' + u + r')>[^<]*</span>', lambda m: f'<span class="lbl {c}" {m.group(1)}>{CATS[c]}</span>', page)
     page = re.sub(r"\x07.*?\x07", "", page, flags=re.S)
+    # each channel's video count (Reference > Sources and credits > Video channels): distinct videos credited to it
+    per = {}
+    for vid_id, lab in re.findall(r'<span class="vid vid-\w+" data-u="[^"]*[?&]v=([\w-]{11})[^"]*"[^>]*>(?:(?!<span class="vid ).)*?<span class="src">\((\w+)\)</span>', page, flags=re.S):
+        per.setdefault(lab, set()).add(vid_id)
+    def chan_n(m):
+        n = sum(len(per.get(l, ())) for l in m.group(0).strip("\x0e").split("\x0e\x0e"))
+        return f"{n} video{'' if n == 1 else 's'}" if n else "no videos yet"
+    page = re.sub(r"(?:\x0e\w+\x0e)+", chan_n, page)
     page = moved_links(page)
     open(out, "w").write(page)
     print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")

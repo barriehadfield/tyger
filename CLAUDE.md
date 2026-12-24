@@ -128,7 +128,7 @@ Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aik
 
 - **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, MK, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR
-- **Aikido:** AR (lineage not confirmed), Howcast (Aikikai)
+- **Aikido:** AR (FFAB, André Nocquet's line, Aikikai-style), Howcast (Aikikai), ASD, MF
 
 In `data/sources.json`:
 - `labels` gives each label's `style` (`iw`, `kai`, `oth`), which drives the tag. It also lists the label's YouTube channel names (`youtube`, used by `check_channels.py`) and the people a search should find (`people`).
@@ -233,12 +233,18 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
 
 ### Video channels (YouTube)
 
+Who runs each channel, its lineage and style, and why it's included: researched Dec 2026 in `tools/aikido/research/channels.md` (with sources, verdicts and a list of labels to check). The reader-facing version, without the working notes, is `data/channels.json`, shown in Reference › Sources and credits › Video channels (`channels_section()` in `sitegen/sections.py`; each channel's video count is worked out at the end of the build). Add a channel there when you add a label.
+
+**Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied in `sitegen/page.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE, and the Saito and Hikitsuchi side-by-side 31 jo kata on TAOD.
+
+**Video count.** The library has about 650 distinct videos (1,270 links, since many videos appear in several places). Say "about 650", not "over 1,200".
+
 | Label | Tag | Channel |
 |---|---|---|
 | TAOD | Iwama | https://www.youtube.com/@TAKEMUSUAIKIDO (Takemusu Aikido Online Dojo) |
 | TAE | Iwama | https://www.youtube.com/@TraditionalAikidoEurope (Lewis's organisation: seminars, short teaching clips) |
 | TAKN | Iwama | https://www.youtube.com/@TakemusuAikidoNL (Netherlands; most of it is Lewis, check the description) |
-| AVD | Iwama | https://www.youtube.com/@AikidoVirtualDojo (Miles Kessler) |
+| AVD | Iwama | https://www.youtube.com/@AikidoVirtualDojo (Aikido Vevey, Switzerland: Durward Burrell, Marcin Hernik; Patrick Cassidy's line. Not Miles Kessler, who is MK) |
 | HK | Iwama | https://www.youtube.com/@HaraKai (Marco Rubatto) |
 | PV | Iwama | https://www.youtube.com/@AikidoTakemusu (Philippe Voarino) |
 | NR, TS, TIA | Iwama | https://www.youtube.com/@nickregnier1 (Nick Regnier, Tony Sargeant, Takemusu Iwama Aikido Europe) |
@@ -251,7 +257,7 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
 | TAK | Kai | https://www.youtube.com/@takemusuaikidokai7328 (Japan HQ and Australia) |
 | UK | Kai | https://www.youtube.com/@uktakemusuaikidokai4488 |
 | BR | Kai | https://www.youtube.com/@jnr9870 (Bristol) |
-| AR | Aikido | Aikido Ryu (Talant), France; lineage not confirmed |
+| AR | Aikido | Aikido Ryu (Talant), France; FFAB, André Nocquet's line |
 | Howcast | Aikido | https://www.youtube.com/playlist?list=PL970B7BDB368DB950 (New York Aikikai, neutral overview) |
 
 ### How videos were found and checked
@@ -312,7 +318,14 @@ To learn which videos people find useful, the page sends video opens and marks t
 
 ## Welcome dialog
 
-`page/welcome.html` (markup and the terms) and `page/js/15-welcome.js`. A first visit must tick the terms and press Proceed; `aikido-welcome` in localStorage holds the version accepted. To show it to everyone again (changed terms, or a "what's new" after launch), raise `WELCOME` in 15-welcome.js. Help › About and terms reopens it. Not synced: it shows before anyone can sign in, so syncing it would change nothing. The browser checks set `aikido-welcome` for every page except `checkWelcome`.
+A three-step wizard: `page/welcome.html` (markup and the terms), `page/js/15-welcome.js` (steps, choice, accepting) and `page/js/16-welcome-demos.js` (the demos). Styles are the `.wz-*` block in `page.css`.
+- **Step 1, what it does:** seven features, in this order (about 650 videos from 29 channels and their lines, technique cards, choosing your syllabus, levels and stage progress, search, sync, and last "Shaped by the people who use it": Favourite / Not useful marks counted anonymously decide what stays). Each is a big heading, a line or two, and a live demo: a small copy of the real controls, looping while it's on screen (IntersectionObserver), with reduced motion showing the end state. Demos change only colour, opacity or width, never layout, so nothing jumps. The channels one is still (Barrie found it annoying animated): its counts (12 channels, 647 videos, 29 channels) are the real ones from Dec 2026, so update them when the library grows.
+- **Don't advertise showing both syllabuses** (Barrie's choice): the welcome offers one syllabus or none. Both stays possible on the Syllabus tab's own picker and in Help.
+- **Step 2, your syllabus:** TAE, Kai or **No syllabus**, one choice (`aikido-view` = `'none'`, `body.no-syl`, which hides the Syllabus tab). Ticking one clears the others; reopened by someone who has both on, both show ticked until they choose. Help › Choosing a syllabus has the same choice (`.help-syl`, js/10-view.js), the only way back from none apart from reopening the welcome.
+- **Step 3, before you go:** the terms, a tick, and Start exploring.
+- A first visit must go through all three (Next needs a choice on step 2 and the tick on step 3; Esc can't skip it). Reopened from Help it starts at step 1 with the current choice and can be closed (✕ or Esc).
+- Don't reuse a `.wz-` class name for two things (`.wz-x` is the close button), and never use the site's own classes in a demo (`.vd-marks`, `.tcard`…): page code and the checks would find the copy.
+ `aikido-welcome` in localStorage holds the version accepted. To show it to everyone again (changed terms, or a "what's new" after launch), raise `WELCOME` in 15-welcome.js. Help › About and terms reopens it. Not synced: it shows before anyone can sign in, so syncing it would change nothing. The browser checks set `aikido-welcome` for every page except `checkWelcome`.
 
 ## Watching the channels for new videos
 
@@ -332,7 +345,7 @@ The Links section at the end of the page (menu entry "Links") is built from `too
 Reference > Seminars (`#ref-seminars`, built by `seminars_section()` in `sitegen/sections.py`, inserted before Sources and credits) lists the seminars in `data/seminars.json`: each seminar, its classes (whole videos, tagged and labelled like any other, with `data-sem` so `fill_techniques()` doesn't file whole classes under techniques), and each class's chapters folded under it.
 - Chapters (`[seconds, name]`) come from the video's YouTube description. Run `python3 -I tools/aikido/seminars.py` after adding classes: it fetches only descriptions not yet cached (`.cache/desc/`, one request every 3 seconds) and stops at a challenge page. `--refetch` fetches all again. A description without times leaves the class with no chapters.
 - Each chapter name goes through `tech_for()` (Intro/End/Rei skipped). In a jo context (tsuki, gaeshi, chudan, gedan in the chapter, or a jo-only class), "suburi"/"awase" go to jo suburi rather than ken suburi. The result is `SEMS` ({technique: [[id, seconds, chapter, seminar · class]]}) in the page.
-- In the video dialog (`80-video-dialog.js`): a technique lists its seminar moments under "In seminars" (`semMoments`), in the left panel under its videos; clicking one plays that class from that time (`playAt`, a `&t=Ns` URL, which the player turns into `start=`). A class that is playing shows a chapter bar under the video (`semChapters`, `.vd-chap`): the current chapter (followed during playback in `upd()`), previous/next, and every chapter as a chip; clicking one seeks. A chapter time in Reference opens the dialog at that moment.
+- In the video dialog (`80-video-dialog.js`): a technique lists its seminar moments under "In seminars" (`semMoments`), in the left panel under its videos; clicking one plays that class from that time (`playAt`, a `&t=Ns` URL, which the player turns into `start=`). A class that is playing shows its chapters (`semChapters`, `details.vd-chap`) folded open under that class's button in the list (`placeChap()`, class `in-list`; under the title if the list doesn't show the class): the current chapter in the summary (followed during playback in `upd()`), previous/next, and every chapter in a column; clicking one seeks. Folding it shut holds for the visit (`chapShut`). A chapter time in Reference opens the dialog at that moment.
 - To add a seminar: add it (name, source label, classes with id and title) to `data/seminars.json`, run `seminars.py`, rebuild, and check the "In seminars" matches the build produces.
 
 ## Help page
