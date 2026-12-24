@@ -327,13 +327,20 @@
   "lewis": "Lewis Bernaldo de Quiros",
   "arjan": "Arjan de Haan",
   "saito": "Morihiro Saito",
-  "nemoto": "Hiroki Nemoto"
+  "nemoto": "Hiroki Nemoto",
+  "hitohiro": "Hitohiro Saito",
+  "ormerod": "Michael Ormerod",
+  "newens": "Hoa Newens",
+  "francesco corallini": "Francesco Corallini",
+  "paolo corallini": "Paolo Corallini",
+  "landberg": "Lars Landberg",
+  "toutain": "Daniel Toutain",
+  "corallini": "Paolo Corallini"
  },
  "_video_styles": "Single videos tagged differently from their channel, by YouTube id: a guest teacher from another line, or one whose Iwama lineage isn't confirmed ('oth', shown as Aikido). From research/channels.md.",
  "video_styles": {
   "4iScW5ZcfzA": "oth",
   "IMs92FlRo9w": "oth",
-  "3nac4sL9rEI": "oth",
   "tPDeOveDxxI": "oth",
   "m1N591KgedQ": "oth",
   "hX9VWFbEAQ4": "oth",

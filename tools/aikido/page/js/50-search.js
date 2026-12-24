@@ -88,11 +88,22 @@ var UNITS = [],
         if (!a) return;
         var lab = sr ? sr.textContent.replace(/[()]/g, '').trim() : '',
           title = a.textContent.trim();
-        var who = LAB_PEOPLE[lab] || '';
-        Object.keys(TITLE_PEOPLE).forEach(function (k) {
-          var n = TITLE_PEOPLE[k];
-          if (norm(title).indexOf(k) >= 0 && who.indexOf(n) < 0) who = n + (who ? ', ' + who : '');
-        });
+        // people named in the title, longest key first, so "hitohiro saito" isn't also read as "saito" (Morihiro).
+        // Only these are shown beside a result; the label's people (a channel's usual teachers) only help it be found.
+        var who = LAB_PEOPLE[lab] || '',
+          named = [],
+          tt = norm(title);
+        Object.keys(TITLE_PEOPLE)
+          .sort(function (a, b) {
+            return b.length - a.length;
+          })
+          .forEach(function (k) {
+            var n = TITLE_PEOPLE[k];
+            if (tt.indexOf(k) < 0) return;
+            tt = tt.split(k).join(' ');
+            if (named.indexOf(n) < 0) named.push(n);
+            if (who.indexOf(n) < 0) who = n + (who ? ', ' + who : '');
+          });
         var row = el.closest('tr'),
           rn = row
             ? (row.querySelector('td,th') || row).textContent
@@ -107,6 +118,7 @@ var UNITS = [],
           tag: lb ? lb.textContent.trim() : '',
           lab: lab,
           who: who,
+          named: named,
           where: rn || where,
           t: norm(title + ' ' + lab + ' ' + who + ' ' + (lb ? lb.textContent : '')),
           kai: el.classList.contains('vid-kai'),
@@ -332,7 +344,7 @@ function show() {
           (x.lab ? ' \u00b7 ' + esc(x.lab) : '') +
           '</span><span class="ds">' +
           esc(x.where) +
-          (x.who ? ' \u2014 ' + esc(x.who.split(', ')[0]) : '') +
+          (x.named && x.named.length ? ' \u2014 ' + esc(x.named[0]) : '') +
           '</span>';
       else
         li =

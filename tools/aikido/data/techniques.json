@@ -179,7 +179,7 @@
        "both"
       ]
      ],
-     "english": "Fifth teaching: the fifth pin, gripping the wrist from above; used against a knife",
+     "english": "Fifth teaching: the fifth pin, with the grip reversed compared with ikkyo (thumb under the wrist); used against a knife",
      "match": "\\bgokyo",
      "howcast": [
       23
@@ -372,7 +372,7 @@
        "kai"
       ]
      ],
-     "english": "Aiki drop: entering behind the partner and lifting their legs so they drop backwards",
+     "english": "Aiki drop: entering close and lifting the partner's legs so they drop backwards",
      "match": "aiki otoshi",
      "howcast": [
       17
@@ -390,7 +390,7 @@
        "kai"
       ]
      ],
-     "english": "Rear cutting drop (Kai ushiro ate, rear strike): taking the partner down backwards from behind",
+     "english": "Rear cutting drop (Kai ushiro ate, rear pull down): taking the partner down backwards from behind",
      "match": "ushiro (kiri otoshi|ate)",
      "howcast": []
     },
@@ -402,7 +402,7 @@
        "kai"
       ]
      ],
-     "english": "Aiki throw: the partner, attacking from behind, is thrown over your back as you drop",
+     "english": "Aiki throw: blending and dropping or extending so the partner is thrown by their own momentum, without a lock",
      "match": "aiki nage",
      "howcast": []
     },
@@ -410,12 +410,16 @@
      "key": "tenbinage",
      "names": [
       [
+       "tenbin nage",
+       "kai"
+      ],
+      [
        "tenbinage",
        "kai"
       ]
      ],
      "english": "Balance-beam throw: the partner's straight arm is levered across yours like a balance beam, locking the elbow",
-     "match": "tenbi ?nage",
+     "match": "tenbin? ?nage",
      "howcast": []
     },
     {
@@ -520,10 +524,10 @@
       ],
       [
        "roku no jo",
-       "both"
+       "iw"
       ]
      ],
-     "english": "Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata; both have roku no jo, the six-movement form",
+     "english": "Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form",
      "match": "\\b31 jo|\\b13 jo|sanjuichi|jusan|roku no jo|jo no kata|\\bjo kata|\\b31 count|\\b13 count|six count kata|five count kata",
      "howcast": []
     },

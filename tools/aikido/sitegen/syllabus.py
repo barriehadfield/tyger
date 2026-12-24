@@ -99,6 +99,7 @@ def stage_column(n, c, name, hid, about, grades):
     have = dict(SYL.get(hid, []))
     blocks = [(g, [Card(li, c) for li in have[g]]) for g in grades if g in have]
     cards = [x for g, cs in blocks for x in cs]
+    grade_of = {id(x): g for g, cs in blocks for x in cs}
     also = []
     for row in STAGE_ROWS.get(n, []):
         cell = row[c]
@@ -108,7 +109,10 @@ def stage_column(n, c, name, hid, about, grades):
         # the row's name ("Sword") often names no technique, but the cell's lead does ("7th kyu: jo suburi 1–3")
         lead = re.search(r"<(?:b|strong)>(.*?)</(?:b|strong)>", notes, re.S)
         techs = row["techs"] or tech_for(re.sub(r"<[^>]+>", "", lead.group(1))) if lead else row["techs"]
-        home = next((x for x in cards if set(x.techs) & set(techs)), None)
+        # a note that names its grade ("1st kyu: …") joins a card of that grade only, never one in the other grade of
+        # the stage; one naming a grade outside the stage ("5th kyu (Stage 4)") joins no card
+        ng = grades_in(re.sub(r"<[^>]+>", "", lead.group(1))) if lead else []
+        home = next((x for x in cards if set(x.techs) & set(techs) and (not ng or grade_of[id(x)] in ng)), None)
         if home:
             if has_text(notes):
                 home.notes.append(notes)
