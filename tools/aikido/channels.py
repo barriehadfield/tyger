@@ -21,10 +21,11 @@ import time
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # explicit, so `python3 -I` still finds sitegen/
+from sitegen.youtube import CHALLENGE, HEADERS  # noqa: E402
+
 DATA = HERE / 'data'
 OUT = HERE / '.cache' / 'channels'
-UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-HEAD = {'User-Agent': UA, 'Accept-Language': 'en', 'Cookie': 'CONSENT=YES+1; SOCS=CAI'}
 CTX = {'client': {'clientName': 'WEB', 'clientVersion': '2.20241201.00.00', 'hl': 'en'}}
 TABS = ('EgZ2aWRlb3PyBgQKAjoA', 'EgZzaG9ydHPyBgUKA5oBAA==')  # the Videos tab, the Shorts tab
 _last = [0.0]
@@ -37,9 +38,9 @@ def post(body):
     _last[0] = time.time()
     req = urllib.request.Request('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false',
                                  data=json.dumps({'context': CTX, **body}).encode(),
-                                 headers={**HEAD, 'Content-Type': 'application/json'})
+                                 headers={**HEADERS, 'Content-Type': 'application/json'})
     text = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-    if re.search(r'(?i)unusual traffic|recaptcha', text[:5000]) and not text.lstrip().startswith('{'):
+    if CHALLENGE.search(text[:5000]) and not text.lstrip().startswith('{'):
         sys.exit('YouTube sent a challenge page. Stopped; try again much later.')
     return json.loads(text)
 

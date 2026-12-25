@@ -5,8 +5,8 @@
     python3 -I tools/aikido/build.py --no-check
     python3 -I tools/aikido/build.py path.xml grades.xml ref.xml out.html
 
-Content lives in data/ (doc exports and JSON tables) and page/ (CSS and JS); the code is in sitegen/.
-To pull fresh content from the doc first, see refresh.py.
+Content lives in data/ (the XML tabs and JSON tables, edited directly) and page/ (CSS, JS and HTML fragments);
+the code is in sitegen/ (see sitegen/__init__.py for the module map).
 """
 import os
 import sys

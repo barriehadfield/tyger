@@ -3,18 +3,12 @@
 Writes the VID, LABEL and GLOSS markers (sitegen/markers.py); videos.py and finish.py resolve them.
 """
 import datetime
-import html
 import re
 
 from .config import TAB_IDS, LABEL_RE
 from .markers import GLOSS as GLOSS_MARK, LABEL, VID, wrap
 from .markup import attr, esc, ext_link, strip_tags
 from .videos import VIDS
-
-
-def slug(s):
-    s = re.sub(r"[^\w\s-]", "", s.lower()).strip()
-    return re.sub(r"[\s_]+", "-", s)[:60]
 
 
 def badge(m):

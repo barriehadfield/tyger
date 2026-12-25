@@ -16,8 +16,7 @@ import re
 
 from .config import TECH, load, tech_for, tk_attr
 from .doc import SYL, SYL_REF, STAGES, STAGE_ROWS
-from .markup import NEW_TAB, esc, strip_tags
-from .text import slug
+from .markup import NEW_TAB, esc, slug, strip_tags
 
 # The two syllabuses, as columns of the Syllabus tab: class, column name, the syllabus heading id in grades.xml,
 # what the column header says it is, its name in the picker, and the links.json title of the official document.

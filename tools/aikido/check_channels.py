@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sitegen import config  # noqa: E402
 
-CACHE = os.path.join(HERE, ".cache", "oembed.json")
+CACHE = os.path.join(config.CACHE, "oembed.json")
 
 
 def page_videos(h):
@@ -31,7 +31,7 @@ def page_videos(h):
         v = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", html.unescape(m.group(1)))
         if not v:
             continue
-        lab = re.search(r'<span class="src">\((\w+)\)', m.group(2))
+        lab = re.search(r'<span class="src" data-l="(\w+)">', m.group(2))
         out.setdefault(v.group(1), set()).add(lab.group(1) if lab else None)
     return out
 

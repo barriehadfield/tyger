@@ -19,18 +19,19 @@ import time
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # explicit, so `python3 -I` still finds sitegen/
+from sitegen.youtube import CHALLENGE, HEADERS  # noqa: E402
+
 DATA = HERE / 'data' / 'seminars.json'
 CACHE = HERE / '.cache' / 'desc'
-UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 
 
 def fetch(vid):
-    req = urllib.request.Request(f'https://www.youtube.com/watch?v={vid}', headers={
-        'User-Agent': UA, 'Accept-Language': 'en', 'Cookie': 'CONSENT=YES+1; SOCS=CAI'})
+    req = urllib.request.Request(f'https://www.youtube.com/watch?v={vid}', headers=HEADERS)
     page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
     m = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"', page)
     if not m:
-        if re.search(r'(?i)unusual traffic|recaptcha', page) and '"videoDetails"' not in page:
+        if CHALLENGE.search(page) and '"videoDetails"' not in page:
             sys.exit(f'{vid}: YouTube sent a challenge page. Stopped; try again much later.')
         return ''
     return json.loads('"' + m.group(1) + '"')

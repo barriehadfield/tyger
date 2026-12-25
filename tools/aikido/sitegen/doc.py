@@ -9,8 +9,8 @@ import xml.etree.ElementTree as ET
 
 from .config import SKIP_TERMS, EXTRA, TECH, tech_for, tk_attr
 from .markers import TAG
-from .markup import esc, heading, plain_text, strip_tags, tab_open
-from .text import CTX, BACKLINKS, slug, inline, xlink
+from .markup import esc, heading, plain_text, slug, strip_tags, tab_open
+from .text import CTX, BACKLINKS, inline, xlink
 from .videos import videos
 
 

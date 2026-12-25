@@ -15,6 +15,12 @@ def attr(s):
     return html.escape(s)
 
 
+def slug(s):
+    """Text -> an id fragment: lower case, words joined by '-', at most 60 characters."""
+    s = re.sub(r"[^\w\s-]", "", s.lower()).strip()
+    return re.sub(r"[\s_]+", "-", s)[:60]
+
+
 def strip_tags(s):
     return re.sub(r"<[^>]+>", "", s)
 
