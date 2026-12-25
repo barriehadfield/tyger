@@ -38,8 +38,11 @@ def attack_index():
     if missing:
         raise SystemExit(f"attacks not in ATTACK_GROUPS: {missing}")
     out = [tab_open("attacks", "Index", "By attack"),
-           '<p>Every technique the two syllabuses name with an attack, grouped by that attack. A technique opens its videos; the stage opens it in the Syllabus. From 3rd kyu Iwama leaves the attack to you, except for nikkyo (front strike at 3rd and 2nd kyu, side strike at 1st kyu), so most Iwama techniques from then on aren’t here. Where Kai names a wrist grab but not which side, the entry says so. '
-           'Names are coloured like the Techniques section: <span class="niw">Iwama</span> and <span class="nkai">Kai</span>.</p>']
+           '<p>Each technique the syllabuses name with an attack (Source: '
+           + ext_link("https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf", "TAE syllabus") + '; '
+           + ext_link("https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf", "Kai club syllabus")
+           + '). From 3rd kyu the only new attack the TAE syllabus names is for nikkyo (front strike at 3rd and 2nd kyu, side strike at 1st kyu) and '
+           'leaves the throws to freely chosen attacks, so later Iwama techniques mostly aren’t listed.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:
         keys = [k for k in keys if k in groups]
@@ -99,7 +102,7 @@ def seminars_section():
     d = load("seminars.json")
     sid = "ref-seminars"
     out = [heading(2, sid, "Seminars"),
-           '<p>Whole seminar classes, for watching through. Where the video’s description lists what is taught when, '
+           '<p>Whole seminar classes. Where the video’s description lists what is taught when, '
            'the class has its chapters: click a time to start the video there. A chapter that names a technique also appears '
            'in that technique’s video window, under <b>In seminars</b>.</p><div class="sems">']
     by_tech = {}

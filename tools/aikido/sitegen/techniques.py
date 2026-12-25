@@ -10,10 +10,15 @@ import re
 from .config import (FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES,
                      TECHNIQUES, handle, norm_title, techs_matching)
 from .markers import TECH, wrap
-from .markup import esc, ext_link, heading, slug, src_span, tab_open, video_span
+from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_open, video_span
 from .text import GLOSS, link_plain, target_label
 
-# a name's colour by its origin; a name both clubs use shows in the Iwama colour
+# the syllabuses and glossary the Techniques intro cites for names and meanings
+TAE_SYL = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+KAI_SYL = "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+TIA_SYL = "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
+
+# a name's colour by its sources (techniques.json _about); a name in both shows in the Iwama colour
 ORIGIN_CLS = {"both": "niw", "iw": "niw", "kai": "nkai", "oth": "noth"}
 
 
@@ -45,15 +50,31 @@ def tech_note(key, names=()):
         return ""
     own = {nm.lower() for nm, o in names}
     lp = lambda s: link_plain(s, NOTES_TERMS, own)
-    out = [f'<details class="tnote"><summary>About this technique: description, key points, sources</summary><p>{lp(n["summary"])}</p>']
+    srcs = n.get("sources", [])
+
+    def ref(i):
+        """A small numbered link to source i of this technique, after the key point it backs."""
+        x = srcs[i]
+        t = x["title"] + (f' ({x["publisher"]})' if x.get("publisher") else "")
+        return f'<a class="sref" href="{attr(x["url"])}" title="{attr(t)}" {NEW_TAB}>{i + 1}</a>'
+
+    def point(k):
+        """A key point: plain text, or [text, source index, …] (indexes into this technique's sources)."""
+        if isinstance(k, str):
+            return f"<li>{lp(k)}</li>"
+        text, *idx = k
+        return f'<li>{lp(text)} <span class="kps cite">[' + ", ".join(ref(i) for i in idx) + "]</span></li>"
+
+    out = [f'<details class="tnote"><summary>About this technique</summary><p>{lp(n["summary"])}</p>']
     if n.get("key_points"):
-        out.append('<p class="kp">Key points</p><ul>' + "".join(f"<li>{lp(k)}</li>" for k in n["key_points"]) + "</ul>")
+        out.append('<p class="kp">Key points</p><ul>' + "".join(point(k) for k in n["key_points"]) + "</ul>")
     if n.get("iwama_kai"):
         out.append(f'<p><span class="niw">Iwama</span> and <span class="nkai">Kai</span>: {lp(n["iwama_kai"])}</p>')
-    if n.get("sources"):
-        out.append('<p class="srcs">Sources: ' + " · ".join(
-            ext_link(x["url"], esc(x["title"])) + (f' <span>({esc(x["publisher"])})</span>' if x.get("publisher") else "")
-            for x in n["sources"]) + "</p>")
+    if srcs:
+        out.append('<p class="srcs cite">Sources: ' + " · ".join(
+            f'<span class="sn">{i + 1}</span> ' + ext_link(x["url"], esc(x["title"]))
+            + (f' <span>({esc(x["publisher"])})</span>' if x.get("publisher") else "")
+            for i, x in enumerate(srcs)) + "</p>")
     out.append("</details>")
     return "".join(out)
 
@@ -61,12 +82,16 @@ def tech_note(key, names=()):
 def technique_shell():
     """The section, with a TECH marker per technique for its video table. Returns (html, nav entries)."""
     out = [tab_open("techniques", "Index", "Techniques"),
-           '<p>Every technique, grouped into pins, throws and the rest, with your progress on its videos. Press <b>Watch</b> to see them all, with notes, in the video window. '
-           'Where a technique has more than one name, the colour shows whose name it is: '
-           '<span class="niw">Iwama, or both clubs</span>, <span class="nkai">Kai</span>, or <span class="noth">other styles</span>. The Howcast how-to video sits under Other styles.</p>',
-           '<p class="tally-line">You’ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>. '
-           'Set one in the video window (press Watch on a technique), or on the matching item in the Syllabus. '
-           'Its colour then shows next to it everywhere on the site, and the Progress tab lists everything by level.</p>']
+           '<p>Every technique, with its videos and your progress. <b>Watch</b> opens them in the video window. Name colours: '
+           '<span class="niw">Iwama (or both)</span>, <span class="nkai">Kai</span>, <span class="noth">other styles</span>. '
+           'The names and short meanings come from the two syllabuses (Source: '
+           + ext_link(TAE_SYL, "TAE syllabus") + "; " + ext_link(KAI_SYL, "Kai club syllabus")
+           + '), the glossary of an Iwama-line syllabus (Source: ' + ext_link(TIA_SYL, "TIA Europe syllabus")
+           + ') and, for names not in any syllabus here, general glossaries (Source: '
+           + ext_link("https://en.wikipedia.org/wiki/Aikido_techniques", "Wikipedia: Aikido techniques") + "; "
+           + ext_link("https://www.earth.northwestern.edu/public/craig/aikido/glossary.html", "Northwestern aikido glossary")
+           + ').</p>',
+           '<p class="tally-line">You’ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:
         gid = "tech-" + slug(group.split(":")[0])

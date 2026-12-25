@@ -1,5 +1,5 @@
 {
- "intro": "Useful pages outside this site, most of them sources for its notes and videos. They open in a new tab.",
+ "intro": "Useful pages outside this site, most of them sources for its notes and videos.",
  "groups": [
   {
    "title": "Organisations and clubs",
@@ -14,19 +14,19 @@
      "title": "Seminars",
      "by": "Traditional Aikido Europe",
      "url": "https://traditionalaikido.eu/seminars.html",
-     "note": "Upcoming seminars across Europe. TAE advises three full seminars in the 18 months before a Dan test."
+     "note": "TAE's seminar news."
     },
     {
      "title": "Takemusu Aikido Online Dojo",
      "by": "the Iwama online dojo",
      "url": "https://aikidoonline.org/",
-     "note": "Live online classes, daily training, weapons (bukiwaza), workshops, recordings and a blog. Offers a free week of classes."
+     "note": "Live online classes on Zoom, daily, with recordings and a blog. Offers a free week of classes."
     },
     {
      "title": "Takemusu Aikido Kai Norwich",
      "by": "the Kai club",
      "url": "https://www.takemusu-aikido-kai-norwich.com/",
-     "note": "Club site: classes, gradings and contacts."
+     "note": "Club site: teachers, costs, times and places, and contact."
     },
     {
      "title": "Club blog",
@@ -43,7 +43,7 @@
    ]
   },
   {
-   "title": "Syllabuses and guides",
+   "title": "Syllabuses and curriculum",
    "links": [
     {
      "title": "TAE Grading Syllabus, December 2025",
@@ -55,23 +55,13 @@
      "title": "Grading syllabus, 7th to 1st kyu",
      "by": "Takemusu Aikido Kai Norwich",
      "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf",
-     "note": "The Kai kyu syllabus (PDF), colour-coded by grade."
-    },
-    {
-     "title": "Takemusu Iwama Aikido Learning Guide",
-     "by": "the guide this site grew from, Iwama side",
-     "url": "https://claude.ai/artifact/JaGE5KRyxEeHPzqVShQPxJ"
-    },
-    {
-     "title": "Takemusu Aikido Kai Norwich: Learning Guide",
-     "by": "the guide this site grew from, Kai side",
-     "url": "https://docs.google.com/document/d/1rV5utrkXjhAOzTbjYHb6EBdBc7Dy9qGO5oOPFsMGaG4/edit"
+     "note": "The Kai kyu syllabus (PDF)."
     },
     {
      "title": "Technical curriculum of Iwama aikido",
      "by": "Aikido Australia, Takemusu Aiki Association",
      "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/",
-     "note": "The whole Iwama curriculum laid out in one place."
+     "note": "An outline of how the Iwama curriculum is built (taijutsu, aiki ken, aiki jo), by Jason Wotherspoon."
     }
    ]
   },

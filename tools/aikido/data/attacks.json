@@ -1,20 +1,20 @@
 {
- "_about": "Index by attack. 'attacks': key, names ('Iwama / Kai' when they differ) and English. 'groups' order the attacks; every attack used must be in a group. 'techniques' says what each club does from each attack and points at a grade-table row by stage and row name (the build fails if the row is missing). 'howcast' adds Howcast overview videos. 'search_aliases' are extra names for search.",
+ "_about": "Index by attack. 'attacks': key, names ('Iwama / Kai' when they differ) and English. 'groups' order the attacks; every attack used must be in a group. 'techniques' says what each syllabus lists from each attack and points at a grade-table row by stage and row name (the build fails if the row is missing). 'howcast' adds Howcast overview videos. 'search_aliases' are extra names for search.",
  "attacks": [
   {
    "key": "shomen-uchi",
    "names": "shomen uchi",
-   "english": "Front strike: hand blade straight down onto the head"
+   "english": "Front strike: a downward strike to the head"
   },
   {
    "key": "yokomen-uchi",
    "names": "yokomen uchi / yokumen uchi",
-   "english": "Side strike: diagonal swing at the side of the head"
+   "english": "Side strike: a strike to the side of the head or neck"
   },
   {
    "key": "tsuki",
    "names": "tsuki / mune tsuki",
-   "english": "Punch to the stomach or chest"
+   "english": "Thrust: a straight punch or stab"
   },
   {
    "key": "gyaku-hanmi-katate-dori",
@@ -111,7 +111,7 @@
   {
    "attack": "gyaku-hanmi-katate-dori",
    "technique": "tai no henko",
-   "iwama": "6th kyu, static; 5th kyu, flowing (grab not named; this is the usual one)",
+   "iwama": "6th kyu, kihon; 5th kyu, ki no nagare (the syllabus doesn't name the grab)",
    "kai": "",
    "stage": 1,
    "row": "The blending turn"
@@ -184,7 +184,7 @@
    "attack": "gyaku-hanmi-katate-dori",
    "technique": "soto kaiten nage",
    "iwama": "",
-   "kai": "3rd kyu (katate tori, side not named)",
+   "kai": "3rd kyu",
    "stage": 5,
    "row": "Outside rotary throw"
   },
@@ -279,7 +279,7 @@
   {
    "attack": "ryote-dori",
    "technique": "suwari waza kokyu ho",
-   "iwama": "6th kyu",
+   "iwama": "6th kyu (grab not named)",
    "kai": "6th kyu",
    "stage": 1,
    "row": "Seated breath exercise"
@@ -383,7 +383,7 @@
   {
    "attack": "ushiro-ryote-dori",
    "technique": "ushiro waza (three, from rear attacks you choose)",
-   "iwama": "1st kyu",
+   "iwama": "1st kyu (the syllabus doesn't name the rear attack)",
    "kai": "",
    "stage": 6,
    "row": "Attacks from behind"
@@ -425,8 +425,8 @@
    "technique": "ikkyo",
    "iwama": "",
    "kai": "6th kyu",
-   "stage": 4,
-   "row": "Ikkyo from a front strike"
+   "stage": 3,
+   "row": "Front-strike ikkyo"
   },
   {
    "attack": "shomen-uchi",
@@ -441,7 +441,7 @@
    "technique": "suwari waza ikkyo",
    "iwama": "",
    "kai": "5th kyu",
-   "stage": 6,
+   "stage": 4,
    "row": "Kneeling ikkyo"
   },
   {

@@ -1,9 +1,10 @@
 """The last passes over the assembled page, in order (finish()): resolve the markers, file the videos under their
 techniques, apply per-video styles, drop the Grades tab, count each channel's videos and point old links at their
-new places. Each pass works on the whole page text."""
+new places, and set each "(Source: …)" as a citation (cite.py). Each pass works on the whole page text."""
 import html
 import re
 
+from .cite import cite
 from .config import CATS, SOURCES, VIDEO_STYLES, handle, lab_cat
 from .markers import COUNT, GRADES, LABEL, SRC, VID
 from .markup import SRC_RE, src_span
@@ -87,7 +88,7 @@ def moved_links(page):
     return re.sub(r'"h": "#([^"]*)"', lambda m: f'"h": "#{to(m.group(1))}"', page)
 
 
-PASSES = (labels, untagged, links, sources, fill_techniques, video_styles, drop_grades, channel_counts, moved_links)
+PASSES = (labels, untagged, links, sources, fill_techniques, video_styles, drop_grades, channel_counts, moved_links, cite)
 
 
 def finish(page):

@@ -507,7 +507,7 @@ var paintProg = (function () {
       el(
         'p',
         'prog-lead',
-        'The videos you\u2019ve marked in the video window, by mark, with the date you marked them; and every video you\u2019ve opened (Viewed). Click a title to play it.'
+        'The videos you\u2019ve marked in the video window, by mark, with the date you marked them; and every video you\u2019ve viewed. Click a title to play it.'
       )
     );
     var sum = el('div', 'prog-sum');
@@ -543,7 +543,7 @@ var paintProg = (function () {
           'p',
           'prog-empty',
           vfilter === 'v'
-            ? 'Nothing yet. Every video you open is listed here, newest first.'
+            ? 'Nothing yet. Videos you view are listed here, newest first.'
             : 'Nothing marked ' +
                 { s: 'favourite', w: 'watched', x: 'not useful' }[vfilter] +
                 ' yet. Mark a video under it in the video window.'

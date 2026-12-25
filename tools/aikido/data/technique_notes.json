@@ -1,50 +1,75 @@
 {
  "tai-sabaki": {
-  "summary": "Tai sabaki is the general term for body movement: getting off the line of an attack while ending up somewhere a technique can be applied. In Iwama it is not a separate drill so much as the irimi (entering, linked with omote) and tenkan (turning, linked with ura) footwork that runs through every technique, built on a stable hanmi. It matters because the right position, reached calmly, does most of the work before the hands do anything.",
+  "summary": "Tai sabaki (body movement) is the general term for movements such as irimi (entering) and tenkan (turning).",
   "key_points": [
-   "Think of it as positioning, not just evasion: the aim is to clear the attack and arrive where a throw or pin is available.",
-   "Irimi and tenkan are the two main ways of moving off the line, and Iwama ties them to omote and ura versions of each technique.",
-   "A stable hanmi underpins the movement, with the front foot pointing straight ahead rather than turned out.",
-   "Beginners tend to take big steps around the outside; the better habit is more opening of the body and less travelling, with the front toes lined up with uke's as in tai no henko.",
-   "Moving too fast breaks contact and lets uke reorganise, so calm, subtle movement that keeps the connection is preferred.",
-   "The body opening and the hand work happen together as one action, which also keeps attention free for anyone else nearby."
+   [
+    "Takemusu Iwama Aikido Europe's dictionary links omote with irimi (entering), and calls katate dori tai no henko the basis of all ura waza.",
+    0
+   ],
+   [
+    "Morihiro Saito taught that all taijutsu, ken and jo techniques are based on hanmi, so hanmi comes first.",
+    2
+   ],
+   [
+    "At Hitohiro Saito's Tanrenkan dojo, irimi nage is taught with more opening of the body and less stepping round behind uke, the toes lined up with uke's as in tai no henko.",
+    3
+   ],
+   [
+    "The Tanrenkan account also warns that moving too quickly disconnects you from the attack and lets uke re-aim, so the blending is done with calm, subtle movement.",
+    3
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Iwama-ryu Aikido: Irimi-nage – The Eye of the Hurricane",
-    "publisher": "BUDO JAPAN",
-    "url": "https://budojapan.com/?p=26465"
+    "title": "TAE Grading Syllabus, December 2025",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
+    "title": "Interview with Hitohiro Saito",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
    },
    {
-    "title": "Tai sabaki",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Tai_sabaki"
+    "title": "Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo)",
+    "publisher": "BUDO JAPAN, Tim Haffner",
+    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
    }
   ]
  },
  "tai-no-henko": {
-  "summary": "Tai no henko is the blending turn that opens every Iwama class: uke grips the wrist firmly and nage pivots to stand alongside uke, facing the same way. Saito Sensei treated it, together with morote dori kokyu ho, as the place where O-Sensei's basics are contained, practised first in static kihon form against a strong grip and only later as ki no nagare. It is also the root of the ura (turning) versions of techniques.",
+  "summary": "Tai no henko (turn of the body) opens every Iwama class: uke holds the wrist firmly and nage turns to face the same way as uke. It is learnt first as kihon against a firm hold, and Takemusu Iwama Aikido Europe's dictionary calls katate dori tai no henko the basis of all ura waza.",
   "key_points": [
-   "Kihon comes first: uke holds firmly but correctly before nage moves, and flowing ki no nagare is built on top of that rather than started from day one.",
-   "The pivot is on the front foot, turning around the big toe so that nage's toes end up level with uke's.",
-   "Strength is not the answer; Saito would let uke grip as hard as possible and still turn freely, saying it needed no power, only correct rotation.",
-   "The hand finishes open and cupped, which helps carry the turn through uke's arm and draw their balance forward and down.",
-   "Small errors in this turn tend to reappear as clashes in other techniques, so precision here pays off everywhere.",
-   "Uke should grip honestly and firmly, but not twist or grab in an awkward, devious way, and should moderate their strength with a much weaker partner."
+   [
+    "Hitohiro Saito: training starts with uke holding firmly, and you can't forge yourself by practising ki no nagare from the beginning.",
+    1
+   ],
+   [
+    "The pivot is on the front foot, turning around the big toe so that nage's toes end up level with uke's.",
+    1
+   ],
+   [
+    "Morihiro Saito would let uke grip his wrist with all their strength and still turn freely, then say chikara nai (no strength).",
+    2
+   ],
+   [
+    "Uke holds firmly but correctly, not in a nasty or devious way, and attacks at half power when much stronger than nage.",
+    1
+   ]
   ],
-  "iwama_kai": "Kai calls it tai no henka. Kai's learning guide describes a 180-degree turn on the front foot, rather than Iwama's firm-grip kihon-then-ki-no-nagare exercise.",
+  "iwama_kai": "",
   "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
    {
     "title": "Interview with Hitohiro Saito",
     "publisher": "Aikido Journal",
@@ -56,98 +81,109 @@
     "url": "https://www.aikidotakemusu.net/saito-senseis-trick/"
    },
    {
-    "title": "O-Sensei's \"Cupped Hand\" — The Secret to Ura Movements",
-    "publisher": "Aikido Journal, Stanley Pranin",
-    "url": "https://aikidojournal.com/?p=44548"
-   },
-   {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    }
   ]
  },
  "ukemi": {
-  "summary": "Ukemi is the art of receiving a technique and falling safely, mainly mae ukemi (forward roll or fall) and ushiro ukemi (backward roll or fall). Iwama dojos describe it as the other half of the training: it keeps practice safe and lets uke feel what good technique is like from the inside. Iwama ukemi is active, and uke is expected to stay alert, for example parrying nage's atemi.",
+  "summary": "Ukemi is receiving a technique and falling safely, forwards (mae ukemi) and backwards (ushiro ukemi). Iwama Ryu Aikido (Australia) calls it the other half of learning: it keeps training safe and lets uke feel good technique. Lewis Bernaldo de Quiros recalls Saito stressing that uke's job is to look after themselves, not to make the technique easier for nage.",
   "key_points": [
-   "Any fall that leaves you unhurt counts as a good one, so safety comes before style.",
-   "In Iwama, rolls are generally done with the rear leg tucked under, which also makes it easier to come up on your feet.",
-   "For a forward roll, start low and slightly side-on, with a relaxed, rounded arm and chin tucked so the head stays off the mat.",
-   "Stay active as uke: keep breathing, stay relaxed, and once balance is gone, go down under your own control.",
-   "Most basic throws end in a backward fall, which is the more frightening direction because uke cannot see behind, so nage carries responsibility for leaving a safe way down.",
-   "Saito's maxim was to apply the technique strictly but to throw gently, which is what keeps hard practice safe for uke."
+   [
+    "Morihiro Saito's saying waza wa kibishiku, nage wa shizuka ni: apply the technique severely, but throw softly.",
+    3,
+    4
+   ]
   ],
   "iwama_kai": "",
   "sources": [
+   {
+    "title": "TAE Grading Syllabus, December 2025",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
    {
     "title": "Introduction to doing backward rolls",
     "publisher": "Iwama Ryu Aikido",
     "url": "https://www.iwamaryuaikido.com/classes/introduction-to-doing-backward-rolls/"
    },
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
+    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    },
    {
-    "title": "Backward falls vs forward falls: Who decides?",
-    "publisher": "Aikido Journal, Stanley Pranin",
+    "title": "Backward falls vs forward falls: Who decides? (Stanley Pranin, quoting Morihiro Saito)",
+    "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2015/09/04/backward-falls-vs-forward-falls-who-decides-by-stanley-pranin/"
    },
    {
-    "title": "Aikido Ukemi",
-    "publisher": "Aikido Seishinkai",
-    "url": "https://aikidoseishinkai.ca/?p=1221"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    }
   ]
  },
  "shikko": {
-  "summary": "Seiza is formal kneeling and shikko is moving about on the knees, the base for suwari waza (seated techniques). In Iwama, suwari waza starts from full seiza rather than up on the toes, and shikko is valued for building balance and hip stability. Both train the hips to control the centre, which carries straight over into standing technique.",
-  "key_points": [
-   "Iwama suwari waza begins sitting fully in seiza, not in the raised kiza position some styles use.",
-   "Shikko is there to build balance and hip stability, so the movement should come from the hips rather than the knees shuffling.",
-   "In seiza, a well-placed pelvis lets the spine stay upright with little effort and lets the breath settle low.",
-   "In shikko, the weight rides over the bent toes and the posture stays upright, which also helps coordinate upper and lower body.",
-   "Knees and toes vary between people; comments on the physiotherapist's article warn that forcing toe flexion or very long kneeling sessions can cause problems."
-  ],
+  "summary": "Seiza is the kneeling position from which suwari waza is done, and shikko is walking on the knees. Takemusu Iwama Aikido Europe's dictionary says shikko improves the balance and stability of the hips.",
+  "key_points": [],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
-   },
-   {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
-   },
-   {
-    "title": "Advantages of Seiza and Shikko in the Eyes of a Physiotherapist",
-    "publisher": "Aikido Journal, Bartłomiej Gajowiec",
-    "url": "https://aikidojournal.com/?p=39607"
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    }
   ]
  },
  "kokyu-ho": {
-  "summary": "Kokyu ho is the family of breath-power exercises: morote dori kokyu ho, done standing with uke holding one arm in both hands, and suwari waza kokyu ho (also called kokyu dosa), done kneeling at the end of class with uke holding both wrists. Iwama treats them as core basics alongside tai no henko, and how a dojo does them is seen as a fair test of how well it trains. They teach unbalancing a strong grip through the whole body rather than through the arms.",
+  "summary": "Kokyu ho (breath method) is done standing as morote dori kokyu ho, with uke holding one arm in both hands, and kneeling as suwari waza kokyu ho (also kokyu dosa), at the end of class with uke holding both wrists. Takemusu Iwama Aikido Europe's dictionary says it develops kokyu and the right way of blending.",
   "key_points": [
-   "Training hard at morote dori kokyu ho and tai no henko is presented as the foundation of Iwama taijutsu.",
-   "In morote dori, the unbalancing comes from turning rather than a straight-line push, and the turn sets the direction uke falls.",
-   "Sink before rising: the oral teaching is to let the shoulders, elbows, hips and feeling all drop, and turn the arm by lowering the elbow before lifting.",
-   "In suwari waza kokyu ho, uke's arms should be straightened for a moment so that nage's power travels through the elbows to the shoulders; bent arms let uke resist with strength.",
-   "The seated form sends uke up and then back down to the mat, an example of the ten-chi (heaven and earth) idea that also appears standing.",
-   "The seated version can be practised from several grips, such as holding from inside, outside, below or above the wrists."
+   [
+    "Hitohiro Saito: train hard in tai no henko and morote dori kokyu ho, or you can't even start explaining ikkyo.",
+    2
+   ],
+   [
+    "In morote dori, the unbalancing comes from turning rather than a straight-line push, and the turn sets the direction uke falls.",
+    3
+   ],
+   [
+    "Saito often repeated O-Sensei's kuden kata mo hiji mo koshi mo kimochi o sagete: lower the shoulder, the elbow, the hips and the feeling. The elbow drops before the arm rises.",
+    3
+   ],
+   [
+    "In suwari waza kokyu ho, uke's arms should be straightened for a moment so that nage's power travels through the elbows to the shoulders; bent arms let uke resist with strength.",
+    4
+   ],
+   [
+    "The seated form sends uke up and then back down to the mat, an example of the ten-chi (heaven and earth) idea that also appears standing.",
+    4
+   ],
+   [
+    "The seated version can be practised from several grips, such as holding from inside, outside, below or above the wrists.",
+    0
+   ]
   ],
   "iwama_kai": "",
   "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
+   {
+    "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
+   },
    {
     "title": "Interview with Hitohiro Saito",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
    },
    {
-    "title": "Morote dori kokyu ho – How to create a loss of balance",
+    "title": "Morote dori kokyu ho: how to create a loss of balance",
     "publisher": "Aikido Takemusu, Philippe Voarino",
     "url": "https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/"
    },
@@ -155,21 +191,24 @@
     "title": "Suwari waza kokyu ho",
     "publisher": "Aikido Takemusu, Philippe Voarino",
     "url": "https://www.aikidotakemusu.net/suwari-waza-kokyu-ho/"
-   },
-   {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
    }
   ]
  },
  "te-sabaki": {
-  "summary": "Te sabaki means hand work, the partner term to tai sabaki (body work) and ashi sabaki (foot work); it is not a named item on either the Iwama or Kai syllabus. In Iwama writing it appears mostly as the hand releases and hand shapes that go with the body turn, for instance in tai no henko and irimi nage. The common thread is that the hands and the body move together rather than one after the other.",
+  "summary": "Te sabaki means hand work, the partner term to tai sabaki (body movement) and ashi sabaki (footwork). Neither the TAE nor the Kai syllabus names it. In a BUDO JAPAN account of irimi nage at Hitohiro Saito's Tanrenkan dojo, it is the hand release that goes with the body opening.",
   "key_points": [
-   "Hand work is paired with body movement, not a separate skill: release and unbalancing happen as one action.",
-   "Iwama irimi nage practises three basic hand releases from a wrist grab, from high, low and middle positions.",
-   "O-Sensei's advice for the arm was to turn the thumb down and keep it strong and round, like an iron ring.",
-   "In tai no henko the hand finishes open and cupped, which helps pass the turn through uke's arm."
+   [
+    "The hand release and the unbalancing are trained as one action, not two.",
+    1
+   ],
+   [
+    "At the Tanrenkan, katate dori irimi nage uses three basic hand releases, from high, low and middle positions.",
+    1
+   ],
+   [
+    "In the throw, O-Sensei's kuden is applied: turn the thumb down and make the arm like a ring of iron.",
+    1
+   ]
   ],
   "iwama_kai": "",
   "sources": [
@@ -179,103 +218,131 @@
     "url": "https://en.wikipedia.org/wiki/Tai_sabaki"
    },
    {
-    "title": "Iwama-ryu Aikido: Irimi-nage – The Eye of the Hurricane",
-    "publisher": "BUDO JAPAN",
-    "url": "https://budojapan.com/?p=26465"
+    "title": "Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo)",
+    "publisher": "BUDO JAPAN, Tim Haffner",
+    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
    },
    {
-    "title": "O-Sensei's \"Cupped Hand\" — The Secret to Ura Movements",
-    "publisher": "Aikido Journal, Stanley Pranin",
-    "url": "https://aikidojournal.com/?p=44548"
+    "title": "TAE Grading Syllabus, December 2025",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "ikkyo": {
-  "summary": "Ikkyo (first teaching) unbalances the partner by controlling the elbow and shoulder of an outstretched arm, then pins them face down. In Iwama it is the root of the whole osae waza family, taught first and in its most basic form with tori striking first, as in O-Sensei's 1938 Budo. It comes in omote (entering in front) and ura (turning round behind) forms.",
+  "summary": "Ikkyo (first teaching) unbalances uke through pressure on the elbow and shoulder of the outstretched arm, then pins the arm. Lewis Bernaldo de Quiros puts it first of the core pins, working with a straight arm. In shomen uchi ikkyo omote, nage starts the technique, as in O-Sensei's 1938 Budo.",
   "key_points": [
-   "In the Iwama basic form of shomen uchi ikkyo, tori opens with a tegatana strike to the face and uke's block is what gets taken.",
-   "The elbow is gripped firmly while the other hand presses the wrist down, bringing uke's arm across in front of tori's centre.",
-   "Hands and feet move together, finishing with a big diagonal step forward; moving them separately leaves the technique weak against a strong uke.",
-   "Ura is easier to control if it starts like omote and only then steps behind, leading the elbow up and away in a wide circle.",
-   "In the pin, the arm is held well out from uke's body (Saito's guide describes a right angle) with pressure on the elbow and wrist, one knee by the wrist and the other at uke's side."
+   [
+    "In Morihiro Saito's basic shomen uchi ikkyo, nage opens with a tegatana strike to uke's face, and uke's blocking arm is the one taken.",
+    2
+   ],
+   [
+    "Nage grips the elbow firmly while the tegatana presses the wrist down, bringing uke's arm in front of nage's abdomen.",
+    2
+   ],
+   [
+    "Hands and feet move together, finishing with a big diagonal step forward; moving them separately leaves the technique weak against a partner who resists.",
+    2
+   ],
+   [
+    "Morihiro Saito's Complete Guide pins uke's arm at a right angle to the body.",
+    2
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "Morihiro Saito Sensei demonstrates Shomenuchi Ikkyo Omote from the \"Complete Guide to Aikido\"",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=47514"
-   },
-   {
     "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido",
+    "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Ikkyo aihanmi",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/ikkyo-aihanmi.htm"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    },
    {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+    "title": "Morihiro Saito Sensei demonstrates Shomenuchi Ikkyo Omote from the Complete Guide to Aikido",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=47514"
    }
   ]
  },
  "nikkyo": {
-  "summary": "Nikkyo (second teaching) is a wristlock that bends and turns the wrist, sending pressure up through the arm. The Iwama pin is distinctive: uke's arm is locked flat against tori's chest and pressed down, rather than twisted, which stretches and immobilises the whole arm and shoulder. Saito taught it as part of a family running from ikkyo through yonkyo off the same attack.",
+  "summary": "Nikkyo (second teaching) bends the arm at the wrist and elbow. The Iwama pin locks uke's arm against nage's chest and presses down without twisting the elbow, which immobilises the arm and shoulder. Saito taught ikkyo, nikkyo, sankyo and yonkyo as a series from the same attack.",
   "key_points": [
-   "For the Iwama pin, the rear hand grips near tori's own lapel to trap uke's hand against the chest, while the front hand's tegatana steadies uke's elbow.",
-   "Tori's rear knee goes into uke's armpit and the front knee slides out past uke's head for a wide, stable seated base.",
-   "The lapel hand rolls inwards so the underside of the forearm presses actively into uke's wrist; Saito passed on O-Sensei's image of snapping a young bamboo shoot.",
-   "Done well, the pin lengthens the arm and presses down and forward over uke's head without twisting the elbow, so it immobilises rather than hurts.",
-   "In the standing part, uke's arm needs to be bent and the pressure aimed at uke's centre; turning the hand with the hand alone, or letting go too early, lets uke bounce back up.",
-   "Uke decides how much pressure to take before tapping, and the lock is applied smoothly, not snatched."
+   [
+    "For the Iwama pin, the rear hand grips near tori's own lapel to trap uke's hand against the chest, while the front hand's tegatana steadies uke's elbow.",
+    1
+   ],
+   [
+    "Tori's rear knee goes into uke's armpit and the front knee slides out past uke's head for a wide, stable seated base.",
+    1
+   ],
+   [
+    "The lapel hand rolls inwards so the underside of the forearm presses into uke's wrist. Saito quoted O-Sensei's kuden aodake wo heshigu yo ni: as if breaking a young bamboo shoot.",
+    1
+   ],
+   [
+    "Done well, the pin lengthens the arm and presses down and forward over uke's head without twisting the elbow, so it immobilises rather than hurts.",
+    1
+   ]
   ],
   "iwama_kai": "",
   "sources": [
+   {
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+   },
    {
     "title": "Nikyo Osae Kuden (Ethan Weisgard, June 2023)",
     "publisher": "Copenhagen Aiki Shuren Dojo",
     "url": "https://www.aiki-shuren-dojo.com/wp-content/uploads/2023/06/Nikyo_Osae_Kuden-June_2023.pdf"
    },
    {
-    "title": "Nikyo",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/nikyo.htm"
-   },
-   {
     "title": "Interview with Morihiro Saito, Part 2 (1987)",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
-   },
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    }
   ]
  },
  "sankyo": {
-  "summary": "Sankyo (third teaching) twists the wrist and fingers so the rotation spirals up the arm to the elbow and shoulder, and the final pin is done through that twist. In Iwama it sits in the ikkyo-to-yonkyo sequence that Saito taught from a single attack, and his Takemusu Aikido books cover it in detail. The practical points below come from a general (Aikikai) source.",
-  "key_points": [
-   "Uke's hand is held at roughly a right angle to the forearm; a hand left in line with the arm weakens the twist.",
-   "Keeping uke's arm fairly straight stops them escaping by dropping the elbow.",
-   "The arm stays at about shoulder height while uke is spiralled down to the mat; letting it sag hands control back.",
-   "Balance and body position do the controlling, not wrist strength, and the twist is kept gentle to protect partners' wrists."
-  ],
+  "summary": "Sankyo (third teaching) twists uke's wrist and fingers to reach the final pin. Lewis Bernaldo de Quiros calls it the core pin that twists the arm, and Saito taught it in a series with ikkyo, nikkyo and yonkyo from the same attack.",
+  "key_points": [],
   "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido",
+    "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Sankyo",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://stenudd.com/aikido/sankyo.htm"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+   },
+   {
+    "title": "Interview with Morihiro Saito, Part 2 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
+   }
+  ]
+ },
+ "yonkyo": {
+  "summary": "Yonkyo (fourth teaching) pins uke through pressure on the lower forearm. Saito taught it as the last of the ikkyo-to-yonkyo series from one attack.",
+  "key_points": [],
+  "iwama_kai": "The Kai club syllabus describes yonkyo as wrist nerve plexus control.",
+  "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
     "title": "Interview with Morihiro Saito, Part 2 (1987)",
@@ -283,243 +350,71 @@
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
    },
    {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   }
-  ]
- },
- "yonkyo": {
-  "summary": "Yonkyo (fourth teaching) looks like ikkyo but both hands hold the forearm, and the pin comes from pressure on the lower forearm, on a nerve near the wrist. In Iwama it completes the ikkyo-to-yonkyo run of basic pins, and Saito's Takemusu Aikido books cover it in detail. The practical points below come from a general (Aikikai) source.",
-  "key_points": [
-   "The base knuckle of the index finger presses the inside of the wrist and then rolls towards the thumb-side bone; the rolling is what bites.",
-   "The forearm is held like a sword handle, with the little finger gripping tight throughout and the two hands turning against each other.",
-   "Uke's arm works best bent at about a right angle; a straight, braced arm lets the muscles shield the spot.",
-   "The pressure is short and sudden, used like an atemi to break balance and drive uke down, rather than held as pain."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
-   },
-   {
-    "title": "Yonkyo",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://stenudd.com/aikido/yonkyo.htm"
-   },
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "gokyo": {
-  "summary": "Gokyo (fifth teaching) looks like ikkyo, but the grip on uke's wrist is reversed: the thumb goes underneath, along the inside of the wrist. It finishes with its own pin and is mainly a defence against a knife (tanken dori). It appears in O-Sensei's 1938 Budo, and Saito demonstrated the knife version; Iwama typically meets it in ura form against yokomen uchi with a knife. The practical points come from general sources.",
-  "key_points": [
-   "The grip is reversed compared with ikkyo, thumb underneath along the inside of the wrist, which is safer when a blade is in the hand.",
-   "The arm is turned inwards and pressure goes down on the elbow, so the rest of the movement resembles ikkyo.",
-   "Against yokomen uchi the knife is often held point-down like an ice pick, aimed at the side of the neck."
-  ],
+  "summary": "Gokyo (fifth teaching) is the fifth pin. The Kai club syllabus calls it a reverse-hold ikkyo, and the TAE syllabus asks for it in ura form only at 1st kyu and Shodan.",
+  "key_points": [],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Aikido basics: tachiwaza mae",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
-   },
-   {
-    "title": "Training notes: Yokomenuchi gokyo",
-    "publisher": "Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/11/15/training-notes-yokomenuchi-gokyo/"
-   },
-   {
-    "title": "Ikkyo in tantodori",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/aikido-tantodori-ikkyo.htm"
-   }
-  ]
- },
- "rokkyo": {
-  "summary": "Rokkyo (sixth teaching), called hiji kime osae in Iwama, is an arm-bar pin that locks the straightened elbow. The Iwama curriculum treats ikkyo to rokkyo as one family of elbow-taking techniques, with rokkyo, once a separate technique, now seen as a development of ikkyo.",
-  "key_points": [
-   "It is the natural choice when uke's arm is straight and nikkyo will not work.",
-   "The lock acts on the elbow joint, so it needs care in training.",
-   "Many schools do not treat it as a basic technique and do not split it into omote and ura."
-  ],
-  "iwama_kai": "Kai calls it hiji shime rather than hiji kime osae.",
-  "sources": [
-   {
-    "title": "Technical curriculum of Iwama aikido",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
     "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido",
+    "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Aikido basics: tachiwaza mae",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    },
    {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   }
-  ]
- },
- "shiho-nage": {
-  "summary": "Shiho nage (four-direction throw) is one of the three core throws in the Iwama/Takemusu system, alongside kote gaeshi and irimi nage. It takes uke's arm up and back past their own shoulder, using a movement drawn from the sword cut and the shiho giri exercise. In Iwama it is learnt first as a solid kihon technique, and in regular Iwama training it finishes as a tight spiral down to the mat rather than a high fall.",
-  "key_points": [
-   "In Lewis Bernaldo de Quiros's scheme, the arc of shiho nage completes at middle distance, just in front of uke's shoulder: closer than kote gaeshi, wider than irimi nage.",
-   "The Iwama grip controls uke's wrist and also traps the thumb and fingers, which Stanley Pranin found gave much more control of the arm and uke's centre than the interlaced-fingers grip seen elsewhere.",
-   "The hands work like a two-handed sword cut, staying together on the centre line and rising and cutting down from the centre, which is why shiho giri with the bokken feeds the throw.",
-   "As practised day to day in Iwama, the finish was a direct, tight spiral to the ground; uke only takes a high fall if nage allows it or changes the angle on the elbow.",
-   "The arm is guided back behind uke along their own body, not stretched out away from them, so the joints move naturally and the shoulder and elbow are not overloaded.",
-   "Applied harshly, especially with a twisting wrist, it can injure the wrist or elbow, so control and a sympathetic pace matter with less experienced partners."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
-   },
-   {
-    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
-   },
-   {
-    "title": "Watch where you put your hands! Shihonage Revisited (Stanley Pranin)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=39234"
-   },
-   {
-    "title": "Shihonage in omote and ura",
-    "publisher": "Stenudd.com, Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/shihonage-aikido-technique.htm"
-   }
-  ]
- },
- "irimi-nage": {
-  "summary": "Irimi nage (entering throw) is the third of the Iwama core throws: nage enters to uke's side or back, draws them off balance and throws across the line of the neck. In the Saito line it is taught first from a strong static grip (kihon), with uke's collar often held to control the centre line, before being practised as a flowing ki no nagare technique.",
-  "key_points": [
-   "In Lewis Bernaldo de Quiros's scheme, irimi nage is the closest of the three core throws, with an arc that crosses uke's centre line at the neck.",
-   "In the Iwama Shin Shin Aiki Shuren Kai version written up by BUDO JAPAN, the entry comes from opening the body as in tai no henko, pivoting the hips to draw uke forward and off balance into the dead angle (shikaku).",
-   "Saito's form commonly grips uke's collar rather than hooking the head, because the collar controls uke's centre line and is harder to escape; practitioners recall him wanting a deep entry, with the belly facing uke's back.",
-   "Kihon is trained against a firm static hold to build a precise, solid form; in ki no nagare the hand release and the off-balancing become one continuous action, timed with the attack rather than early.",
-   "As practised in regular Iwama classes, irimi nage was a direct, compressing throw to the ground, with high-fall ukemi not emphasised."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
-   },
-   {
-    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
-   },
-   {
-    "title": "Iwama-ryu Aikido: Irimi-nage – The Eye of the Hurricane",
-    "publisher": "BUDO JAPAN",
-    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
-   },
-   {
-    "title": "Iriminage according to O-Sensei (Stanley Pranin)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2009/04/17/iriminage-according-to-o-sensei/"
-   }
-  ]
- },
- "sokumen-irimi-nage": {
-  "summary": "Sokumen irimi nage (side entering throw) is a name from the Kai syllabus that does not appear in Iwama syllabi. General references treat it as another name for kokyu ho or the slanted breath throw (naname kokyu nage), where nage ends up beside uke and throws them backwards. These notes rely on general aikido sources.",
-  "key_points": [
-   "Wikipedia gives sokumen irimi nage (lateral entering throw) as an alternative name for kokyu ho and for the slanted breath throw, in which uke is thrown backwards.",
-   "It starts with a sideways body movement off the line, with the hand turning to join the direction of the attack rather than blocking it.",
-   "Uke's force is led out to the side, roughly at right angles, because leading it back towards them hands their balance back.",
-   "The throw comes from opening the arms and turning the whole torso, with nage's centre aimed past uke's centre rather than into it.",
-   "Finishing in a wide, stable stance guards against being pulled down by a lingering grip, and care is needed not to strike uke's head with the throwing arm."
-  ],
-  "iwama_kai": "The Kai syllabus names this as its own technique. Iwama does not use the name; in TAE, throws of this kind usually come under the broad kokyu nage heading.",
-  "sources": [
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Kokyuho / sokumen iriminage",
-    "publisher": "Stenudd.com, Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/kokyuho-sokumen-iriminage-aikido-technique.htm"
-   },
-   {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
-   }
-  ]
- },
- "kote-gaeshi": {
-  "summary": "Kote gaeshi (wrist-turn throw) turns uke's wrist and throws them back and down; in Iwama it is one of the three core throws and among the first techniques graded. Saito's teaching puts the weight on positioning, blending and balance-breaking rather than on cranking the wrist, which a strong partner can resist.",
-  "key_points": [
-   "In Lewis Bernaldo de Quiros's scheme, kote gaeshi has the widest arc of the three core throws, working furthest from uke's central axis.",
-   "Saito had beginners learn it from a chest grab (mune dori), with nage moving to about 90 degrees beside uke rather than standing in front.",
-   "Rather than forcing the wrist, Saito suggested imagining bending uke's elbow and moving to their diagonal rear, so the throw comes from upsetting their balance backwards.",
-   "An atemi during the turn stops uke following through with a punch, but in Iwama Saito had it practised first without atemi to build good joining and body movement, adding the strike later.",
-   "The turning step also frees nage from the grip and lets them look away from uke towards any other attacker.",
-   "In the TAE syllabus it first appears as kosa dori kote gaeshi kihon at 5th kyu."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke article",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
-   },
-   {
-    "title": "TAE Journal, Edition 14 (Winter): Questions and Answers with Lewis Bernaldo de Quiros (atemi)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
-   },
-   {
-    "title": "Kotegaeshi wrist twist: Overcoming the obstacles to success (Stanley Pranin)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=51442"
-   },
-   {
-    "title": "TAE Syllabus 2025 (English)",
+    "title": "TAE Grading Syllabus, December 2025",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
- "kokyu-nage": {
-  "summary": "Kokyu nage (breath throw) is less one technique than a family of throws that rely on timing, extension and breath power (kokyu) rather than a joint lock. In the TAE grouping it is one of the advanced throws and a catch-all heading that also covers named throws such as sumi otoshi, kubi nage and juji garami.",
+ "rokkyo": {
+  "summary": "Rokkyo (sixth teaching) is an elbow arm-barring pin. Lewis Bernaldo de Quiros counts it among the advanced pins, with yonkyo and gokyo.",
+  "key_points": [],
+  "iwama_kai": "",
+  "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
+   {
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+   }
+  ]
+ },
+ "shiho-nage": {
+  "summary": "Shiho nage (four-direction throw) is one of the three core throws in Lewis Bernaldo de Quiros's grouping, with kote gaeshi and irimi nage. Nage passes under uke's arm, lifts it overhead, turns 180 degrees and throws. In regular Iwama training it was a tight spiral to the ground, not a high fall.",
   "key_points": [
-   "Lewis Bernaldo de Quiros files many specific throws, including ago oshi, kubi nage, sumi otoshi, juji garami and aiki otoshi, under the kokyu nage heading.",
-   "These throws generally do not finish in a joint lock; the power comes from the centre, breath and timing, with a sharp acceleration at the moment of the throw.",
-   "Uke's balance needs to be taken completely at first contact, and trying to muscle the throw tends to kill it.",
-   "Unlike Iwama shiho nage or irimi nage, many kokyu nage do need uke to take a high fall, spreading the impact through a rounded body.",
-   "Against strikes the movement has to start before the attack lands, while grabs can be practised both from a static start and on the move."
+   [
+    "In Lewis Bernaldo de Quiros's scheme, the arc of shiho nage completes at middle distance, just in front of uke's shoulder: closer than kote gaeshi, wider than irimi nage.",
+    0
+   ],
+   [
+    "Saito's grip also holds uke's thumb and fingers. Stanley Pranin, who learnt the interlaced-fingers grip first, found it odd when he began training with Saito, but more effective.",
+    3
+   ],
+   [
+    "Lewis Bernaldo de Quiros: uke takes a high fall from shiho nage only if nage allows it or changes the angle on the elbow.",
+    1
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    },
@@ -529,74 +424,213 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    },
    {
-    "title": "Training notes: Yokomenuchi kokyu nage",
-    "publisher": "Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/09/29/training-notes-yokomenuchi-kokyu-nage/"
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Kokyunage, breath throw",
-    "publisher": "Stenudd.com, Stefan Stenudd",
-    "url": "https://stenudd.com/aikido/kokyunage-aikido-technique.htm"
+    "title": "Watch where you put your hands! Shihonage Revisited (Stanley Pranin)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=39234"
    }
   ]
  },
- "kaiten-nage": {
-  "summary": "Kaiten nage (rotary throw) sweeps uke's arm back until the shoulder locks and then drives them forward into a rolling fall. Iwama practises it from katate dori in two forms, uchi mawari (turning inside, under the arm) and soto mawari (staying outside). TAE treats it as an advanced technique that for a long time only works with a cooperative partner.",
+ "irimi-nage": {
+  "summary": "Irimi nage (entering throw) is the third core throw in Lewis Bernaldo de Quiros's grouping. Nage enters mainly behind uke, takes the collar or neck, and throws across the line of the neck. In Iwama it is first trained from a strong static hold, then with the movement starting as the attack comes.",
   "key_points": [
-   "Lewis Bernaldo de Quiros singles out kaiten nage as a technique that stays dependent on uke's cooperation for a long time, until nage can genuinely lead uke so that they fall into it.",
-   "The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) lists katate dori kaiten nage in both uchi mawari and soto mawari forms.",
-   "In the uchi form nage steps in and turns under uke's arm; in the soto form nage stays outside and turns the hand over uke's wrist instead of passing under.",
-   "The arm is swept back until the shoulder is locked, and forward pressure through the arm then throws uke."
+   [
+    "At Hitohiro Saito's Tanrenkan dojo, the entry comes from opening the body as in tai no henko: pivoting on the big toe with the hand release draws uke forward and off balance, ending in the dead angle (shikaku).",
+    3
+   ],
+   [
+    "At the Tanrenkan, the freed hand goes straight to uke's collar, and the wrist and collar holds together unbalance uke forward before the throw.",
+    3,
+    2
+   ],
+   [
+    "The hand release and the unbalancing are trained as one action, even from a static hold.",
+    3
+   ],
+   [
+    "Lewis Bernaldo de Quiros: as with shiho nage, uke takes a high fall from irimi nage only if nage allows it.",
+    1
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    },
    {
-    "title": "Kyu Grade and Dan Grade Syllabus for TIAE Testing (Feb 2024)",
-    "publisher": "Takemusu Iwama Aikido Europe",
-    "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2024/02/Kyu-Grade-and-Dan-Grade-Syllabus-for-TIAE-Testing-2024.pdf"
+    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    },
    {
-    "title": "4th Kyu Preparation – Salami Slice Approach III",
-    "publisher": "Evolve from Inside, personal training blog",
-    "url": "https://evolvefrominside.blogspot.com/2012/10/4th-kyu-preparation-salami-slice.html"
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
+   {
+    "title": "Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo)",
+    "publisher": "BUDO JAPAN, Tim Haffner",
+    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
+   }
+  ]
+ },
+ "sokumen-irimi-nage": {
+  "summary": "Sokumen irimi nage (side entering throw) is a Kai syllabus technique, examined from several attacks. Wikipedia (general) gives the name to a throw from beside uke that takes them backwards.",
+  "key_points": [],
+  "iwama_kai": "The TAE syllabus does not name it. Philippe Voarino gives sokumen irimi nage as another name for morote dori kokyu ho.",
+  "sources": [
+   {
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    },
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "Morote dori kokyu ho: how to create a loss of balance",
+    "publisher": "Aikido Takemusu, Philippe Voarino",
+    "url": "https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/"
+   },
+   {
+    "title": "TAE Grading Syllabus, December 2025",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
- "tenchi-nage": {
-  "summary": "Tenchi nage (heaven-and-earth throw) is usually done from ryote dori: one hand goes low (earth) to break uke's balance and the other goes high (heaven) to throw. Saito taught a traditional static ryote dori form as O-Sensei practised it after the war. Most of the detail below comes from general sources.",
+ "kote-gaeshi": {
+  "summary": "Kote gaeshi (wrist-turn throw) applies outward pressure against the back of uke's wrist and throws them. It is one of the three core throws in Lewis Bernaldo de Quiros's grouping, and Saito's teaching relies on position and breaking balance rather than forcing the wrist, which a strong partner can resist.",
   "key_points": [
-   "An Iwama curriculum describes tenchi nage as a mix of irimi nage and kokyu nage.",
-   "The lower hand does the balance-breaking and the upper hand finishes the throw much as in irimi nage, with both arms coming together behind uke at the end.",
-   "Using both arms properly is more reliable than relying on the low arm alone.",
-   "Stepping straight into uke means a collision; omote steps to uke's side, while ura turns with a tenkan and brings uke round first.",
-   "Saito-line teaching starts from a static kihon ryote dori form and builds towards flowing and applied versions."
+   [
+    "In Lewis Bernaldo de Quiros's scheme, kote gaeshi has the widest arc of the three core throws, working furthest from uke's central axis.",
+    1
+   ],
+   [
+    "Saito had beginners learn it from a chest grab (mune dori), with nage moving to about 90 degrees beside uke rather than standing in front.",
+    3
+   ],
+   [
+    "Rather than forcing the wrist, Saito suggested imagining bending uke's elbow and moving to their diagonal rear, so the throw comes from upsetting their balance backwards.",
+    3
+   ],
+   [
+    "An atemi during the turn stops uke following through with a punch, but in Iwama Saito had it practised first without atemi to build good joining and body movement, adding the strike later.",
+    2
+   ],
+   [
+    "The turning step also frees nage from the grip and lets them look away from uke towards any other attacker.",
+    1
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "The technical curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    },
    {
-    "title": "Tenchinage, heaven-earth throw",
-    "publisher": "Stenudd.com, Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/tenchinage-aikido-technique.htm"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    },
    {
-    "title": "Training Notes: Ryotedori tenchi nage",
-    "publisher": "Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/08/17/training-notes-ryotodori-tenchinage/"
+    "title": "TAE Journal, Edition 14: Questions and Answers with Lewis Bernaldo de Quiros (atemi)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
+   },
+   {
+    "title": "Kotegaeshi wrist twist: Overcoming the obstacles to success (Stanley Pranin on Saito's teaching)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=51442"
+   }
+  ]
+ },
+ "kokyu-nage": {
+  "summary": "Kokyu nage (breath throw) is less one technique than a heading: Takemusu Iwama Aikido Europe's dictionary calls it a cover-all term for blending techniques with no common mechanics. Lewis Bernaldo de Quiros puts it among the advanced throws as the biggest catch-all group.",
+  "key_points": [
+   [
+    "Lewis Bernaldo de Quiros files many specific throws, including ago oshi, kubi nage, sumi otoshi, juji garami and aiki otoshi, under the kokyu nage heading.",
+    1
+   ],
+   [
+    "Unlike Iwama shiho nage and irimi nage, various kokyu nage need uke to take a high fall, spreading the impact over a curved area of the body.",
+    2
+   ]
+  ],
+  "iwama_kai": "",
+  "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
+   {
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+   },
+   {
+    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
+   }
+  ]
+ },
+ "kaiten-nage": {
+  "summary": "Kaiten nage (rotary throw) throws uke forward, with pressure on the head or neck while their arm is raised over the head. Lewis Bernaldo de Quiros puts it among the advanced throws.",
+  "key_points": [
+   [
+    "Lewis Bernaldo de Quiros singles out kaiten nage as a technique that stays dependent on uke's cooperation for a long time, until nage can genuinely lead uke so that they fall into it.",
+    1
+   ],
+   [
+    "The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) lists katate dori kaiten nage in both uchi mawari and soto mawari forms.",
+    2
+   ]
+  ],
+  "iwama_kai": "The Kai club syllabus has uchi kaiten nage, passing under uke's arm, and soto kaiten nage, coming to the outside of uke's arm, both from katate tori gyaku hanmi.",
+  "sources": [
+   {
+    "title": "Aikido dictionary",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+   },
+   {
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+   },
+   {
+    "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
+    "publisher": "Takemusu Iwama Aikido Europe",
+    "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
+   },
+   {
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "tenchi-nage": {
+  "summary": "Tenchi nage (heaven-and-earth throw) is on the Kai club syllabus from ryote tori, ushiro ryote tori and ryokata tori. Wikipedia (general) describes one hand sweeping low (earth) and the other high (heaven) to unbalance uke.",
+  "key_points": [],
+  "iwama_kai": "",
+  "sources": [
+   {
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    },
    {
     "title": "Aikido techniques",
@@ -606,81 +640,62 @@
   ]
  },
  "sumi-otoshi": {
-  "summary": "Sumi otoshi (corner drop) drops uke towards a rear corner, off their line of balance, and is probably the most common drop technique in aikido. In the Iwama/TAE grouping it is not a separate category but sits under the broad kokyu nage heading. The technical notes below are general.",
-  "key_points": [
-   "TAE and an Iwama curriculum both class sumi otoshi as a form of kokyu nage rather than a stand-alone group.",
-   "It looks simple, but it depends on real kuzushi, good timing, moving off the line of attack and staying centred.",
-   "It can be applied against many standard attacks, katate dori being a common starting point.",
-   "Learning to take the fall safely is part of learning the throw, and nage can help uke build that ukemi."
-  ],
-  "iwama_kai": "The Kai Norwich blog shows a mae (forward) sumi otoshi variation that starts from a relaxed, upright posture.",
+  "summary": "Sumi otoshi (corner drop) is on the Kai syllabus from katate tori gyaku hanmi. Lewis Bernaldo de Quiros files it under kokyu nage.",
+  "key_points": [],
+  "iwama_kai": "",
   "sources": [
    {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros",
+    "title": "Kai club syllabus",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   },
+   {
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
-   },
-   {
-    "title": "The technical curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Training notes: Katatedori sumi otoshi",
-    "publisher": "Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/03/10/training-tips-katate-dori-sumi-otoshi/"
-   },
-   {
-    "title": "The Challenge of Relaxation in Aikido Mastery",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-challenge-of-relaxation-in-aikido-mastery"
    }
   ]
  },
  "koshi-nage": {
-  "summary": "Koshi nage (hip throw) loads uke across tori's hips and rolls them over. In Iwama it is done with tori's hips square across uke's line, like a cross, so the hips act as a fulcrum rather than a wheel, which is what separates O-Sensei's version from judo hip throws. It is a real part of the Iwama grading path: TAE examines three koshi nage from freely chosen attacks at 1st kyu, Shodan and Nidan. Saito's third Takemusu Aikido volume records more than thirty versions.",
+  "summary": "Koshi nage (hip throw) takes uke over nage's hips. Saito's Takemusu Aikido volume 3 describes bringing uke's stomach onto the small of nage's back so the two bodies form a cross. Lewis Bernaldo de Quiros counts it among the advanced throws, and among those that need uke to take a high fall.",
   "key_points": [
-   "Tori's hips go in low, below uke's centre, and sit across uke's line so the two bodies form a cross (a T shape at the feet).",
-   "Uke is kept stretched out over tori's hips instead of being pulled in tight, and rolls over them like a see-saw.",
-   "Lean sideways rather than forward when dropping under uke; leaning forward is a common beginner fault that makes the throw much harder.",
-   "Straighten the legs only once uke's legs are already passing over the hip, not before.",
-   "Keep hold of uke's arm through the throw and lift it at the end so uke lands on their back rather than their face or an outstretched arm.",
-   "On the TAE syllabus, three koshi nage from freely chosen attacks are examined at 1st kyu, Shodan and Nidan."
+   [
+    "Saito: step in with the right foot between uke's feet and extend the left arm diagonally upward, as if pointing at the top corner of the wall.",
+    0
+   ]
   ],
   "iwama_kai": "",
   "sources": [
    {
-    "title": "Reflections on the Origin of Ueshiba Morihei's Koshinage & the Relationship of Daito-ryu and Aikido Waza (John Driscoll)",
+    "title": "Reflections on the Origin of Ueshiba Morihei's Koshinage (John Driscoll), quoting Saito's Takemusu Aikido vol. 3",
     "publisher": "Kogen Budo, Ellis Amdur",
-    "url": "https://kogenbudo.org/reflections-on-the-origin-of-ueshiba-"
+    "url": "https://kogenbudo.org/reflections-on-the-origin-of-ueshiba-moriheis-koshinage-the-relationship-of-daito-ryu-and-aikido-waza/"
    },
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
+    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    },
    {
-    "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
-    "publisher": "Takemusu Iwama Aikido Europe",
-    "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
-   },
-   {
-    "title": "Koshinage: videos and explanations of the aikido technique",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/koshinage.htm"
+    "title": "TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    }
   ]
  },
  "juji-nage": {
-  "summary": "Juji nage (cross throw, also called juji garami) crosses uke's arms over each other so the locked arms become the lever for the throw. Saito recorded it in his third Takemusu Aikido volume from mune dori, ushiro ryote dori and ushiro katate mune dori, so in Iwama it belongs mainly to front-collar and rear grabs. The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) grades it only at Yondan, as an extra technique spelt juji garame.",
+  "summary": "Juji nage (cross throw, also called juji garami). Morihiro Saito's Takemusu Aikido vol. 3 shows it from munadori, ushiro ryotedori and ushiro katate munadori.",
   "key_points": [
-   "It works naturally only where uke's arms can be crossed, so it suits a few attacks well and most others poorly.",
-   "Several rear grabs, such as ushiro ryote dori, put uke's arms almost crossed already, which is why Saito's forms lean on them.",
-   "From a collar grab from behind or a two-elbow grab from behind, getting both arms crossed is unrealistic.",
-   "The crossed arms stress uke's elbows, and juji garami is named among aikido's common causes of elbow injury, so it needs care with partners.",
-   "Treat it as an advanced, extra technique in the Iwama context rather than a core grading throw."
+   [
+    "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts it among the specialised techniques.",
+    1
+   ],
+   [
+    "The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) names juji garame among techniques not listed in earlier grades that may be shown at Yondan.",
+    2
+   ]
   ],
-  "iwama_kai": "Kai calls it juji garami.",
+  "iwama_kai": "Kai grades ryote tori juji garami at 2nd kyu. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Morihiro Saito: Takemusu Aikido, Volume 3 — Basics Concluded (contents)",
@@ -688,162 +703,14 @@
     "url": "https://aikidojournal.com/?p=61266"
    },
    {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
     "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
-   },
-   {
-    "title": "Aikido techniques: tachiwaza ushiro",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-ushiro.htm"
-   },
-   {
-    "title": "Aikido and Injuries (Stanley Pranin)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2016/01/27/aikido-and-injuries-by-stanley-pranin/"
-   }
-  ]
- },
- "aiki-otoshi": {
-  "summary": "Aiki otoshi (aiki drop) is a drop in which tori takes hold of uke's legs at the knees and lifts, so uke tips over backwards. Kai grades it from ryokata tori, both shoulders held from the front. In TAE it comes under the broad kokyu nage heading. The notes below come from general aikido sources.",
-  "key_points": [
-   "The basic action is collecting both of uke's knees and lifting them so uke falls backwards.",
-   "General sources show it mostly against a bear hug from behind (ushiro kakae dori); Kai does it from ryokata tori, from the front.",
-   "It is usually seen as far from basic and hard to do convincingly, partly because it means lifting uke.",
-   "It cannot really be done kneeling, since sitting is a poor base for lifting someone.",
-   "Practise it under close supervision from someone who knows the technique and how to receive it."
-  ],
-  "iwama_kai": "Kai's grading sheet has aiki otoshi from ryokata tori (both shoulders, from the front). Lewis Bernaldo de Quiros files it under kokyu nage.",
-  "sources": [
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Aikido techniques: tachiwaza ushiro",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-ushiro.htm"
-   },
-   {
-    "title": "Aikido techniques: suwariwaza",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-suwariwaza.htm"
-   },
-   {
-    "title": "Training notes: Ushiro ryokatadori aiki otoshi",
-    "publisher": "Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/training-notes-ushiro-ryokatadori-aiki-otoshi/"
-   }
-  ]
- },
- "ushiro-kiri-otoshi": {
-  "summary": "Ushiro kiri otoshi (cutting down from behind) has tori get round behind uke and cut them down backwards. Kai grades it at 1st kyu as tsuki ushiro ate (rear pull down). The notes below come from general aikido sources.",
-  "key_points": [
-   "The whole technique depends on getting to uke's back, so it is impractical against attacks that already come from behind.",
-   "It suits striking attacks best; against grabs, freeing the hand first makes it awkward.",
-   "Most teachers do not class it as a basic technique.",
-   "Once uke's balance is broken backwards it flows easily into other techniques if the drop is blocked.",
-   "It can be done from kneeling, but only with quick knee-walking to reach uke's rear."
-  ],
-  "iwama_kai": "Kai's grading sheet lists it at 1st kyu as tsuki ushiro ate (rear pull down), also known as ushiro kiriotoshi.",
-  "sources": [
-   {
-    "title": "Aikido glossary",
-    "publisher": "London Aikido Club",
-    "url": "https://www.londonaikikai.com/aikido-glossary/"
-   },
-   {
-    "title": "Aikido techniques: tachiwaza mae",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
-   },
-   {
-    "title": "Aikido techniques: henkawaza",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-henkawaza.htm"
-   },
-   {
-    "title": "Aikido techniques: suwariwaza",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-suwariwaza.htm"
-   }
-  ]
- },
- "aiki-nage": {
-  "summary": "Aiki nage (aiki throw) is a throw in which tori blends with the attack and drops or extends, so uke is thrown by their own momentum, without a lock. Kai grades it from ryote tori in hanmi handachi and from ushiro ryote tori. An Iwama-lineage curriculum list counts it among the specialised techniques.",
-  "key_points": [
-   "In one common version tori drops low and uke rolls forward over tori's back.",
-   "It is done from several attacks, including grabs such as ryote tori and ushiro ryote tori.",
-   "It is not suited to kicks and is doubtful against mid-level punches and yokomen uchi.",
-   "Treat it as a specialised rather than basic technique."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Aikido techniques: tachiwaza mae",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
-   },
-   {
-    "title": "Technical curriculum of Iwama Aikido (Jason Wotherspoon)",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   }
-  ]
- },
- "tenbinage": {
-  "summary": "Tenbin nage (tenbinage, balance-beam throw) uses tori's arm under uke's straightened elbow as the pivot of a balance beam, levering uke forward and down. General references treat it as another name for ude kime nage. It does not appear in Saito's Takemusu Aikido volumes.",
-  "key_points": [
-   "Uke's arm is extended slightly downward while tori's other arm goes under uke's upper arm near the elbow to act as the fulcrum.",
-   "Tori then moves the body forward to take uke over the lever rather than forcing the arm.",
-   "Against two-hand grabs, shoulder grabs or collar grabs one grip has to be freed first, which makes it awkward.",
-   "Hold off switching to another technique until uke's arm is actually in place for the throw."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Shomenuchi udekimenage (tenbinage)",
-    "publisher": "Aikido Surabaya",
-    "url": "https://aikido-surabaya.com/2017/09/03/video-teknik-aikido-shomenuchi-udekimenage-tenbinage/"
-   },
-   {
-    "title": "Aikido techniques: tachiwaza mae",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
-   },
-   {
-    "title": "Aikido techniques: henkawaza",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-henkawaza.htm"
-   }
-  ]
- },
- "ude-kime-nage": {
-  "summary": "Ude kime nage (arm-lock or arm-extension throw) throws uke by extending and locking the elbow over tori's arm, much like tenbin nage, and some styles count it as a kind of kokyu nage. The name comes from Aikikai-style usage and is on neither the Iwama nor the Kai syllabus; sources even disagree about what it refers to.",
-  "key_points": [
-   "Working from behind uke, tori extends uke's arm a little downward and places the other arm under uke's upper arm, then moves forward.",
-   "Because it relies on breath and movement rather than a hard lock, it can be seen as a form of kokyu nage.",
-   "It is a bit difficult against two-hand grabs and shoulder or collar grabs, since one grip must be freed first.",
-   "It is impractical against kicks because of where uke ends up.",
-   "Naming varies: one British glossary uses udekimenage as another name for juji nage, so check which technique is meant."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Aikido techniques",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    },
    {
     "title": "Aikido glossary",
@@ -851,155 +718,325 @@
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    },
    {
-    "title": "Aikido techniques: tachiwaza mae",
-    "publisher": "Stefan Stenudd",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-mae.htm"
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "aiki-otoshi": {
+  "summary": "Aiki otoshi (aiki drop).",
+  "key_points": [],
+  "iwama_kai": "Kai grades ryokata tori aiki otoshi at 1st kyu; its grading sheet describes it as sweeping uke's legs away using the arms. The TAE syllabus doesn't name it.",
+  "sources": [
+   {
+    "title": "Aikido techniques",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   }
+  ]
+ },
+ "ushiro-kiri-otoshi": {
+  "summary": "Ushiro kiri otoshi means cutting down from behind.",
+  "key_points": [],
+  "iwama_kai": "Kai grades tsuki ushiro ate (rear pull down), also known as ushiro kiriotoshi, at 1st kyu. The TAE syllabus doesn't name it.",
+  "sources": [
    {
     "title": "Aikido glossary",
     "publisher": "London Aikido Club",
     "url": "https://www.londonaikikai.com/aikido-glossary/"
-   }
-  ]
- },
- "tachi-dori": {
-  "summary": "Tachi dori is empty-handed defence against an attacker armed with a sword (in practice a bokken), ending with the sword taken away. In the Iwama curriculum it sits within aiki-ken as a set of ten sword-taking techniques, and Morihiro Saito recommended plenty of it because a blade only needs to touch you to do serious harm. It is where the sword work and the body techniques meet most directly.",
-  "key_points": [
-   "Saito's framing: a sword can kill on the slightest contact, so the whole practice is about never being touched by the blade while unarmed.",
-   "Go in with a big body movement on the first step so that you are inside the blade's reach; the attacker closing in helps here.",
-   "The same opening evasion is used against shomen, yokomen and tsuki, as a sword attack is too quick to choose a different start.",
-   "Ikkyo only really works on the attacker's left side (their right arm, which leads on the handle); entering on the other side calls for a different technique.",
-   "Against shomen, take hold of the hand close to the guard rather than the wrist, which still leaves the blade free to move.",
-   "When removing the sword, hold the handle and keep your body between the attacker and the blade, never grabbing the edge or leaving it pointing across you."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Interview with Morihiro Saito (1991)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
-   },
-   {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Ikkyo Complete 8: Tachidori",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/ikkyo-tachidori.htm"
-   }
-  ]
- },
- "jo-dori": {
-  "summary": "Jo dori is the unarmed partner dealing with an attack from a jo and ending up with the staff. Iwama sources keep it separate from jo nage, where the roles flip: the one holding the jo is the one who throws an attacker who has grabbed it; the Iwama curriculum lists eleven jo dori and ten jo nage techniques. Saito taught both at Iwama, with much emphasis on kokyu-ho forms, and contrasted the Iwama approach with Hombu's.",
-  "key_points": [
-   "Keep the two terms straight: in jo dori the attacker holds the jo, in jo nage you hold it and your partner grabs it.",
-   "The firm two-handed grip on the staff is the main problem, so don't underestimate how hard it is to get the jo off a partner.",
-   "Which side you enter on matters, and entering on the outside of the attacker's arm often suits the technique better; unlike sword taking, either of their hands may be in front.",
-   "How the attacker holds the jo (straight or reversed front hand) changes the technique more than anything else.",
-   "Keep control of the jo throughout and finish by taking it, rather than throwing and leaving the partner armed.",
-   "Saito's teaching of the traditional versions leans heavily on kokyu-ho style forms."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Jo dori and jo nage – O'sensei style",
-    "publisher": "The Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/11/28/jo-tori-and-jo-nage-osensei-style/"
-   },
-   {
-    "title": "Morihiro Saito: Jo-dori and Jo-nage (video listing)",
-    "publisher": "Aikido Journal TV",
-    "url": "https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2"
-   },
-   {
-    "title": "Aikido Basics: Jodori",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://stenudd.com/aikido/aikidobasics-jodori.htm"
-   }
-  ]
- },
- "tanto-dori": {
-  "summary": "Tanto dori is defence against a knife (a wooden tanto in training), finishing with the knife taken off the attacker. The Iwama curriculum treats it as a supplementary group of about ten techniques built on the ordinary body techniques rather than a separate system, and Saito lists it alongside sword and staff taking. TAE's syllabus calls it tanken dori.",
-  "key_points": [
-   "Control of the knife hand comes first, and every technique should end with the knife taken away.",
-   "Gokyo is the basic pinning technique for knife taking and is widely used in knife take-aways.",
-   "Kote gaeshi is the easiest and most practical throw against the knife, and a standing kote gaeshi or ikkyo pin is a good place to take it.",
-   "Some familiar techniques (for example yonkyo, kaiten nage, aiki nage) are poor choices because they lose control of the knife arm.",
-   "Practise against different knife grips (edge up, down or sideways, and reversed for yokomen), and take care when handing the tanto back."
-  ],
-  "iwama_kai": "",
-  "sources": [
-   {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Interview with Morihiro Saito (1991)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
-   },
-   {
-    "title": "Aikido Basics: Tantodori",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tantodori.htm"
    },
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   }
+  ]
+ },
+ "aiki-nage": {
+  "summary": "Aiki nage (aiki throw).",
+  "key_points": [
+   [
+    "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts it among the specialised techniques.",
+    1
+   ]
+  ],
+  "iwama_kai": "Kai grades hanmi handachi ryote tori aiki nage (a low pass through) at 2nd kyu and ushiro ryote tori aiki nage at 1st kyu. The TAE syllabus doesn't name it.",
+  "sources": [
+   {
+    "title": "Aikido techniques",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   }
+  ]
+ },
+ "tenbinage": {
+  "summary": "Tenbin nage (balance-beam throw). Wikipedia's general list of techniques gives it as another name for ude kime nage.",
+  "key_points": [],
+  "iwama_kai": "Kai grades yokomen uchi tenbinage at 3rd kyu. The TAE syllabus doesn't name it.",
+  "sources": [
+   {
+    "title": "Aikido techniques",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   }
+  ]
+ },
+ "ude-kime-nage": {
+  "summary": "Ude kime nage (arm-lock throw). Sources disagree on what it names: Wikipedia gives it as the same throw as tenbin nage, a kind of breath throw, while the London Aikido Club glossary gives it as another name for juji nage.",
+  "key_points": [],
+  "iwama_kai": "Neither the TAE nor the Kai syllabus uses the name; Kai grades yokomen uchi tenbinage.",
+  "sources": [
+   {
+    "title": "Aikido techniques",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
+   },
+   {
+    "title": "Aikido glossary",
+    "publisher": "London Aikido Club",
+    "url": "https://www.londonaikikai.com/aikido-glossary/"
+   },
+   {
+    "title": "Aikido glossary",
+    "publisher": "Stefan Stenudd",
+    "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "tachi-dori": {
+  "summary": "Tachi dori is unarmed defence against a sword, ending with the sword taken away. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts ten techniques.",
+  "key_points": [
+   [
+    "Morihiro Saito: a sword need only make slight contact to seriously injure or kill, yet we practise defending against it with bare hands; if we always bear this in mind, it is valuable training.",
+    0
+   ],
+   [
+    "Saito recommended plenty of practice of yokomen uchi and tachi dori.",
+    0
+   ],
+   [
+    "Bill Witt, describing Saito's teaching, says the techniques for taking a sword or a stick are the same as taijutsu.",
+    3
+   ]
+  ],
+  "iwama_kai": "TAE examines sword taking within buki dori from 3rd kyu. The Kai syllabus has bokken dori at 1st kyu, with sokumen iriminage and kote gaeshi.",
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   },
+   {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
+   },
+   {
+    "title": "Interview with Bill Witt",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "jo-dori": {
+  "summary": "Jo dori is unarmed defence against a jo, taking the staff away. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists 11 jo dori and, separately, 10 jo nage, where you hold the jo and throw a partner who grabs it.",
+  "key_points": [
+   [
+    "Aikido Journal TV has Morihiro Saito teaching jo dori and jo nage at the Iwama dojo in 1988.",
+    2
+   ]
+  ],
+  "iwama_kai": "TAE examines staff taking within buki dori from 3rd kyu. The Kai kyu syllabus has no staff taking.",
+  "sources": [
+   {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
+   },
+   {
+    "title": "Morihiro Saito: Aiki-jo (video listing)",
+    "publisher": "Aikido Journal TV",
+    "url": "https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
+   }
+  ]
+ },
+ "tanto-dori": {
+  "summary": "Tanto dori is knife taking (tanken dori in the Takemusu Iwama Aikido dictionary). Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists ten techniques, a supplementary group based on taijutsu.",
+  "key_points": [
+   [
+    "Morihiro Saito names tanto dori with tachi dori and jo dori as part of aikido.",
+    1
+   ]
+  ],
+  "iwama_kai": "TAE examines knife taking within buki dori from 1st kyu. The Kai kyu syllabus has no knife taking.",
+  "sources": [
+   {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   },
+   {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
+   },
+   {
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "kubi-shime": {
-  "summary": "Kubi shime means a neck choke. Ushiro katate dori kubi shime, a choke from behind with one wrist also held, is a standard attack in Saito's teaching. It is not in the TAE kyu syllabus. Saito is on record teaching a hip throw (koshi nage) against the rear choke as O-Sensei did it after the war.",
-  "key_points": [
-   "In Iwama, grabs and chokes are treated as a response to a threat from the defender, and chokes are never fully applied in practice for safety.",
-   "Related rear attacks are the collar grab from behind (ushiro eri dori) and collar plus wrist from behind (ushiro eri katate dori).",
-   "A common form is a rear choke with one wrist held, answered with ikkyo; some schools call it ushiro kubijime.",
-   "Saito's version of O-Sensei's post-war practice includes a koshi nage (hip throw) answer to the rear choke."
-  ],
-  "iwama_kai": "",
+  "summary": "Kubi shime is a choke from behind, as the Takemusu Iwama Aikido dictionary defines it. Morihiro Saito's Takemusu Aikido vol. 3 includes kubishime koshinage, a hip throw against it.",
+  "key_points": [],
+  "iwama_kai": "Neither the TAE nor the Kai kyu syllabus names it.",
   "sources": [
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
    },
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
-    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+    "title": "Morihiro Saito: Takemusu Aikido, Volume 3 — Basics Concluded (contents)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/?p=61266"
    },
    {
-    "title": "Aikido hip throws for rear chokes – Ushiro kubishime koshi nage",
-    "publisher": "The Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/2015/12/13/aikido-hip-throws-for-rear-chokes-ushiro-kubishime-koshi-nage/"
+    "title": "TAE Grading Syllabus (December 2025)",
+    "publisher": "Traditional Aikido Europe",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Training notes: Ushiro katatedori kubishime ikkyo",
-    "publisher": "The Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/training-notes-ushiro-katatedori-kubishime-ikkyo/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "ken-suburi": {
-  "summary": "Ken suburi (sword swinging) are the solo cutting exercises with the bokken. In Iwama there are seven, numbered rather than named, and Morihiro Saito said he put them together from what O-Sensei taught so that students would have a solid base before any paired sword work. They are practised alongside the paired awase drills and sit at the root of the whole aiki ken syllabus.",
+  "summary": "Ken suburi are the solo cuts with the bokken. Iwama has seven; Morihiro Saito said he made them because students must master them before kumitachi.",
   "key_points": [
-   "The first suburi (ichi no suburi) is a plain vertical cut. Saito recalled years in early Iwama spent doing little more than this, striking until exhausted, including on a striking stand (tanren uchi).",
-   "The rest build on it: the second and third add a step back into a guard before cutting, the fourth and fifth step forward with cuts, and the sixth and seventh finish with a thrust.",
-   "Saito was firm that kumitachi and kumijo should not be attempted until the seven suburi are properly learned.",
-   "He taught that the same blending feeling (awase) runs through taijutsu, ken and jo, and that the hips, not the arms, drive the cut; weapons work shows quickly whether the hips are being used.",
-   "On the TAE syllabus the sword starts at 6th kyu with ken kamae and the first suburi, adds 1-3 and 1-5, reaches all seven by 3rd kyu, then right and left awase at 1st kyu and go no awase, shichi no awase and happo giri by Shodan."
+   [
+    "Saito recalled that in early Iwama O-Sensei had the students strike a wooden stand (tanren uchi), and that for three or four years he taught them only the first paired sword practice (ichi no tachi).",
+    0
+   ],
+   [
+    "Jason Wotherspoon (Takemusu Aiki Association) describes the seven as vertical cuts with variations in stepping and hip turning, teaching grip, stance, posture and how to raise, cut and thrust.",
+    2
+   ],
+   [
+    "Saito: the suburi are the basics for both kumitachi and kumijo, and practising kumitachi before mastering the seven risks injury.",
+    0
+   ],
+   [
+    "Saito said the feeling of blending (awase) is the same in taijutsu, jo and ken, and that he corrects the hip movement of university students training at Iwama every morning during weapons training.",
+    0,
+    1
+   ]
   ],
-  "iwama_kai": "Kai comes through Suzuki Toshinobu, who trained under O-Sensei from 1958 and took his group independent of the Aikikai in 1975, not through Saito. The Kai Norwich grading sheet lists bokken suburi 1–7.",
+  "iwama_kai": "TAE: the 1st suburi at 6th kyu, 1–3 at 5th, 1–5 at 4th and all seven by 3rd kyu, then migi and hidari awase at 1st kyu and happo giri, go no awase and shichi no awase at Shodan. Kai: chudan kamae and the basic strikes at 7th kyu, bokken suburi 1–3 at 5th kyu and 4–7 at 4th kyu.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1009,7 +1046,12 @@
    {
     "title": "Interview with Morihiro Saito (1991)",
     "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=763"
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   },
+   {
+    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
    },
    {
     "title": "TAE Grading Syllabus (December 2025)",
@@ -1017,32 +1059,38 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Organisation of aikido weapons",
-    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
-    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
-   },
-   {
-    "title": "Aiki-ken",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aiki-ken"
-   },
-   {
-    "title": "History",
-    "publisher": "Takemusu Aikido Kai",
-    "url": "https://takemusuaikidokai.org/history/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "kumitachi": {
-  "summary": "Kumitachi (paired sword) are set forms for two partners with bokken, one attacking (uchitachi) and one answering (uketachi). Morihiro Saito's Iwama curriculum has five numbered kumitachi plus a sixth, ki musubi no tachi, a blending form. Saito described them as coming from an older sword school, reshaped by O-Sensei to carry aiki. The Iwama sword work is often said to show Kashima Shinto-ryu influence.",
+  "summary": "Kumitachi are paired sword forms: one partner attacks (uchitachi), the other answers (uketachi). Morihiro Saito wrote that they came from an old sword school and that O-Sensei modified them to include aiki.",
   "key_points": [
-   "Suburi come first: Saito said kumitachi practised without good suburi are of little use and that each session should open with suburi.",
-   "They are cooperative, not a contest for the upper hand, and a stable hip is a central aim; Saito said practising them without that stability misses the point.",
-   "Each kumitachi has variations (henka) where one partner exploits an opening and the form ends early; Saito said O-Sensei called these first-attack and second-attack variations.",
-   "Ki musubi no tachi starts with both partners raising and lowering the sword together, matching each other's movement and breath, before the strike and counter.",
-   "TAE grades kumitachi 1-5 at Nidan, asks for three of the five shown basic, flowing and with variation at Sandan, and places ki musubi no tachi at Yondan."
+   [
+    "Saito wrote that kumitachi are useless without a good understanding of suburi, that practising only kumitachi and partner forms will not give stable hips, and that each session should begin with suburi.",
+    0
+   ],
+   [
+    "Saito: they are practices, not competition, and the partners don't vie for an attacking or superior position.",
+    0
+   ],
+   [
+    "There are many variations; Saito wrote that O-Sensei called them first-attack and second-attack variations.",
+    0
+   ],
+   [
+    "Iwama has five kumitachi plus a sixth, ki musubi no tachi, which begins with both partners raising the sword together, breathing in, and lowering it with the same movement.",
+    1,
+    2
+   ],
+   [
+    "Jason Wotherspoon (Takemusu Aiki Association) writes that O-Sensei studied Kashima Shinto-ryu, as can be seen in the kumitachi.",
+    3
+   ]
   ],
-  "iwama_kai": "The Kai Norwich grading sheet lists kumitachi 1–7.",
+  "iwama_kai": "TAE: kumitachi 1–5 at Nidan, three of them shown basic, flowing and with variation at Sandan, and ki musubi no tachi at Yondan. Kai: kumitachi 1 at 4th kyu, 2–3 at 3rd, 4–5 at 2nd and 6–7 at 1st kyu.",
   "sources": [
    {
     "title": "Before Practice: kumitachi (Morihiro Saito)",
@@ -1055,37 +1103,45 @@
     "url": "https://omlc.org/aikido/weapons/bokken/kumitachi6.html"
    },
    {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Short history of aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/short-history-of-aikido-weapons/"
+   },
+   {
     "title": "TAE Grading Syllabus (December 2025)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Interview with Morihiro Saito, Part 1 (1987)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
-   },
-   {
-    "title": "Aiki-ken",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aiki-ken"
-   },
-   {
-    "title": "History",
-    "publisher": "Takemusu Aikido Kai",
-    "url": "https://takemusuaikidokai.org/history/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "jo-suburi": {
-  "summary": "Jo suburi are the solo exercises with the jo, a wooden staff of about four feet. The Iwama set of twenty was arranged by Morihiro Saito, who drew the movements out of the kata and paired forms O-Sensei showed him, because O-Sensei taught without names or numbers and that did not suit group classes. They come in five groups: thrusts, strikes, one-handed, hasso gaeshi (returning to hasso) and flowing.",
+  "summary": "Jo suburi are the twenty solo exercises with the jo. Morihiro Saito arranged and numbered them himself, because O-Sensei taught without names and that did not work for classes of 30 or 40 students.",
   "key_points": [
-   "The groups are tsuki (1-5, starting with choku tsuki, kaeshi tsuki and ushiro tsuki), uchikomi (6-10), katate one-handed movements (11-13), hasso gaeshi (14-18) and nagare (19-20).",
-   "Saito said O-Sensei only demonstrated the jo quickly and expected students to pick it up by watching, which is why he named and ordered the movements himself.",
-   "Iwama write-ups stress kiai on each thrust or strike, breathing out through the movement, and checking posture at the start and finish.",
-   "The movements reappear in the 31 jo kata, the kumijo and taijutsu, so the line of attack and which side the feet are on matter from the start.",
-   "On the TAE syllabus jo begins at 6th kyu with jo kamae and choku tsuki, then suburi 1-5, 1-10 by 3rd kyu and all twenty by 1st kyu, with happo tsuki added at Shodan."
+   [
+    "The twenty fall into thrusts (tsuki, 1–5), strikes (uchikomi, 6–10), one-handed (katate, 11–13), hasso gaeshi (14–18) and flowing (nagare, 19–20).",
+    1,
+    0
+   ],
+   [
+    "Saito recalled O-Sensei swinging the jo in a flash and saying, “If you watch carefully you'll understand!”",
+    0
+   ],
+   [
+    "Jason Wotherspoon (Takemusu Aiki Association) calls them the building blocks of all the more complex staff movements.",
+    2
+   ]
   ],
-  "iwama_kai": "The Kai Norwich grading sheet names all 20 jo suburi in the Iwama order; Kai's no. 12 is called katate tomawashi.",
+  "iwama_kai": "TAE: jo kamae and choku tsuki at 6th kyu, suburi 1–5 at 5th, 1–10 at 3rd and all twenty at 1st kyu. Kai: 1–3 at 7th kyu, up to 19–20 at 2nd kyu; its sheet names the twenty in the same order, with no. 12 called katate tomawashi.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1093,9 +1149,14 @@
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
    },
    {
-    "title": "Jo Suburi (Saito Style)",
+    "title": "Jo Suburi (Saito Style), Jinshinkan Dojo",
     "publisher": "OMLC Aikido pages",
     "url": "https://omlc.org/aikido/jo/saito-suburi.html"
+   },
+   {
+    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
    },
    {
     "title": "TAE Grading Syllabus (December 2025)",
@@ -1103,27 +1164,34 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Aiki-jō",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aiki-j%C5%8D"
-   },
-   {
-    "title": "History",
-    "publisher": "Takemusu Aikido Kai",
-    "url": "https://takemusuaikidokai.org/history/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "jo-kata": {
-  "summary": "The jo kata are set solo sequences with the staff. Iwama has the 31 jo kata (sanjuichi no jo), which Saito learned from O-Sensei, and the 13 jo kata (jusan no jo), which Saito himself put together from partial forms he remembered. Roku no jo is a short repeating six-movement form on the TAE syllabus.",
+  "summary": "The jo kata are solo staff forms. Iwama has the 31 jo kata, which Morihiro Saito learned from O-Sensei, the 13 jo kata, which Saito made himself, and roku no jo (the 6 jo kata), a short form.",
   "key_points": [
-   "Saito said the form was about 24 movements in the early days and that he divided it into 31 to make it easier to learn; the name 31 jo kata was picked up by others rather than chosen by O-Sensei.",
-   "He also said Koichi Tohei, who trained in Iwama earlier, learned a version before it was finished, which is one reason other lines' long jo kata differ from Iwama's.",
-   "The 13 jo kata is Saito's own arrangement, built by imitating parts of kata O-Sensei had shown him, of which he remembered only about half.",
-   "Roku no jo runs from tsuki no kamae: a thrust, a high parry moving back, a stepping strike to the head, drawing the jo back to the rear left and a low counter, then round again.",
-   "TAE grades roku no jo (jo roku no kata) at 4th kyu, the 31 jo kata at 1st kyu and the 13 jo kata at Shodan; the 31 is normally learned before the 13."
+   [
+    "Saito said the form had 24 movements in the early days and that he divided it into 31 to make it easier to learn; people came to call it the 31-movement jo kata without his realising it.",
+    0,
+    1
+   ],
+   [
+    "Saito said that when Koichi Tohei trained at Iwama the kata was not yet perfected, so what Tohei learned was different.",
+    1
+   ],
+   [
+    "Saito made the 13 jo kata by imitating kata O-Sensei had shown him, of which he remembered only half.",
+    0
+   ],
+   [
+    "Roku no jo, as Takemusu Iwama Aikido gives it, runs from tsuki no kamae: choku tsuki, a high parry moving to the rear right, a stepping strike to the head (shomen uchikomi), drawing the jo to the rear left, and a low counter (gedan gaeshi).",
+    2
+   ]
   ],
-  "iwama_kai": "",
+  "iwama_kai": "TAE: roku no jo at 4th kyu, the 31 jo kata at 1st kyu and the 13 jo kata at Shodan. The Kai kyu syllabus has no solo jo kata.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1133,7 +1201,7 @@
    {
     "title": "Interview with Morihiro Saito (1991)",
     "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=763"
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
    },
    {
     "title": "The 6 Jo Kata",
@@ -1146,27 +1214,34 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Organisation of aikido weapons",
-    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
-    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
-   },
-   {
-    "title": "History",
-    "publisher": "Takemusu Aikido Kai",
-    "url": "https://takemusuaikidokai.org/history/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "kumijo": {
-  "summary": "Kumijo (paired staff) are set forms for two partners with jo, and ken tai jo are paired forms of sword against staff. Iwama has ten kumijo, the 31 kumijo that answers the 31 jo kata movement by movement, and the 13 kata no awase. In ken tai jo the sword always attacks and the staff answers, which makes them a study of distance between body, sword and staff.",
+  "summary": "Kumijo are paired staff forms, and ken tai jo are paired forms of sword against staff, in which the sword always attacks. Iwama has ten kumijo, the 31 kumijo (partner practice for the 31 jo kata) and the 13 jo awase.",
   "key_points": [
-   "Saito said the 31 kumijo was a recent creation of his, worked out in partner practice after students asked him for a demonstration; he also built the 13 jo awase on O-Sensei's movements, so these are new training methods rather than new techniques.",
-   "The ten kumijo are usually described as seven codified by Saito from O-Sensei's partner drills, with three more added in 1983 for a demonstration.",
-   "Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo.",
-   "Numbering of ken tai jo varies between Iwama groups: TAE grades seven at Yondan, while an older Takemusu Aiki write-up counts three introductory awase and ten sets.",
-   "TAE places 10 kumijo, 13 kata no awase and the 31 kumijo in stages at Sandan, and the 31 kumijo fully connected (ki no nagare) at Yondan."
+   [
+    "Morihiro Saito said kumijo began when university students asked him what to do in a demonstration, and that he created the 31 kumijo only recently, while practising with a partner.",
+    0
+   ],
+   [
+    "Aikido Journal TV describes the ten kumijo as developed by Saito.",
+    1
+   ],
+   [
+    "Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo.",
+    0
+   ],
+   [
+    "Jason Wotherspoon (Takemusu Aiki Association) counts three introductory ken tai jo awase and ten sets, and says they show the distance relationships between body, sword and staff.",
+    3,
+    4
+   ]
   ],
-  "iwama_kai": "The Kai Norwich grading sheet has a kumijo at 1st kyu.",
+  "iwama_kai": "TAE: 10 kumijo, 13 kata no awase and the 31 kumijo in steps at Sandan; the 31 kumijo fully connected and 7 ken tai jo at Yondan. The Kai syllabus has one kumijo, at 1st kyu: uke thrusts twice, tori blends upward, then parries down.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1174,46 +1249,58 @@
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
    },
    {
+    "title": "Morihiro Saito: Aiki-jo (video listing)",
+    "publisher": "Aikido Journal TV",
+    "url": "https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2"
+   },
+   {
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
+   },
+   {
+    "title": "Ken tai jo (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
+   },
+   {
     "title": "TAE Grading Syllabus (December 2025)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Ken tai jo",
-    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
-    "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
-   },
-   {
-    "title": "Short history of aikido weapons",
-    "publisher": "Aikido Australia (Takemusu Aiki Association), Jason Wotherspoon",
-    "url": "https://aikidoaus.com.au/library/short-history-of-aikido-weapons/"
-   },
-   {
-    "title": "Aiki-jō",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Aiki-j%C5%8D"
-   },
-   {
-    "title": "History",
-    "publisher": "Takemusu Aikido Kai",
-    "url": "https://takemusuaikidokai.org/history/"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "aiki-taiso": {
-  "summary": "Aiki taiso is the solo warm-up at the start of class: loosening the joints, stretching, and rehearsing the body movements that techniques use. In the Iwama tradition the partnered basics carry much of this job. Saito's classes always opened with tai no henko and morote dori kokyu ho and closed with suwari waza kokyu ho, which he saw as O-Sensei's own pattern at Iwama. The TAE syllabus doesn't grade the warm-up itself.",
+  "summary": "Aiki taiso are aikido warm-up exercises. Morihiro Saito's classes always began with tai no henko and morote dori kokyu ho and finished with suwari waza kokyu ho, and he reminded students that O-Sensei always taught his Iwama classes this way.",
   "key_points": [
-   "Pranin recalls every Saito class starting with tai no henko and morote dori kokyu ho and ending with suwari waza kokyu ho; Bill Witt describes the same opening and the kokyu dosa finish.",
-   "Hitohiro Saito remembers Iwama practice beginning straight away with tai no henko. He also says O-Sensei only did long warm-ups in his last years and had taught more technique before that.",
-   "Hitohiro Saito urges hard training in tai no henko and morote dori kokyu ho, and regrets that people neglect tai no henko.",
-   "Hoa Newens, who studied with Saito, argues that basic drills (ukemi, shikko, footwork, tai sabaki) belong in every class after the warm-up, and that stretching for flexibility is a matter for your own training rather than class time.",
-   "What TAE examines from 6th kyu is ukemi, tai sabaki, tai no henko, morote dori kokyu ho and suwari waza kokyu ho, not the warm-up exercises."
+   [
+    "Bill Witt describes the same three basic exercises, with kokyu dosa at the end.",
+    2
+   ],
+   [
+    "Hitohiro Saito remembers Iwama practice starting with tai no henko. He says O-Sensei did long warm-ups in his last years, but taught more technique when Hitohiro began.",
+    1
+   ],
+   [
+    "Hitohiro Saito urges hard training in tai no henko and morote dori kokyu ho, and regrets that people neglect tai no henko.",
+    1
+   ]
   ],
-  "iwama_kai": "",
+  "iwama_kai": "TAE examines ukemi, tai sabaki, tai no henko, morote dori kokyu ho and suwari waza kokyu ho from 6th kyu, but no warm-up exercises.",
   "sources": [
    {
-    "title": "Remembering Morihiro Saito Sensei, Part 1",
-    "publisher": "Aikido Journal, Stanley Pranin",
+    "title": "Remembering Morihiro Saito Sensei, Part 1 (Stanley Pranin)",
+    "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
    },
    {
@@ -1227,41 +1314,39 @@
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    },
    {
-    "title": "Aikido Training Needs an Overhaul",
-    "publisher": "Aikido Journal, Hoa Newens",
-    "url": "https://aikidojournal.com/2024/01/09/aikido-training-needs-an-overhaul-by-hoa-newens/"
-   },
-   {
     "title": "TAE Grading Syllabus (December 2025)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+   },
+   {
+    "title": "Aikido glossary",
+    "publisher": "Stefan Stenudd",
+    "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
   ]
  },
  "suwari-waza": {
-  "summary": "Suwari waza are techniques done with both partners kneeling, moving about in shikko. The Iwama curriculum treats it as basic training: it is learned early because it teaches the principles of body movement, and it starts from full seiza rather than up on the toes. The form you meet every class is suwari waza kokyu ho at the end of practice.",
+  "summary": "Suwari waza are techniques with both partners kneeling. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) treats it as basic training, learned first because it teaches the principles of body movement and develops the hips.",
   "key_points": [
-   "The Iwama curriculum has three postures: suwari waza (both kneeling), hanmi handachi (nage kneeling, uke standing) and tachi waza (both standing). Kneeling work comes first to set correct movement early.",
-   "Iwama suwari waza starts from sitting fully in seiza, where some other styles start raised on the toes (kiza).",
-   "Saito's classes finished with suwari waza kokyu ho, so it gets practised far more than any other kneeling technique.",
-   "On the TAE syllabus, suwari waza kokyu ho is examined at every grade from 6th kyu, and at 1st kyu and Shodan the pins are done kneeling from yokomen uchi: ikkyo to yonkyo, omote and ura, and gokyo ura.",
-   "Most pins and the basic throws work from the knees (ikkyo to gokyo, irimi nage, shiho nage, kote gaeshi). Hip throws, tenchi nage and aiki otoshi don't, and kaiten nage only works from outside uke's arm."
+   [
+    "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) has three postures: suwari waza (both kneeling), hanmi handachi (nage kneeling, uke standing) and tachi waza (both standing).",
+    0
+   ],
+   [
+    "Morihiro Saito's classes always finished with suwari waza kokyu ho.",
+    1
+   ]
   ],
-  "iwama_kai": "Kai examines far more kneeling technique at kyu level: its syllabus starts with suwari waza ryote tori kokyu ho at 6th kyu and adds seated ikkyo, nikkyo, sankyo, yonkyo, rokkyo and several throws by 1st kyu. Iwama's TAE syllabus has suwari waza kokyu ho at every grade, and adds kneeling ikkyo to gokyo from yokomen uchi at 1st kyu.",
+  "iwama_kai": "The Kai syllabus starts kneeling work at 6th kyu with suwari waza ryote tori kokyu ho and adds seated ikkyo, nikkyo, sankyo, yonkyo, rokkyo and several throws by 1st kyu. TAE has suwari waza kokyu ho at every kyu grade and adds kneeling ikkyo to yonkyo, omote and ura, and gokyo ura, from yokomen uchi at 1st kyu.",
   "sources": [
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    },
    {
-    "title": "Iwama style",
-    "publisher": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Iwama_style"
-   },
-   {
-    "title": "Remembering Morihiro Saito Sensei, Part 1",
-    "publisher": "Aikido Journal, Stanley Pranin",
+    "title": "Remembering Morihiro Saito Sensei, Part 1 (Stanley Pranin)",
+    "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
    },
    {
@@ -1270,26 +1355,25 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Grading syllabus, 7th to 1st kyu",
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
     "publisher": "Takemusu Aikido Kai Norwich",
     "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "hanmi-handachi": {
-  "summary": "Hanmi handachi means half-sitting, half-standing: nage kneels and moves in shikko while uke attacks standing. Because nage is low, uke usually has to be brought down to nage's level before the technique can finish. In the Iwama curriculum it is the middle one of the three postures, between suwari waza and tachi waza.",
+  "summary": "Hanmi handachi: nage kneels and uke stands. In Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) it is the middle one of three postures, between suwari waza and tachi waza.",
   "key_points": [
-   "Bill Witt recalls Saito teaching hanmi handachi irimi nage from shomen uchi, and insisting that you always fold your partner up.",
-   "Bring uke down first in almost every technique. From below, uke's wrist is hard to reach, and a kick makes it harder still.",
-   "Some techniques need nage to stand up to finish, such as shiho nage against a two-hand or both-shoulder grab. Hip throws, aiki otoshi and juji garami don't suit the form.",
-   "Shoulder grabs (kata dori, ryokata dori) are the realistic attacks here, and you usually have to break the grip before sankyo or yonkyo.",
-   "Not a kyu-grade item on the TAE syllabus: three hanmi handachi techniques are examined at Shodan and again at Nidan."
+   [
+    "Bill Witt cites a teaching for hanmi handachi irimi nage from shomen uchi, one of O-Sensei's sayings that Morihiro Saito uses: as you step aside and enter, “you have to fold your partner up.”",
+    1
+   ]
   ],
-  "iwama_kai": "Kai brings it in during the kyu grades with set techniques: ryote tori aiki nage from 2nd kyu, then ryokata tori tenchi nage and katate tori gyaku hanmi shihonage at 1st kyu. On Iwama's TAE syllabus it first appears at Shodan, as three techniques.",
+  "iwama_kai": "The Kai syllabus brings it in during the kyu grades: ryote tori aiki nage at 2nd kyu, then ryokata tori tenchi nage and katate tori gyaku hanmi shihonage at 1st kyu. TAE first asks for it at Shodan, as three techniques, and again at Nidan.",
   "sources": [
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    },
    {
@@ -1298,47 +1382,26 @@
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    },
    {
-    "title": "Aikido Basics: Hanmi handachiwaza",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-hanmihandachiwaza.htm"
-   },
-   {
     "title": "TAE Grading Syllabus (December 2025)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Grading syllabus, 7th to 1st kyu",
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
     "publisher": "Takemusu Aikido Kai Norwich",
     "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "ushiro-waza": {
-  "summary": "Ushiro waza are techniques against attacks from behind. The commonest is both wrists held from behind (ushiro ryote dori), but the shoulders, the collar or a wrist and the collar together can also be held from behind. In the Iwama curriculum they repeat the frontal techniques but count as more advanced, because of the extra difficulty of a grip from the rear. Saito taught them first from a static hold and then in flowing ki no nagare form.",
-  "key_points": [
-   "Almost any frontal technique has an ushiro version. What makes it harder is that you can't see the grip and uke's body is behind you.",
-   "In Saito's basic form uke is already holding both wrists from behind before nage moves. The omote ikkyo version is shown in his Takemusu Aikido volumes.",
-   "In moving practice uke starts in front and goes round behind, so nage's first job is to move off the line, not stand in uke's way.",
-   "Holds on both shoulders or the collar are hard to escape, so break the grip before applying the technique.",
-   "On the TAE syllabus, three ushiro waza from freely chosen attacks are examined at 1st kyu, Shodan and Nidan. At Sandan there is a free ushiro waza section at both kihon and ki no nagare level, which should show the difference between the two."
-  ],
-  "iwama_kai": "Kai sets named techniques from a rear two-wrist grab: ushiro ryote tori sankyo, sokumen irimi nage and tenchi nage at 2nd kyu, then aiki nage at 1st kyu. Iwama's TAE syllabus first asks for ushiro waza at 1st kyu, as three techniques from freely chosen attacks.",
+  "summary": "Ushiro waza are techniques against attacks from behind: both wrists, both shoulders, the collar, or the collar and a wrist. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) says they repeat the frontal techniques but count as more advanced, because the grip comes from the rear, outside the field of view.",
+  "key_points": [],
+  "iwama_kai": "Kai sets named techniques from a rear two-wrist grab: ushiro ryote tori sankyo, sokumen irimi nage and tenchi nage at 2nd kyu, then aiki nage at 1st kyu. TAE first asks for ushiro waza at 1st kyu, three techniques from freely chosen attacks, and at Sandan 6 to 10 at both kihon and ki no nagare level.",
   "sources": [
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Training notes: Ushiro ryotedori ikkyo (1), static application",
-    "publisher": "The Aikido Warrior Dojo",
-    "url": "https://theaikidowarrior.com/training-notes-ushiro-ryotedori-ikkyo-1-static-application"
-   },
-   {
-    "title": "Aikido Basics: Tachiwaza, ushiro attacks",
-    "publisher": "Stefan Stenudd, stenudd.com",
-    "url": "https://www.stenudd.com/aikido/aikidobasics-tachiwaza-ushiro.htm"
    },
    {
     "title": "TAE Grading Syllabus (December 2025)",
@@ -1346,22 +1409,25 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Grading syllabus, 7th to 1st kyu",
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
     "publisher": "Takemusu Aikido Kai Norwich",
     "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "jiyu-waza": {
-  "summary": "Jiyu waza is free practice: uke attacks and you answer with whatever technique suits, and at higher grades there are two or more attackers (randori in some styles). In Iwama it sits at the far end of training. Saito held that hard, static basics come first and ki no nagare is the last level, and that starting with flow leaves you stuck when someone holds you strongly. On the TAE syllabus it first appears at 1st kyu.",
+  "summary": "Jiyu waza is free practice, answering attacks with whatever technique suits. Morihiro Saito said practice starts hard and ki no nagare, free-style included, is the last level: start with flow and, unless you are extremely skilful, you can do nothing when your arms are held strongly.",
   "key_points": [
-   "Saito: practice starts hard and ki no nagare is the last level; a student who begins with flowing practice can't cope with a strong grip and doesn't become well trained.",
-   "The Iwama curriculum lists jiyu waza last of seven training methods in order of difficulty, after kihon, henka, oyo, sutemi, kaeshi and iko waza.",
-   "TAE grades: one attacker at 1st kyu and two attackers at Shodan and Nidan. Nidan also has buki dori as free practice against two attackers armed with ken and jo.",
-   "At Sandan, TAE's free taijutsu and ushiro waza each call for 6 to 10 techniques at both kihon and ki no nagare level, showing the difference and the transitions. Ni nin dori comes into the Yondan free demonstration.",
-   "The Takemusu Iwama dictionary gives randori as free-style practice, often against several attackers."
+   [
+    "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists jiyu waza last of seven training methods in order of difficulty, after kihon, henka, oyo, sutemi, kaeshi and iko waza.",
+    1
+   ],
+   [
+    "The Takemusu Iwama dictionary gives randori as free-style practice, often against several attackers.",
+    2
+   ]
   ],
-  "iwama_kai": "Iwama examines jiyu waza from 1st kyu (one attacker), with two attackers at Shodan; the Kai kyu syllabus has no free-practice item. Kai Norwich's blog argues for testing technique against increasingly aggressive, non-compliant partners.",
+  "iwama_kai": "TAE examines jiyu waza against one attacker at 1st kyu and two at Shodan and Nidan, where buki dori is also free practice against two armed attackers. The Kai club syllabus (7th to 1st kyu) has no free practice. A Kai club blog post on self-defence says confidence comes from testing technique in increasingly aggressive scenarios with non-compliant partners.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito (1991)",
@@ -1369,9 +1435,14 @@
     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
    },
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
+   },
+   {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
    },
    {
     "title": "TAE Grading Syllabus (December 2025)",
@@ -1379,9 +1450,9 @@
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
+    "publisher": "Takemusu Aikido Kai Norwich",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    },
    {
     "title": "The principles of effective self defence",
@@ -1391,15 +1462,22 @@
   ]
  },
  "buki-dori": {
-  "summary": "Buki dori is unarmed defence against a weapon, ending with the weapon taken away: tachi dori (sword), jo dori (staff) and tanto dori (knife, called tanken dori in TAE and the Takemusu Iwama dictionary). Saito counted all three as part of aikido and called defending bare-handed against the sword valuable training, since a blade can kill. In Iwama the weapons and the body techniques are meant to relate to each other, so the same movements turn up in both.",
+  "summary": "Buki dori is unarmed defence against a weapon: tachi dori (sword), jo dori (staff) and tanto dori (knife; TAE lists it as tanken). Morihiro Saito counted all three as part of aikido and called bare-handed defence against the sword valuable training.",
   "key_points": [
-   "The Iwama curriculum counts 10 tachi dori, 11 jo dori and 10 tanto dori techniques. The knife set is built on the ordinary taijutsu. There are also 10 jo nage, where you hold the jo and your partner grabs it.",
-   "Bill Witt notes that Saito's techniques for taking a sword or a stick are the same as the taijutsu.",
-   "Saito wanted weapons and taijutsu neither too close nor too far apart, with the weapon techniques showing up in taijutsu form. He recommended plenty of tachi dori practice.",
-   "TAE grades: one each against ken and jo at 3rd kyu, two each at 2nd kyu, and three each against ken, jo and tanken at 1st kyu and Shodan.",
-   "At Nidan, TAE examines buki dori as free practice against two attackers armed with ken and jo."
+   [
+    "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts 10 tachi dori, 11 jo dori and 10 tanto dori techniques, the knife set based on taijutsu, and 10 jo nage, where you hold the jo and your partner grabs it.",
+    1
+   ],
+   [
+    "Bill Witt, describing Saito's teaching, says the techniques for taking a sword or a stick are the same as taijutsu.",
+    2
+   ],
+   [
+    "Saito said taijutsu and weapons techniques should have a relationship that is “neither too close nor too remote”, with the weapons techniques expressed in the form of taijutsu. He recommended plenty of tachi dori practice.",
+    0
+   ]
   ],
-  "iwama_kai": "Kai's kyu syllabus has only bokken dori (sword taking), at 1st kyu, with sokumen irimi nage and kote gaeshi, and no staff or knife taking. Iwama starts buki dori at 3rd kyu against sword and staff and adds the knife at 1st kyu.",
+  "iwama_kai": "TAE: one technique each against ken and jo at 3rd kyu, two each at 2nd kyu, three each against ken, jo and tanken at 1st kyu and Shodan, and free practice against two armed attackers at Nidan. The Kai syllabus has only bokken dori (sword taking), at 1st kyu, with sokumen iriminage and kote gaeshi.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito (1991)",
@@ -1407,8 +1485,8 @@
     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
    },
    {
-    "title": "Technical Curriculum of Iwama Aikido",
-    "publisher": "Aikido Australia, aikidoaus.com.au",
+    "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    },
    {
@@ -1417,12 +1495,17 @@
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    },
    {
+    "title": "Aikido Dictionary",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/?p=376"
+   },
+   {
     "title": "TAE Grading Syllabus (December 2025)",
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
-    "title": "Grading syllabus, 7th to 1st kyu",
+    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
     "publisher": "Takemusu Aikido Kai Norwich",
     "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }

@@ -21,7 +21,7 @@ var sync = (function () {
     var sp = document.createElement('span');
     sp.textContent = s ? s.name : 'Sign in';
     btn.appendChild(sp);
-    btn.title = s ? 'Signed in as ' + s.name : 'Sign in to sync ticks';
+    btn.title = s ? 'Signed in as ' + s.name : 'Sign in to sync your progress';
     btn.classList.toggle('in', !!s);
     box.querySelector('.out').hidden = !!s;
     box.querySelector('.in').hidden = !s;
@@ -129,7 +129,7 @@ var sync = (function () {
           store.set(SES, '');
           show();
           say('Signed out on this device. Sign in again to sync.', true);
-        } else say('Could not sync just now; ticks are kept here and will sync later.', true);
+        } else say('Could not sync just now; your progress is kept here and will sync later.', true);
       })
       .then(function () {
         busy = false;
@@ -183,8 +183,8 @@ var sync = (function () {
         show();
         say(
           j.created
-            ? 'New account made for ' + j.name + '. Your ticks on this device are now saved to it.'
-            : 'Signed in. Ticks merged with your other devices.'
+            ? 'New account made for ' + j.name + '. Your progress on this device is now saved to it.'
+            : 'Signed in. Progress merged with your other devices.'
         );
         return now(true);
       })
@@ -196,7 +196,7 @@ var sync = (function () {
     call('POST', '/logout').catch(function () {});
     store.set(SES, '');
     show();
-    say('Signed out. Ticks stay on this device.');
+    say('Signed out. Your progress stays on this device.');
   };
   show();
   now(true);
