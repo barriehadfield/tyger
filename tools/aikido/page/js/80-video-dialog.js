@@ -466,11 +466,6 @@
       lab.appendChild(cb);
       info.appendChild(lab);
       lvlize(cb, true);
-      var own = srcItem && srcItem.querySelector('input[data-techs]');
-      if (own && T(own).indexOf(c.key) >= 0)
-        srcItem.querySelectorAll('.syl-note').forEach(function (n) {
-          info.appendChild(n.cloneNode(true));
-        });
       var e = sub;
       while (e && !e.classList.contains('tnote') && !e.classList.contains('tw')) e = e.nextElementSibling;
       if (e && e.classList.contains('tnote')) {
@@ -478,11 +473,6 @@
         n.open = !matchMedia('(max-width:900px)').matches;
         info.appendChild(n);
       }
-      var go = document.createElement('a');
-      go.className = 'x';
-      go.href = '#' + hd.id;
-      go.textContent = 'Open this technique on the page';
-      info.appendChild(go);
     } else {
       heading('', c.title);
       if (srcBox) info.appendChild(happyBox(srcBox));
@@ -715,7 +705,7 @@
   openVid = function (v, from) {
     open(v, from);
   };
-  // the syllabus card the dialog was opened from, if any: its "At this stage" notes show with the technique
+  // the syllabus card the dialog was opened from, if any (kept in history)
   var srcItem = null;
   // History: an open dialog is its own entry (#video-<id>), so Back closes it and, once closed, Back reopens it.
   // The entry keeps where it came from: the clicked listing (v, by position among .vid), the syllabus card (si),

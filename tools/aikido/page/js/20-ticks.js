@@ -10,8 +10,6 @@ var TK = 'aikido-chk-tech-',
   },
   LVNAME = ['Not started', 'Aware', 'Learnt', 'Practised', 'Confident'],
   NLV = 4,
-  // how long a level holds before it's due a revisit: Aware and Learnt 2 weeks, Practised 4 weeks, Confident 3 months
-  LVDUE = [0, 14, 14, 28, 91],
   // stored as: Aware 'a', Learnt '1', Practised '2', Confident '3' (Aware came later, so older values keep their meaning)
   LVCODE = ['0', 'a', '1', '2', '3'],
   DAY = 864e5;
@@ -57,35 +55,35 @@ function tick(k, v) {
   store.set(TS, JSON.stringify(ts));
   if (sync) sync.later();
 }
-// when a key's level was last set or confirmed (0 if not known)
+// when a key's level was last set (0 if not known)
 function since(k) {
   var t = (jget(TS) || {})[k];
   return t > 1e12 ? t : 0;
 }
-// the diary: {k: key, v: level, p: previous level (both as logLv() reads them), t: ms, c: 1 if a confirmation}; only ever added to
+// the diary: {k: key, v: level, p: previous level (both as logLv() reads them), t: ms, c: 0}; only ever added to
+// (entries with c: 1 are confirmations written by older versions; the history still reads them)
 function logAll() {
   return jget(LOG) || [];
 }
 // For an item about several techniques: going up raises the ones below the new level; stepping back lowers only the
 // ones at the item's level (the lowest), so a technique you're further on with keeps its level.
-function setLevel(ks, v0, confirm) {
+function setLevel(ks, v0) {
   var v;
   var l = logAll(),
     t = Date.now(),
     cur = Math.min.apply(null, ks.map(lvk));
   ks.forEach(function (k) {
     var p = lvk(k);
-    if (confirm) v = p;
-    else if (v0 > cur) v = Math.max(p, v0);
+    if (v0 > cur) v = Math.max(p, v0);
     else v = p === cur ? v0 : p;
-    if (p === v && !confirm) return;
+    if (p === v) return;
     tick(k, LVCODE[v]);
-    l.push({ k: k, v: 10 + v, p: 10 + p, t: t, c: confirm ? 1 : 0 });
+    l.push({ k: k, v: 10 + v, p: 10 + p, t: t, c: 0 });
   });
   store.set(LOG, JSON.stringify(l));
   paint();
 }
-// an item's state for display: level, when (oldest of its keys), due a revisit (no date recorded counts as due)
+// an item's state for display: level, and when it was set (oldest of its keys)
 function lvState(el) {
   var ks = keysOf(el),
     l = lvOf(el),
@@ -94,7 +92,7 @@ function lvState(el) {
     var s = since(k);
     if (s && (!t || s < t)) t = s;
   });
-  return { l: l, t: t, due: l > 0 && (!t || Date.now() - t > LVDUE[l] * DAY) };
+  return { l: l, t: t };
 }
 function ago(t) {
   if (!t) return 'date not recorded';
@@ -109,14 +107,7 @@ function ago(t) {
           ? Math.round(d / 7) + ' weeks ago'
           : Math.round(d / 30.4) + ' months ago';
 }
-var LVOK = [
-  '',
-  'Looked at it again today',
-  'Looked at it again today',
-  'Practised again today',
-  'Still confident'
-];
-// the control: three buttons after the item's checkbox, then (big ones) when and a confirm button
+// the control: four buttons after the item's checkbox, then when it was set
 function lvlize(c, big) {
   if (c.nextElementSibling && c.nextElementSibling.classList.contains('lvl')) return;
   var x = document.createElement('span');
@@ -135,10 +126,6 @@ function lvlize(c, big) {
   w.className = 'lvl-when';
   x.after(w);
   if (big) {
-    var ok = document.createElement('button');
-    ok.type = 'button';
-    ok.className = 'lvl-ok';
-    w.after(ok);
     // the old wording on technique boxes ("happy with it") goes
     var lab = c.closest('label');
     if (lab)
@@ -160,7 +147,6 @@ function draw(c) {
   var s = lvState(c);
   c.checked = s.l > 0;
   x.dataset.lv = s.l;
-  x.classList.toggle('due', s.due);
   x.setAttribute('aria-label', 'Level: ' + LVNAME[s.l]);
   x.querySelectorAll('button').forEach(function (b) {
     var n = +b.dataset.l;
@@ -169,24 +155,16 @@ function draw(c) {
     b.title = n === s.l ? LVNAME[n] + ' (click again to step back)' : 'Set to ' + LVNAME[n];
   });
   var w = x.nextElementSibling;
-  if (w && w.classList.contains('lvl-when'))
-    w.textContent = s.l ? LVNAME[s.l] + ' ' + ago(s.t) + (s.due ? ' · due a revisit' : '') : '';
-  var ok = w && w.nextElementSibling;
-  if (ok && ok.classList.contains('lvl-ok')) {
-    ok.hidden = !s.l;
-    ok.textContent = LVOK[s.l];
-  }
+  if (w && w.classList.contains('lvl-when')) w.textContent = s.l ? LVNAME[s.l] + ' ' + ago(s.t) : '';
 }
 // click a level to set it; click the level you're at to step back one
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('.lvl button[data-l], .lvl-ok');
+  var b = e.target.closest && e.target.closest('.lvl button[data-l]');
   if (!b) return;
   e.preventDefault();
-  var c = b.classList.contains('lvl-ok') ? b.previousElementSibling.previousElementSibling : b.parentNode;
-  c = c.previousElementSibling;
+  var c = b.parentNode.previousElementSibling;
   if (!c || !c.classList.contains('lvl-in')) return;
   var cur = lvOf(c);
-  if (b.classList.contains('lvl-ok')) return setLevel(keysOf(c), cur, true);
   var n = +b.dataset.l;
   setLevel(keysOf(c), n === cur ? n - 1 : n);
 });

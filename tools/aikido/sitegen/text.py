@@ -112,7 +112,6 @@ def runs(t, in_link):
 GLOSS = {}      # term -> (def id, short definition)
 TERM_RE = None
 CTX = {"section": None, "row_def": None, "seen": None}  # set by doc.Builder while it builds a block
-BACKLINKS = {}  # def id -> ordered {section id: title}
 
 
 def terms_re(terms):
@@ -183,9 +182,6 @@ def link_terms(s, tokens):
         if (did and did == CTX["row_def"]) or key in seen:
             return t
         seen.add(key)
-        sec = CTX["section"]
-        if did and sec and not sec[0].startswith("ref"):
-            BACKLINKS.setdefault(did, {})[sec[0]] = sec[1]
         tokens.append(term_html(t, did, short))
         return wrap(GLOSS_MARK, len(tokens) - 1)
     return TERM_RE.sub(rep, s)

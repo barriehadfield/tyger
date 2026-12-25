@@ -8,28 +8,22 @@
    ],
    [
     "Morihiro Saito taught that all taijutsu, ken and jo techniques are based on hanmi, so hanmi comes first.",
-    2
+    1
    ],
    [
     "At Hitohiro Saito's Tanrenkan dojo, irimi nage is taught with more opening of the body and less stepping round behind uke, the toes lined up with uke's as in tai no henko.",
-    3
+    2
    ],
    [
     "The Tanrenkan account also warns that moving too quickly disconnects you from the attack and lets uke re-aim, so the blending is done with calm, subtle movement.",
-    3
+    2
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
-   },
-   {
-    "title": "TAE Grading Syllabus, December 2025",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
     "title": "Interview with Hitohiro Saito",
@@ -63,7 +57,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -92,17 +85,11 @@
   "key_points": [
    [
     "Morihiro Saito's saying waza wa kibishiku, nage wa shizuka ni: apply the technique severely, but throw softly.",
-    3,
-    4
+    2,
+    3
    ]
   ],
-  "iwama_kai": "",
   "sources": [
-   {
-    "title": "TAE Grading Syllabus, December 2025",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
    {
     "title": "Introduction to doing backward rolls",
     "publisher": "Iwama Ryu Aikido",
@@ -128,7 +115,6 @@
  "shikko": {
   "summary": "Seiza is the kneeling position from which suwari waza is done, and shikko is walking on the knees. Takemusu Iwama Aikido Europe's dictionary says shikko improves the balance and stability of the hips.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -165,7 +151,6 @@
     0
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -195,7 +180,7 @@
   ]
  },
  "te-sabaki": {
-  "summary": "Te sabaki means hand work, the partner term to tai sabaki (body movement) and ashi sabaki (footwork). Neither the TAE nor the Kai syllabus names it. In a BUDO JAPAN account of irimi nage at Hitohiro Saito's Tanrenkan dojo, it is the hand release that goes with the body opening.",
+  "summary": "Te sabaki means hand work, the partner term to tai sabaki (body movement) and ashi sabaki (footwork). In a BUDO JAPAN account of irimi nage at Hitohiro Saito's Tanrenkan dojo, it is the hand release that goes with the body opening.",
   "key_points": [
    [
     "The hand release and the unbalancing are trained as one action, not two.",
@@ -210,7 +195,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Tai sabaki",
@@ -221,16 +205,6 @@
     "title": "Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo)",
     "publisher": "BUDO JAPAN, Tim Haffner",
     "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
-   },
-   {
-    "title": "TAE Grading Syllabus, December 2025",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -254,7 +228,6 @@
     2
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -293,7 +266,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
@@ -315,7 +287,6 @@
  "sankyo": {
   "summary": "Sankyo (third teaching) twists uke's wrist and fingers to reach the final pin. Lewis Bernaldo de Quiros calls it the core pin that twists the arm, and Saito taught it in a series with ikkyo, nikkyo and yonkyo from the same attack.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -337,7 +308,6 @@
  "yonkyo": {
   "summary": "Yonkyo (fourth teaching) pins uke through pressure on the lower forearm. Saito taught it as the last of the ikkyo-to-yonkyo series from one attack.",
   "key_points": [],
-  "iwama_kai": "The Kai club syllabus describes yonkyo as wrist nerve plexus control.",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -348,40 +318,23 @@
     "title": "Interview with Morihiro Saito, Part 2 (1987)",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
-   },
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "gokyo": {
-  "summary": "Gokyo (fifth teaching) is the fifth pin. The Kai club syllabus calls it a reverse-hold ikkyo, and the TAE syllabus asks for it in ura form only at 1st kyu and Shodan.",
+  "summary": "Gokyo (fifth teaching) is the fifth pin.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
-   },
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
-    "title": "TAE Grading Syllabus, December 2025",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
  "rokkyo": {
   "summary": "Rokkyo (sixth teaching) is an elbow arm-barring pin. Lewis Bernaldo de Quiros counts it among the advanced pins, with yonkyo and gokyo.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -411,7 +364,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
@@ -456,7 +408,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
@@ -481,15 +432,14 @@
   ]
  },
  "sokumen-irimi-nage": {
-  "summary": "Sokumen irimi nage (side entering throw) is a Kai syllabus technique, examined from several attacks. Wikipedia (general) gives the name to a throw from beside uke that takes them backwards.",
-  "key_points": [],
-  "iwama_kai": "The TAE syllabus does not name it. Philippe Voarino gives sokumen irimi nage as another name for morote dori kokyu ho.",
+  "summary": "Sokumen irimi nage (side entering throw). Wikipedia (general) gives the name to a throw from beside uke that takes them backwards.",
+  "key_points": [
+   [
+    "Philippe Voarino gives sokumen irimi nage as another name for morote dori kokyu ho.",
+    1
+   ]
+  ],
   "sources": [
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
@@ -499,11 +449,6 @@
     "title": "Morote dori kokyu ho: how to create a loss of balance",
     "publisher": "Aikido Takemusu, Philippe Voarino",
     "url": "https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/"
-   },
-   {
-    "title": "TAE Grading Syllabus, December 2025",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
@@ -531,7 +476,6 @@
     1
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -567,7 +511,6 @@
     2
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -598,7 +541,6 @@
     2
    ]
   ],
-  "iwama_kai": "The Kai club syllabus has uchi kaiten nage, passing under uke's arm, and soto kaiten nage, coming to the outside of uke's arm, both from katate tori gyaku hanmi.",
   "sources": [
    {
     "title": "Aikido dictionary",
@@ -614,24 +556,13 @@
     "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
-   },
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "tenchi-nage": {
-  "summary": "Tenchi nage (heaven-and-earth throw) is on the Kai club syllabus from ryote tori, ushiro ryote tori and ryokata tori. Wikipedia (general) describes one hand sweeping low (earth) and the other high (heaven) to unbalance uke.",
+  "summary": "Tenchi nage (heaven-and-earth throw). Wikipedia (general) describes one hand sweeping low (earth) and the other high (heaven) to unbalance uke.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
@@ -640,15 +571,9 @@
   ]
  },
  "sumi-otoshi": {
-  "summary": "Sumi otoshi (corner drop) is on the Kai syllabus from katate tori gyaku hanmi. Lewis Bernaldo de Quiros files it under kokyu nage.",
+  "summary": "Sumi otoshi (corner drop). Lewis Bernaldo de Quiros files it under kokyu nage.",
   "key_points": [],
-  "iwama_kai": "",
   "sources": [
-   {
-    "title": "Kai club syllabus",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
    {
     "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
     "publisher": "Traditional Aikido Europe",
@@ -664,7 +589,6 @@
     0
    ]
   ],
-  "iwama_kai": "",
   "sources": [
    {
     "title": "Reflections on the Origin of Ueshiba Morihei's Koshinage (John Driscoll), quoting Saito's Takemusu Aikido vol. 3",
@@ -689,13 +613,8 @@
    [
     "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts it among the specialised techniques.",
     1
-   ],
-   [
-    "The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) names juji garame among techniques not listed in earlier grades that may be shown at Yondan.",
-    2
    ]
   ],
-  "iwama_kai": "Kai grades ryote tori juji garami at 2nd kyu. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Morihiro Saito: Takemusu Aikido, Volume 3 — Basics Concluded (contents)",
@@ -708,53 +627,26 @@
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    },
    {
-    "title": "Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026)",
-    "publisher": "Takemusu Iwama Aikido Europe",
-    "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
-   },
-   {
     "title": "Aikido glossary",
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "aiki-otoshi": {
   "summary": "Aiki otoshi (aiki drop).",
   "key_points": [],
-  "iwama_kai": "Kai grades ryokata tori aiki otoshi at 1st kyu; its grading sheet describes it as sweeping uke's legs away using the arms. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
  "ushiro-kiri-otoshi": {
   "summary": "Ushiro kiri otoshi means cutting down from behind.",
   "key_points": [],
-  "iwama_kai": "Kai grades tsuki ushiro ate (rear pull down), also known as ushiro kiriotoshi, at 1st kyu. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Aikido glossary",
@@ -765,16 +657,6 @@
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
@@ -786,7 +668,6 @@
     1
    ]
   ],
-  "iwama_kai": "Kai grades hanmi handachi ryote tori aiki nage (a low pass through) at 2nd kyu and ushiro ryote tori aiki nage at 1st kyu. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Aikido techniques",
@@ -797,45 +678,23 @@
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
  "tenbinage": {
   "summary": "Tenbin nage (balance-beam throw). Wikipedia's general list of techniques gives it as another name for ude kime nage.",
   "key_points": [],
-  "iwama_kai": "Kai grades yokomen uchi tenbinage at 3rd kyu. The TAE syllabus doesn't name it.",
   "sources": [
    {
     "title": "Aikido techniques",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    }
   ]
  },
  "ude-kime-nage": {
   "summary": "Ude kime nage (arm-lock throw). Sources disagree on what it names: Wikipedia gives it as the same throw as tenbin nage, a kind of breath throw, while the London Aikido Club glossary gives it as another name for juji nage.",
   "key_points": [],
-  "iwama_kai": "Neither the TAE nor the Kai syllabus uses the name; Kai grades yokomen uchi tenbinage.",
   "sources": [
    {
     "title": "Aikido techniques",
@@ -851,16 +710,6 @@
     "title": "Aikido glossary",
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -880,7 +729,6 @@
     3
    ]
   ],
-  "iwama_kai": "TAE examines sword taking within buki dori from 3rd kyu. The Kai syllabus has bokken dori at 1st kyu, with sokumen iriminage and kote gaeshi.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito (1991)",
@@ -901,16 +749,6 @@
     "title": "Interview with Bill Witt",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -922,7 +760,6 @@
     2
    ]
   ],
-  "iwama_kai": "TAE examines staff taking within buki dori from 3rd kyu. The Kai kyu syllabus has no staff taking.",
   "sources": [
    {
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
@@ -938,16 +775,6 @@
     "title": "Morihiro Saito: Aiki-jo (video listing)",
     "publisher": "Aikido Journal TV",
     "url": "https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -959,7 +786,6 @@
     1
    ]
   ],
-  "iwama_kai": "TAE examines knife taking within buki dori from 1st kyu. The Kai kyu syllabus has no knife taking.",
   "sources": [
    {
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
@@ -975,23 +801,12 @@
     "title": "Aikido Dictionary",
     "publisher": "Takemusu Iwama Aikido",
     "url": "https://takemusu-iwama-aikido.org/?p=376"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "kubi-shime": {
   "summary": "Kubi shime is a choke from behind, as the Takemusu Iwama Aikido dictionary defines it. Morihiro Saito's Takemusu Aikido vol. 3 includes kubishime koshinage, a hip throw against it.",
   "key_points": [],
-  "iwama_kai": "Neither the TAE nor the Kai kyu syllabus names it.",
   "sources": [
    {
     "title": "Aikido Dictionary",
@@ -1002,16 +817,6 @@
     "title": "Morihiro Saito: Takemusu Aikido, Volume 3 — Basics Concluded (contents)",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/?p=61266"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1036,7 +841,6 @@
     1
    ]
   ],
-  "iwama_kai": "TAE: the 1st suburi at 6th kyu, 1–3 at 5th, 1–5 at 4th and all seven by 3rd kyu, then migi and hidari awase at 1st kyu and happo giri, go no awase and shichi no awase at Shodan. Kai: chudan kamae and the basic strikes at 7th kyu, bokken suburi 1–3 at 5th kyu and 4–7 at 4th kyu.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1052,16 +856,6 @@
     "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1090,7 +884,6 @@
     3
    ]
   ],
-  "iwama_kai": "TAE: kumitachi 1–5 at Nidan, three of them shown basic, flowing and with variation at Sandan, and ki musubi no tachi at Yondan. Kai: kumitachi 1 at 4th kyu, 2–3 at 3rd, 4–5 at 2nd and 6–7 at 1st kyu.",
   "sources": [
    {
     "title": "Before Practice: kumitachi (Morihiro Saito)",
@@ -1111,16 +904,6 @@
     "title": "Short history of aikido weapons (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/short-history-of-aikido-weapons/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1141,7 +924,6 @@
     2
    ]
   ],
-  "iwama_kai": "TAE: jo kamae and choku tsuki at 6th kyu, suburi 1–5 at 5th, 1–10 at 3rd and all twenty at 1st kyu. Kai: 1–3 at 7th kyu, up to 19–20 at 2nd kyu; its sheet names the twenty in the same order, with no. 12 called katate tomawashi.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1157,16 +939,6 @@
     "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1191,7 +963,6 @@
     2
    ]
   ],
-  "iwama_kai": "TAE: roku no jo at 4th kyu, the 31 jo kata at 1st kyu and the 13 jo kata at Shodan. The Kai kyu syllabus has no solo jo kata.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1207,16 +978,6 @@
     "title": "The 6 Jo Kata",
     "publisher": "Takemusu Iwama Aikido",
     "url": "https://takemusu-iwama-aikido.org/the-6-jo-kata/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1241,7 +1002,6 @@
     4
    ]
   ],
-  "iwama_kai": "TAE: 10 kumijo, 13 kata no awase and the 31 kumijo in steps at Sandan; the 31 kumijo fully connected and 7 ken tai jo at Yondan. The Kai syllabus has one kumijo, at 1st kyu: uke thrusts twice, tori blends upward, then parries down.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito, Part 1 (1987)",
@@ -1267,16 +1027,6 @@
     "title": "Ken tai jo (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1296,7 +1046,6 @@
     1
    ]
   ],
-  "iwama_kai": "TAE examines ukemi, tai sabaki, tai no henko, morote dori kokyu ho and suwari waza kokyu ho from 6th kyu, but no warm-up exercises.",
   "sources": [
    {
     "title": "Remembering Morihiro Saito Sensei, Part 1 (Stanley Pranin)",
@@ -1312,11 +1061,6 @@
     "title": "Interview with Bill Witt",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
    },
    {
     "title": "Aikido glossary",
@@ -1337,7 +1081,6 @@
     1
    ]
   ],
-  "iwama_kai": "The Kai syllabus starts kneeling work at 6th kyu with suwari waza ryote tori kokyu ho and adds seated ikkyo, nikkyo, sankyo, yonkyo, rokkyo and several throws by 1st kyu. TAE has suwari waza kokyu ho at every kyu grade and adds kneeling ikkyo to yonkyo, omote and ura, and gokyo ura, from yokomen uchi at 1st kyu.",
   "sources": [
    {
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
@@ -1348,16 +1091,6 @@
     "title": "Remembering Morihiro Saito Sensei, Part 1 (Stanley Pranin)",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1369,7 +1102,6 @@
     1
    ]
   ],
-  "iwama_kai": "The Kai syllabus brings it in during the kyu grades: ryote tori aiki nage at 2nd kyu, then ryokata tori tenchi nage and katate tori gyaku hanmi shihonage at 1st kyu. TAE first asks for it at Shodan, as three techniques, and again at Nidan.",
   "sources": [
    {
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
@@ -1380,38 +1112,17 @@
     "title": "Interview with Bill Witt",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
  "ushiro-waza": {
   "summary": "Ushiro waza are techniques against attacks from behind: both wrists, both shoulders, the collar, or the collar and a wrist. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) says they repeat the frontal techniques but count as more advanced, because the grip comes from the rear, outside the field of view.",
   "key_points": [],
-  "iwama_kai": "Kai sets named techniques from a rear two-wrist grab: ushiro ryote tori sankyo, sokumen irimi nage and tenchi nage at 2nd kyu, then aiki nage at 1st kyu. TAE first asks for ushiro waza at 1st kyu, three techniques from freely chosen attacks, and at Sandan 6 to 10 at both kihon and ki no nagare level.",
   "sources": [
    {
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  },
@@ -1425,9 +1136,12 @@
    [
     "The Takemusu Iwama dictionary gives randori as free-style practice, often against several attackers.",
     2
+   ],
+   [
+    "A Kai club blog post on self-defence says confidence comes from testing technique in increasingly aggressive scenarios with non-compliant partners.",
+    3
    ]
   ],
-  "iwama_kai": "TAE examines jiyu waza against one attacker at 1st kyu and two at Shodan and Nidan, where buki dori is also free practice against two armed attackers. The Kai club syllabus (7th to 1st kyu) has no free practice. A Kai club blog post on self-defence says confidence comes from testing technique in increasingly aggressive scenarios with non-compliant partners.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito (1991)",
@@ -1445,16 +1159,6 @@
     "url": "https://takemusu-iwama-aikido.org/?p=376"
    },
    {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-   },
-   {
     "title": "The principles of effective self defence",
     "publisher": "Takemusu Aikido Kai Norwich (blog)",
     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
@@ -1462,7 +1166,7 @@
   ]
  },
  "buki-dori": {
-  "summary": "Buki dori is unarmed defence against a weapon: tachi dori (sword), jo dori (staff) and tanto dori (knife; TAE lists it as tanken). Morihiro Saito counted all three as part of aikido and called bare-handed defence against the sword valuable training.",
+  "summary": "Buki dori is unarmed defence against a weapon: tachi dori (sword), jo dori (staff) and tanto dori (knife). Morihiro Saito counted all three as part of aikido and called bare-handed defence against the sword valuable training.",
   "key_points": [
    [
     "Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts 10 tachi dori, 11 jo dori and 10 tanto dori techniques, the knife set based on taijutsu, and 10 jo nage, where you hold the jo and your partner grabs it.",
@@ -1477,7 +1181,6 @@
     0
    ]
   ],
-  "iwama_kai": "TAE: one technique each against ken and jo at 3rd kyu, two each at 2nd kyu, three each against ken, jo and tanken at 1st kyu and Shodan, and free practice against two armed attackers at Nidan. The Kai syllabus has only bokken dori (sword taking), at 1st kyu, with sokumen iriminage and kote gaeshi.",
   "sources": [
    {
     "title": "Interview with Morihiro Saito (1991)",
@@ -1498,16 +1201,6 @@
     "title": "Aikido Dictionary",
     "publisher": "Takemusu Iwama Aikido",
     "url": "https://takemusu-iwama-aikido.org/?p=376"
-   },
-   {
-    "title": "TAE Grading Syllabus (December 2025)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-   },
-   {
-    "title": "Kai club syllabus (grading syllabus, 7th to 1st kyu)",
-    "publisher": "Takemusu Aikido Kai Norwich",
-    "url": "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
    }
   ]
  }

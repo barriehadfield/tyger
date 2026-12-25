@@ -9,7 +9,7 @@ from .doc import ROWS
 from .markers import COUNT, wrap
 from .markup import NEW_TAB, esc, ext_link, heading, slug, src_span, tab_open, video_span
 from .techniques import howto_vid, tech_names
-from .text import GLOSS, target_label
+
 
 
 def aicon(key, cls="aicon"):
@@ -41,8 +41,7 @@ def attack_index():
            '<p>Each technique the syllabuses name with an attack (Source: '
            + ext_link("https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf", "TAE syllabus") + '; '
            + ext_link("https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf", "Kai club syllabus")
-           + '). From 3rd kyu the only new attack the TAE syllabus names is for nikkyo (front strike at 3rd and 2nd kyu, side strike at 1st kyu) and '
-           'leaves the throws to freely chosen attacks, so later Iwama techniques mostly aren’t listed.</p>']
+           + '). Techniques whose attack a syllabus leaves free aren’t listed.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:
         keys = [k for k in keys if k in groups]
@@ -55,10 +54,8 @@ def attack_index():
         for key in keys:
             _, ja, en = byk[key]
             items = groups[key]
-            did = GLOSS.get(ja.split(" / ")[0].lower(), (None,))[0]
-            deflink = f' \u00b7 <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
             hc = "".join(f'<p class="hc">Overview from another style: {howto_vid(n)}</p>' for n in ATTACK_HOWCAST.get(key, []))
-            out.append(heading(3, f"attack-{key}", aicon(key) + attack_names(ja)) + f'<p class="sub">{esc(en)}{deflink}</p>{hc}')
+            out.append(heading(3, f"attack-{key}", aicon(key) + attack_names(ja)) + f'<p class="sub">{esc(en)}</p>{hc}')
             nav.append((3, f"attack-{key}", ("html", aicon(key, "aicon nav") + '<span>' + attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span></span>', "ai"), "attacks"))
             out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
             for tech, iw, kai, stage, rid in items:
@@ -76,7 +73,7 @@ def links_section():
     """Links: useful pages outside the site, grouped, from data/links.json. Each group is a menu entry."""
     d = load("links.json")
     out = [tab_open("links", "Elsewhere", "Links"), f'<p>{esc(d["intro"])}</p>',
-           '<p>The YouTube channels the videos come from are all in <a href="#ref-video-channels">About › Video channels</a>, each with why it’s included.</p>']
+           '<p>The YouTube channels the videos come from are all in <a href="#ref-video-channels">Video channels</a>, each with why it’s included.</p>']
     nav = [(1, "links", "Links", "links")]
     for g in d["groups"]:
         gid = "links-" + slug(g["title"])
@@ -180,11 +177,11 @@ def md_block(text):
 
 
 def channels_section():
-    """About > Sources and credits > Video channels (data/channels.json): for each YouTube channel, who runs it,
+    """Video channels, at the end of the Techniques tab (data/channels.json): for each YouTube channel, who runs it,
     its lineage and style, and why it's here. Video counts are COUNT markers, filled in by finish.channel_counts."""
     d = load("channels.json")
     clean = lambda t: re.sub(r"\s*\(see \"Labels to check\"\)", "", t)
-    out = [heading(3, "ref-video-channels", "Video channels"),
+    out = [heading(2, "ref-video-channels", "Video channels"),
            '<p>Every video comes from one of these YouTube channels. Each is here because its teachers stand in one of the '
            'lines the library follows, or show a technique clearly. A video is tagged by its teacher’s line: '
            '<span class="lbl iw">Iwama</span> for Morihiro Saito’s line, <span class="lbl kai">Kai</span> for Takemusu '

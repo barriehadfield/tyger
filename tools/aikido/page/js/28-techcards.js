@@ -157,12 +157,11 @@ var TCICON = { '': '\u25b8', v: '\u25b8', w: '\u2713', s: '\u2605', x: '\u2717' 
 function paintCards() {
   (TCARDS || []).forEach(function (t) {
     var c = t.c,
-      ls = t.cb ? lvState(t.cb) : { l: 0, t: 0, due: false };
+      ls = t.cb ? lvState(t.cb) : { l: 0, t: 0 };
     c.dataset.lv = t.lv.dataset.lv = ls.l;
     t.lv.querySelector('b').textContent = ls.l ? LVNAME[ls.l] : 'Not started';
     var w = t.lv.querySelector('.tc-when');
-    w.textContent = ls.l ? ago(ls.t) + (ls.due ? ' \u00b7 due a look' : '') : '';
-    w.classList.toggle('due', ls.due);
+    w.textContent = ls.l ? ago(ls.t) : '';
     if (t.none) return;
     var m = c.querySelector('.tc-m'),
       n = paintMarks(m, t.vids),

@@ -38,7 +38,7 @@ function norm(t) {
 // labels run into the next title, and a space between blocks and cells
 function readable(el) {
   var c = el.cloneNode(true);
-  c.querySelectorAll('.lbl, .src, .lvl, .lvl-when, .lvl-ok, input, button').forEach(function (x) {
+  c.querySelectorAll('.lbl, .src, .lvl, .lvl-when, input, button').forEach(function (x) {
     x.remove();
   });
   c.querySelectorAll('.vid').forEach(function (x) {
@@ -62,7 +62,7 @@ var UNITS = [],
     sub = '';
   document
     .querySelectorAll(
-      'main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p, #about-sources h2, #about-sources h3, #about-sources tbody tr, #about-sources li, #about-sources p'
+      'main h1, main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
     )
     .forEach(function (el) {
       var tg = el.tagName;
@@ -71,7 +71,8 @@ var UNITS = [],
           ? headName(el)
           : el.textContent.replace(/^\s*#/, '').trim();
       }
-      if (tg === 'H2') {
+      // a section's h1 (Links, Sources and credits…) names what follows until its first h2
+      if (tg === 'H1' || tg === 'H2') {
         sec = ht();
         sub = '';
         return;

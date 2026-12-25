@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from .config import SKIP_TERMS, EXTRA, TECH, tech_for, tk_attr
 from .markers import TAG
 from .markup import esc, heading, plain_text, slug, strip_tags, tab_open
-from .text import CTX, BACKLINKS, inline, xlink
+from .text import CTX, inline, xlink
 from .videos import videos
 
 
@@ -36,7 +36,7 @@ ROWS = []       # stage-table rows: dict(id, name, first, section, iw, kai)
 # for the Syllabus tab (sitegen/syllabus.py), collected while the Grades tab is built:
 SYL = {}        # syllabus heading id -> [(grade, [checklist <li> html])], from the grade checklists
 SYL_REF = {}    # syllabus heading id -> [(grade, html)], the "for reference" rows (Dan grades)
-STAGES = []     # grade map rows: dict(n, iw, kai, new)
+STAGES = []     # grade map rows: dict(n, iw, kai)
 STAGE_ROWS = {} # stage number -> [dict(id, name, techs, iw, kai)], each style's cell html (notes, then videos)
 GLOSS_TABLE_HEADS = {"Japanese", "Technique", "Term", "Form", "Principle", "Level", "Iwama"}
 DEF_HEADS = ("In English", "What it does", "What it means", "Meaning", "What it is", "English")
@@ -208,10 +208,6 @@ class Builder:
                 CTX["seen"] = set()
                 inner = "".join(f'<div class="cp">{para_html(p, True)}</div>' for p in c if p.tag == "paragraph")
                 CTX["seen"] = None
-                if did and i == len(cells) - 1:
-                    bl = BACKLINKS.get(did, {})
-                    if bl:
-                        inner += '<div class="seen">Appears in: ' + " · ".join(xlink(k, esc(v.split(":")[0] if re.match(r"(Stage|Step) \d", v) else v)) for k, v in list(bl.items())[:12]) + "</div>"
                 if i == 1 and heads[:2] == ["Grade", "Items"] and CTX["section"] and CTX["section"][0] == "grades-grade-checklists":
                     if re.search(r"for reference", first, re.I):
                         SYL_REF.setdefault(self.syllabus(), []).append((first, inner))
@@ -228,9 +224,9 @@ class Builder:
             sec = CTX["section"]
             if prefix == "grades" and heads and heads[0] == "Technique" and sec and sec[0].startswith("grades-stage"):
                 rid = self.stage_row(cells, tds, first, sec)
-            if sec and sec[0] == "grades-grade-map" and heads[:3] == ["Stage", "Iwama", "Kai"] and len(tds) > 3:
+            if sec and sec[0] == "grades-grade-map" and heads[:3] == ["Stage", "Iwama", "Kai"] and len(tds) >= 3:
                 plain = [plain_text(c) for c in cells]
-                STAGES.append(dict(n=plain[0], iw=plain[1], kai=plain[2], new=unwrap_td(tds[3])))
+                STAGES.append(dict(n=plain[0], iw=plain[1], kai=plain[2]))
             if prefix == "path" and heads and heads[0] in ("When", "Japanese") and tds:
                 # etiquette and class words: their own tick, never a technique's (seiza here is not shikko)
                 tds[0] = self.row_check(tds[0], " ".join([plain_text(c) for c in cells[:2]]), plain=True)

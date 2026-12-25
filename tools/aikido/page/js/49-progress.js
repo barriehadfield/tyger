@@ -1,5 +1,5 @@
-// The Progress tab: a training diary from the levels (20-ticks.js). At the top, how many things are at each level
-// and what is due a revisit (oldest first); below, every level set or confirmed, newest first, grouped by day.
+// The Progress tab: a training diary from the levels (20-ticks.js). At the top, how many things are at each level;
+// below, everything with a level, grouped by level, and the full history, newest first, grouped by day.
 // Any name opens that technique's dialog, or jumps to the item's place in the Syllabus tab.
 var paintProg = (function () {
   var box = document.querySelector('#progress .prog-in');
@@ -44,10 +44,10 @@ var paintProg = (function () {
     });
     return NAMES;
   }
-  // an element's words, without the level control (its buttons, date and confirm) inside it
+  // an element's words, without the level control (its buttons and date) inside it
   function plain(e) {
     var x = e.cloneNode(true);
-    x.querySelectorAll('.lvl, .lvl-when, .lvl-ok, input, .vid, .anchor').forEach(function (y) {
+    x.querySelectorAll('.lvl, .lvl-when, input, .vid, .anchor').forEach(function (y) {
       y.remove();
     });
     return x.textContent.replace(/\s+/g, ' ').trim();
@@ -106,125 +106,7 @@ var paintProg = (function () {
       ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
       : 'date not recorded';
   }
-  // what's due a revisit, oldest first (no date recorded counts as oldest); and what comes due next
-  function dueList() {
-    var th = things(),
-      due = [],
-      soon = [];
-    Object.keys(th).forEach(function (k) {
-      var l = lvk(k),
-        t = since(k);
-      if (!l) return;
-      var at = t + LVDUE[l] * DAY;
-      (!t || Date.now() > at ? due : soon).push({ k: k, l: l, t: t, at: at });
-    });
-    var by = function (f) {
-      return function (a, b) {
-        return a[f] - b[f];
-      };
-    };
-    return { due: due.sort(by('t')), soon: soon.sort(by('at')) };
-  }
-  // Look at this again: the oldest thing due, one at a time. Watch it (or go to it), then set its level or confirm
-  // it; it's then no longer due and the next one shows. Skip moves on without recording anything.
-  var skipped = {};
-  function nextCard(d) {
-    var th = things(),
-      card = el('div', 'prog-rev'),
-      todo = d.due.filter(function (x) {
-        return !skipped[x.k];
-      });
-    if (!d.due.length) {
-      card.classList.add('none');
-      card.appendChild(el('h2', '', 'Nothing to look at again right now'));
-      if (d.soon.length) {
-        var p = el('p', 'prog-rev-w', 'Coming up: ');
-        d.soon.slice(0, 3).forEach(function (x, i) {
-          if (i) p.appendChild(document.createTextNode(', '));
-          p.appendChild(nameBtn(th[x.k]));
-          var days = Math.max(1, Math.ceil((x.at - Date.now()) / DAY));
-          p.appendChild(document.createTextNode(' in ' + days + (days > 1 ? ' days' : ' day')));
-        });
-        card.appendChild(p);
-      } else
-        card.appendChild(
-          el('p', 'prog-rev-w', 'Set a level on something and it comes back here when it is due a revisit.')
-        );
-      return card;
-    }
-    card.appendChild(el('div', 'prog-rev-h', d.due.length + ' to look at again \u00b7 oldest first'));
-    if (!todo.length) {
-      card.appendChild(el('p', 'prog-rev-w', 'You have skipped the rest.'));
-      var again = el('button', 'prog-skip', 'Start again from the oldest');
-      again.type = 'button';
-      again.onclick = function () {
-        skipped = {};
-        render();
-      };
-      card.appendChild(again);
-      return card;
-    }
-    var x = todo[0],
-      it = th[x.k];
-    card.appendChild(el('h2', '', it.name));
-    if (it.tech) {
-      var sub = document.getElementById('tech-' + it.tech).nextElementSibling;
-      if (sub && sub.classList.contains('sub')) {
-        var s = sub.cloneNode(true);
-        s.querySelectorAll('a').forEach(function (a) {
-          a.remove();
-        });
-        card.appendChild(el('p', 'prog-rev-m', s.textContent.replace(/[\s\u00b7]+$/, '')));
-      }
-    }
-    card.appendChild(
-      el(
-        'p',
-        'prog-rev-w',
-        LVNAME[x.l] +
-          (x.t ? ' on ' + short(x.t) + ', ' + ago(x.t) : ', date not recorded') +
-          ' \u00b7 ' +
-          it.where
-      )
-    );
-    var act = el('div', 'prog-rev-a'),
-      vids = it.tech && typeof techVids === 'function' && techVids(it.tech).length,
-      go = nameBtn(it);
-    go.className = 'prog-n prog-go';
-    go.textContent = vids ? 'Watch the videos' : 'Go to it';
-    act.appendChild(go);
-    var lab = el('label', 'happy'),
-      cb = document.createElement('input');
-    cb.type = 'checkbox';
-    if (it.tech) cb.dataset.techs = it.tech;
-    else cb.dataset.key = x.k.slice('aikido-chk-'.length);
-    lab.appendChild(cb);
-    act.appendChild(lab);
-    lvlize(cb, true);
-    var skip = el('button', 'prog-skip', 'Skip');
-    skip.type = 'button';
-    skip.onclick = function () {
-      skipped[x.k] = 1;
-      render();
-    };
-    act.appendChild(skip);
-    card.appendChild(act);
-    return card;
-  }
-  // the number due, on the Progress tab button, so it shows from anywhere
-  function badge(n) {
-    var t = document.querySelector('.tabsw button[data-tab="prog"]');
-    if (!t) return;
-    var b = t.querySelector('.tab-n');
-    if (!b) {
-      b = el('span', 'tab-n');
-      t.appendChild(b);
-    }
-    b.hidden = !n;
-    b.textContent = n;
-    t.title = n ? n + ' to look at again' : '';
-  }
-  // when a key reached its current level: its latest diary entry that set that level (not a confirmation)
+  // when a key reached its current level: its latest diary entry that set that level (not an old confirmation)
   function reached(k, l) {
     var t = 0;
     logAll().forEach(function (e) {
@@ -241,9 +123,7 @@ var paintProg = (function () {
         return b.t - a.t;
       });
     var d = el('details', 'prog-hist');
-    d.appendChild(
-      el('summary', '', 'Full history: every change and confirmation, by day (' + evs.length + ')')
-    );
+    d.appendChild(el('summary', '', 'Full history: every change, by day (' + evs.length + ')'));
     var day = null;
     evs.slice(0, limit).forEach(function (e) {
       var dn = e.t ? dayName(e.t) : 'Before dates were kept';
@@ -266,6 +146,7 @@ var paintProg = (function () {
       what.appendChild(nameBtn(th[e.k]));
       what.appendChild(el('span', 'where', ' · ' + th[e.k].where));
       r.appendChild(what);
+      // confirmations, written by older versions
       if (e.c) ch.appendChild(document.createTextNode('confirmed ' + LVNAME[v]));
       else {
         ch.appendChild(document.createTextNode((p ? LVNAME[p] : '—') + ' → '));
@@ -330,8 +211,6 @@ var paintProg = (function () {
     var th = things(),
       keys = Object.keys(th),
       n = [0, 0, 0, 0, 0],
-      dl = dueList(),
-      due = dl.due,
       at = [[], [], [], [], []];
     keys.forEach(function (k) {
       var l = lvk(k);
@@ -358,11 +237,10 @@ var paintProg = (function () {
       el(
         'p',
         'prog-lead',
-        'Where you are with each technique and item: its level, and the date it got there. Anything not looked at for a while comes up to look at again: Aware and Learnt after 2 weeks, Practised after 4, Confident after 3 months.'
+        'Where you are with each technique and item: its level, and the date it got there.'
       )
     );
-    box.appendChild(nextCard(dl));
-    // the tiles: how many at each level (click one to show only that level), and how many are due
+    // the tiles: how many at each level (click one to show only that level)
     var sum = el('div', 'prog-sum');
     [1, 2, 3, 4].forEach(function (l) {
       var t = el('button', 'prog-tile l' + l + (filter === l ? ' on' : ''));
@@ -375,28 +253,13 @@ var paintProg = (function () {
       };
       sum.appendChild(t);
     });
-    var dt = el('button', 'prog-tile ld' + (filter === 'due' ? ' on' : ''));
-    dt.type = 'button';
-    dt.onclick = function () {
-      filter = filter === 'due' ? 'all' : 'due';
-      render();
-    };
-    dt.appendChild(el('div', 'n', due.length));
-    dt.appendChild(el('div', 'l', 'Due a revisit'));
-    sum.appendChild(dt);
     box.appendChild(sum);
-    // by level, Aware first; in each, newest to reach it first (or, with Due picked, what's due, oldest first)
+    // by level, Aware first; in each, newest to reach it first
     var any = false;
-    if (filter === 'due') {
-      at = [[], [], [], [], []];
-      due.forEach(function (d) {
-        at[d.l].push({ k: d.k, l: d.l, t: d.t, old: 1 });
-      });
-    }
     [1, 2, 3, 4].forEach(function (l) {
-      if (filter !== 'all' && filter !== 'due' && filter !== l) return;
+      if (filter !== 'all' && filter !== l) return;
       var list = at[l].sort(function (a, b) {
-        return filter === 'due' ? a.t - b.t : b.t - a.t;
+        return b.t - a.t;
       });
       if (!list.length) return;
       any = true;
@@ -414,16 +277,7 @@ var paintProg = (function () {
         what.appendChild(nameBtn(th[x.k]));
         what.appendChild(el('span', 'where', ' · ' + th[x.k].where));
         r.appendChild(what);
-        var w = el('span', 'ch', x.t ? ago(x.t) : 'date not recorded');
-        if (
-          dl.due.some(function (d) {
-            return d.k === x.k;
-          })
-        ) {
-          w.textContent += ' · due';
-          w.classList.add('due');
-        }
-        r.appendChild(w);
+        r.appendChild(el('span', 'ch', x.t ? ago(x.t) : 'date not recorded'));
         rows.push(r);
       });
       addRows(g, rows, 'lv' + l + filter);
@@ -436,9 +290,7 @@ var paintProg = (function () {
           'prog-empty',
           filter === 'all'
             ? 'Nothing yet. Set a level on any technique or item (Aware, Learnt, Practised, Confident) and it appears here, dated.'
-            : filter === 'due'
-              ? 'Nothing is due a revisit.'
-              : 'Nothing at ' + LVNAME[filter] + ' yet.'
+            : 'Nothing at ' + LVNAME[filter] + ' yet.'
         )
       );
     if (filter !== 'all') {
@@ -563,7 +415,6 @@ var paintProg = (function () {
     if (b && b.dataset.go) jump(b.dataset.go);
   });
   var paint = function () {
-    badge(dueList().due.length);
     if (!box.closest('section').hidden) render();
   };
   // (when the page opens on #progress the tab is already showing)

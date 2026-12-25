@@ -1,11 +1,11 @@
 """The Syllabus tab: everything about grades and progress, laid out by grade. The Techniques tab has everything else.
 
-    About the two syllabuses (folded): the Grades intro, how the styles differ, the grade map, what each looks for
+    About the two syllabuses (folded): the two syllabuses with their links, the grade map, where the Kai extra rows come from
     Pills: Getting started (the Steps) · Stage 1 … Stage 6 · Dan
-    A stage: what's new and where the clubs differ, then Iwama and Kai side by side, each grade's items as cards
+    A stage: Iwama and Kai side by side, each grade's items as cards (no comparison text: Barrie's rule, Dec 2026)
 
 Each card is one syllabus item, from the grade checklists, with the same data-techs / data-key tick as everywhere.
-An item about a technique also shows the technique's meaning, the stage table's note for it ("At this stage") and
+An item about a technique also shows the technique's meaning, and
 that style's videos, starting with the ones the stage table picks (page/js/48-syllabus.js fills in the rest from
 the Techniques tab). A stage-table note that fits no item goes under "Also at this stage" in its column.
 
@@ -87,8 +87,6 @@ class Card:
                f'<div class="syl-head">{head}{" " if head else ""}<span class="syl-form">{self.text}</span></div>']
         if len(self.techs) == 1:
             out.append(f'<div class="syl-mean">{esc(meaning(self.techs[0]))}</div>')
-        for n in self.notes:
-            out.append(f'<div class="syl-note"><b>At this stage</b> {n}</div>')
         if len(self.techs) == 1:
             out.append(f'<div class="syl-vids" data-tech="{self.techs[0]}" data-c="{self.c}"><div class="syl-pref" hidden>{"".join(self.pref)}</div></div>')
         out.append("</div></li>")
@@ -158,9 +156,9 @@ def syllabus_section(parts):
     if not STAGES or not SYL:
         return ""
     g = parts["grades"]
-    stage_paras = lambda n: "".join(b for h, t, b in g if h == f"grades-stage-{n}" and t == "paragraph" and not b.startswith("<h"))
-    intro = "".join(b for h, t, b in g if h in (None, "grades-how-the-two-styles-differ", "grades-grade-map")
-                    or (h == "grades-grade-checklists" and t == "paragraph"))
+    # the grade checklists' own headings stay in the Grades tab; only their lead paragraph joins the intro
+    intro = "".join(b for h, t, b in g if h in (None, "grades-grade-map")
+                    or (h == "grades-grade-checklists" and t == "paragraph" and not b.startswith("<h")))
     path = fold_sections(parts["path"])
     pills, panels = [], []
     pills.append('<button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
@@ -169,10 +167,7 @@ def syllabus_section(parts):
         cols = "".join(stage_column(i, c, name, hid, about, grades_in(st[c])) for c, name, hid, about, *_ in STYLES)
         iw, kai = st["iw"].replace(" kyu", ""), re.sub(r"(?i)^basics.*", "basics", st["kai"]).replace(" kyu", "")
         pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span><i class="c-iw">Iwama {esc(iw)}</i><i class="syl-sep"> · </i><i class="c-kai">Kai {esc(kai)}</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
-        new = re.sub(r"</?div[^>]*>", " ", st["new"]).strip()
         panels.append(f'<div class="syl-stage" id="syllabus-{i}" data-stage="{i}" hidden><h2 class="vh">Stage {i} · Iwama {esc(st["iw"])} · Kai {esc(st["kai"])}</h2>'
-                      f'<div class="syl-top"><p class="syl-new"><b>What’s new:</b> {new}</p>'
-                      + (f'<details class="fold fold-s"><summary>More about this stage</summary>{stage_paras(i)}</details>' if stage_paras(i) else "") + '</div>'
                       f'<div class="syl-cols">{cols}</div></div>')
     # the Dan grades, for reference only (no checkboxes)
     n = len(STAGES) + 1
@@ -183,5 +178,5 @@ def syllabus_section(parts):
     panels.append(f'<div class="syl-stage" id="syllabus-{n}" data-stage="{n}" hidden><h2 class="vh">Dan grades, for reference</h2>'
                   f'<p class="syl-new">What each syllabus asks for at the first Dan grade. There is nothing to tick here.</p><div class="syl-cols">{cols}</div></div>')
     return (f'<section id="syllabus" class="syl" hidden>{picker()}'
-            f'<details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses: how the styles differ, the grade map, what each looks for</summary>{intro}</details>'
+            f'<details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses</summary>{intro}</details>'
             f'<div class="syl-pills" role="tablist" aria-label="Stage">{"".join(pills)}</div>{"".join(panels)}</section>')

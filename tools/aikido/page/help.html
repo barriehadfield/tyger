@@ -1,5 +1,5 @@
 <!-- The About page (#help: the id stays from when it was called Help), opened from the About button in the top bar.
-     Sources and credits, with the Video channels table, is put in at the "sources" comment below, by sitegen/page.py. Included by sitegen/page.py.
+     Included by sitegen/page.py.
      Keep it true: whenever the site's behaviour changes, update this page in the same change (see CLAUDE.md). -->
 <div class="help-in">
 <p class="help-kicker">About</p>
@@ -7,153 +7,53 @@
 <p class="help-lead">How the library works, where its videos come from, and the terms. Spotted a mistake? See <a href="#help-feedback">Feedback</a>.</p>
 
 <nav class="help-toc" aria-label="On this page">
-<a href="#help-styles">The two styles</a><a href="#help-around">Getting around</a><a href="#help-techniques">Techniques tab</a><a href="#help-syllabus">Syllabus tab</a><a href="#help-videos">Watching videos</a><a href="#help-levels">Levels</a><a href="#help-progress">Progress tab</a><a href="#help-sync">Signing in</a><a href="#help-privacy">Usage and privacy</a><a href="#help-keys">Shortcuts</a><a href="#help-feedback">Feedback</a><a href="#ref-sources-and-credits">Sources and credits</a><a href="#ref-video-channels">Video channels</a><a href="#help-about">Terms</a>
+<a href="#help-videos">The videos</a><a href="#help-techniques">Techniques</a><a href="#help-syllabus">Choosing a syllabus</a><a href="#help-levels">Levels and Progress</a><a href="#help-search">Search</a><a href="#help-sync">Signing in</a><a href="#help-privacy">Usage and privacy</a><a href="#help-feedback">Feedback</a><a href="#help-about">Terms</a>
 </nav>
 
-<section id="help-styles">
-<h2>The two styles: Iwama and Kai</h2>
-<p>Everything here is about two lines of aikido. Both call their aikido <i>takemusu</i>, and both come from the founder, Morihei Ueshiba, but through different students (Source: <a href="https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf" target="_blank" rel="noopener noreferrer">TIA Europe syllabus</a>; <a href="https://takemusuaikidokai.org/history/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai history</a>).</p>
-<div class="help-two">
-<div class="help-style iw"><h3>Iwama</h3><p>Taught through Morihiro Saito, who taught at the founder's dojo in Iwama. The TAE syllabus names four levels of practice that Saito used: hard, solid basics (<i>kata kihon</i>), supple basics (<i>yawarakai kihon</i>), flowing (<i>nagare</i>) and <i>ki no nagare</i> (Source: <a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer">TAE syllabus</a>). Body techniques and weapons are trained together, with stress on their close connection (Source: <a href="https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf" target="_blank" rel="noopener noreferrer">TIA Europe syllabus</a>). Grades follow the Traditional Aikido Europe syllabus, 6th kyu upwards.</p></div>
-<div class="help-style kai"><h3>Kai</h3><p>Takemusu Aikido Kai, taught through Suzuki Toshinobu's line (Source: <a href="https://takemusuaikidokai.org/history/" target="_blank" rel="noopener noreferrer">Takemusu Aikido Kai history</a>). The Norwich club says takemusu aikido involves the spontaneous development of responses to aggression (Source: <a href="https://www.takemusu-aikido-kai-norwich.com/" target="_blank" rel="noopener noreferrer">Kai club website</a>). Its syllabus has sword (bokken) and staff (jo) work from 7th kyu (Source: <a href="https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf" target="_blank" rel="noopener noreferrer">Kai club syllabus</a>). Grades follow the club's own syllabus, 7th kyu upwards.</p></div>
-</div>
-<p>The two are shown in their own colours wherever they appear: <span class="lbl iw">Iwama</span> in orange and <span class="lbl kai">Kai</span> in teal. Videos from anywhere else are tagged <span class="lbl oth">Aikido</span> and kept under <b>Other styles</b>. They belong to neither syllabus. The fuller comparison (lineage, what each style means by <i>takemusu</i>, how grading works) is in <a href="#grades-how-the-two-styles-differ">How the two styles differ</a>.</p>
-<h3>Choosing a syllabus</h3>
-<p>At the top of the <b>Syllabus</b> tab, tick the syllabus you follow: the <b>Traditional Aikido Europe grading syllabus</b> (Iwama) or the <b>Takemusu Aikido Kai syllabus</b>, or both to see them side by side. Each links to the official document. You first choose in the welcome window, and the library remembers your choice. If you follow neither, choose <b>No syllabus</b>: the Syllabus tab is hidden. You can change it here too:</p>
+<section id="help-videos">
+<h2>The videos</h2>
+<p>About 650 YouTube videos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. They come from TAE, the Takemusu Aikido Online Dojo, the Kai headquarters in Japan, archive footage of Morihiro Saito and dojos in Europe and elsewhere. Each channel is listed under <a href="#ref-video-channels">Video channels</a>.</p>
+<p>Each video is tagged by its teacher's line: <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span>, or <span class="lbl oth">Aikido</span> for other styles. After the tag comes the YouTube channel.</p>
+<p>Videos play here in YouTube's player, with controls for speed (1×, ½×, ¼×), back 5 seconds and full screen. <kbd>Space</kbd> plays or pauses and <kbd>←</kbd> <kbd>→</kbd> skip 5 seconds. The ↗ button, or <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-click, opens the video on YouTube; videos whose owners block playing elsewhere always do. A <span class="help-q">?</span> after a title means its filing is unsure: click it to copy the link and tell me where it belongs.</p>
+<p>Under a playing video you can mark it <span class="help-b mk w">✓ Watched</span>, <span class="help-b mk s">★ Favourite</span> or <span class="help-b mk x">✗ Not useful</span>. A video you play here for 10 seconds (or to its end, if shorter) counts as viewed and is marked Watched, unless you've already marked it.</p>
+</section>
+
+<section id="help-techniques">
+<h2>Techniques</h2>
+<p>The Techniques tab has a card per technique: your level, one mark per video (a dim ▸ not yet viewed, a bright ▸ viewed, or your mark), how many are left to watch, and <span class="help-b hb">▶ Watch</span>, which opens the first video you haven't viewed (<b>Watch again</b> once you've seen them all). Below the techniques are More videos by topic, the Index by attack, Reference, Links, and Sources and credits.</p>
+<p>Name colours say who uses a name: <span class="niw">orange</span> the TAE syllabus or an Iwama source, <span class="nkai">teal</span> the Kai syllabus or club, <span class="noth">purple</span> neither.</p>
+<p>Sources are shown in smaller grey text, like this: (Source: …). In a technique's notes, a number such as [1] links to the source listed under them.</p>
+</section>
+
+<section id="help-syllabus">
+<h2>Choosing a syllabus</h2>
+<p>The Syllabus tab lists what each grade asks for, stage by stage. Choose which syllabus it shows here or at the top of that tab, or both side by side. No syllabus hides the tab. The choice changes only the Syllabus tab: everything else shows every style.</p>
 <div class="help-syl" role="group" aria-label="Syllabus">
 <label class="iw"><input type="checkbox" value="iw"> Traditional Aikido Europe</label>
 <label class="kai"><input type="checkbox" value="kai"> Takemusu Aikido Kai</label>
 <label class="none"><input type="checkbox" value="none"> No syllabus</label>
 </div>
-<ul>
-<li>The choice changes only the Syllabus tab: its stages, grades and cards.</li>
-<li>The Techniques tab, the video window, search and Progress always show every style's videos, each tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span>.</li>
-<li>On the Syllabus tab at least one syllabus stays ticked; to hide the tab, choose No syllabus here.</li>
-</ul>
-</section>
-
-<section id="help-around">
-<h2>Getting around</h2>
-<p>The top bar has three tabs, each with one job. <span class="help-seg tabs"><span>Techniques</span><span>Syllabus</span><span>Progress</span></span> This page is the <span class="help-b hb">About</span> button beside them (an <span class="help-b hb"><i>i</i></span> on phones).</p>
-<dl class="help-dl">
-<dt>Techniques</dt><dd>What each thing <em>is</em>: every technique with its meaning, notes and videos, plus attacks, reference and links.</dd>
-<dt>Syllabus</dt><dd>What to learn <em>when</em>: Getting started, then the stages grade by grade, for the syllabus you choose at the top of the tab (or both side by side).</dd>
-<dt>Progress</dt><dd>How you're <em>doing</em>: what to look at again, and where each technique is: its level and the date it got there.</dd>
-</dl>
-<ul>
-<li><b>Search</b> (press <kbd>/</kbd> from anywhere). Start typing a technique, attack, term, video channel (its name or its YouTube handle, such as @AikidoVirtualDojo) or grade ("5th kyu"). Matching names come first, then every table row, list item and paragraph that mentions it. Click a result, or use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, to jump straight there.</li>
-<li><b>Dashed underlines</b> mark a Japanese term or technique. On a computer, hover to see a short definition. On a phone, tap once for the definition and tap again to follow its link. Clicking a technique name opens its videos.</li>
-<li><b>The side menu</b> (Techniques tab) lists every section and technique. On a phone it's behind the <span class="help-b">☰</span> button. Dots next to a technique show its level.</li>
-<li><b>Back</b> returns you to where you were, after any jump, tab switch or video.</li>
-<li><b>Folded sections</b> (▸) keep long reading out of the way. Click the heading to open one.</li>
-</ul>
-</section>
-
-<section id="help-techniques">
-<h2>The Techniques tab</h2>
-<p>Techniques are grouped as Foundations, Pins, Throws, Weapons, Ways of practising and Taking weapons. Each technique has:</p>
-<ul>
-<li>its name, with the other style's spelling where it differs (<i>kote gaeshi / kotegaeshi</i>), and a one-line meaning. A name's colour says who uses it: <span class="niw">orange</span> if the TAE syllabus or an Iwama source does (also when both syllabuses' sources do), <span class="nkai">teal</span> if the Kai syllabus or the Kai club's grading pages do, and <span class="noth">purple</span> if neither does;</li>
-<li>a card with your <a href="#help-levels">level</a> for it and when you last set or confirmed it (<b style="color:var(--due)">due a look</b> when it's time to revisit);</li>
-<li>one mark per video, in the order the video window lists them (Iwama, Kai, then other styles): a dim <b style="color:#5f5f5f">▸</b> still to watch, a bright <b style="color:#ececec">▸</b> viewed, or your mark if you gave one: <b style="color:#8fd694">✓</b> watched, <b style="color:#f5c542">★</b> favourite, <b style="color:#e57373">✗</b> not useful. Beside them, how many are left to watch, and below, how many come from each style and when you last viewed one;</li>
-<li>a <span class="help-b hb">▶ Watch</span> button. It opens the video window at the first video you haven't viewed yet. Once you've viewed them all it says <b>Watch again</b> and opens a favourite, or else the video you viewed longest ago. The window holds everything else: every video, the level buttons and confirm button, and <b>About this technique</b>, the researched notes. Each point ends with a number in brackets, such as [1], which links to its source; the numbered sources are listed under the points. Across the site, sources are shown in smaller grey text, like this: (Source: …). A point about how Iwama or Kai practise comes from a source of that style (for Iwama, such as Traditional Aikido Europe or Morihiro Saito's interviews; for Kai, the Norwich club or Takemusu Aikido Kai). A point about what a word means or general history may cite a general source. Kai has little written material online, so many techniques have no Kai notes.</li>
-</ul>
-<p>A technique with no videos yet gets the same card, saying <b>No videos yet</b> (with a link to suggest one). Its level buttons and About sit in the card itself.</p>
-<p>Below the techniques: <b>Index by attack</b> (every technique the syllabuses name with a grab or strike, listed under it), <b>More videos by topic</b>, <b>Reference</b> (footwork, positions, attacks, versions and levels, weapons, principles, the two organisations and <a href="#ref-seminars">Seminars</a>) and <b>Links</b> to the clubs, syllabuses and reading. In Reference's tables, a technique's name opens its video window.</p>
-</section>
-
-<section id="help-syllabus">
-<h2>The Syllabus tab</h2>
-<p>At the very top, <b>Showing</b> picks the syllabus: tick the <b>Traditional Aikido Europe grading syllabus</b>, the <b>Takemusu Aikido Kai syllabus</b>, or both. Each has a <b>syllabus ↗</b> link to the official document. Everything below follows that choice (see <a href="#help-styles">Choosing a syllabus</a>).</p>
-<p>The row of pills under it picks a stage. The four thin lines under each pill show your progress through it (see <a href="#help-levels">Levels</a>). A ✓ appears when everything in the stage is Confident.</p>
-<dl class="help-dl">
-<dt>Getting started</dt><dd>For your first months. <b>In the dojo</b> is Barrie's own account of how class starts and ends at his two clubs, and the words you'll hear. Then come <b>Steps 1–5</b>, the path to a first grading, with practice rows you can mark as you go.</dd>
-<dt>Stage 1 to 6</dt><dd>Each stage pairs Iwama and Kai grades of similar difficulty; the pairing is this site's suggestion, not an official match. The pill names the grade in each syllabus you show, e.g. "Iwama 5th", or "Iwama 5th · Kai 7th" with both. It opens with <b>What's new</b>, a line on what this stage adds. <b>More about this stage</b> (folded) explains where the syllabuses differ.</dd>
-<dt>Dan</dt><dd>Black-belt requirements, for reference.</dd>
-</dl>
-<p>Under each stage come the grades of the syllabus you show (with both ticked, Iwama and Kai sit side by side). Each grade shows how many of its items you have at each level. Every item is a card:</p>
-<ul>
-<li>Click the <b>technique name</b> to open its videos in that style.</li>
-<li><b>At this stage</b> says what this grade asks of the technique: which grab, which version.</li>
-<li>The videos listed are the ones picked for that stage, in that style, each with its mark in front (a dim ▸ until you've viewed it). Under them, as on the Techniques cards: one mark for each of the technique's videos in that style, how many are left to watch, and <span class="help-b hb">▶ Watch</span>, which opens the next one you haven't viewed (<b>Watch again</b> once you've seen them all). <b>N in other styles</b> opens the rest. Each grade's heading also says how many of its videos are still to watch.</li>
-<li><b>Also at this stage</b> lists the smaller items: forms, rolls, weapons drills. They have levels too.</li>
-</ul>
-<p>At the top of the tab, <b>About the two syllabuses</b> (folded) holds the grade map, which lines up every Iwama and Kai grade.</p>
-</section>
-
-<section id="help-videos">
-<h2>Watching videos</h2>
-<p>Clicking any video plays it here, in a window over the page, instead of sending you to YouTube. Under the video is this control bar:</p>
-<div class="help-bar" aria-hidden="true"><span class="help-b">↺ 5s</span><span class="help-b">❚❚</span><span class="help-b">5s ↻</span><span class="help-t">0:42</span><span class="help-seek"><i></i></span><span class="help-t">3:10</span><span class="help-b">1×</span><span class="help-b mk w">✓</span><span class="help-b">🔊</span><span class="help-b">⛶</span><span class="help-b">↗</span></div>
-<dl class="help-ctl">
-<dt><span class="help-b">↺ 5s</span> <span class="help-b">5s ↻</span></dt><dd>Back or forward 5 seconds. The arrow keys do the same.</dd>
-<dt><span class="help-b">❚❚</span></dt><dd>Play or pause (or press <kbd>Space</kbd>). Drag the timeline to move anywhere in the video.</dd>
-<dt><span class="help-b">1×</span></dt><dd>Speed. Each click goes <b>1×</b> → <b>½×</b> → <b>¼×</b> and back. Use slow motion for footwork.</dd>
-<dt>The video's title</dt><dd>Under the controls: the video that's playing, and the YouTube channel it comes from (click the channel to open it in a new tab), with <span class="help-b mk w">✓ Watched</span> <span class="help-b mk s">★ Favourite</span> <span class="help-b mk x">✗ Not useful</span>. Click one to mark the video; click it again to clear it. The mark then shows next to that video wherever it's listed, and the syllabus cards count how many you've watched.</dd>
-<dt><span class="help-b">🔊</span> <span class="help-b">⛶</span></dt><dd>Sound on or off, and full screen.</dd>
-<dt><span class="help-b">↗</span></dt><dd>Open this video on YouTube.</dd>
-</dl>
-<ul>
-<li><b>Comparing</b>: beside the video are all the other videos for the same technique, in Iwama, Kai and Other columns, so you can switch without closing. A video filed under more than one technique has a tab for each. A video from a syllabus table has a <b>This row</b> tab; one from a list of videos has <b>This section</b>.</li>
-<li><b>Seminars</b>: <a href="#ref-seminars">Reference › Seminars</a> lists whole seminar classes. Where a class's YouTube description says what's taught when, its chapters are folded under it. Click a time such as <span class="semt">4:17</span> to start the class there. While a class plays, its chapters open under it in the list of classes, so they scroll with the list. The heading shows which chapter you're watching ("Chapter 3 of 8 · Shomen uchi sankyo") and moves on as the class plays, with <span class="help-b">‹</span> <span class="help-b">›</span> for the previous and next chapter and every chapter below it to jump to. Click the heading to fold the chapters away; they stay folded until you next open the site.</li>
-<li><b>In seminars</b>: a technique's window lists, under its videos, every seminar chapter that teaches it (e.g. "4:17 Katatedori Shihonage (Omote), Dorset 2022 · Class 2"). Click one to play that class from that moment, without leaving the technique.</li>
-<li><b>Notes and level</b>: the heading beside ✕ names what you're watching: the technique, or the seminar, table row or section. For a technique, the window also shows its meaning, the stage's note, the researched notes and your <a href="#help-levels">level</a>, so you can mark it while you watch. <b>Open this technique on the page</b> takes you to it.</li>
-<li><b>Closing</b>: <span class="help-b x">✕</span>, <kbd>Esc</kbd>, or a click outside. Each video has its own address, so Back reopens a video you've closed, and you can copy the address to share it.</li>
-<li><b>Viewed</b>: a video counts as viewed once it has played for 10 seconds here, or to its end if it's shorter (one that opens on YouTube counts when you open it). At that point it's also marked <span class="help-b mk w">✓ Watched</span>, unless you've already marked it. Change it to ★ or ✗ if you like, or click ✓ to clear it: it won't mark itself again until you next open the site.</li>
-<li><b>Straight to YouTube</b>: hold <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> or <kbd>Shift</kbd> while clicking a video. Some owners don't allow their videos to play on other sites. Those are marked ↗ and always open on YouTube, in a new tab.</li>
-<li><b>A <span class="help-q">?</span> after a video</b> means it may be filed under the wrong technique or style. Click the ? to copy its link, then say where it belongs. While such a video plays, its ? sits in the control bar.</li>
-</ul>
 </section>
 
 <section id="help-levels">
-<h2>Levels: Aware, Learnt, Practised, Confident</h2>
-<p>Every technique and syllabus item can be marked at one of four levels:</p>
-<div class="help-levels">
-<div><span class="lvl" data-lv="1"><button class="on" disabled></button><button disabled></button><button disabled></button><button disabled></button></span><b class="l1">Aware</b><span>You've seen it and know what it is.</span></div>
-<div><span class="lvl" data-lv="2"><button class="on" disabled></button><button class="on" disabled></button><button disabled></button><button disabled></button></span><b class="l2">Learnt</b><span>You've watched it and understand the shape.</span></div>
-<div><span class="lvl" data-lv="3"><button class="on" disabled></button><button class="on" disabled></button><button class="on" disabled></button><button disabled></button></span><b class="l3">Practised</b><span>You've done it on the mat, with a partner.</span></div>
-<div><span class="lvl" data-lv="4"><button class="on" disabled></button><button class="on" disabled></button><button class="on" disabled></button><button class="on" disabled></button></span><b class="l4">Confident</b><span>It's reliable. You could show it at a grading.</span></div>
-</div>
-<ul>
-<li><b>Setting it</b>: click a level, either a dot <span class="lvl" data-lv="3"><button class="on" disabled></button><button class="on" disabled></button><button class="on" disabled></button><button disabled></button></span> or a labelled button <span class="lvl big" data-lv="3"><button class="on" disabled>Aware</button><button class="on" disabled>Learnt</button><button class="on" disabled>Practised</button><button disabled>Confident</button></span>. Click the level you're already at to step back one, e.g. Confident to Practised, or Aware to nothing.</li>
-<li><b>One level per technique.</b> Ikkyo's level is the same on its Techniques card (set it in the video window), every syllabus card, every Steps row, the video window and the menu. Change it anywhere and it changes everywhere.</li>
-<li><b>Items covering several techniques</b> ("kote gaeshi and shiho nage") show the lowest of them. Raising the item raises any below the new level. Stepping it back lowers only the lowest, so a technique you're further on with keeps its level.</li>
-<li><b>Dates</b>: each change is dated. Technique cards and the video window say when ("Practised 6 weeks ago").</li>
-<li><b>Due a revisit</b>: Aware and Learnt after <b>2 weeks</b>, Practised after <b>4 weeks</b>, Confident after <b>3 months</b>. Anything with no date counts as due. Due items are marked in amber.</li>
-<li><b>Confirming</b>: after looking at something again, press <span class="help-b ok">Still confident</span> (or <span class="help-b ok">Practised again today</span>). This records today without changing the level, and the item drops off the due list.</li>
-<li>The site never lowers a level by itself.</li>
-</ul>
+<h2>Levels and Progress</h2>
+<p>Each technique has one level, set with the four dots: <b class="l1">Aware</b>, <b class="l2">Learnt</b>, <b class="l3">Practised</b>, <b class="l4">Confident</b>. Click the level you're at to step back one. The level is the same wherever the technique appears.</p>
+<p>The Progress tab lists everything you've set a level on, with the date it got there, and keeps a history of every change. Its Videos half lists the videos you've marked or viewed. The site never lowers a level by itself.</p>
 </section>
 
-<section id="help-progress">
-<h2>The Progress tab</h2>
-<p>When something is due, the Progress tab shows how many with a <span class="tab-n">3</span> badge, so you can see it from anywhere on the site.</p>
-<ul>
-<li><b>Look at this again</b> at the top shows the oldest thing due, one at a time. Press <span class="help-b go">Watch the videos</span> (or <span class="help-b go">Go to it</span>), then set its level or confirm it. It leaves the list and the next one appears. <span class="help-skip">Skip</span> moves on without recording anything. When nothing's due, it shows what's coming up next.</li>
-<li><b>The tiles</b> count how many things are at each level (Aware, Learnt, Practised, Confident) and how many are due. Click a tile to show only that level, or only what's due (oldest first); click it again to show everything.</li>
-<li><b>By level</b>: below the tiles, every technique and item you've marked, grouped by its level, Aware first. Each shows the date it reached that level and how long ago, newest first, with "due" when it needs another look. Click any name to open its videos, or go to its place in the syllabus.</li>
-<li><b>Techniques | Videos</b> at the top switches between the two halves of the tab. It remembers which you used last. Every list shows its first 10; <span class="help-b">Show more</span> opens the rest.</li>
-<li><b>Videos</b>: tiles for <span class="help-b mk s">★ Favourite</span>, <span class="help-b mk w">✓ Watched</span>, <span class="help-b mk x">✗ Not useful</span> and Viewed. Click one to list those videos, newest first, with the date you marked them. Viewed lists every video you've viewed (see <b>Viewed</b> under Watching videos), on every device you're signed in on. Click a title to play it.</li>
-<li><b>Full history</b>, folded at the bottom, records every change and confirmation, newest first, grouped by day.</li>
-</ul>
+<section id="help-search">
+<h2>Search</h2>
+<p>Press <kbd>/</kbd> to search names, the text of the page, and video titles, channels and teachers.</p>
 </section>
 
 <section id="help-sync">
 <h2>Signing in</h2>
-<p>You don't have to sign in. Without an account, your levels, diary, video marks and the videos you've viewed are kept in this browser on this device.</p>
-<ul>
-<li><b>Why sign in</b>: to have the same progress on your phone and your computer.</li>
-<li><b>How</b>: press <span class="help-b hb">Sign in</span> and choose a name and password. A new name makes a new account, and whatever is already on this device is saved to it. On your other devices, sign in with the same name and password.</li>
-<li><b>What syncs</b>: levels, their dates, the diary, video marks and the videos you've viewed. Your syllabus choice and the tab you were on stay per device.</li>
-<li><b>When</b>: each change is saved a moment after you make it. Your other devices pick it up when you next open the site or come back to its tab. There's no sync button to press.</li>
-<li><b>Signing out</b> keeps everything on this device. It just stops syncing.</li>
-<li>Passwords are stored only in scrambled (hashed) form. If you forget yours, ask for your account to be reset.</li>
-</ul>
+<p>Without signing in, your levels and marks stay in this browser. Sign in with a name and password (a new name makes a new account) to have them on every device. Changes save as you make them. Passwords are stored only in hashed form.</p>
 </section>
 
 <section id="help-privacy">
 <h2>Usage and privacy</h2>
-<p>To learn which videos people find useful, the library counts, anonymously, which videos are viewed and how they're marked (Watched, Favourite or Not useful). It helps decide what to keep, what to drop and what to look for more of.</p>
+<p>To learn which videos people find useful, the library counts, anonymously, which videos are viewed and how they're marked (Watched, Favourite or Not useful).</p>
 <ul>
 <li><b>What's sent</b>: a random number made for this browser, the video's YouTube id, the mark you gave it, and the time. That's all.</li>
 <li><b>What isn't</b>: no name, no email, no IP address kept, no cookies, and nothing about anything else you do on the site or elsewhere. It isn't linked to your account, and nothing is shared with anyone.</li>
@@ -163,39 +63,20 @@
 <p class="help-usage-gpc" id="usage-gpc" hidden>Your browser asks sites not to track you (Global Privacy Control), so nothing is sent.</p>
 </section>
 
-<section id="help-keys">
-<h2>Shortcuts</h2>
-<table class="help-keys">
-<tr><td><kbd>/</kbd></td><td>Search</td></tr>
-<tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td><td>Pick a search result</td></tr>
-<tr><td><kbd>Space</kbd></td><td>Play or pause (video window)</td></tr>
-<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Back or forward 5 seconds (video window)</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Close the video window, popup or search</td></tr>
-<tr><td><kbd>Cmd</kbd>/<kbd>Ctrl</kbd>-click</td><td>Open a video on YouTube instead</td></tr>
-</table>
-</section>
-
 <section id="help-feedback">
 <h2>Feedback</h2>
-<p>Please report:</p>
-<ul>
-<li><b>Something wrong</b>: a broken link, a video that won't play, a mistake in the text.</li>
-<li><b>A video in the wrong place</b>: filed under the wrong technique, tagged with the wrong style, or not very good.</li>
-<li><b>A better video</b>: one that shows a technique more clearly, or fills a gap.</li>
-<li><b>Anything else</b>: what's confusing, what you'd like added, what helps.</li>
-</ul>
-<p>The easiest way to point at a video: copy the page address while it plays (each video has its own), or click its <b>?</b> if it has one.</p>
+<p>Please report anything wrong (a broken link, a video that won't play, a mistake), a video in the wrong place or not much good, a better video, or anything confusing or missing. To point at a video, copy the page address while it plays (each video has its own), or click its <b>?</b>.</p>
 <p><a class="help-mail" href="mailto:barrie@tyger.com?subject=Aikido%20site%20feedback">Email feedback to barrie@tyger.com</a></p>
-<p class="help-foot">This is a private site. It isn't linked from anywhere and search engines are asked not to index it. Videos are linked, not copied, and stay with their owners.</p>
 </section>
 
 <section id="help-sources">
-<!--sources-->
+<h2>Sources and credits</h2>
+<p>Where the syllabuses, notes and videos come from is in <a href="#ref-sources-and-credits">Sources and credits</a> and <a href="#ref-video-channels">Video channels</a>, at the end of the side menu.</p>
 </section>
 
 <section id="help-about">
 <h2>Terms</h2>
-<p>The terms are in the welcome: train under an instructor, no liability, no endorsement, copyright stays with each video's owner.</p>
-<p><button type="button" class="wl-again">Read the welcome and terms again</button></p>
+<p>The terms of use are in the welcome: learn from a qualified teacher, no endorsement or connection, no warranty or liability, and anonymous counting of opened and marked videos.</p>
+<p><button type="button" class="wl-again">Terms of use</button></p>
 </section>
 </div>

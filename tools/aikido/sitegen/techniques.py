@@ -11,7 +11,7 @@ from .config import (FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, 
                      TECHNIQUES, handle, norm_title, techs_matching)
 from .markers import TECH, wrap
 from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_open, video_span
-from .text import GLOSS, link_plain, target_label
+from .text import link_plain
 
 # the syllabuses and glossary the Techniques intro cites for names and meanings
 TAE_SYL = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
@@ -68,8 +68,6 @@ def tech_note(key, names=()):
     out = [f'<details class="tnote"><summary>About this technique</summary><p>{lp(n["summary"])}</p>']
     if n.get("key_points"):
         out.append('<p class="kp">Key points</p><ul>' + "".join(point(k) for k in n["key_points"]) + "</ul>")
-    if n.get("iwama_kai"):
-        out.append(f'<p><span class="niw">Iwama</span> and <span class="nkai">Kai</span>: {lp(n["iwama_kai"])}</p>')
     if srcs:
         out.append('<p class="srcs cite">Sources: ' + " · ".join(
             f'<span class="sn">{i + 1}</span> ' + ext_link(x["url"], esc(x["title"]))
@@ -82,14 +80,12 @@ def tech_note(key, names=()):
 def technique_shell():
     """The section, with a TECH marker per technique for its video table. Returns (html, nav entries)."""
     out = [tab_open("techniques", "Index", "Techniques"),
-           '<p>Every technique, with its videos and your progress. <b>Watch</b> opens them in the video window. Name colours: '
-           '<span class="niw">Iwama (or both)</span>, <span class="nkai">Kai</span>, <span class="noth">other styles</span>. '
-           'The names and short meanings come from the two syllabuses (Source: '
-           + ext_link(TAE_SYL, "TAE syllabus") + "; " + ext_link(KAI_SYL, "Kai club syllabus")
-           + '), the glossary of an Iwama-line syllabus (Source: ' + ext_link(TIA_SYL, "TIA Europe syllabus")
-           + ') and, for names not in any syllabus here, general glossaries (Source: '
-           + ext_link("https://en.wikipedia.org/wiki/Aikido_techniques", "Wikipedia: Aikido techniques") + "; "
-           + ext_link("https://www.earth.northwestern.edu/public/craig/aikido/glossary.html", "Northwestern aikido glossary")
+           '<p><b>Watch</b> opens a technique’s videos. Names: <span class="niw">Iwama (or both)</span>, '
+           '<span class="nkai">Kai</span>, <span class="noth">other</span> (Source: '
+           + ext_link(TAE_SYL, "TAE syllabus") + "; " + ext_link(KAI_SYL, "Kai club syllabus") + "; "
+           + ext_link(TIA_SYL, "TIA Europe syllabus") + "; "
+           + ext_link("https://en.wikipedia.org/wiki/Aikido_techniques", "Wikipedia") + "; "
+           + ext_link("https://www.earth.northwestern.edu/public/craig/aikido/glossary.html", "Northwestern glossary")
            + ').</p>',
            '<p class="tally-line">You’ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>.</p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
@@ -100,11 +96,9 @@ def technique_shell():
         nav.append((2, gid, group.split(":")[0], "techniques"))
         for t in items:
             hid = f"tech-{t.key}"
-            did = next((GLOSS[n.lower()][0] for n, o in t.names if n.lower() in GLOSS and GLOSS[n.lower()][0].startswith(("def-", "ref-", "grades-"))), None)
-            deflink = f' · <a class="x" href="#{did}">{target_label(did)}</a>' if did else ""
             happy = f'<label class="happy"><input type="checkbox" data-techs="{t.key}"> happy with it</label>'
             out.append(heading(3, hid, tech_names(t.names), f' class="tk" data-techs="{t.key}"')
-                       + f'<p class="sub">{esc(t.english)}{deflink}</p>{happy}{tech_note(t.key, t.names)}{wrap(TECH, t.key)}')
+                       + f'<p class="sub">{esc(t.english)}</p>{happy}{tech_note(t.key, t.names)}{wrap(TECH, t.key)}')
             nav.append((3, hid, ("html", tech_names(t.names, short=True)), "techniques"))
     out.append("</section>")
     return "".join(out), nav
@@ -183,10 +177,10 @@ def fill_techniques(page):
                 if HOWCAST[n][0] not in seen[t.key]:
                     seen[t.key].add(HOWCAST[n][0])
                     f["oth"].append(howto_vid(n))
-            # videos picked to lead their column ('first' in techniques.json), in that order
+            # videos picked to lead their column ('first' in techniques.json) in that order, then TAE's own
+            # videos (Barrie, Dec 2026), then the rest in page order (sorted() is stable)
             first = TECH_FIRST.get(t.key, [])
-            if first:
-                rank = lambda v: next((i for i, x in enumerate(first) if f"v={x}" in v), len(first))
-                f = {c: sorted(vs, key=rank) for c, vs in f.items()}
+            rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)), 'data-l="TAE"' not in v)
+            f = {c: sorted(vs, key=rank) for c, vs in f.items()}
             page = page.replace(wrap(TECH, t.key), video_table(f), 1)
     return page

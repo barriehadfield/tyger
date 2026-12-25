@@ -66,16 +66,24 @@ def name_index(nav):
 
 
 def reference(b, ref_html):
-    """Reference gets Seminars (data/seminars.json) at its end. Sources and credits (the end of ref.xml) and its Video
-    channels (data/channels.json) move out to the About page (page/help.html, at its "sources" comment); their ids
-    stay, so links to them still work. Returns (Reference html, its nav, the About sources html, seminar moments)."""
+    """Reference gets Seminars (data/seminars.json) at its end. Sources and credits (the end of ref.xml) and Video
+    channels (data/channels.json) become two sections at the end of the Techniques tab, after Links, each with its
+    own menu entry and keeping its id (ref-sources-and-credits, ref-video-channels, chan-*).
+    Returns (Reference html, its nav, the two sections' html, their nav, seminar moments)."""
     sem_html, sem_nav, sem_tech = seminars_section()
     at = ref_html.index('<h2 id="ref-sources-and-credits"')
     end = ref_html.rindex("</section>")
-    sources_html = f'<div id="about-sources">{ref_html[at:end]}{channels_section()}</div>'
-    moved = set(re.findall(r'id="([^"]+)"', sources_html))
+    body = re.sub(r'^<h2 id="ref-sources-and-credits".*?</h2>\s*', "", ref_html[at:end], flags=re.S)
+    credits_html = ('<section class="tab" id="ref-sources-and-credits"><header class="tabhead"><p class="kicker">Credits</p>'
+                    f'<h1>Sources and credits</h1></header>{body}</section>')
+    credits_nav = [(1, "ref-sources-and-credits", "Sources and credits", "sources")]
+    chan = re.sub(r'^<h2 id="ref-video-channels".*?</h2>\s*', "", channels_section(), flags=re.S)
+    credits_html += ('<section class="tab" id="ref-video-channels"><header class="tabhead"><p class="kicker">Credits</p>'
+                     f'<h1>Video channels</h1></header>{chan}</section>')
+    credits_nav.append((1, "ref-video-channels", "Video channels", "channels"))
+    moved = set(re.findall(r'id="([^"]+)"', ref_html[at:end]))
     refnav = [n for n in b.nav if n[3] == "ref" and n[1] not in moved] + [sem_nav]
-    return ref_html[:at] + sem_html + ref_html[end:], refnav, sources_html, sem_tech
+    return ref_html[:at] + sem_html + ref_html[end:], refnav, credits_html, credits_nav, sem_tech
 
 
 def nav_html(nav):
@@ -116,15 +124,15 @@ def build(path_xml, grades_xml, ref_xml, out):
     ref_html = b.tab(ref_xml, "ref", ("Reference", "Both styles"))
     att_html, att_nav = attack_index()
     tech_html, tech_nav = technique_shell()
-    ref_html, ref_nav, sources_html, sem_tech = reference(b, ref_html)
+    ref_html, ref_nav, credits_html, credits_nav, sem_tech = reference(b, ref_html)
     links_html, links_nav = links_section()
     topics_html = (tab_open("topics", "Videos", "More videos by topic")
                    + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
-    # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links.
+    # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links, Sources and credits, Video channels.
     # Syllabus tab (syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     # The Grades tab stays in the page (between GRADES markers) only until its videos are filed under techniques.
-    main = [tech_html, topics_html, att_html, ref_html, links_html, wrap(GRADES, grades_html)]
-    nav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + ref_nav + links_nav
+    main = [tech_html, topics_html, att_html, ref_html, links_html, credits_html, wrap(GRADES, grades_html)]
+    nav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + ref_nav + links_nav + credits_nav
     nav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in nav]
     today = datetime.date.today().strftime("%-d %B %Y")
     page = f"""<!DOCTYPE html>
@@ -136,7 +144,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Takemusu aikido video library</title>
-<meta name="claude:search" content="A private reference site for aikido training at two clubs, Iwama and Takemusu Aikido Kai. Grade-by-grade tables compare the two syllabuses with linked training videos, and every technique name links to its definition. Dark, searchable, works on phone and desktop, with a column switch for one style.">
+<meta name="claude:search" content="A private reference site for aikido training at two clubs, Iwama and Takemusu Aikido Kai. Grade-by-grade checklists for the two syllabuses with linked training videos, and every technique name links to its definition. Dark, searchable, works on phone and desktop, with a column switch for one style.">
 <link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
@@ -151,7 +159,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 </div>
 {syllabus_section(b.parts)}
 <section id="progress" class="prog" hidden><h1 class="vh">Progress</h1><div class="prog-in"></div></section>
-<section id="help" class="help" hidden>{asset('help.html').replace('<!--sources-->', sources_html)}</section>
+<section id="help" class="help" hidden>{asset('help.html')}</section>
 {asset('welcome.html')}
 <button id="totop" aria-label="Back to top">↑</button>
 {asset('video-dialog.html')}{page_data(nav, sem_tech)}
