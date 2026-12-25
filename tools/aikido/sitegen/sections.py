@@ -38,7 +38,7 @@ def attack_index():
     if missing:
         raise SystemExit(f"attacks not in ATTACK_GROUPS: {missing}")
     out = [tab_open("attacks", "Index", "By attack"),
-           '<p>Every named technique on the two syllabuses, grouped by the attack it answers. A technique opens its videos; the stage opens it in the Syllabus. From 3rd kyu, Iwama also asks for the main throws from attacks you choose. '
+           '<p>Every technique the two syllabuses name with an attack, grouped by that attack. A technique opens its videos; the stage opens it in the Syllabus. From 3rd kyu Iwama leaves the attack to you, except for nikkyo (front strike at 3rd and 2nd kyu, side strike at 1st kyu), so most Iwama techniques from then on aren’t here. Where Kai names a wrist grab but not which side, the entry says so. '
            'Names are coloured like the Techniques section: <span class="niw">Iwama</span> and <span class="nkai">Kai</span>.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:

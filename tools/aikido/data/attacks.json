@@ -111,7 +111,7 @@
   {
    "attack": "gyaku-hanmi-katate-dori",
    "technique": "tai no henko",
-   "iwama": "6th kyu, static; 5th kyu, flowing",
+   "iwama": "6th kyu, static; 5th kyu, flowing (grab not named; this is the usual one)",
    "kai": "",
    "stage": 1,
    "row": "The blending turn"
@@ -128,7 +128,7 @@
    "attack": "gyaku-hanmi-katate-dori",
    "technique": "nikkyo",
    "iwama": "4th kyu",
-   "kai": "3rd kyu (katate tori)",
+   "kai": "3rd kyu (katate tori, side not named)",
    "stage": 3,
    "row": "Nikkyo"
   },
@@ -168,7 +168,7 @@
    "attack": "gyaku-hanmi-katate-dori",
    "technique": "sankyo",
    "iwama": "",
-   "kai": "4th kyu (katate tori)",
+   "kai": "4th kyu (katate tori, side not named)",
    "stage": 5,
    "row": "Sankyo from a wrist grab"
   },
@@ -179,6 +179,14 @@
    "kai": "3rd kyu",
    "stage": 5,
    "row": "The main throws, two ways each"
+  },
+  {
+   "attack": "gyaku-hanmi-katate-dori",
+   "technique": "soto kaiten nage",
+   "iwama": "",
+   "kai": "3rd kyu (katate tori, side not named)",
+   "stage": 5,
+   "row": "Outside rotary throw"
   },
   {
    "attack": "gyaku-hanmi-katate-dori",
@@ -374,7 +382,7 @@
   },
   {
    "attack": "ushiro-ryote-dori",
-   "technique": "ushiro waza (three, your choice)",
+   "technique": "ushiro waza (three, from rear attacks you choose)",
    "iwama": "1st kyu",
    "kai": "",
    "stage": 6,
@@ -415,7 +423,7 @@
   {
    "attack": "shomen-uchi",
    "technique": "ikkyo",
-   "iwama": "3rd kyu (attack not fixed)",
+   "iwama": "",
    "kai": "6th kyu",
    "stage": 4,
    "row": "Ikkyo from a front strike"
@@ -431,7 +439,7 @@
   {
    "attack": "shomen-uchi",
    "technique": "suwari waza ikkyo",
-   "iwama": "1st kyu (attack not fixed)",
+   "iwama": "",
    "kai": "5th kyu",
    "stage": 6,
    "row": "Kneeling ikkyo"
@@ -533,28 +541,12 @@
    "row": "Taking a weapon"
   },
   {
-   "attack": "jo-dori",
-   "technique": "two responses to a middle thrust",
-   "iwama": "1st kyu",
-   "kai": "",
-   "stage": 6,
-   "row": "Staff"
-  },
-  {
    "attack": "tanto-dori",
    "technique": "tanken dori (three)",
    "iwama": "1st kyu",
    "kai": "",
    "stage": 6,
    "row": "Taking a weapon"
-  },
-  {
-   "attack": "tanto-dori",
-   "technique": "gokyo (the knife grip)",
-   "iwama": "1st kyu, ura only",
-   "kai": "",
-   "stage": 6,
-   "row": "Gokyo"
   }
  ],
  "howcast": {
