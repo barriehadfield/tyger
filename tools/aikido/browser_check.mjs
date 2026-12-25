@@ -260,6 +260,10 @@ async function checkWelcome(b) {
   if (!(await pg.evaluate(() => document.querySelector('.wz-body').scrollTop > 100))) fail('welcome: the scroll cue did not scroll down');
   if (await pg.evaluate(() => !document.querySelector('.wz-cue').classList.contains('off'))) fail('welcome: the scroll cue stayed after scrolling');
   if (f.n !== 7 || f.marks !== 8 || f.syl !== 1 || f.chips !== 12) fail(`welcome: feature demos ${JSON.stringify(f)}`);
+  // the page behind the open welcome doesn't scroll
+  if (await pg.evaluate(() => getComputedStyle(document.documentElement).overflow !== 'hidden')) fail('welcome: the page behind it can still scroll');
+  await pg.mouse.wheel(0, 600); await pg.waitForTimeout(150);
+  if (await pg.evaluate(() => scrollY > 0)) fail('welcome: the page behind it scrolled');
   // step 2: Next needs a choice; nothing is ticked to start with
   await pg.click('.wz-next');
   v = await st();

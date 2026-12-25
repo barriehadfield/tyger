@@ -623,7 +623,8 @@ details.chan-st{max-width:900px;margin:10px 0 0}
 .wz-steps li.on{color:#ececec}.wz-steps li.on i{border-color:var(--or);color:var(--or)}
 .wz-steps li.done i{background:var(--or);border-color:var(--or);color:#1d1d1d}
 .wz-x{background:#3a3a3a;border:0;border-radius:8px;color:var(--ink);font-size:15px;width:32px;height:32px;cursor:pointer;flex:none}
-.wz-body{flex:1;min-height:0;overflow:auto;padding:28px 34px 34px;scroll-behavior:smooth}.wz-body:focus{outline:none}
+.wz-body{flex:1;min-height:0;overflow:auto;padding:28px 34px 34px;scroll-behavior:smooth;overscroll-behavior:contain}
+html:has(#welcome[open]){overflow:hidden} /* the page behind the welcome stays still */.wz-body:focus{outline:none}
 .wz-kick{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
 #welcome h2{margin:4px 0 0;font-size:31px;line-height:1.2;color:#ececec;text-wrap:balance}
 .wz-lede{margin:10px 0 0;max-width:62ch;font-size:16px}

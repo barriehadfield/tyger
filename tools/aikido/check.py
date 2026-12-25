@@ -52,6 +52,10 @@ def page_checks(h):
     tables = h.count('<table class="t tech">')
     if len(techs) != tables:
         errs.append(f"{len(techs)} techniques but {tables} technique video tables")
+    for i, art in enumerate(re.findall(r'<article class="wz-feat">(.*?)</article>', h, re.S)):
+        ft = art.split('<div class="wz-demo"', 1)[0]  # the text column must be closed before its demo starts
+        if ft.count("<div") != ft.count("</div>") or art.count("<div") != art.count("</div>"):
+            errs.append(f"welcome feature {i + 1}: unbalanced <div> (the demo must sit beside .wz-ft, not inside it)")
     vids = len(re.findall(r'<span class="vid vid-', h))
     unlabelled = len(re.findall(r'<span class="vid vid-\w+"[^>]*><a class="yt"[^>]*>.*?</a> <span class="lbl[^>]*>[^<]*</span></span>', h))
     notes.append(f"{len(ids)} ids, {len(ext)} external links, {vids} video links ({unlabelled} without a source label), {len(techs)} techniques")
