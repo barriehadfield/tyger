@@ -10,8 +10,9 @@ Barrie Hadfield's personal site. GitHub Pages serves this repo (`barriehadfield/
 | `tools/aikido/data/*.xml` | The latest exports of the three doc tabs. Content, from the doc. |
 | `tools/aikido/data/*.json` | Hand-kept content tables (see "Where to change what"). |
 | `tools/aikido/page/page.css` | The page's CSS, inlined at build time. |
+| `tools/aikido/page/*.html` | Fixed markup included as is: `top.html` (top bar, sign-in box), `video-dialog.html`, `help.html` (About), `welcome.html`. |
 | `tools/aikido/page/js/*.js` | The page's script, one file per feature (store, view, ticks, video marks, sync, menu, jumps, tabs and syllabus, search, popups, nav, video dialog). The build joins them in name order inside one function, so they share variables and order matters (`page_js()` in `sitegen/config.py`). Format with `npx prettier --write "page/js/*.js"` from `tools/aikido`. |
-| `tools/aikido/sitegen/` | The generator code (`config`, `text`, `videos`, `doc`, `sections`, `page`, `attack_icons`). |
+| `tools/aikido/sitegen/` | The generator code; module map under "How the site is built" and in `sitegen/__init__.py`. |
 | `tools/aikido/check.py` | Page, data and privacy checks; `--browser` adds Playwright checks at 390px and 1400px. |
 | `tools/aikido/check_channels.py` | Checks every video's label against its real YouTube channel (oEmbed, cached in `.cache/`). |
 | `tools/aikido/refresh.py` | Legacy: imports Claude Doc `read` results into `data/<tab>.xml`. Not used now (see Source of truth). |
@@ -44,7 +45,8 @@ git add -A && git commit -m "aikido: <what changed>" && git push
 | Search ideas ("footwork" also finds tai sabaki) | `data/search.json` |
 | Extra glossary terms, words never linked | `data/glossary.json` |
 | Howcast playlist | `data/howcast.json` |
-| Look and behaviour | `page/page.css`, `page/js/<feature>.js` |
+| Look and behaviour | `page/page.css`, `page/js/<feature>.js`, fixed markup in `page/*.html` |
+| Markup of generated sections | `sitegen/` (see "How the site is built"); shared HTML pieces in `sitegen/markup.py` |
 | Attack icons | `sitegen/attack_icons.py` |
 
 Run any Python here with `python3 -I`. The scripts put their own folder on the path, so the `sitegen` package still loads.
@@ -122,13 +124,13 @@ To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo
 - **Grades tab:** the stage tables (Stage 1–6) have columns Technique | Iwama | Kai. A cell reads `**grade.** notes ▸ LABEL: [video] · [video] · LABEL2: [video]`.
 - **Other topic tables:** "More videos by topic" uses `LABEL: [video] · …` with no `▸`.
 - **My path tab:** the tables use `[video] (LABEL)` or `[video] (Source name)` after each link.
-- **About page** (`page/help.html`, still `#help` and `help-*` ids; the top-bar button says About). Sources and credits (the end of `ref.xml`) and the Video channels table and cards (`channels_section`) are cut out of Reference by `sitegen/page.py` and put into the About page at its `<!--sources-->` comment, inside `#about-sources`, keeping their `ref-*`/`chan-*` ids. Search indexes `#about-sources` too. Links no longer lists video channels; it points to the table.
+- **About page** (`page/help.html`, still `#help` and `help-*` ids; the top-bar button says About). Sources and credits (the end of `ref.xml`) and the Video channels table and cards (`channels_section`) are cut out of Reference by `reference()` in `sitegen/page.py` and put into the About page at its `<!--sources-->` comment, inside `#about-sources`, keeping their `ref-*`/`chan-*` ids. Search indexes `#about-sources` too. Links no longer lists video channels; it points to the table.
 - Shorts: `shorts` in `sources.json` lists the library's videos that are YouTube Shorts; the channel counts say "N videos, M shorts".
-- A new source needs its YouTube `handle` in `sources.json` (as YouTube writes it, case and all). The Video channels table (Reference > Sources and credits) is built from `channels.json` and lists every channel by line, A–Z by handle, with its `why`.
+- A new source needs its YouTube `handle` in `sources.json` (as YouTube writes it, case and all). The Video channels table (About > Sources and credits) is built from `channels.json` and lists every channel by line, A–Z by handle, with its `why`.
 
 ### Video labels and the three tags
 
-Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). After the tag, a video shows its channel as the YouTube handle (`@Name`, from `handle` in `sources.json`). The build writes `<span class="src">(LABEL)</span>` throughout and swaps in `<span class="src" data-l="LABEL">@handle</span>` as its last step, so scripts read the label from `data-l`. The short labels below are internal: readers never see them.
+Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). After the tag, a video shows its channel as the YouTube handle (`@Name`, from `handle` in `sources.json`). The build writes every source as `<span class="src" data-l="LABEL">@handle</span>` (`src_span()` in `sitegen/markup.py`), so scripts read the label from `data-l`. The short labels below are internal: readers never see them.
 
 - **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, MK, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR
@@ -156,7 +158,32 @@ The build reads a label when it sits directly before the videos, as `LABEL: [vid
 
 ### How the site is built (`build.py` and `sitegen/`)
 
-The modules keep build state in module globals, so a build runs once per process. Build stages pass markers through the text: `\x01n\x01` (video), `\x02LAB\x02` (label), `\x03…\x03` (credit), `\x04url\x04` (source label slot) and `\x05key\x05` (technique video table). `check.py` fails if any are left.
+Modules (`tools/aikido/sitegen/`):
+
+| Module | What it does |
+|---|---|
+| `config` | Paths, every data file (loaded once) and lookups built from them: labels and styles (`lab_cat`, `handle`), techniques (`TECHNIQUES`, `tech_for()`, `techs_matching()`, `norm_title()`), attacks, glossary extras, `SYNC_URL`, `page_js()`. No HTML. |
+| `markers` | The control-character markers (below), one place. |
+| `markup` | Shared HTML pieces: `esc`, `attr`, `slug`, `strip_tags`, `heading()` (with its `#` anchor), `tab_open()`, `ext_link()` / `NEW_TAB` (every external link), `video_span()`, `src_span()`. Use these rather than writing the markup again. |
+| `text` | Doc XML runs → HTML: bold, italic, links, mentions; glossary terms (`GLOSS`, `link_plain`, `target_label`); cross-links ("Stage 2"). Writes VID, LABEL markers. |
+| `videos` | `videos()`: each video on its own line with its tag and source slot; labels and credits (`URLCAT`, `URLLAB`). |
+| `doc` | `Builder`: the three XML tabs → HTML (headings, tables, lists, checklists), plus `harvest()` (glossary) and what the Syllabus tab and search need (`ROWS`, `SYL`, `STAGES`, `STAGE_ROWS`, `Builder.parts`). |
+| `techniques` | The Techniques section (`technique_shell()`, notes, Howcast videos) and `fill_techniques()`. |
+| `sections` | Index by attack, Links, Reference › Seminars, About › Video channels. |
+| `syllabus` | The Syllabus tab. |
+| `page` | `build()`: arranges everything, the side menu, the script data (`NAMES`, `TECHNAMES`, `SEMS`, `CHANNELS`…) and the shell, then `finish()`. |
+| `finish` | The passes over the whole page, in order (`PASSES`). |
+| `attack_icons` | `ATTACK_ICONS`. |
+| `youtube` | Headers and challenge test for `channels.py` and `seminars.py` (not the build). |
+
+The build (`page.build`), in order:
+1. `doc.harvest()` the glossary from Reference and the Steps; `text.set_glossary()`.
+2. `Builder.tab()` each XML tab (path, grades, ref). Text runs go through `text`, then `videos`.
+3. The generated sections: `attack_index()`, `technique_shell()`, `reference()` (adds Seminars, moves Sources and credits and Video channels to About), `links_section()`, More videos by topic (from `Builder.parts`), `syllabus_section()`.
+4. The shell around them, with `page/*.html`, `page.css`, the script data and `page_js()`.
+5. `finish()`: label markers → coloured labels; untagged videos take their URL's style; VID → links; SRC → source spans; `fill_techniques()`; `video_styles`; the Grades tab dropped; channel counts; `moved_links()`.
+
+The modules keep build state in module globals, so a build runs once per process. Build stages pass markers through the text (`sitegen/markers.py`): `\x00n\x00` (glossary term, inside `text` only), `\x01n\x01` (video), `\x02LAB\x02` (label), `\x03…\x03` (credit, inside `videos` only), `\x04url\x04` (source slot), `\x05key\x05` (technique video table), `\x06n\x06` (protected tag in a checklist cell), `\x07…\x07` (around the Grades tab) and `\x0eLAB\x0e` (channel video count). `check.py` fails if any are left.
 
 The generator writes one self-contained HTML page with no external JS. Layout:
 - Left nav and top bar. Which syllabuses the Syllabus tab shows is picked by checkboxes at the top of that tab (`syllabus.py` `picker()`, `page/js/10-view.js`, stored as `aikido-view`). It changes only the Syllabus tab: the Techniques tab, video window, search and Progress always show every style.
@@ -180,7 +207,7 @@ The generator writes one self-contained HTML page with no external JS. Layout:
   - Its videos are collected automatically from the rest of the page by `fill_techniques()`. A video goes to a technique when the technique's `match` regex matches the video title. If the title names no technique, it goes by the grade-table row name, but only when that row names exactly one technique. Seminar rows are skipped. Add or tighten `match` when a video lands in the wrong place. To keep one particular video out of a technique, add its id to that technique's `exclude` list. To put particular videos at the top of their style's column, list their ids in that technique's `first` (in order). To file one under a technique whatever its title or row says (titles like "full" or "in sections"), add its id to that technique's `include` list.
   - Each technique has researched notes in `tools/aikido/data/technique_notes.json`: a summary, key points, an Iwama/Kai line and source links. They were written in December 2026 from web sources, with Iwama/TAE sources preferred. Kai has almost no written technical material online, so most Iwama/Kai lines are empty. Keep the text paraphrased and link the sources.
   - The Howcast "How to Do Aikido" video for each technique is added from `howcast` in `techniques.json` (videos in `data/howcast.json`). Howcast's attack videos go on the matching attack (`howcast` in `attacks.json`).
-- In Reference tables headed "Technique", each name that matches one technique (`tech_for`) links with `data-tech`, so it opens the video window; "aiki nage, aiki otoshi" links each name (`Doc.table` in `sitegen/doc.py`).
+- In Reference tables headed "Technique", each name that matches one technique (`tech_for`) links with `data-tech`, so it opens the video window; "aiki nage, aiki otoshi" links each name (`Builder.link_technique_names` in `sitegen/doc.py`).
 - A glossary harvested from the Reference tab tables (`harvest`), plus `extra` in `data/glossary.json`. The first mention of each definition in a paragraph or cell gets a dashed underline, and each definition lists where it appears.
   - Hovering (desktop) or tapping (phone) a term shows a popup with its short definition and a link named after where it goes (`target_label()`: "In Reference", "Footwork in Reference", "Stage 1"…). The definition links under technique and attack headings use the same names. Point glossary entries at the most specific place (a Reference row, the Footwork section, or a grade-table row), never at a bare stage heading. On a phone, a second tap follows the link. The popup is `#tip` in `page/js/60-popups.js`, and terms carry the text in `data-d`.
   - An `extra` term with an empty id gets a popup with no link.
@@ -238,9 +265,9 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
 
 ### Video channels (YouTube)
 
-Who runs each channel, its lineage and style, and why it's included: researched Dec 2026 in `tools/aikido/research/channels.md` (with sources, verdicts and a list of labels to check). The reader-facing version, without the working notes, is `data/channels.json`, shown in Reference › Sources and credits › Video channels (`channels_section()` in `sitegen/sections.py`; each channel's video count is worked out at the end of the build). Add a channel there when you add a label.
+Who runs each channel, its lineage and style, and why it's included: researched Dec 2026 in `tools/aikido/research/channels.md` (with sources, verdicts and a list of labels to check). The reader-facing version, without the working notes, is `data/channels.json`, shown in About › Sources and credits › Video channels (`channels_section()` in `sitegen/sections.py`; each channel's video count is worked out at the end of the build, `channel_counts()` in `finish.py`). Add a channel there when you add a label.
 
-**Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied in `sitegen/page.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE. (The Saito and Hikitsuchi side-by-side 31 jo kata stays Iwama: Barrie's call, Dec 2026.)
+**Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied by `video_styles()` in `sitegen/finish.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE. (The Saito and Hikitsuchi side-by-side 31 jo kata stays Iwama: Barrie's call, Dec 2026.)
 
 **Video count.** The library has about 650 distinct videos (1,270 links, since many videos appear in several places). Say "about 650", not "over 1,200".
 
@@ -347,7 +374,7 @@ The Links section at the end of the page (menu entry "Links") is built from `too
 
 ## Seminars
 
-Reference > Seminars (`#ref-seminars`, built by `seminars_section()` in `sitegen/sections.py`, inserted before Sources and credits) lists the seminars in `data/seminars.json`: each seminar, its classes (whole videos, tagged and labelled like any other, with `data-sem` so `fill_techniques()` doesn't file whole classes under techniques), and each class's chapters folded under it.
+Reference > Seminars (`#ref-seminars`, built by `seminars_section()` in `sitegen/sections.py`, at the end of Reference) lists the seminars in `data/seminars.json`: each seminar, its classes (whole videos, tagged and labelled like any other, with `data-sem` so `fill_techniques()` doesn't file whole classes under techniques), and each class's chapters folded under it.
 - Chapters (`[seconds, name]`) come from the video's YouTube description. Obvious typos in them were corrected by hand in `seminars.json` (Dec 2026): rerunning `seminars.py --refetch` would bring them back. Run `python3 -I tools/aikido/seminars.py` after adding classes: it fetches only descriptions not yet cached (`.cache/desc/`, one request every 3 seconds) and stops at a challenge page. `--refetch` fetches all again. A description without times leaves the class with no chapters.
 - Each chapter name goes through `tech_for()` (Intro/End/Rei skipped). In a jo context (tsuki, gaeshi, chudan, gedan in the chapter, or a jo-only class), "suburi"/"awase" go to jo suburi rather than ken suburi. The result is `SEMS` ({technique: [[id, seconds, chapter, seminar · class]]}) in the page.
 - In the video dialog (`80-video-dialog.js`): a technique lists its seminar moments under "In seminars" (`semMoments`), in the left panel under its videos; clicking one plays that class from that time (`playAt`, a `&t=Ns` URL, which the player turns into `start=`). A class that is playing shows its chapters (`semChapters`, `details.vd-chap`) folded open under that class's button in the list (`placeChap()`, class `in-list`; under the title if the list doesn't show the class): the current chapter in the summary (followed during playback in `upd()`), previous/next, and every chapter in a column; clicking one seeks. Folding it shut holds for the visit (`chapShut`). A chapter time in Reference opens the dialog at that moment.
@@ -382,7 +409,7 @@ Three tabs, each with one job, switched in the top bar. Nothing is in two of the
 - **Syllabus** (`<section id="syllabus">`, outside `<main>`): everything about grades and progress, laid out by grade. A folded "About the two syllabuses" (`#syllabus-intro`: the Grades intro, how the styles differ, the grade map, what each syllabus looks for), then pills: Getting started (the Steps, `#syllabus-0`), Stages 1–6 (`#syllabus-1`…`6`), Dan (`#syllabus-7`, for reference, nothing to tick).
 - A stage shows what's new and where the clubs differ, then Iwama and Kai side by side. Each grade's items are cards. An item about one technique shows its meaning, the stage table's note for it ("At this stage") and that style's videos, first the ones the stage table picked, then the rest from the technique. Three show, and "+ N more" opens the dialog. A stage-table note joins the card sharing its technique, found from the row name or, failing that, the cell's bold lead ("7th kyu: jo suburi 1–3"). One that fits no card goes under "Also at this stage" in its column, with its own "happy with it" box: the technique's tick if it names one (its name then opens the dialog), else its own `syl-<stage>-<style>-<row>` key. Bare "Not on the syllabus" notes with no videos are left out.
 - Any technique opens the video dialog instead of jumping: technique chips, attack-index technique links and syllabus names (`data-tech`), glossary terms that name a technique (`TECHNAMES`), and the popup's "Videos and notes" link on touch screens. Opened from a syllabus card, the dialog also shows that card's stage notes. The side menu still jumps.
-- How it's built: `sitegen/doc.py` still builds the Grades and Steps tabs, collecting `SYL` (checklist items, with `data-old` so ticks saved under an item's own key carry over), `SYL_REF`, `STAGES` (grade map), `STAGE_ROWS` (each stage row's cells) and `Builder.parts` (every block with its h2). `sitegen/syllabus.py` builds the tab from those. `page.py` keeps the Grades tab in the page only until `fill_techniques()` has filed its videos (between `\x07` markers), then removes it, and `moved_links()` points old links at their new place (a stage row → its stage, other Grade by grade ids → the intro, `#grades` → Stage 1). Change content in `data/grades.xml` and `data/path.xml` as before; the Syllabus tab follows.
+- How it's built: `sitegen/doc.py` still builds the Grades and Steps tabs, collecting `SYL` (checklist items, with `data-old` so ticks saved under an item's own key carry over), `SYL_REF`, `STAGES` (grade map), `STAGE_ROWS` (each stage row's cells) and `Builder.parts` (every block with its h2). `sitegen/syllabus.py` builds the tab from those. `page.py` keeps the Grades tab in the page only until `fill_techniques()` has filed its videos (between `\x07` markers); `finish.py` then removes it, and `moved_links()` points old links at their new place (a stage row → its stage, other Grade by grade ids → the intro, `#grades` → Stage 1). Change content in `data/grades.xml` and `data/path.xml` as before; the Syllabus tab follows.
 - Code: `page/js/48-syllabus.js`. `flash()` calls `showTab()` and `showStage()`, so any jump (a link, search, Back) into the other tab switches tab and stage. Tab switches go into history with the scroll position. Without an address, the page opens the tab and stage last used (`aikido-tab`, `aikido-stage`). Search indexes the Syllabus tab's headings, items and paragraphs, but its videos only through Techniques.
 - Reading text is folded (`details.fold`): in Getting started, any h2 section with nothing to tick (`fold_sections()` in `syllabus.py`: Start here, Sources); in a stage, everything after the "What's new" line ("More about this stage"). Sections with checkboxes stay open. Jumps and search open a fold they land in (`flash()`).
 - Getting started opens with "In the dojo": how class starts and ends (the `When | Called out | …` table, Iwama and Kai) and "Words you'll hear" (`Japanese | In English`). Both live in `data/path.xml` (moved from Reference). Every row has its own "happy with it" box (`row_check(plain=True)`, never a technique's tick). The words table still feeds the glossary: `harvest()` reads Reference and, for `Japanese` tables only, the Steps, and popups say "in Getting started".
@@ -401,7 +428,7 @@ Videos whose filing isn't certain are listed in `tools/aikido/data/unsure.json` 
 
 ## Video dialog
 
-Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The code is `page/js/80-video-dialog.js`; the styles are under `/* video dialog */` in `page/page.css`.
+Clicking a video link opens it in a dialog (`<dialog id="vd">`) instead of going to YouTube. On desktop the video sits on the left with the other videos in three columns (Iwama, Kai, Other) beneath it; the title, tabs and notes are on the right. On a phone it is one column with the video pinned at the top. The markup is `page/video-dialog.html`, the code `page/js/80-video-dialog.js`; the styles are under `/* video dialog */` in `page/page.css`.
 - **History:** an open dialog is its own history entry with the address `#video-<YouTube id>`. Back closes it. Closing it by hand (✕, Escape, a click outside) adds an entry for the page without the dialog, so Back reopens it with the video last played, the tab and the syllabus card it came from. The entry's state `vd` holds those (`v` = position of the clicked `.vid`, `si` = the `.syl-item`, `u`, `t`, `back` = the address before). A link inside the dialog ("Open this technique on the page", a glossary term) adds no closing entry: its jump is the next entry, and `jump()` keeps `vd` on the entry it leaves, so Back from there reopens the dialog. Switching video or tab replaces the entry rather than adding one. A `#video-<id>` address opens that video on load. Code: `vdSave`, `leave`, `vdState` (called from the popstate handler in `45-jumps.js`).
 - **Player:** `youtube-nocookie.com`, with the link's `t=` as the start time. The iframe sends `referrerpolicy="strict-origin-when-cross-origin"`, so YouTube sees only `https://tyger.com`, never the `/aikido` path. The page itself stays no-referrer. YouTube's player refuses to play with no referrer at all.
 - **Tabs:**

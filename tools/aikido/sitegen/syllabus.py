@@ -11,31 +11,31 @@ the Techniques tab). A stage-table note that fits no item goes under "Also at th
 
 Built from what doc.py collects while building the Grades and Steps tabs (SYL, SYL_REF, STAGES, STAGE_ROWS,
 Builder.parts). The Grades tab itself is then left out of the page (page.py)."""
+import collections
 import re
 
-from .config import TECHNIQUES, load, tech_for, tk_attr
+from .config import TECH, load, tech_for, tk_attr
 from .doc import SYL, SYL_REF, STAGES, STAGE_ROWS
-from .text import esc, slug
+from .markup import NEW_TAB, esc, slug, strip_tags
 
-# the syllabuses the Syllabus tab can show: (class, full name, link title in links.json for the official document)
-PICK = [("iw", "Traditional Aikido Europe grading syllabus", "TAE Grading Syllabus, December 2025"),
-        ("kai", "Takemusu Aikido Kai syllabus", "Grading syllabus, 7th to 1st kyu")]
+# The two syllabuses, as columns of the Syllabus tab: class, column name, the syllabus heading id in grades.xml,
+# what the column header says it is, its name in the picker, and the links.json title of the official document.
+Style = collections.namedtuple("Style", "c name hid about pick link")
+STYLES = [
+    Style("iw", "Iwama", "grades-iwama-tae-grading-syllabus", "Traditional Aikido Europe grading syllabus",
+          "Traditional Aikido Europe grading syllabus", "TAE Grading Syllabus, December 2025"),
+    Style("kai", "Kai", "grades-kai-norwich-club-syllabus", "Takemusu Aikido Kai, Norwich club syllabus",
+          "Takemusu Aikido Kai syllabus", "Grading syllabus, 7th to 1st kyu"),
+]
 
 
 def picker():
     """The checkboxes at the top of the Syllabus tab: which syllabuses it shows (page/js/10-view.js)."""
     urls = {l["title"]: l["url"] for g in load("links.json")["groups"] for l in g["links"]}
-    opts = "".join(f'<span class="syl-opt c-{c}"><label><input type="checkbox" value="{c}"> {esc(name)}</label>'
-                   f' <a href="{esc(urls[t])}" target="_blank" rel="noopener noreferrer" title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span>'
-                   for c, name, t in PICK)
+    opts = "".join(f'<span class="syl-opt c-{s.c}"><label><input type="checkbox" value="{s.c}"> {esc(s.pick)}</label>'
+                   f' <a href="{esc(urls[s.link])}" {NEW_TAB} title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span>'
+                   for s in STYLES)
     return f'<div class="syl-pick" role="group" aria-label="Syllabuses shown"><span class="syl-pick-l">Showing</span>{opts}</div>'
-
-
-STYLES = [  # (class, name, syllabus heading id, what the syllabus is)
-    ("iw", "Iwama", "grades-iwama-tae-grading-syllabus", "Traditional Aikido Europe grading syllabus"),
-    ("kai", "Kai", "grades-kai-norwich-club-syllabus", "Takemusu Aikido Kai, Norwich club syllabus"),
-]
-TECH = {key: (names, en) for _, items in TECHNIQUES for key, names, en, rx, hc in items}
 
 
 def grades_in(cell):
@@ -47,12 +47,12 @@ def grades_in(cell):
 
 def tech_name(key, c):
     """The name the column's club uses, else the first."""
-    names = TECH[key][0]
+    names = TECH[key].names
     return next((n for n, o in names if o in (c, "both")), names[0][0])
 
 
 def meaning(key):
-    en = TECH[key][1]
+    en = TECH[key].english
     return re.split(r"(?<=[a-z\)])\. ", en)[0]
 
 
@@ -81,7 +81,7 @@ class Card:
         self.notes, self.pref = [], []
 
     def html(self):
-        plain = re.sub(r"<[^>]+>", "", self.text)
+        plain = strip_tags(self.text)
         head = " · ".join(f'<button type="button" class="syl-t" data-tech="{k}">{esc(tech_name(k, self.c))}</button>' for k in self.techs)
         out = [f'<li class="syl-item{"" if self.techs else " plain"}"><label class="syl-tick"><input type="checkbox"{self.attr} aria-label="Happy with it: {esc(plain)}"></label><div class="syl-body">',
                f'<div class="syl-head">{head}{" " if head else ""}<span class="syl-form">{self.text}</span></div>']
@@ -108,10 +108,10 @@ def stage_column(n, c, name, hid, about, grades):
         notes, vids = split_cell(cell)
         # the row's name ("Sword") often names no technique, but the cell's lead does ("7th kyu: jo suburi 1–3")
         lead = re.search(r"<(?:b|strong)>(.*?)</(?:b|strong)>", notes, re.S)
-        techs = row["techs"] or tech_for(re.sub(r"<[^>]+>", "", lead.group(1))) if lead else row["techs"]
+        techs = row["techs"] or tech_for(strip_tags(lead.group(1))) if lead else row["techs"]
         # a note that names its grade ("1st kyu: …") joins a card of that grade only, never one in the other grade of
         # the stage; one naming a grade outside the stage ("5th kyu (Stage 4)") joins no card
-        ng = grades_in(re.sub(r"<[^>]+>", "", lead.group(1))) if lead else []
+        ng = grades_in(strip_tags(lead.group(1))) if lead else []
         home = next((x for x in cards if set(x.techs) & set(techs) and (not ng or grade_of[id(x)] in ng)), None)
         if home:
             if has_text(notes):
@@ -166,7 +166,7 @@ def syllabus_section(parts):
     pills.append('<button type="button" data-stage="0"><b>Getting started</b><span>Steps 1–5, to a first grading</span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
     panels.append(f'<div class="syl-stage syl-path" id="syllabus-0" data-stage="0" hidden><h2 class="vh">Getting started</h2>{path}</div>')
     for i, st in enumerate(STAGES, 1):
-        cols = "".join(stage_column(i, c, name, hid, about, grades_in(st[c])) for c, name, hid, about in STYLES)
+        cols = "".join(stage_column(i, c, name, hid, about, grades_in(st[c])) for c, name, hid, about, *_ in STYLES)
         iw, kai = st["iw"].replace(" kyu", ""), re.sub(r"(?i)^basics.*", "basics", st["kai"]).replace(" kyu", "")
         pills.append(f'<button type="button" data-stage="{i}"><b>Stage {i}</b><span><i class="c-iw">Iwama {esc(iw)}</i><i class="syl-sep"> · </i><i class="c-kai">Kai {esc(kai)}</i></span><span class="syl-ps"><i class="syl-p p1"></i><i class="syl-p p2"></i><i class="syl-p p3"></i><i class="syl-p p4"></i></span></button>')
         new = re.sub(r"</?div[^>]*>", " ", st["new"]).strip()
@@ -178,7 +178,7 @@ def syllabus_section(parts):
     n = len(STAGES) + 1
     cols = "".join(f'<div class="syl-col c-{c}" data-c="{c}"><div class="syl-ch"><b>{name}</b> <span>{about}</span></div>'
                    + "".join(f'<div class="syl-grade"><h3>{esc(gr)}<span class="vh"> · {name}</span></h3><div class="syl-ref">{h}</div></div>' for gr, h in SYL_REF.get(hid, []))
-                   + "</div>" for c, name, hid, about in STYLES)
+                   + "</div>" for c, name, hid, about, *_ in STYLES)
     pills.append(f'<button type="button" data-stage="{n}"><b>Dan</b><span>for reference</span></button>')
     panels.append(f'<div class="syl-stage" id="syllabus-{n}" data-stage="{n}" hidden><h2 class="vh">Dan grades, for reference</h2>'
                   f'<p class="syl-new">What each syllabus asks for at the first Dan grade. There is nothing to tick here.</p><div class="syl-cols">{cols}</div></div>')

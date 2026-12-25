@@ -1,0 +1,15 @@
+<div class="top">
+ <button id="menu" aria-label="Menu">☰</button>
+ <a class="brand" href="#techniques"><span class="b-long">Takemusu aikido</span><span class="b-short">Aikido</span><small>video library</small></a>
+ <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
+ <span class="brk"></span>
+ <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu…  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
+ <button id="helpbtn" type="button" aria-label="About this site: how it works, sources and terms">About</button>
+ <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
+ <div id="acctbox" hidden>
+  <div class="out"><p>Sign in to keep your ticks in step across your devices. A new name makes a new account; use the same name and password on each device.</p>
+   <form><input name="n" autocomplete="username" placeholder="Name" required maxlength="40"><input name="p" type="password" autocomplete="current-password" placeholder="Password" required minlength="4"><button type="submit">Sign in</button></form></div>
+  <div class="in" hidden><p>Signed in as <b class="who"></b>. Each tick saves as you make it. Your other devices pick it up when you next open or return to the site.</p><button type="button" class="signout">Sign out</button></div>
+  <p id="acctmsg" role="status"></p>
+ </div>
+</div>
