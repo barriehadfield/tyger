@@ -119,7 +119,7 @@ async function checkChannel(b) {
   await pg.waitForTimeout(300);
   const c = await pg.evaluate(() => { const e = document.querySelector('#vd .vd-ch'); const a = e && e.querySelector('a'); return e && [e.hidden, a.textContent, a.href, a.target]; });
   if (!c || c[0] || !c[1] || !/^https:\/\/www\.youtube\.com\/(channel\/UC|@)/.test(c[2]) || c[3] !== '_blank') fail(`channel line wrong: ${JSON.stringify(c)}`);
-  const none = await pg.evaluate(() => [...document.querySelectorAll('.vid .src')].filter((s) => !CHANNELS[s.textContent.replace(/[()\s]/g, '')]).map((s) => s.textContent));
+  const none = await pg.evaluate(() => [...document.querySelectorAll('.vid .src')].filter((s) => !CHANNELS[s.dataset.l] || !s.textContent.startsWith('@')).map((s) => s.textContent));
   if (none.length) fail(`labels with no channel link: ${[...new Set(none)].join(', ')}`);
   await pg.context().close();
   return 'channel line';

@@ -1,13 +1,14 @@
-<!-- The Help page (#help), opened from the Help button in the top bar. Included by sitegen/page.py.
+<!-- The About page (#help: the id stays from when it was called Help), opened from the About button in the top bar.
+     Sources and credits, with the Video channels table, is put in at the "sources" comment below, by sitegen/page.py. Included by sitegen/page.py.
      Keep it true: whenever the site's behaviour changes, update this page in the same change (see CLAUDE.md). -->
 <div class="help-in">
-<p class="help-kicker">Help</p>
-<h1>How this site works</h1>
-<p class="help-lead">This is a training companion for two styles of aikido. It holds the techniques and their videos, the grading syllabuses (one, or both side by side), and a diary of how far you've got with each thing. This page explains every part of it.</p>
+<p class="help-kicker">About</p>
+<h1>About this library</h1>
+<p class="help-lead">This is a training companion for two styles of aikido. It holds the techniques and their videos, the grading syllabuses (one, or both side by side), and a diary of how far you've got with each thing. This page explains every part of it, lists its sources and the channels its videos come from, and gives the terms.</p>
 <p class="help-fb-lead">Spotted a wrong video, or know a better one? <a href="#help-feedback">Tell me</a>. All feedback is welcome.</p>
 
 <nav class="help-toc" aria-label="On this page">
-<a href="#help-styles">The two styles</a><a href="#help-around">Getting around</a><a href="#help-techniques">Techniques tab</a><a href="#help-syllabus">Syllabus tab</a><a href="#help-videos">Watching videos</a><a href="#help-levels">Levels</a><a href="#help-progress">Progress tab</a><a href="#help-sync">Signing in</a><a href="#help-privacy">Usage and privacy</a><a href="#help-keys">Shortcuts</a><a href="#help-feedback">Feedback</a><a href="#help-about">About and terms</a>
+<a href="#help-styles">The two styles</a><a href="#help-around">Getting around</a><a href="#help-techniques">Techniques tab</a><a href="#help-syllabus">Syllabus tab</a><a href="#help-videos">Watching videos</a><a href="#help-levels">Levels</a><a href="#help-progress">Progress tab</a><a href="#help-sync">Signing in</a><a href="#help-privacy">Usage and privacy</a><a href="#help-keys">Shortcuts</a><a href="#help-feedback">Feedback</a><a href="#ref-sources-and-credits">Sources and credits</a><a href="#ref-video-channels">Video channels</a><a href="#help-about">Terms</a>
 </nav>
 
 <section id="help-styles">
@@ -34,14 +35,14 @@
 
 <section id="help-around">
 <h2>Getting around</h2>
-<p>The top bar has three tabs, each with one job. <span class="help-seg tabs"><span>Techniques</span><span>Syllabus</span><span>Progress</span></span> This page is the <span class="help-b hb">Help</span> button beside them (a <span class="help-b hb">?</span> on phones).</p>
+<p>The top bar has three tabs, each with one job. <span class="help-seg tabs"><span>Techniques</span><span>Syllabus</span><span>Progress</span></span> This page is the <span class="help-b hb">About</span> button beside them (an <span class="help-b hb"><i>i</i></span> on phones).</p>
 <dl class="help-dl">
 <dt>Techniques</dt><dd>What each thing <em>is</em>: every technique with its meaning, notes and videos, plus attacks, reference and links.</dd>
 <dt>Syllabus</dt><dd>What to learn <em>when</em>: Getting started, then the stages grade by grade, for the syllabus you choose at the top of the tab (or both side by side).</dd>
 <dt>Progress</dt><dd>How you're <em>doing</em>: what to look at again, and where each technique is: its level and the date it got there.</dd>
 </dl>
 <ul>
-<li><b>Search</b> (press <kbd>/</kbd> from anywhere). Start typing a technique, attack, term, video channel or grade ("5th kyu"). Matching names come first, then every table row, list item and paragraph that mentions it. Click a result, or use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, to jump straight there.</li>
+<li><b>Search</b> (press <kbd>/</kbd> from anywhere). Start typing a technique, attack, term, video channel (its name or its YouTube handle, such as @AikidoVirtualDojo) or grade ("5th kyu"). Matching names come first, then every table row, list item and paragraph that mentions it. Click a result, or use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, to jump straight there.</li>
 <li><b>Dashed underlines</b> mark a Japanese term or technique. On a computer, hover to see a short definition. On a phone, tap once for the definition and tap again to follow its link. Clicking a technique name opens its videos.</li>
 <li><b>The side menu</b> (Techniques tab) lists every section and technique. On a phone it's behind the <span class="help-b">☰</span> button. Dots next to a technique show its level.</li>
 <li><b>Back works everywhere.</b> Every jump, tab switch and video you open goes into your browser history, so the Back button returns you to exactly where you were.</li>
@@ -59,7 +60,7 @@
 <li>a <span class="help-b hb">▶ Watch</span> button. It opens the video window at the first video you haven't viewed yet. Once you've viewed them all it says <b>Watch again</b> and opens a favourite, or else the video you viewed longest ago. The window holds everything else: every video, the level buttons and confirm button, and <b>About this technique</b>, the researched notes with sources.</li>
 </ul>
 <p>A technique with no videos yet gets the same card, saying <b>No videos yet</b> (with a link to suggest one). Its level buttons and About sit in the card itself.</p>
-<p>Below the techniques: <b>Index by attack</b> (every technique done from each grab or strike), <b>More videos by topic</b>, <b>Reference</b> (footwork, positions, attacks, versions and levels, weapons, principles, the two organisations, <a href="#ref-seminars">Seminars</a>, sources and credits, with <a href="#ref-video-channels">every video channel</a>: who runs it, its lineage and why it's included) and <b>Links</b> to the clubs, syllabuses, channels and reading. In Reference's tables, a technique's name opens its video window.</p>
+<p>Below the techniques: <b>Index by attack</b> (every technique done from each grab or strike), <b>More videos by topic</b>, <b>Reference</b> (footwork, positions, attacks, versions and levels, weapons, principles, the two organisations, <a href="#ref-seminars">Seminars</a>, and sources) and <b>Links</b> to the clubs, syllabuses, channels and reading. In Reference's tables, a technique's name opens its video window.</p>
 </section>
 
 <section id="help-syllabus">
@@ -190,8 +191,12 @@
 <p class="help-foot">This is a private site. It isn't linked from anywhere and search engines are asked not to index it. Videos are linked, not copied, and stay with their owners.</p>
 </section>
 
+<section id="help-sources">
+<!--sources-->
+</section>
+
 <section id="help-about">
-<h2>About and terms</h2>
+<h2>Terms</h2>
 <p>This is a free library of Takemusu aikido videos on YouTube, organised by technique and by syllabus. The welcome you saw on your first visit shows what it does, asks which syllabus you follow (or none), and gives the terms of using it: train safely under an instructor, no liability, no endorsement, and copyright stays with each video's owner.</p>
 <p><button type="button" class="wl-again">Read the welcome and terms again</button></p>
 </section>

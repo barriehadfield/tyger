@@ -3,7 +3,7 @@ import html
 import re
 
 from .attack_icons import ATTACK_ICONS
-from .config import CATS, lab_cat, load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES
+from .config import CATS, SOURCES, lab_cat, load, tech_for, FORM_KEYS, tk_attr, NOTES_TERMS, ATTACKS, ATTACK_GROUPS, ATTACK_ITEMS, ATTACK_HOWCAST, HOWCAST, HOWTO_LIST, TECHNIQUES, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES
 from .doc import ROWS
 from .text import GLOSS, slug, esc, link_plain, target_label
 
@@ -68,7 +68,8 @@ def attack_index():
 def links_section():
     """Links: useful pages outside the site, grouped, from data/links.json. Each group is a menu entry."""
     d = load("links.json")
-    out = ['<section class="tab" id="links"><header class="tabhead"><p class="kicker">Elsewhere</p><h1>Links</h1></header>', f'<p>{esc(d["intro"])}</p>']
+    out = ['<section class="tab" id="links"><header class="tabhead"><p class="kicker">Elsewhere</p><h1>Links</h1></header>', f'<p>{esc(d["intro"])}</p>',
+           '<p>The YouTube channels the videos come from are all in <a href="#ref-video-channels">About › Video channels</a>, each with why it’s included.</p>']
     nav = [(1, "links", "Links", "links")]
     for g in d["groups"]:
         gid = "links-" + slug(g["title"])
@@ -295,7 +296,7 @@ def md_block(text):
 
 
 def channels_section():
-    """Reference > Sources and credits > Video channels (data/channels.json): for each YouTube channel, who runs it,
+    """About > Sources and credits > Video channels (data/channels.json): for each YouTube channel, who runs it,
     its lineage and style, and why it's here. Video counts are filled in at the end of the build (\\x0eLABEL\\x0e)."""
     d = load("channels.json")
     clean = lambda t: re.sub(r"\s*\(see \"Labels to check\"\)", "", t)
@@ -307,7 +308,24 @@ def channels_section():
            'can’t be confirmed, the video is tagged Aikido. Anything marked (?) is unconfirmed.</p>',
            f'<details class="chan chan-st"><summary>What the three lines are</summary><div class="chan-b">'
            f'{re.sub(r"<p>### (.+?)</p>", r"<h4>\1</h4>", md_block(re.sub(r"^### ", "- ### ", d["styles"], flags=re.M).replace("- ### ", "### ")))}</div></details>',
-           '<div class="chans">']
+           ]
+    # the table: every channel by line, then A–Z by its handle, with its handle linking to it and why it's here
+    hs = lambda c: [SOURCES["labels"].get(l, {}).get("handle") for l in c["labels"]]
+    tab = ['<div class="tw chan-tw"><table class="t chan-tab"><thead><tr><th>Channel</th><th>Videos</th><th>Why it’s here</th></tr></thead>']
+    for cat in ("iw", "kai", "oth"):
+        cs = sorted((c for c in d["channels"] if lab_cat(c["labels"][0]) == cat), key=lambda c: (next((h for h in hs(c) if h), "") or c["title"]).lower().lstrip("@"))
+        tab.append(f'<tbody><tr class="chan-g"><th colspan="3"><span class="lbl {cat}">{CATS[cat]}</span> {len(cs)} channels</th></tr>')
+        for c in cs:
+            links = " ".join(f'<a class="chan-h" href="https://www.youtube.com/{esc(h)}" target="_blank" rel="noopener noreferrer">{esc(h)}</a>' for h in hs(c) if h)
+            why = c["why"].strip()
+            why = why[:1].upper() + why[1:]
+            cnt = "".join(f"\x0e{l}\x0e" for l in c["labels"])
+            tab.append(f'<tr><td>{links}<span class="chan-tn">{md_inline(c["title"])}</span> <a class="chan-more" href="#chan-{slug(c["labels"][0])}">more</a></td>'
+                       f'<td class="chan-tc">{cnt}</td><td>{md_inline(why)}</td></tr>')
+        tab.append('</tbody>')
+    tab.append('</table></div>')
+    out += tab
+    out.append('<h4 class="chan-dh">Each channel in detail</h4><div class="chans">')
     for c in d["channels"]:
         cat = lab_cat(c["labels"][0])
         ch = "\n".join(l for l in c["channel"].split("\n") if "consent wall" not in l)
@@ -316,7 +334,7 @@ def channels_section():
                 ("Why it’s here", c["why"]), ("Sources", c["sources"])]
         body = "".join(f'<dt>{k}</dt><dd>{md_block(clean(v))}</dd>' for k, v in rows
                        if v and not (k == "Sources" and v.strip().rstrip(".") in ("as linked above", "As linked above")))
-        labs = " ".join(f'<b>{esc(l)}</b>' for l in c["labels"])
+        labs = " ".join(f'<b>{esc(h)}</b>' for h in hs(c) if h)
         cnt = "".join(f"\x0e{l}\x0e" for l in c["labels"])
         out.append(f'<details class="chan" id="chan-{slug(c["labels"][0])}"><summary><span class="lbl {cat}">{CATS[cat]}</span> {labs} '
                    f'<span class="chan-t">{md_inline(c["title"])}</span><span class="chan-n">{cnt}</span></summary>'

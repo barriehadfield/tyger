@@ -42,6 +42,7 @@
       lc: l ? l.className : 'lbl oth',
       lt: l ? l.textContent : '',
       src: (s.querySelector('.src') || {}).textContent || '',
+      lab: ((s.querySelector('.src') || {}).dataset || {}).l || '',
       dur: (s.querySelector('.dur') || {}).textContent || '',
       c: /vid-iw/.test(s.className) ? 'iw' : /vid-kai/.test(s.className) ? 'kai' : 'oth',
       // a seminar class: its seminar's name, shown before the title in the dialog's heading
@@ -330,7 +331,7 @@
     // the heading is what the window is about (heading()); a video filed where we're not sure gets its ? here
     np.querySelector('.vd-npt b').textContent = it.t;
     // the YouTube channel it comes from, opening in a new tab (from its source label)
-    var ch = CHANNELS[(it.src || '').replace(/[()\s]/g, '')],
+    var ch = CHANNELS[it.lab || ''],
       chl = np.querySelector('.vd-ch');
     chl.hidden = !ch;
     if (ch) {

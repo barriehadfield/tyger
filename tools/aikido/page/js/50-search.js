@@ -62,7 +62,7 @@ var UNITS = [],
     sub = '';
   document
     .querySelectorAll(
-      'main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
+      'main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p, #about-sources h2, #about-sources h3, #about-sources tbody tr, #about-sources li, #about-sources p'
     )
     .forEach(function (el) {
       var tg = el.tagName;
@@ -86,7 +86,8 @@ var UNITS = [],
           lb = el.querySelector('.lbl'),
           sr = el.querySelector('.src');
         if (!a) return;
-        var lab = sr ? sr.textContent.replace(/[()]/g, '').trim() : '',
+        var lab = sr ? sr.dataset.l || '' : '',
+          hdl = sr ? sr.textContent.trim() : '',
           title = a.textContent.trim();
         // people named in the title, longest key first, so "hitohiro saito" isn't also read as "saito" (Morihiro).
         // Only these are shown beside a result; the label's people (a channel's usual teachers) only help it be found.
@@ -117,10 +118,11 @@ var UNITS = [],
           title: title,
           tag: lb ? lb.textContent.trim() : '',
           lab: lab,
+          hdl: hdl,
           who: who,
           named: named,
           where: rn || where,
-          t: norm(title + ' ' + lab + ' ' + who + ' ' + (lb ? lb.textContent : '')),
+          t: norm(title + ' ' + lab + ' ' + hdl + ' ' + who + ' ' + (lb ? lb.textContent : '')),
           kai: el.classList.contains('vid-kai'),
           iw: el.classList.contains('vid-iw')
         });
@@ -304,7 +306,7 @@ function show() {
     });
   // a person or channel search puts their videos first
   var personish = VIDS.some(function (x) {
-    return hit(norm(x.who + ' ' + x.lab), v);
+    return hit(norm(x.who + ' ' + x.lab + ' ' + x.hdl), v);
   });
   var groups = [
     ['Names', names, 8],
@@ -341,7 +343,7 @@ function show() {
           esc(x.title) +
           '</span><span class="kd">' +
           esc(x.tag) +
-          (x.lab ? ' \u00b7 ' + esc(x.lab) : '') +
+          (x.hdl ? ' \u00b7 ' + esc(x.hdl) : '') +
           '</span><span class="ds">' +
           esc(x.where) +
           (x.named && x.named.length ? ' \u2014 ' + esc(x.named[0]) : '') +
