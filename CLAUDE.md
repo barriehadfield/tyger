@@ -125,7 +125,7 @@ To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo
 - **Other topic tables:** "More videos by topic" uses `LABEL: [video] · …` with no `▸`.
 - **My path tab:** the tables use `[video] (LABEL)` or `[video] (Source name)` after each link.
 - **About page** (`page/help.html`, still `#help` and `help-*` ids; the top-bar button says About). Sources and credits (the end of `ref.xml`) and the Video channels table and cards (`channels_section`) are cut out of Reference by `reference()` in `sitegen/page.py` and put into the About page at its `<!--sources-->` comment, inside `#about-sources`, keeping their `ref-*`/`chan-*` ids. Search indexes `#about-sources` too. Links no longer lists video channels; it points to the table.
-- Shorts: `shorts` in `sources.json` lists the library's videos that are YouTube Shorts; the channel counts say "N videos, M of them Shorts".
+- Shorts: `shorts` in `sources.json` lists the library's videos that are YouTube Shorts; the channel counts say "N videos, M shorts".
 - A new source needs its YouTube `handle` in `sources.json` (as YouTube writes it, case and all). The Video channels table (About > Sources and credits) is built from `channels.json` and lists every channel by line, A–Z by handle, with its `why`.
 
 ### Video labels and the three tags

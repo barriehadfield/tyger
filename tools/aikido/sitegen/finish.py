@@ -62,7 +62,7 @@ def channel_counts(page):
         n, s = len(ids), len(ids & shorts)
         if not n:
             return "no videos yet"
-        return f"{n} video{'' if n == 1 else 's'}" + (f", {s} of them Shorts" if s else "")
+        return f"{n} video{'' if n == 1 else 's'}" + (f", {s} short{'' if s == 1 else 's'}" if s else "")
     return re.sub("(?:" + COUNT + r"\w+" + COUNT + ")+", count, page)
 
 
