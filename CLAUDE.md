@@ -122,11 +122,13 @@ To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo
 - **Grades tab:** the stage tables (Stage 1–6) have columns Technique | Iwama | Kai. A cell reads `**grade.** notes ▸ LABEL: [video] · [video] · LABEL2: [video]`.
 - **Other topic tables:** "More videos by topic" uses `LABEL: [video] · …` with no `▸`.
 - **My path tab:** the tables use `[video] (LABEL)` or `[video] (Source name)` after each link.
-- The "Video labels" table on the grades tab lists every label. Add a row there when you add a new source.
+- **About page** (`page/help.html`, still `#help` and `help-*` ids; the top-bar button says About). Sources and credits (the end of `ref.xml`) and the Video channels table and cards (`channels_section`) are cut out of Reference by `sitegen/page.py` and put into the About page at its `<!--sources-->` comment, inside `#about-sources`, keeping their `ref-*`/`chan-*` ids. Search indexes `#about-sources` too. Links no longer lists video channels; it points to the table.
+- Shorts: `shorts` in `sources.json` lists the library's videos that are YouTube Shorts; the channel counts say "N videos, M of them Shorts".
+- A new source needs its YouTube `handle` in `sources.json` (as YouTube writes it, case and all). The Video channels table (Reference > Sources and credits) is built from `channels.json` and lists every channel by line, A–Z by handle, with its `why`.
 
 ### Video labels and the three tags
 
-Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). The short source label shows in brackets after the tag.
+Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). After the tag, a video shows its channel as the YouTube handle (`@Name`, from `handle` in `sources.json`). The build writes `<span class="src">(LABEL)</span>` throughout and swaps in `<span class="src" data-l="LABEL">@handle</span>` as its last step, so scripts read the label from `data-l`. The short labels below are internal: readers never see them.
 
 - **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, MK, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR

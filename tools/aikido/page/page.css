@@ -413,7 +413,7 @@ nav.side a.tk[data-lv="2"]::after{content:'\2022\2022'}nav.side a.tk[data-lv="3"
 .help.flash{animation:none}
 @media (max-width:700px){.help{padding:16px 16px 70px}.help h1{font-size:27px}.help-two{grid-template-columns:1fr}.help-dl{grid-template-columns:1fr;gap:0}.help-dl dd{margin:0 0 10px}.help-levels>div{grid-template-columns:60px 1fr}.help-levels>div>span:last-child{grid-column:1/-1}}
 .help .l2{color:var(--l2)}.help .l3{color:var(--l3)}.help .l4{color:var(--l4)}
-@media (max-width:900px){#helpbtn{font-size:0;width:34px;padding:6px 0}#helpbtn::before{content:'?';font-size:15px;font-weight:700}}
+@media (max-width:900px){#helpbtn{font-size:0;width:34px;padding:6px 0}#helpbtn::before{content:'i';font:italic 700 16px Georgia,serif}}
 /* Help: small, inert copies of the site's own buttons, beside the text that explains them */
 .help-b{display:inline-block;background:#333;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:1px 8px;font-size:13px;line-height:1.5;white-space:nowrap;vertical-align:1px}
 .help-b.mk{min-width:30px;text-align:center;font-weight:700;color:var(--mute)}.help-b.w{color:#8fd694;border-color:#4d7a51}.help-b.s{color:#f5c542;border-color:#8a7330}.help-b.x{color:#e57373;border-color:#8a4545}
@@ -663,9 +663,9 @@ details.chan-st{max-width:900px;margin:10px 0 0}
 .wz-lh{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:8px}
 .wz-lh b{font-size:12.5px;color:#ececec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .wz-lc{display:grid;gap:3px;align-content:start}
-.wz-chip{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px;align-items:baseline;font-size:11.5px;background:#2b2b2b;border-radius:6px;padding:2px 8px;border-left:2px solid var(--or)}
+.wz-chip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:baseline;font-size:11.5px;background:#2b2b2b;border-radius:6px;padding:2px 8px;border-left:2px solid var(--or)}
 .kai .wz-chip{border-left-color:var(--kai)}
-.wz-chip b{color:#ececec;font-size:11px}.wz-chip span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wz-chip i{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.wz-chip b{color:#ececec;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wz-chip span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wz-chip i{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
 .wz-tot{margin-top:12px;font-size:12.5px;color:var(--mute);text-align:center}.wz-tot b{color:#ececec}
 @media (max-width:420px){.wz-ln{grid-template-columns:1fr}}
 /* demo: your syllabus (one at a time; both columns share one grid cell, so the box never changes size) */
@@ -798,3 +798,15 @@ body.no-syl .tabsw button[data-tab=syl]{display:none}
 /* sync demo: equal devices, so the phone's names aren't cut short */
 .wz-sync{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 #welcome h2 em{font-style:normal;color:var(--or)}
+/* Video channels: the table of every channel (sections.channels_section) */
+.chan-tw{max-width:1000px}
+.chan-tab .chan-g th{position:static;background:#333;padding:12px 12px 8px;font-weight:600;color:var(--mute)}
+.chan-tab .chan-g th .lbl{margin-right:6px}
+.chan-tab td:first-child{min-width:210px;width:30%}
+.chan-tab .chan-h{display:block;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.chan-tab .chan-h:hover{text-decoration:underline}
+.chan-tab .chan-tn{display:inline;color:var(--mute);font-size:13px}
+.chan-tab .chan-more{font-size:12.5px;color:var(--mute)}
+.chan-tab .chan-tc{width:120px;color:var(--mute)}
+.chan-dh{margin:22px 0 6px;font-size:15px;color:var(--hi)}
+@media (max-width:640px){.chan-tab td:first-child{min-width:0;width:auto}}

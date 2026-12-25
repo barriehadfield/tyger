@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from sitegen import config  # noqa: E402
+from sitegen import config, markers  # noqa: E402
 
 PRIVACY_META = [
     '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">',

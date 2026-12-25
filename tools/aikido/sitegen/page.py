@@ -89,16 +89,19 @@ def build(path_xml, grades_xml, ref_xml, out):
     # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links.
     # Syllabus tab (sitegen/syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     path_html, grades_html, ref_html = body
-    # Reference > Seminars (data/seminars.json), just before Sources and credits
+    # Reference > Seminars (data/seminars.json), at the end of Reference
     sem_html, sem_nav, sem_tech = seminars_section()
     at = ref_html.index('<h2 id="ref-sources-and-credits"')
     ref_html = ref_html[:at] + sem_html + ref_html[at:]
-    # Reference > Sources and credits > Video channels (data/channels.json), at the end of Sources and credits
+    # Sources and credits (the end of ref.xml) and its Video channels (data/channels.json) move out of Reference to
+    # the About page (page/help.html, at its "sources" comment). Their ids stay, so links to them still work.
+    at = ref_html.index('<h2 id="ref-sources-and-credits"')
     end = ref_html.rindex("</section>")
-    ref_html = ref_html[:end] + channels_section() + ref_html[end:]
-    refnav = [n for n in b.nav if n[3] == "ref"]
-    refnav.insert(next(i for i, n in enumerate(refnav) if n[1] == "ref-sources-and-credits"), sem_nav)
-    refnav.insert(next(i for i, n in enumerate(refnav) if n[1] == "ref-sources-and-credits") + 1, (3, "ref-video-channels", "Video channels", "ref"))
+    sources_html = f'<div id="about-sources">{ref_html[at:end]}{channels_section()}</div>'
+    ref_html = ref_html[:at] + ref_html[end:]
+    moved = set(re.findall(r'id="([^"]+)"', sources_html))
+    refnav = [n for n in b.nav if n[3] == "ref" and n[1] not in moved]
+    refnav.append(sem_nav)  # Seminars ends Reference
     links_html, links_nav = links_section()
     topics_html = ('<section class="tab" id="topics"><header class="tabhead"><p class="kicker">Videos</p><h1>More videos by topic</h1></header>'
                    + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
@@ -117,9 +120,9 @@ def build(path_xml, grades_xml, ref_xml, out):
     concepts = json.dumps(CONCEPTS, ensure_ascii=False)
     sems = json.dumps(sem_tech, ensure_ascii=False).replace("</", "<\\/")
     tpeople = json.dumps(TITLE_PEOPLE, ensure_ascii=False)
-    # label -> [YouTube channel name, channel link], for the video window's "Channel" line
-    chans = json.dumps({k: [v["youtube"][0], v.get("channel_url") or "https://www.youtube.com/channel/" + v["channel_id"]]
-                        for k, v in SOURCES["labels"].items() if v.get("youtube") and (v.get("channel_id") or v.get("channel_url"))}, ensure_ascii=False)
+    # label -> [YouTube handle, channel link], for the video window's "Channel" line
+    chans = json.dumps({k: [v["handle"], "https://www.youtube.com/" + v["handle"]]
+                        for k, v in SOURCES["labels"].items() if v.get("handle")}, ensure_ascii=False)
     navh = []
     for lvl, hid, title, tab in allnav:
         if lvl > 3:
@@ -150,7 +153,7 @@ def build(path_xml, grades_xml, ref_xml, out):
  <div class="tabsw" role="tablist" aria-label="View"><button type="button" data-tab="lib" class="on">Techniques</button><button type="button" data-tab="syl">Syllabus</button><button type="button" data-tab="prog">Progress</button></div>
  <span class="brk"></span>
  <div class="qw"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: ikkyo, footwork, Lewis, 5th kyu\u2026  ( / )" aria-label="Search the site" role="combobox" aria-expanded="false" aria-controls="dd"><ul id="dd" role="listbox" hidden></ul></div>
- <button id="helpbtn" type="button" aria-label="How this site works">Help</button>
+ <button id="helpbtn" type="button" aria-label="About this site: how it works, sources and terms">About</button>
  <button id="acct" type="button" aria-label="Sign in to sync ticks">Sign in</button>
  <div id="acctbox" hidden>
   <div class="out"><p>Sign in to keep your ticks in step across your devices. A new name makes a new account; use the same name and password on each device.</p>
@@ -168,7 +171,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 </div>
 {syllabus}
 <section id="progress" class="prog" hidden><h1 class="vh">Progress</h1><div class="prog-in"></div></section>
-<section id="help" class="help" hidden>{asset('help.html')}</section>
+<section id="help" class="help" hidden>{asset('help.html').replace('<!--sources-->', sources_html)}</section>
 {asset('welcome.html')}
 <button id="totop" aria-label="Back to top">\u2191</button>
 <dialog id="vd" aria-label="Video"><div class="vd-in"><div class="vd-left"><div class="vd-player"></div><div class="vd-ctl"><button type="button" class="vd-back" aria-label="Back 5 seconds">\u21ba 5s</button><button type="button" class="vd-play" aria-label="Play or pause">\u275a\u275a</button><button type="button" class="vd-fwd" aria-label="Forward 5 seconds">5s \u21bb</button><span class="vd-now">0:00</span><input class="vd-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the video"><span class="vd-dur"></span><button type="button" class="vd-rate" title="Speed: click to change (1\u00d7, \u00bd\u00d7, \u00bc\u00d7)" aria-label="Playback speed">1\u00d7</button><button type="button" class="vd-mark" hidden></button><button type="button" class="vd-mute" aria-label="Mute or unmute">\U0001F50A</button><button type="button" class="vd-fs" aria-label="Full screen">\u26f6</button><a class="vd-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube" aria-label="Open this video on YouTube">\u2197</a></div><div class="vd-list"></div></div><div class="vd-right"><div class="vd-head"><div class="vd-title"></div><button type="button" class="vd-x" aria-label="Close">\u2715</button></div><div class="vd-tabs"></div><div class="vd-info"></div></div></div></dialog>
@@ -203,10 +206,20 @@ def build(path_xml, grades_xml, ref_xml, out):
     per = {}
     for vid_id, lab in re.findall(r'<span class="vid vid-\w+" data-u="[^"]*[?&]v=([\w-]{11})[^"]*"[^>]*>(?:(?!<span class="vid ).)*?<span class="src">\((\w+)\)</span>', page, flags=re.S):
         per.setdefault(lab, set()).add(vid_id)
+    shorts = set(SOURCES.get("shorts", []))
     def chan_n(m):
-        n = sum(len(per.get(l, ())) for l in m.group(0).strip("\x0e").split("\x0e\x0e"))
-        return f"{n} video{'' if n == 1 else 's'}" if n else "no videos yet"
+        ids = set().union(*(per.get(l, set()) for l in m.group(0).strip("\x0e").split("\x0e\x0e")))
+        n, s = len(ids), len(ids & shorts)
+        if not n:
+            return "no videos yet"
+        return f"{n} video{'' if n == 1 else 's'}" + (f", {s} of them Shorts" if s else "")
     page = re.sub(r"(?:\x0e\w+\x0e)+", chan_n, page)
+    # last: a video's source shows as its channel's YouTube handle (@Name), as YouTube writes it; the label stays in
+    # data-l for the scripts (search, the video window's Channel line, progress)
+    def handle(m):
+        h = SOURCES["labels"].get(m.group(1), {}).get("handle") or m.group(1)
+        return f'<span class="src" data-l="{m.group(1)}">{html.escape(h)}</span>'
+    page = re.sub(r'<span class="src">\((\w+)\)</span>', handle, page)
     page = moved_links(page)
     open(out, "w").write(page)
     print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")

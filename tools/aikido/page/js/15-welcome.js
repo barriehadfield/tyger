@@ -2,7 +2,7 @@
 // js/16-welcome-demos.js), 2 which syllabus: TAE, Kai or none (both only if already chosen on the Syllabus tab) (setView, js/10-view.js), 3 the terms.
 // On a first visit it must be finished: Next needs a choice on step 2 and the terms ticked on step 3, and Esc can't skip it.
 // aikido-welcome holds the version accepted. Raise WELCOME to show it to everyone again (new terms, or later a "what's new").
-// Help › About reopens it at step 1 with the current choice; once accepted it can simply be closed (✕ or Esc).
+// About › Terms reopens it at step 1 with the current choice; once accepted it can simply be closed (✕ or Esc).
 var welcome = (function () {
   var WELCOME = 1,
     dlg = document.getElementById('welcome');
@@ -68,7 +68,7 @@ var welcome = (function () {
             ? ''
             : 'Choose a syllabus, or none'
           : ok.checked
-            ? 'You’ll see this once. It’s always in Help › About.'
+            ? 'You’ll see this once. It’s always in About › Terms.'
             : 'Tick to accept the terms';
     xbtn.hidden = !accepted();
     var c = choice();
