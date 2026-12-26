@@ -120,6 +120,13 @@ async function checkVideoProgress(b) {
   await pg.click('.prog-showmore').catch(() => {});
   const n1 = await pg.locator('.prog-vids .prog-v').count();
   if (n0 !== 10 || !/Show 3 more/.test(more) || n1 !== 13) fail(`progress videos: show more ${JSON.stringify({ n0, more, n1 })}`);
+  // a mark on a video no longer on the site isn't counted (the tile must match its list); rows name the technique only
+  await pg.evaluate(() => { const ts = JSON.parse(localStorage.getItem('aikido-sync-ts') || '{}');
+    localStorage.setItem('aikido-vid-zzzzzzzzzzz', 'x'); ts['aikido-vid-zzzzzzzzzzz'] = Date.now(); localStorage.setItem('aikido-sync-ts', JSON.stringify(ts)); });
+  await pg.reload(); await pg.click('.tabsw button[data-tab=prog]'); await pg.click('.prog-tile.vt-w');
+  const gone = await pg.evaluate(() => ({ x: document.querySelector('.prog-tile.vt-x .n').textContent, w: document.querySelector('.prog-tile.vt-w .n').textContent,
+    where: [...document.querySelectorAll('.prog-vids .where')].map((e) => e.textContent).filter((t) => /Learnt|Aware|Practised|Confident|happy|yes/.test(t)) }));
+  if (gone.x !== '0' || gone.w !== '13' || gone.where.length) fail(`progress videos: removed videos counted, or level text in rows ${JSON.stringify(gone)}`);
   await pg.context().close();
   return 'videos in progress';
 }

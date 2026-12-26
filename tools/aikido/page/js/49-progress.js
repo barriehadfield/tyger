@@ -227,7 +227,7 @@ var paintProg = (function () {
       var m = /^aikido-vid-([\w-]{11})$/.exec(k);
       if (m && vstatus(m[1])) vs[m[1]] = 1;
     });
-    var nVid = Object.keys(vs).length;
+    var nVid = Object.keys(vs).filter(pageVid).length; // videos since removed from the site aren't counted
     box.appendChild(viewSwitch(keys.filter(lvk).length, nVid));
     if (pview === 'vid') {
       box.appendChild(videosPart());
@@ -337,7 +337,14 @@ var paintProg = (function () {
     if (src) what.appendChild(el('span', 'where', ' ' + src.textContent));
     var h = v.closest('#techniques') && v.closest('.tw');
     while (h && !(h.matches && h.matches('h3.tk'))) h = h.previousElementSibling;
-    if (h) what.appendChild(el('span', 'where', ' \u00b7 ' + h.textContent.replace(/^#/, '').trim()));
+    if (h) {
+      var nm = [].map
+        .call(h.querySelectorAll('.niw, .nkai, .noth'), function (x) {
+          return x.textContent;
+        })
+        .join(' / ');
+      what.appendChild(el('span', 'where', ' \u00b7 ' + (nm || h.textContent.replace(/^#/, '').trim())));
+    }
     r.appendChild(what);
     r.appendChild(el('span', 'ch', t ? ago(t) : ''));
     return r;
@@ -349,11 +356,13 @@ var paintProg = (function () {
     Object.keys(ts).forEach(function (k) {
       var m = /^aikido-vid-([\w-]{11})$/.exec(k);
       var s = m && vstatus(m[1]);
-      if (s && by[s]) by[s].push({ id: m[1], t: ts[k] > 1e12 ? ts[k] : 0 });
+      if (s && by[s] && pageVid(m[1])) by[s].push({ id: m[1], t: ts[k] > 1e12 ? ts[k] : 0 });
     });
-    var viewed = Object.keys(seen).map(function (id) {
-      return { id: id, t: seen[id] };
-    });
+    var viewed = Object.keys(seen)
+      .filter(pageVid)
+      .map(function (id) {
+        return { id: id, t: seen[id] };
+      });
     var g = el('section', 'prog-vids');
     g.appendChild(
       el(
