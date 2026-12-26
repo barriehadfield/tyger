@@ -125,28 +125,11 @@ def set_glossary(g):
     TERM_RE = terms_re(GLOSS) if GLOSS else None
 
 
-def target_label(did):
-    """Name a glossary link after where it goes, e.g. 'in Reference' or 'Stage 1'."""
-    if did == "ref-footwork-entering-and-turning":
-        return "Footwork in Reference"
-    from .doc import DEF_WHERE
-    if DEF_WHERE.get(did) == "path" or did.startswith("path-"):
-        return "in Getting started"
-    if did.startswith(("def-", "ref-")):
-        return "in Reference"
-    m = re.match(r"grades-stage-(\d)(-.+)?$", did)
-    if m:
-        return f"Stage {m.group(1)}"
-    if did.startswith("tech-"):
-        return "in Techniques"
-    return "in the grades"
-
-
 def term_html(t, did, short):
     """A glossary term: shows a popup with the short definition (60-popups.js); links to the full one when there is one."""
     d = attr(short)
     if did:
-        return f'<a class="term" href="#{did}" data-d="{d}" data-to="{target_label(did)}">{t}</a>'
+        return f'<a class="term" href="#{did}" data-d="{d}">{t}</a>'
     return f'<span class="term" tabindex="0" data-d="{d}">{t}</span>'
 
 

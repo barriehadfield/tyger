@@ -1,7 +1,7 @@
 """The three doc tabs (data/*.xml) -> HTML sections, plus the glossary harvested from the Reference tab.
 
 While it builds, Builder collects what other modules use (module globals, so one build per process):
-ROWDEF/DEF_WHERE/EN_NAMES (glossary), ROWS (stage rows, for search and the attack index), and for the Syllabus tab
+ROWDEF/EN_NAMES (glossary), ROWS (stage rows, for search and the attack index), and for the Syllabus tab
 SYL, SYL_REF, STAGES, STAGE_ROWS and Builder.parts.
 """
 import re
@@ -30,7 +30,6 @@ def unwrap_td(td):
 
 
 ROWDEF = {}     # (tab prefix, table index, row index) -> glossary anchor id
-DEF_WHERE = {}  # glossary anchor id -> tab prefix it sits in ('ref' or 'path')
 EN_NAMES = []   # (english, def id, japanese)
 ROWS = []       # stage-table rows: dict(id, name, first, section, iw, kai)
 # for the Syllabus tab (sitegen/syllabus.py), collected while the Grades tab is built:
@@ -76,7 +75,6 @@ def harvest_tab(prefix, root, g, used):
                 did, i = f"{base}-{i}", i + 1
             used.add(did)
             ROWDEF[(prefix, ti, ri)] = did
-            DEF_WHERE[did] = prefix
             short = cells[defcol] if defcol is not None and defcol < len(cells) else (cells[2] if len(cells) > 2 else "")
             if two and len(cells) > 2:
                 short = cells[2]

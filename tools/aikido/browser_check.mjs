@@ -8,7 +8,7 @@ const file = process.argv[2] || path.join(import.meta.dirname, '..', '..', 'aiki
 const url = pathToFileURL(path.resolve(file)).href;
 const fails = [];
 // YouTube is blocked in the checks; this stands in for its iframe API: a player that is always playing
-const FAKE_YT = `window.YT={Player:function(f,o){var t0=Date.now(),me=this;me.getDuration=function(){return 120};me.getCurrentTime=function(){return (Date.now()-t0)/1000};me.getPlayerState=function(){return 1};me.getPlaybackRate=function(){return 1};me.isMuted=function(){return false};['mute','unMute','pauseVideo','playVideo','seekTo','setPlaybackRate'].forEach(function(k){me[k]=function(){}});setTimeout(function(){o.events&&o.events.onReady&&o.events.onReady()},0)}};if(window.onYouTubeIframeAPIReady)window.onYouTubeIframeAPIReady();`;
+const FAKE_YT = `window.YT={Player:function(f,o){var t0=Date.now(),me=this;me.getDuration=function(){return 120};me.getCurrentTime=function(){return (Date.now()-t0)/1000};me.getPlayerState=function(){return 1};me.getPlaybackRate=function(){return 1};me.isMuted=function(){return false};['mute','unMute','pauseVideo','playVideo','seekTo','setPlaybackRate','setOption'].forEach(function(k){me[k]=function(){}});var cc=false;me.loadModule=function(m){cc=true;(window.__yt=window.__yt||[]).push('load:'+m)};me.unloadModule=function(m){cc=false;(window.__yt=window.__yt||[]).push('unload:'+m)};me.getOptions=function(){return ['captions']};me.getOption=function(m,k){return k==='tracklist'?(cc?[{languageCode:'en'}]:[]):null};setTimeout(function(){o.events&&o.events.onReady&&o.events.onReady();o.events&&o.events.onApiChange&&o.events.onApiChange()},0)}};if(window.onYouTubeIframeAPIReady)window.onYouTubeIframeAPIReady();`;
 const fakeYT = (ctx) => ctx.route(/youtube\.com\/iframe_api/, (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }));
 const fail = (m) => fails.push(m);
 const b = await chromium.launch({ channel: 'chrome' });
@@ -79,7 +79,7 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkCards(b), await checkVideoProgress(b), await checkSync(b));
+  done.push(await checkTicks(b), await checkDialog(b), await checkDialogControls(b), await checkTip(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkCards(b), await checkVideoProgress(b), await checkSync(b));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -186,7 +186,7 @@ async function checkCards(b) {
   const second = await playing();
   if (!second || second === first) fail(`cards: Watch should move on to the next unviewed video, got ${second}`);
   await pg.click('.vd-marks button[data-s=s]');
-  await lv(pg.locator('.vd-info .happy input'), 3);
+  await lv(pg.locator('#vd .happy input'), 3);
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   s1 = await st();
   if (s1.icons[1] !== 's' || s1.left !== `${nv - 2} to watch` || s1.sub !== '2 viewed \u00b7 1 favourite' || s1.lv !== 'Practised') fail(`cards: card did not follow the window ${JSON.stringify(s1)}`);
@@ -444,7 +444,7 @@ async function checkDialog(b) {
         if (m.btn !== want) fail(`dialog: mark button ${btn} should leave ${want} on, got ${m.btn}`);
         if (!m.page || [...m.page].some((c) => c !== want) || m.list !== want) fail(`dialog: video status ${want} not shown everywhere ${JSON.stringify(m)}`);
       }
-      await lv(pg.locator('.vd-info .happy input'), 1);
+      await lv(pg.locator('#vd .happy input'), 1);
       if (!(await pg.locator('#techniques .happy input[data-techs="ukemi"]').isChecked())) fail('dialog: tick in the dialog not mirrored on the page');
     }
     // the player is removed by the dialog's close event, which the browser fires a moment after closing
@@ -457,12 +457,27 @@ async function checkDialog(b) {
       s = await st();
       if (!s.open || !/^All videos for ikkyo/.test(s.head || '')) fail('dialog: technique chip did not open its videos');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
-      // a video in a Steps practice row gets a technique tab and a "This row" tab
-      await pg.goto(url + '#syllabus-0');
-      const row = pg.locator('#path-step-1 ~ .tw tr').filter({ has: pg.locator('.vid + .vid, .vid ~ .vid') }).locator('a.yt').first();
-      await row.scrollIntoViewIfNeeded(); await row.click(); s = await st();
-      if (!(s.tabs.length >= 2 && s.tabs.includes('This row'))) fail(`dialog: Steps row video tabs ${JSON.stringify(s.tabs)}`);
-      await pg.keyboard.press('Escape');
+      // a video filed under no technique and in no seminar shows on its own: no tabs, no list, no empty groups
+      // (the Footwork alone row in Reference is one; its heading once picked up a stray section name)
+      const lone = await pg.evaluate(() => { const tech = new Set([...document.querySelectorAll('#techniques .vid')].map((v) => (/v=([\w-]{11})/.exec(v.dataset.u) || [])[1]));
+        const all = [...document.querySelectorAll('main .vid[data-u]')].filter((v) => !v.closest('#techniques, .sem') && !tech.has((/v=([\w-]{11})/.exec(v.dataset.u) || [])[1]) && !v.querySelector('a.yt-out'));
+        const fw = all.find((v) => /^Footwork alone/.test(v.closest('tr')?.cells[0].textContent || '')) || all[0];
+        return fw ? [...document.querySelectorAll('.vid[data-u]')].indexOf(fw) : -1; });
+      if (lone < 0) fail('dialog: no video outside Techniques to test');
+      else {
+        const a = pg.locator('.vid[data-u]').nth(lone).locator('a.yt'); const lt = await a.textContent();
+        await a.scrollIntoViewIfNeeded(); await a.click(); await pg.waitForTimeout(200);
+        const d = await pg.evaluate(() => ({ open: document.getElementById('vd').open, nolist: document.getElementById('vd').classList.contains('vd-nolist'),
+          list: document.querySelector('.vd-list').hidden, groups: document.querySelectorAll('.vd-g').length, tabs: document.querySelector('.vd-tabs').textContent,
+          head: document.querySelector('.vd-title').textContent, w: Math.round(document.querySelector('.vd-list').getBoundingClientRect().width) }));
+        if (!d.open || !d.nolist || !d.list || d.groups || d.tabs || d.w || d.head !== lt) fail(`dialog: a video with no technique should show alone ${JSON.stringify(d)}`);
+        // layout-e: no right panel, the video column takes the window's width
+        const e = await pg.evaluate(() => { const v = document.getElementById('vd'), r = v.getBoundingClientRect(), p = document.querySelector('.vd-player').getBoundingClientRect(),
+          h = document.querySelector('.vd-info .happy')?.getBoundingClientRect();
+          return { e: v.classList.contains('layout-e'), gap: Math.round(r.right - p.right), happy: h ? Math.round(h.left - r.left) : 0 }; });
+        if (e.e && (e.gap > 40 || e.happy > 40)) fail(`dialog: a video with no technique should have no right panel ${JSON.stringify(e)}`);
+        await pg.keyboard.press('Escape');
+      }
       // videos that can't be embedded are left to open on YouTube
       const ne = await pg.evaluate(() => { const id = (document.body.dataset.noembed || '').split(' ')[0];
         const a = id && document.querySelector(`a.yt[href*="${id}"]`); if (!a) return null;
@@ -473,6 +488,100 @@ async function checkDialog(b) {
     await pg.context().close();
   }
   return 'video dialog';
+}
+
+// The dialog's controls with a stand-in player: the title opens YouTube, CC switches captions and is remembered,
+// fullscreen is the last control, and the layout: with the layout-e switch on #vd, the level control heads the right
+// panel above the list and the technique note is in the left column (folded on a phone); without it, the old layout
+async function checkDialogControls(b) {
+  for (const w of [1400, 390, 360]) {
+    const pg = await fresh(b, w, null, true);
+    const link = pg.locator('#tech-ukemi ~ .tw a.yt').first();
+    await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForTimeout(400);
+    const d = await pg.evaluate(() => { const a = document.querySelector('.vd-np .vd-npa'), ctl = document.querySelector('.vd-ctl');
+      const R = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
+      return { href: a?.href || '', target: a?.target, rel: a?.rel || '', text: a?.textContent, on: document.querySelector('.vd-g button.on .vd-t')?.textContent,
+        yt: !!document.querySelector('#vd .vd-yt'), last: ctl.lastElementChild.className, cc: ctl.lastElementChild.previousElementSibling.className,
+        e: document.getElementById('vd').classList.contains('layout-e'), L: R('.vd-list'), P: R('.vd-player'), I: R('.vd-info'), H: R('.vd-lv:not([hidden]) .happy') || R('.vd-info .happy'), N: R('.vd-info details.tnote'),
+        D: R('#vd'), noteOpen: document.querySelector('.vd-info details.tnote')?.open,
+        noteScroll: (() => { const n = document.querySelector('.vd-info details.tnote'); return !!n && (/auto|scroll/.test(getComputedStyle(n).overflowY) || n.scrollHeight > n.clientHeight + 1); })(),
+        leftScroll: (() => { const l = document.querySelector('.vd-left'); const before = l.scrollTop; l.scrollTop = 60; const moved = l.scrollTop > before; l.scrollTop = before;
+          return /auto|scroll/.test(getComputedStyle(l).overflowY) && moved; })(),
+        ov: document.getElementById('vd').scrollWidth - document.getElementById('vd').clientWidth, h: Math.round(ctl.getBoundingClientRect().height) }; });
+    if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}/.test(d.href) || d.target !== '_blank' || !/noopener/.test(d.rel) || !/noreferrer/.test(d.rel) || d.text !== d.on)
+      fail(`dialog ${w}px: the Now playing title should be a YouTube link in a new tab ${JSON.stringify(d)}`);
+    if (d.yt) fail(`dialog ${w}px: the YouTube ↗ button is back`);
+    if (d.last !== 'vd-fs' || d.cc !== 'vd-cc') fail(`dialog ${w}px: controls should end CC, full screen (${d.cc}, ${d.last})`);
+    if (w > 900) {
+      // the switch. layout-e: list in the right panel; the level control first in it (at the top, above the list);
+      // the note in the left column under the video. Old layout: list under the video, details on the right
+      const ok = d.e
+        ? d.L[0] >= d.P[2] - 1 && d.H[0] >= d.P[2] - 1 && d.H[1] - d.D[1] < 30 && d.H[3] <= d.L[1] + 1 && d.N && d.N[2] <= d.P[2] + 1 && d.N[1] >= d.P[3] && d.noteOpen
+        : d.L[1] >= d.P[3] - 1 && d.L[0] < d.P[2] && d.I[0] >= d.P[2] - 1;
+      if (!ok) fail(`dialog: layout wrong for layout-e=${d.e} ${JSON.stringify(d)}`);
+      // layout-e: the note has no scroll box of its own; the left column scrolls as a whole
+      if (d.e && (d.noteScroll || !d.leftScroll)) fail(`dialog: layout-e scrolling: note scrolls ${d.noteScroll}, left column scrolls ${d.leftScroll}`);
+      // CC: off by default, on and remembered, and the player told
+      const cc = () => pg.evaluate(() => ({ p: document.querySelector('.vd-cc').getAttribute('aria-pressed'), dis: document.querySelector('.vd-cc').disabled,
+        k: localStorage.getItem('aikido-cc'), calls: (window.__yt || []).join(' ') }));
+      let c = await cc();
+      if (c.p !== 'false' || c.dis || c.k) fail(`dialog: CC should start off ${JSON.stringify(c)}`);
+      await pg.click('.vd-cc'); c = await cc();
+      if (c.p !== 'true' || c.k !== '1' || !/load:captions/.test(c.calls)) fail(`dialog: CC on ${JSON.stringify(c)}`);
+      // the next video loads with captions on
+      await pg.locator('.vd-g button:not(.on)').first().click(); await pg.waitForTimeout(300);
+      const src = await pg.evaluate(() => document.querySelector('.vd-player iframe').src);
+      if (!/cc_load_policy=1/.test(src) || (await cc()).p !== 'true') fail(`dialog: CC not applied to the next video ${src}`);
+      await pg.click('.vd-cc'); c = await cc();
+      if (c.p !== 'false' || c.k !== '0' || !/unload:captions/.test(c.calls)) fail(`dialog: CC off ${JSON.stringify(c)}`);
+      // the button never disables itself, even after several seconds of play with captions off
+      await pg.waitForTimeout(5500);
+      if (await pg.evaluate(() => document.querySelector('.vd-cc').disabled || document.querySelector('.vd-cc').classList.contains('none'))) fail('dialog: CC greyed out by itself with captions off');
+    } else {
+      if (d.ov > 1) fail(`dialog ${w}px: scrolls sideways by ${d.ov}px`);
+      // phone: the note folded, under the list; the level above the list
+      if (d.e && (d.noteOpen !== false || d.N[1] < d.L[3] || d.H[3] > d.L[1] + 1)) fail(`dialog ${w}px: layout-e order or folded note ${JSON.stringify(d)}`);
+      if (d.h > 90) fail(`dialog ${w}px: control bar wraps (${d.h}px tall)`);
+    }
+    await pg.context().close();
+  }
+  return 'dialog controls';
+}
+
+// Glossary popups show the term and its definition only, no link to where it's defined; on a touch screen a
+// technique's name keeps "Videos and notes", which opens the video window
+async function checkTip(b) {
+  for (const w of [1400, 390]) {
+    const pg = await fresh(b, w);
+    // marks the first visible term of the kind wanted (a technique with videos, or not a technique) with data-pick
+    const pick = (tech) => pg.evaluate((tech) => { document.querySelectorAll('[data-pick]').forEach((e) => e.removeAttribute('data-pick'));
+      const a = [...document.querySelectorAll('main a.term')].filter((a) => a.checkVisibility({ contentVisibilityAuto: true }) && a.getClientRects().length).find((a) => { const k = TECHNAMES[a.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
+        if (!tech || !k) return !tech && !k;
+        let e = document.querySelector(`#techniques h3.tk[data-techs="${k}"]`); while (e && !e.classList.contains('tw')) e = e.nextElementSibling;
+        return !!(e && e.querySelector('.vid')); });
+      if (a) a.dataset.pick = '1'; return a ? 1 : -1; }, tech);
+    const tip = () => pg.evaluate(() => ({ shown: !document.getElementById('tip').hidden, def: document.querySelector('#tip span')?.textContent || '',
+      links: [...document.querySelectorAll('#tip a')].map((a) => a.textContent) }));
+    for (const tech of [false, true]) {
+      const i = await pick(tech);
+      if (i < 0) { fail(`tip ${w}px: no ${tech ? 'technique' : 'plain'} term to test`); continue; }
+      const t = pg.locator('main a.term[data-pick]');
+      await t.scrollIntoViewIfNeeded();
+      if (w < 900) await t.tap(); else await t.hover();
+      await pg.waitForTimeout(150);
+      const s = await tip();
+      const want = w < 900 && tech ? ['Videos and notes \u2192'] : [];
+      if (!s.shown || !s.def || JSON.stringify(s.links) !== JSON.stringify(want)) fail(`tip ${w}px ${tech ? 'technique' : 'term'} ${await t.textContent()}: ${JSON.stringify(s)}`);
+      if (w < 900 && tech && s.links.length) {
+        await pg.locator('#tip a').click(); await pg.waitForTimeout(200);
+        if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('tip: Videos and notes did not open the video window');
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      }
+      await pg.mouse.move(1, 1); await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+    }
+    await pg.context().close();
+  }
+  return 'glossary popups';
 }
 
 // The Syllabus tab: everything about grades lives here, by stage, Iwama beside Kai, as technique cards whose
@@ -737,8 +846,17 @@ async function checkSeminars(b) {
   const sm = pg.locator('#vd .vd-sems .vd-sm');
   if (!(await sm.count())) fail('seminars: shiho nage should list moments in seminars');
   else {
-    await sm.first().click(); await pg.waitForTimeout(300);
+    // a moment whose class has chapters: they fold open right under that moment, in the list, as a column
+    const k = await pg.evaluate(() => [...document.querySelectorAll('#vd .vd-sems .vd-sm')].findIndex((b) => {
+      const v = document.querySelector(`.sems .vid[data-sem="${b.dataset.v}"]`); return v && v.parentNode.querySelector('.sem-ch a.semt'); }));
+    await sm.nth(Math.max(k, 0)).click(); await pg.waitForTimeout(300);
     if (!/start=\d+/.test(await src())) fail('seminars: a seminar moment should play from its time');
+    if (k >= 0) {
+      const m = await pg.evaluate(() => { const c = document.querySelector('#vd .vd-chap'), p = c.previousElementSibling;
+        return { shown: !c.hidden, inSems: !!c.closest('.vd-list .vd-sems'), left: !!c.closest('.vd-left') && !c.closest('.vd-list'), under: !!p && p.classList.contains('vd-sm') && p.classList.contains('on'),
+          column: getComputedStyle(c.querySelector('.vd-chap-l')).flexDirection, inRight: document.getElementById('vd').classList.contains('layout-e') ? !!c.closest('.vd-right') : true }; });
+      if (!m.shown || !m.inSems || m.left || !m.under || m.column !== 'column' || !m.inRight) fail(`seminars: chapters from an In seminars moment should fold open under it in the list ${JSON.stringify(m)}`);
+    } else fail('seminars: no In seminars moment with chapters to test');
   }
   await pg.context().close();
   // while it plays, the guide moves on to the next chapter by itself

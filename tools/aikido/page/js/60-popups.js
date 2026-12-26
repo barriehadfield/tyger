@@ -1,5 +1,7 @@
 // Glossary popups (#tip): hover on desktop, tap on touch screens.
-// glossary popups: hover on desktop, tap on touch screens. The first tap shows the popup; a second tap follows the link.
+// The popup shows the term and its short definition only. On a touch screen a technique's name also gets
+// "Videos and notes", which opens the video window (48-syllabus.js). The first tap shows the popup; a second tap
+// follows the term's link.
 var tip = document.createElement('div');
 tip.id = 'tip';
 tip.setAttribute('role', 'tooltip');
@@ -19,18 +21,14 @@ function showTip(el) {
   var p = document.createElement('span');
   p.textContent = el.dataset.d || '';
   tip.appendChild(p);
-  var h = el.getAttribute('href');
-  if (h) {
+  var k =
+    touch && el.getAttribute('href') && TECHNAMES[el.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
+  if (k && techVids(k).length) {
     var a = document.createElement('a');
-    a.href = h;
+    a.href = el.getAttribute('href');
     a.className = 'x';
-    a.textContent = (el.dataset.to || 'Full definition').replace(/^in /, 'In ') + ' →';
-    // a technique's name: the link opens its videos and notes instead (48-syllabus.js)
-    var k = TECHNAMES[el.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
-    if (k && techVids(k).length) {
-      a.dataset.tech = k;
-      a.textContent = 'Videos and notes →';
-    }
+    a.dataset.tech = k;
+    a.textContent = 'Videos and notes \u2192';
     tip.appendChild(document.createElement('br'));
     tip.appendChild(a);
   }

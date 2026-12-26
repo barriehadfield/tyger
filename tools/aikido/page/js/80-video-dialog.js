@@ -1,6 +1,7 @@
 // Video dialog: player, our own controls, the other videos by style, and the technique notes.
-// video dialog. A video link plays here instead of on YouTube, with every other video for the same technique
-// (from the Techniques section) or the same table row / section beside it, by style, so you can compare without closing.
+// A video link plays here instead of on YouTube, with every other video for the same technique (from the Techniques
+// section) or seminar beside it, by style, so you can compare without closing. A video filed under no technique and
+// in no seminar shows on its own, with no list (.vd-nolist). The title on the Now playing line opens it on YouTube.
 // Cmd/Ctrl/Shift-click still opens YouTube; videos whose owners block embedding (data-noembed) always do.
 (function () {
   var dlg = document.getElementById('vd');
@@ -19,7 +20,6 @@
     },
     player = q('.vd-player'),
     ttl = q('.vd-title'),
-    yt = q('.vd-yt'),
     tabs = q('.vd-tabs'),
     info = q('.vd-info'),
     list = q('.vd-list');
@@ -54,7 +54,7 @@
     while (e && !(e.matches && e.matches('h3.tk'))) e = e.previousElementSibling;
     return e;
   }
-  // contexts: each technique the video is filed under, then its table row or section
+  // contexts: each technique the video is filed under, then its seminar
   function contexts(s) {
     var out = [],
       seen = {},
@@ -92,52 +92,8 @@
         title: sn,
         vids: [].slice.call(sem.querySelectorAll('.vid'))
       });
-      return out;
-    }
-    if (!s.closest('#techniques')) {
-      var tr = s.closest('tr'),
-        vs = tr ? [].slice.call(tr.querySelectorAll('.vid')) : [],
-        name;
-      if (tr && vs.length > 1) {
-        var f = tr.querySelector('td strong,td b');
-        name = (f ? f.textContent : tr.cells[0].textContent).replace(/[:\u2713]/g, '').trim();
-        var sec = sectionHead(tr);
-        out.push({
-          kind: 'row',
-          label: 'This row',
-          title: name + (sec ? ' \u00b7 ' + sec.textContent.replace(/^#/, '') : ''),
-          vids: vs
-        });
-      } else {
-        // (the Syllabus tab is outside <main>: its videos get their technique, and their table row, but no section list)
-        var h = s.closest('#syllabus') ? null : sectionHead(s);
-        if (h) {
-          var all = [].slice.call(document.querySelectorAll('main .vid')),
-            nx = nextHead(h);
-          vs = all.filter(function (v) {
-            return (
-              h.compareDocumentPosition(v) & 4 &&
-              (!nx || nx.compareDocumentPosition(v) & 2) &&
-              !v.closest('#techniques')
-            );
-          });
-          out.push({ kind: 'sec', label: 'This section', title: h.textContent.replace(/^#/, ''), vids: vs });
-        }
-      }
     }
     return out;
-  }
-  var HEADS = [].slice.call(document.querySelectorAll('main h2[id],main h3[id]'));
-  function sectionHead(el) {
-    var h = null;
-    HEADS.forEach(function (x) {
-      if (x.compareDocumentPosition(el) & 4) h = x;
-    });
-    return h;
-  }
-  function nextHead(h) {
-    var i = HEADS.indexOf(h);
-    return HEADS[i + 1] || null;
   }
   // our own controls under the player (seek bar, back 5s, play/pause, speed), through YouTube's iframe API.
   // Needed because embedded Shorts have no usable seek bar or speed setting; they work the same for every video.
@@ -250,6 +206,103 @@
     else yp.mute();
     setTimeout(upd, 100);
   };
+  // captions (CC): on or off for every video, remembered as aikido-cc ('1' on), off by default. Through the iframe
+  // API's captions module, which YouTube loads late (onApiChange) and only for a video that has captions.
+  var bcc = q('.vd-cc'),
+    ccHas = false,
+    ccDone = 0,
+    ccChecked = false;
+  function ccTracks() {
+    try {
+      return yp.getOption('captions', 'tracklist') || [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function ccOn() {
+    try {
+      return localStorage.getItem('aikido-cc') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+  function ccShow() {
+    bcc.setAttribute('aria-pressed', ccOn());
+    if (!bcc.classList.contains('none'))
+      bcc.title = ccOn() ? 'Captions on: click to switch off' : 'Captions off: click to switch on';
+  }
+  // the button never disables itself: with captions off YouTube doesn't say whether a video has any. Only when
+  // the viewer switches them on and no track turns up is it marked (struck through) for this video.
+  function ccNone() {
+    bcc.classList.add('none');
+    bcc.title = 'This video has no captions';
+  }
+  function ccTrack() {
+    var l = ccTracks();
+    if (!l.length) return;
+    var en = l.filter(function (t) {
+      return /^en/.test(t.languageCode || '');
+    })[0];
+    try {
+      yp.setOption('captions', 'track', { languageCode: (en || l[0]).languageCode });
+    } catch (_) {}
+  }
+  // apply the stored choice to the player that's loaded, never assuming its state: YouTube can switch captions on
+  // by itself (the viewer's own YouTube setting, or a video that forces them). Off unloads the captions module and
+  // clears the track; on loads it and picks a track, unless one is already showing.
+  function ccApply() {
+    if (!yp || !yp.loadModule) return;
+    try {
+      if (ccOn()) {
+        var tr = yp.getOption && yp.getOption('captions', 'track');
+        if (!tr || !tr.languageCode) {
+          yp.loadModule('captions');
+          ccTrack();
+        }
+      } else {
+        yp.unloadModule('captions');
+        try {
+          yp.setOption('captions', 'track', {});
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+  // the captions module appearing (onApiChange) means the video has captions; the choice is applied again each time,
+  // a few times at most per video (applying it fires onApiChange too)
+  function ccApi() {
+    if (!yp || !yp.getOptions) return;
+    try {
+      if (yp.getOptions().indexOf('captions') < 0) return;
+    } catch (_) {
+      return;
+    }
+    ccHas = true;
+    if (ccDone++ < 6) ccApply();
+  }
+  // when a video is ready: apply now, and again a little later, in case YouTube switches captions on after loading
+  function ccReady() {
+    var p = yp;
+    ccApply();
+    [1500, 4000].forEach(function (ms) {
+      setTimeout(function () {
+        if (yp === p) ccApply();
+      }, ms);
+    });
+  }
+  // every click flips the stored choice, shows it and applies it
+  bcc.onclick = function () {
+    try {
+      localStorage.setItem('aikido-cc', ccOn() ? '0' : '1');
+    } catch (_) {}
+    ccShow();
+    ccApply();
+    bcc.classList.remove('none');
+    if (ccOn())
+      setTimeout(function () {
+        if (ccOn() && yp && yp.getOption && !ccTracks().length) ccNone();
+      }, 2500);
+  };
+  ccShow();
   // keyboard, while the dialog is open: space play/pause, arrows 5s
   dlg.addEventListener('keydown', function (e) {
     if (!yp || !yp.getPlayerState || (/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName) && e.target !== seek))
@@ -275,21 +328,34 @@
   var np = document.createElement('div');
   np.className = 'vd-np';
   np.innerHTML =
-    '<div class="vd-npt"><b></b> <span class="vd-q"></span><span class="vd-ch">Channel: <a target="_blank" rel="noopener noreferrer"></a></span></div>' +
+    '<div class="vd-npt"><a class="vd-npa" target="_blank" rel="noopener noreferrer" title="Open this video on YouTube"></a> <span class="vd-q"></span><span class="vd-ch">Channel: <a target="_blank" rel="noopener noreferrer"></a></span></div>' +
     '<div class="vd-marks" role="group" aria-label="Mark this video">' +
     '<button type="button" data-s="w" aria-pressed="false">\u2713 Watched</button>' +
     '<button type="button" data-s="s" aria-pressed="false">\u2605 Favourite</button>' +
     '<button type="button" data-s="x" aria-pressed="false">\u2717 Not useful</button></div>';
   q('.vd-ctl').after(np);
   q('.vd-mark').remove();
-  var vdq = np.querySelector('.vd-q');
+  var vdq = np.querySelector('.vd-q'),
+    npa = np.querySelector('.vd-npa');
+  // opening it on YouTube: pause it here
+  npa.addEventListener('click', function () {
+    if (yp && yp.pauseVideo) yp.pauseVideo();
+  });
   // the heading beside the close button: the technique (in its styles' colours), or the seminar, row or section
-  function heading(html, text) {
+  // (`mean`: the technique's meaning, after its names; shown only by the layout-e switch, see page.css)
+  function heading(html, text, mean) {
     ttl.textContent = '';
     var b = document.createElement('b');
     if (html) b.innerHTML = html;
     else b.textContent = text;
     ttl.appendChild(b);
+    if (mean) {
+      var m = document.createElement('span');
+      m.className = 'vd-mean';
+      m.innerHTML = mean.innerHTML;
+      ttl.appendChild(document.createTextNode(' '));
+      ttl.appendChild(m);
+    }
   }
   function play(it) {
     cur = it.u;
@@ -304,6 +370,10 @@
     tdur.textContent = '';
     played = playedAt = 0;
     counted = false;
+    ccHas = ccChecked = false;
+    ccDone = 0;
+    bcc.classList.remove('none');
+    ccShow();
     playedId = vidId(it.u);
     var id = vid(it.u),
       st = start(it.u),
@@ -314,6 +384,7 @@
       'https://www.youtube-nocookie.com/embed/' +
       id +
       '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&controls=0&iv_load_policy=3&disablekb=1' +
+      (ccOn() ? '&cc_load_policy=1&cc_lang_pref=en' : '&cc_load_policy=0') +
       org +
       (st ? '&start=' + st : '');
     f.title = it.t;
@@ -323,13 +394,26 @@
     player.appendChild(f);
     api.then(function () {
       if (f.parentNode)
-        yp = new YT.Player(f, { events: { onReady: upd, onStateChange: upd, onPlaybackRateChange: upd } });
+        yp = new YT.Player(f, {
+          events: {
+            onReady: function () {
+              upd();
+              ccReady();
+              ccApi();
+            },
+            onStateChange: upd,
+            onPlaybackRateChange: upd,
+            onApiChange: ccApi
+          }
+        });
     });
     clearInterval(tick2);
     tick2 = setInterval(upd, 250);
     semChapters(it.u);
-    // the heading is what the window is about (heading()); a video filed where we're not sure gets its ? here
-    np.querySelector('.vd-npt b').textContent = it.t;
+    // the heading is what the window is about (heading()); the title here opens the video on YouTube (with its t=),
+    // and a video filed where we're not sure gets its ? after it
+    npa.textContent = it.t;
+    npa.href = it.u;
     // the YouTube channel it comes from, opening in a new tab (from its source label)
     var ch = CHANNELS[it.lab || ''],
       chl = np.querySelector('.vd-ch');
@@ -340,7 +424,6 @@
     }
     vdq.textContent = '';
     if (UNSURE[vidId(it.u)]) vdq.appendChild(unsureBtn(it.u));
-    yt.href = it.u;
     list.querySelectorAll('button').forEach(function (x) {
       // by video id: a class started at a chapter time has &t= on its address
       if (!x.closest('.vd-chap')) x.classList.toggle('on', !!x.dataset.u && vid(x.dataset.u) === vid(it.u));
@@ -393,6 +476,12 @@
       seenU[it.u] = 1;
       groups[it.c].push(it);
     });
+    // how many videos (shown only by the layout-e switch, in place of the heading and jump buttons)
+    var cnt = document.createElement('p');
+    cnt.className = 'vd-n';
+    var nv = groups.iw.length + groups.kai.length + groups.oth.length;
+    cnt.textContent = nv + (nv === 1 ? ' video' : ' videos');
+    list.appendChild(cnt);
     var jump = document.createElement('div');
     jump.className = 'vd-jump';
     list.appendChild(jump);
@@ -401,6 +490,8 @@
       ['kai', 'Kai'],
       ['oth', 'Other styles']
     ].forEach(function (g) {
+      // a seminar's classes are all one style: leave out its empty groups
+      if (c.kind === 'sem' && !groups[g[0]].length) return;
       var d = document.createElement('div');
       d.className = 'vd-g vd-' + g[0];
       var jb = document.createElement('button');
@@ -456,8 +547,9 @@
     if (c.kind === 'tech') {
       var hd = c.head,
         sub = hd.nextElementSibling;
-      heading(c.label);
-      if (sub && sub.classList.contains('sub')) info.appendChild(sub.cloneNode(true));
+      var isSub = sub && sub.classList.contains('sub');
+      heading(c.label, '', isSub ? sub : null);
+      if (isSub) info.appendChild(sub.cloneNode(true));
       var lab = document.createElement('label');
       lab.className = 'happy';
       var cb = document.createElement('input');
@@ -493,6 +585,29 @@
       }
     }
     semChapters(cur);
+    toLv();
+  }
+  // Layout E (Barrie, Dec 2026), switched on by the class layout-e on #vd (page/video-dialog.html; styles under
+  // #vd.layout-e in page.css). Each column scrolls as a whole, so the parts are moved into their column once: left the
+  // heading, tabs, player, controls, Now playing and the notes; right the level control (its slot .vd-lv, filled
+  // after each show()) and the list. Without the class nothing moves and the old layout stays.
+  var LAYE = dlg.classList.contains('layout-e'),
+    lvSlot = document.createElement('div');
+  lvSlot.className = 'vd-lv';
+  if (LAYE) {
+    var colL = q('.vd-left'),
+      colR = q('.vd-right');
+    colL.prepend(q('.vd-tabs'));
+    colL.prepend(q('.vd-head'));
+    colL.appendChild(info);
+    colR.appendChild(lvSlot);
+    colR.appendChild(list);
+  }
+  function toLv() {
+    lvSlot.textContent = '';
+    var h = info.querySelector(':scope > .happy');
+    if (LAYE && h && ctxs.length) lvSlot.appendChild(h);
+    lvSlot.hidden = !lvSlot.firstChild;
   }
   // Seminars (Reference > Seminars, SEMS from data/seminars.json). A seminar class playing shows its chapters
   // (a click jumps there); a technique lists the seminar moments that teach it (a click plays that class from there).
@@ -512,10 +627,14 @@
     it.u = s.dataset.u + '&t=' + t + 's';
     play(it);
   }
-  function semRow(t, name, sub, onclick) {
+  function semRow(t, name, sub, onclick, id) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'vd-sm';
+    if (id) {
+      b.dataset.v = id;
+      b.dataset.t = t;
+    }
     var tm = document.createElement('span');
     tm.className = 'tm';
     tm.textContent = hms(t);
@@ -543,34 +662,57 @@
     d.appendChild(sm);
     l.forEach(function (x) {
       d.appendChild(
-        semRow(x[1], x[2], x[3], function () {
-          playAt(x[0], x[1]);
-        })
+        semRow(
+          x[1],
+          x[2],
+          x[3],
+          function () {
+            momentAt = x[1];
+            playAt(x[0], x[1]);
+          },
+          x[0]
+        )
       );
     });
     return d;
   }
-  // a seminar class's chapters, folded open under that class in the list (so they scroll with it): which one is
-  // playing (and prev / next), and every chapter to jump to. Click the heading to shut it; it stays shut this visit.
+  // a seminar class's chapters, always in the list, folded open under that class (or under the "In seminars" moment
+  // that started it), so they scroll with it: which one is playing (and prev / next), and every chapter to jump to,
+  // in a column. Click the heading to shut it; it stays shut this visit.
   var chap = document.createElement('details'),
     chapT = [],
-    chapShut = false;
+    chapShut = false,
+    momentAt = -1;
   chap.className = 'vd-chap';
   chap.open = true;
   chap.hidden = true;
-  np.after(chap);
   chap.addEventListener('toggle', function () {
     chapShut = !chap.open;
   });
-  // under the class that's playing, if the list shows it; else under the video's title
+  // under the class that's playing, if the list shows it; else under the seminar moment that started it (or that
+  // class's first moment); else at the top of the list
   function placeChap() {
     if (chap.hidden) return;
-    var on = [].filter.call(list.querySelectorAll('.vd-g button'), function (x) {
-      return x.dataset.u && vid(x.dataset.u) === vid(cur);
-    })[0];
+    var id = vid(cur),
+      on = [].filter.call(list.querySelectorAll('.vd-g button'), function (x) {
+        return x.dataset.u && vid(x.dataset.u) === id;
+      })[0];
+    if (!on) {
+      var ms = [].filter.call(list.querySelectorAll('.vd-sm[data-v]'), function (x) {
+        return x.dataset.v === id;
+      });
+      on =
+        ms.filter(function (x) {
+          return +x.dataset.t === momentAt;
+        })[0] || ms[0];
+      list.querySelectorAll('.vd-sm.on').forEach(function (x) {
+        x.classList.remove('on');
+      });
+      if (on) on.classList.add('on');
+    }
     if (on) on.after(chap);
-    else np.after(chap);
-    chap.classList.toggle('in-list', !!on);
+    else list.prepend(chap);
+    chap.classList.add('in-list');
   }
   function seekTo(t) {
     if (yp && yp.seekTo) {
@@ -754,11 +896,16 @@
     if (!dlg.open) dlg.showModal();
     document.documentElement.classList.add('vd-open');
     play(again && again.u !== it.u ? item(byU(again.u) || s) : it);
+    // no technique and no seminar: just the video, its Now playing line and marks, and no list
+    dlg.classList.toggle('vd-nolist', !ctxs.length);
+    list.hidden = !ctxs.length;
     if (ctxs.length) show(again ? Math.min(again.t, ctxs.length - 1) : 0);
     else {
       list.textContent = '';
       info.textContent = '';
       heading('', it.t);
+      if (srcBox) info.appendChild(happyBox(srcBox));
+      toLv();
     }
     dlg.querySelector('.vd-x').focus();
   }
