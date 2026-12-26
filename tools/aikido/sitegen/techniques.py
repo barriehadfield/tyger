@@ -14,9 +14,6 @@ from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_o
 from .text import link_plain
 
 # the syllabuses and glossary the Techniques intro cites for names and meanings
-TAE_SYL = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-KAI_SYL = "https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf"
-TIA_SYL = "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
 
 # a name's colour by its sources (techniques.json _about); a name in both shows in the Iwama colour
 ORIGIN_CLS = {"both": "niw", "iw": "niw", "kai": "nkai", "oth": "noth"}
@@ -79,15 +76,9 @@ def tech_note(key, names=()):
 
 def technique_shell():
     """The section, with a TECH marker per technique for its video table. Returns (html, nav entries)."""
-    out = [tab_open("techniques", "Index", "Techniques"),
-           '<p><b>Watch</b> opens a technique’s videos. Names: <span class="niw">Iwama (or both)</span>, '
-           '<span class="nkai">Kai</span>, <span class="noth">other</span> (Source: '
-           + ext_link(TAE_SYL, "TAE syllabus") + "; " + ext_link(KAI_SYL, "Kai club syllabus") + "; "
-           + ext_link(TIA_SYL, "TIA Europe syllabus") + "; "
-           + ext_link("https://en.wikipedia.org/wiki/Aikido_techniques", "Wikipedia") + "; "
-           + ext_link("https://www.earth.northwestern.edu/public/craig/aikido/glossary.html", "Northwestern glossary")
-           + ').</p>',
-           '<p class="tally-line">You’ve set a level on <b class="tally">0</b> techniques<span class="tally-lv"></span>.</p>']
+    out = [tab_open("techniques", "Index", "Techniques",
+                    '<p class="tally-line"><span class="tally-n">Your progress: none yet</span><span class="tally-lv"></span></p>'),
+           '<p class="key"><span class="niw">Iwama</span> · <span class="nkai">Kai</span> · <span class="noth">other</span></p>']
     nav = [(1, "techniques", "Techniques", "techniques")]
     for group, items in TECHNIQUES:
         gid = "tech-" + slug(group.split(":")[0])

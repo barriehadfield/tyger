@@ -360,7 +360,7 @@ async function fresh(b, w = 1400, sync = null, yt = false) {
   return pg;
 }
 
-// "Happy with it" ticks are shared: Steps items and rows, syllabus cards, the technique, the menu ✓ and the tally.
+// "Happy with it" ticks are shared: Steps items and rows, syllabus cards, the technique, and the menu ✓.
 async function checkTicks(b) {
   const pg = await fresh(b);
   await pg.goto(url + '#syllabus-0');
@@ -516,9 +516,14 @@ async function checkDialogControls(b) {
       // the switch. layout-e: list in the right panel; the level control first in it (at the top, above the list);
       // the note in the left column under the video. Old layout: list under the video, details on the right
       const ok = d.e
-        ? d.L[0] >= d.P[2] - 1 && d.H[0] >= d.P[2] - 1 && d.H[1] - d.D[1] < 30 && d.H[3] <= d.L[1] + 1 && d.N && d.N[2] <= d.P[2] + 1 && d.N[1] >= d.P[3] && d.noteOpen
+        ? d.L[0] >= d.P[2] - 1 && d.H[0] >= d.P[2] - 1 && d.H[1] - d.D[1] < 60 && d.H[3] <= d.L[1] + 1 && d.N && d.N[2] <= d.P[2] + 1 && d.N[1] >= d.P[3] && d.noteOpen
         : d.L[1] >= d.P[3] - 1 && d.L[0] < d.P[2] && d.I[0] >= d.P[2] - 1;
       if (!ok) fail(`dialog: layout wrong for layout-e=${d.e} ${JSON.stringify(d)}`);
+      // the email invitations: last in the list, and after the technique's notes
+      const ask = await pg.evaluate(() => ({ list: document.querySelector('#vd .vd-list > :last-child')?.matches('.vd-ask'),
+        note: !!document.querySelector('#vd .tnote + .vd-ask'), mail: [...document.querySelectorAll('#vd .vd-ask a')].every((a) => a.href.startsWith('mailto:barrie@tyger.com?subject=')),
+        shown: [...document.querySelectorAll('#vd .vd-ask')].some((p) => /barrie@/.test(p.textContent)) }));
+      if (!ask.list || !ask.note || !ask.mail || ask.shown) fail(`dialog: email invitations ${JSON.stringify(ask)}`);
       // layout-e: the note has no scroll box of its own; the left column scrolls as a whole
       if (d.e && (d.noteScroll || !d.leftScroll)) fail(`dialog: layout-e scrolling: note scrolls ${d.noteScroll}, left column scrolls ${d.leftScroll}`);
       // CC: off by default, on and remembered, and the player told

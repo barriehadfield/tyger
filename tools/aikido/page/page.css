@@ -91,7 +91,6 @@ li.chk input:checked+span{color:var(--mute)}
 
 .tk.done::after,.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}.tk[data-lv="2"]::after,.tk[data-lv="2"] .tkm{color:var(--l2)}.tk[data-lv="3"]::after,.tk[data-lv="3"] .tkm{color:var(--l3)}
 .tkm{display:none;color:#8fd694;font-weight:700;margin:0 4px}td.tkrow.done .tkm{display:inline}td.tkrow.done::after{content:none}td.tk.done::after{display:inline}h3.tk.done::after{content:'\2713';font-size:12px;font-weight:400;margin-left:10px}
-.tally-line{color:var(--mute)}.tally-line b{color:#8fd694}
 /* the Syllabus tab's choice of syllabus (js/10-view.js) hides only that tab's other column */
 body.only-iw #syllabus .c-kai,body.only-kai #syllabus .c-iw,body.only-iw #syllabus .syl-sep,body.only-kai #syllabus .syl-sep{display:none!important}
 body #syllabus .syl-pick .syl-opt{display:inline-flex!important}
@@ -434,7 +433,6 @@ button.prog-tile{font:inherit;text-align:left;color:inherit;cursor:pointer}butto
 .prog-lv-h{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 4px;color:var(--ink)}.prog-lv-h .lvl button{cursor:default}.prog-lv-h span{color:var(--mute);font-weight:400}
 .prog-hist{margin:26px 0 0;border-top:1px solid var(--line);padding-top:12px}.prog-hist>summary{cursor:pointer;color:var(--mute);font-size:14px}
 .help a.help-mail{display:inline-block;border:1px solid var(--or);border-radius:8px;padding:8px 14px;color:var(--or);text-decoration:none;font-weight:600}.help a.help-mail:hover{background:rgba(255,165,0,.12)}
-.tally-line .tally-lv .l1{color:var(--l1)}.tally-line .tally-lv .l2{color:var(--l2)}.tally-line .tally-lv .l3{color:var(--l3)}.tally-line .tally-lv .l4{color:var(--l4)}.tally-line b.tally{color:var(--ink)}
 /* the labelled level control is the dot scale with words: a dot before each level, filled up to yours */
 .lvl.big{border:0;border-radius:0;overflow:visible;gap:2px}
 .lvl.big button{display:inline-flex;align-items:center;gap:5px;border:0;background:none!important;padding:3px 7px 3px 3px;border-radius:12px;font-size:12.5px;color:var(--mute)}
@@ -611,6 +609,7 @@ body.no-syl .tabsw button[data-tab=syl]{display:none}
 #vd.layout-e .vd-mean{display:inline;color:var(--mute);font-size:14px;font-weight:400}
 #vd.layout-e .vd-n{display:block;margin:12px 0 4px;color:var(--mute);font-size:12.5px}
 #vd.layout-e .vd-lh,#vd.layout-e .vd-jump,#vd.layout-e .vd-info>.sub,#vd.layout-e .vd-lv[hidden]{display:none}
+#vd.layout-e .vd-lvh{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink)}
 #vd.layout-e .vd-lv .happy,#vd.layout-e .vd-info>.happy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
 @media (min-width:901px){
  #vd.layout-e .vd-in{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr)}
@@ -647,3 +646,7 @@ body.no-syl .tabsw button[data-tab=syl]{display:none}
  #vd.layout-e .vd-info>.happy{margin:10px 0 0}
  #vd.layout-e .vd-info details.tnote{margin:12px 0 0}
 }
+/* the level count on the Techniques heading's line */
+#techniques>.tabhead h1{display:inline-block;margin-right:18px}#techniques>.tabhead .tally-line{display:inline-block;margin:0;font-size:14px;color:var(--mute)}.tally-line b.tally{color:var(--ink)}.tally-line .tally-lv .l1{color:var(--l1)}.tally-line .tally-lv .l2{color:var(--l2)}.tally-line .tally-lv .l3{color:var(--l3)}.tally-line .tally-lv .l4{color:var(--l4)}
+/* the dialog's email invitations, under the list and the notes */
+#vd .vd-ask{margin:14px 0 6px;font-size:12.5px;color:var(--mute)}

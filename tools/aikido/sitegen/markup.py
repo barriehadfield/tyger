@@ -41,9 +41,10 @@ def heading(level, hid, inner, attrs=""):
     return f'<h{level} id="{hid}"{attrs}><a class="anchor" href="#{hid}">#</a>{inner}</h{level}>'
 
 
-def tab_open(sid, kicker, title):
-    """The start of a top-level section of the Techniques tab, with its kicker and h1 (both HTML)."""
-    return f'<section class="tab" id="{sid}"><header class="tabhead"><p class="kicker">{kicker}</p><h1>{title}</h1></header>'
+def tab_open(sid, kicker, title, beside=""):
+    """The start of a top-level section of the Techniques tab, with its kicker and h1 (both HTML); `beside` (HTML)
+    sits on the heading's line, after it."""
+    return f'<section class="tab" id="{sid}"><header class="tabhead"><p class="kicker">{kicker}</p><h1>{title}</h1>{beside}</header>'
 
 
 def style_tag(c, u, text):

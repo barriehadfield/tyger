@@ -564,6 +564,13 @@
         var n = e.cloneNode(true);
         n.open = !matchMedia('(max-width:900px)').matches;
         info.appendChild(n);
+        info.appendChild(
+          askMail(
+            'Spotted a mistake, or something that could be better?',
+            'Let me know by email',
+            'Notes on ' + c.key
+          )
+        );
       }
     } else {
       heading('', c.title);
@@ -584,8 +591,27 @@
         jump.appendChild(sb);
       }
     }
+    // the end of the list: an invitation to send a YouTube link
+    if (c.kind === 'tech' || c.kind === 'sem')
+      list.appendChild(
+        askMail(
+          'Know a YouTube video or channel that belongs here?',
+          'Email the link',
+          'A video or channel for ' + (c.key || c.title || '')
+        )
+      );
     semChapters(cur);
     toLv();
+  }
+  // a line inviting an email, without showing the address (barrie@tyger.com, as on About › Feedback)
+  function askMail(text, link, subject) {
+    var p = document.createElement('p'),
+      a = document.createElement('a');
+    p.className = 'vd-ask';
+    a.href = 'mailto:barrie@tyger.com?subject=' + encodeURIComponent('Aikido site: ' + subject);
+    a.textContent = link;
+    p.append(text + ' ', a, '.');
+    return p;
   }
   // Layout E (Barrie, Dec 2026), switched on by the class layout-e on #vd (page/video-dialog.html; styles under
   // #vd.layout-e in page.css). Each column scrolls as a whole, so the parts are moved into their column once: left the
@@ -606,7 +632,12 @@
   function toLv() {
     lvSlot.textContent = '';
     var h = info.querySelector(':scope > .happy');
-    if (LAYE && h && ctxs.length) lvSlot.appendChild(h);
+    if (LAYE && h && ctxs.length) {
+      var t = document.createElement('p');
+      t.className = 'vd-lvh';
+      t.textContent = 'Your progress';
+      lvSlot.append(t, h);
+    }
     lvSlot.hidden = !lvSlot.firstChild;
   }
   // Seminars (Reference > Seminars, SEMS from data/seminars.json). A seminar class playing shows its chapters

@@ -147,7 +147,7 @@ function draw(c) {
   var s = lvState(c);
   c.checked = s.l > 0;
   x.dataset.lv = s.l;
-  x.setAttribute('aria-label', 'Level: ' + LVNAME[s.l]);
+  x.setAttribute('aria-label', 'How well you know it: ' + LVNAME[s.l]);
   x.querySelectorAll('button').forEach(function (b) {
     var n = +b.dataset.l;
     b.classList.toggle('on', n <= s.l);
@@ -181,21 +181,25 @@ function paint() {
   document.querySelectorAll('h3.tk').forEach(function (e) {
     per[+e.dataset.lv || 0]++;
   });
-  document.querySelectorAll('.tally').forEach(function (e) {
-    e.textContent = d + ' of ' + t;
+  // the count on the Techniques heading: "Your progress: 12 of 42 · 9 Aware …", or "Your progress: none yet"
+  document.querySelectorAll('.tally-n').forEach(function (e) {
+    e.textContent = 'Your progress: ';
+    if (!d) return e.appendChild(document.createTextNode('none yet'));
+    var b = document.createElement('b');
+    b.className = 'tally';
+    b.textContent = d + ' of ' + t;
+    e.appendChild(b);
   });
-  // the count at each level, in its colour: ": 2 Aware · 1 Learnt …"
+  // the count at each level, in its colour: " · 2 Aware · 1 Learnt …"
   document.querySelectorAll('.tally-lv').forEach(function (e) {
     e.textContent = '';
-    var first = true;
     [1, 2, 3, 4].forEach(function (l) {
       if (!per[l]) return;
-      e.appendChild(document.createTextNode(first ? ': ' : ' \u00b7 '));
+      e.appendChild(document.createTextNode(' \u00b7 '));
       var b = document.createElement('b');
       b.className = 'l' + l;
       b.textContent = per[l] + ' ' + LVNAME[l];
       e.appendChild(b);
-      first = false;
     });
   });
   paintVids();

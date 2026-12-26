@@ -237,7 +237,7 @@ var paintProg = (function () {
       el(
         'p',
         'prog-lead',
-        'Where you are with each technique and item: its level, and the date it got there.'
+        'Where you are with each technique and item, and the date you got there.'
       )
     );
     // the tiles: how many at each level (click one to show only that level)
@@ -289,12 +289,12 @@ var paintProg = (function () {
           'p',
           'prog-empty',
           filter === 'all'
-            ? 'Nothing yet. Set a level on any technique or item (Aware, Learnt, Practised, Confident) and it appears here, dated.'
+            ? 'Nothing started yet. Mark any technique or item Aware, Learnt, Practised or Confident and it appears here, dated.'
             : 'Nothing at ' + LVNAME[filter] + ' yet.'
         )
       );
     if (filter !== 'all') {
-      var all = el('button', 'prog-more', 'Show every level');
+      var all = el('button', 'prog-more', 'Show all');
       all.type = 'button';
       all.onclick = function () {
         filter = 'all';
