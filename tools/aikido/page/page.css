@@ -570,7 +570,7 @@ html:has(#welcome[open]){overflow:hidden} /* the page behind the welcome stays s
 .wz-opt input{width:16px;height:16px;margin:0;align-self:center;flex:none;accent-color:#bbb}
 .wz-opt.iw input{accent-color:var(--or)}.wz-opt.kai input{accent-color:var(--kai)}
 .wz-opt:has(input:checked){border-color:#888}
-.wz-ot{flex:1;min-width:0;color:#ececec}.wz-ot small{display:block;color:var(--mute);font-size:13px}
+.wz-ot{flex:1;min-width:0;color:#ececec}.syl-req{color:var(--mute);font-size:12.5px}.wz-req{color:var(--mute);font-size:13px}.wz-ot small{display:block;color:var(--mute);font-size:13px}
 .wz-opt a{color:var(--mute);font-size:13px}
 .wz-terms{margin:0;padding-left:20px;color:var(--mute);font-size:.9em;line-height:1.4}.wz-terms li{margin:4px 0}
 .wz-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:18px}

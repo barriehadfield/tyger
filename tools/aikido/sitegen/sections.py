@@ -40,7 +40,7 @@ def attack_index():
     out = [tab_open("attacks", "Index", "By attack"),
            '<p>Each technique the syllabuses name with an attack (Source: '
            + ext_link("https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf", "TAE syllabus") + '; '
-           + ext_link("https://www.takemusu-aikido-kai-norwich.com/_files/ugd/8ddcf3_8f6367ba2a7d455aa6c935c6463ce5e9.pdf", "Kai club syllabus")
+           + "Kai club syllabus"
            + '). Techniques whose attack a syllabus leaves free aren’t listed.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:

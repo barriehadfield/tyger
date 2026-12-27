@@ -37,15 +37,6 @@
    "channel_id": "UCq0_T8OpAbu0D1b0ZYCZBgA",
    "handle": "@AikidoVirtualDojo"
   },
-  "MK": {
-   "style": "iw",
-   "youtube": [
-    "The Integral Dojo"
-   ],
-   "people": "Miles Kessler, Integral Dojo",
-   "channel_id": "UC6yDPN3dK_26B_-UzL-APYw",
-   "handle": "@IntegralDojoTV"
-  },
   "HK": {
    "style": "iw",
    "youtube": [
@@ -288,6 +279,15 @@
    "people": "Wellsprings Aikido, Dorset",
    "channel_id": "UCsb454447PcvIL9rZoz38rQ",
    "handle": "@wellspringsaikido7834"
+  },
+  "TAS": {
+   "style": "iw",
+   "youtube": [
+    "Takemusu Aikido Society"
+   ],
+   "people": "Hiroki Nemoto, Takemusu Aikido Society Dublin",
+   "channel_id": "UCifQpWfc2-BGYxD_G2urWBg",
+   "handle": "@aikidublin"
   }
  },
  "_credit_names": "A credit written in words after a video, e.g. '(Nick Regnier)', and the label it means.",

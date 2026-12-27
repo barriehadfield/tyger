@@ -19,13 +19,13 @@ from .doc import SYL, SYL_REF, STAGES, STAGE_ROWS
 from .markup import NEW_TAB, esc, slug, strip_tags
 
 # The two syllabuses, as columns of the Syllabus tab: class, column name, the syllabus heading id in grades.xml,
-# what the column header says it is, its name in the picker, and the links.json title of the official document.
+# what the column header says it is, its name in the picker, and the links.json title of the official document (None: not linked).
 Style = collections.namedtuple("Style", "c name hid about pick link")
 STYLES = [
     Style("iw", "Iwama", "grades-iwama-tae-grading-syllabus", "Traditional Aikido Europe grading syllabus",
           "Traditional Aikido Europe grading syllabus", "TAE Grading Syllabus, December 2025"),
     Style("kai", "Kai", "grades-kai-norwich-club-syllabus", "Takemusu Aikido Kai, Norwich club syllabus",
-          "Takemusu Aikido Kai syllabus", "Grading syllabus, 7th to 1st kyu"),
+          "Takemusu Aikido Kai syllabus", None),  # members-only PDF: not linked (available on request from the club)
 ]
 
 
@@ -33,7 +33,8 @@ def picker():
     """The checkboxes at the top of the Syllabus tab: which syllabuses it shows (page/js/10-view.js)."""
     urls = {l["title"]: l["url"] for g in load("links.json")["groups"] for l in g["links"]}
     opts = "".join(f'<span class="syl-opt c-{s.c}"><label><input type="checkbox" value="{s.c}"> {esc(s.pick)}</label>'
-                   f' <a href="{esc(urls[s.link])}" {NEW_TAB} title="The official syllabus (PDF), in a new tab">syllabus ↗</a></span>'
+                   + (f' <a href="{esc(urls[s.link])}" {NEW_TAB} title="The official syllabus (PDF), in a new tab">syllabus ↗</a>'
+                      if s.link else ' <span class="syl-req">syllabus on request from the club</span>') + '</span>'
                    for s in STYLES)
     return f'<div class="syl-pick" role="group" aria-label="Syllabuses shown"><span class="syl-pick-l">Showing</span>{opts}</div>'
 

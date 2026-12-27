@@ -52,18 +52,6 @@
   },
   {
    "labels": [
-    "MK"
-   ],
-   "title": "The Integral Dojo (Miles Kessler)",
-   "channel": "\"The Integral Dojo\". https://www.youtube.com/channel/UC6yDPN3dK_26B_-UzL-APYw",
-   "runs": "Miles Kessler, the Integral Dojo, Tel Aviv. https://www.theintegraldojo.com/",
-   "lineage": "O-Sensei → Morihiro Saito → Miles Kessler. By his own account, eight years full-time in Iwama, including one year as uchi-deshi under Morihiro Saito. ([about](https://www.theintegraldojo.com/about))",
-   "style": "Saito-line Iwama, with a strong meditation and \"integral\" focus. The channel is mostly talks, not technique.",
-   "why": "one good henka waza video from a long-term Saito student.",
-   "sources": "as linked above."
-  },
-  {
-   "labels": [
     "HK"
    ],
    "title": "Hara Kai (Marco Rubatto)",
@@ -142,7 +130,7 @@
    "title": "aikiweesp",
    "channel": "\"aikiweesp\". https://www.youtube.com/channel/UCBAmcauB1Z0V54kIS4VTL2A",
    "runs": "not confirmed (?). Probably the Weesp dojo (Ensō Dojo / Takemusu Aikido Weesp, TAKN/TAE). ([TAKN dojos](https://www.takn.nl/dojo-s))",
-   "lineage": "as TAKN.",
+   "lineage": "as TakemusuAikidoNL (@TakemusuAikidoNL).",
    "style": "Saito-line Iwama.",
    "why": "one demonstration of Lewis Bernaldo de Quiros in 2009.",
    "sources": "as linked above."
@@ -269,6 +257,18 @@
   },
   {
    "labels": [
+    "TAS"
+   ],
+   "title": "Takemusu Aikido Society, Dublin",
+   "channel": "\"Takemusu Aikido Society\" (@aikidublin). https://www.youtube.com/channel/UCifQpWfc2-BGYxD_G2urWBg",
+   "runs": "Takemusu Aikido Society, Dublin and Balbriggan, Ireland; head instructor Raman Bekarevich, who trained in Japan for ten years. https://aiki.ie/ ([about us](https://aiki.ie/about_us/about_us.html)). The club's site links the channel.\n- **Advisers:** Shigemi Inagaki and Ulf Evenås, 8th dan. ([aiki.ie](https://aiki.ie/))",
+   "lineage": "O-Sensei → Morihiro Saito → Ulf Evenås (adviser since 2022) → Raman Bekarevich. Bekarevich's teachers in Japan aren't named. ([about us](https://aiki.ie/about_us/about_us.html))",
+   "style": "Saito-line Iwama inside the Aikikai (the channel says it belongs to the Aikikai). Its koryu demonstrations and other Aikikai dojos' embu are not Iwama.",
+   "why": "short, clearly titled tutorials of kihon and jo and ken suburi, plus Iwama demonstrations by Hiroki Nemoto and other Ibaraki teachers.",
+   "sources": "as linked above."
+  },
+  {
+   "labels": [
     "AUS"
    ],
    "title": "Australia Aikido",
@@ -310,7 +310,7 @@
    "title": "UK Takemusu Aikido Kai",
    "channel": "\"UK Takemusu Aikido Kai\". https://www.youtube.com/channel/UCTOq8U7BzkHYQtwKOOlJRVQ",
    "runs": "not confirmed (?). The titles point to the Bristol dojo. The UK organisation is led by Richard Simms. ([ATK Bristol](https://www.atk-bristol.co.uk/aikido))",
-   "lineage": "as TAN.",
+   "lineage": "as Takemusu Aikido Norwich (@takemusuaikidonorwich9874).",
    "style": "Takemusu Aikido Kai.",
    "why": "the five-count jo kata, and two 7th kyu gradings (from the titles).",
    "sources": "as linked above."
