@@ -87,8 +87,12 @@ def full_md(page):
 
 def llms_txt(pages):
     today = datetime.date.today().isoformat()
-    tech = "\n".join(f"- [{n}]({URL}{k}/)" for k, n in pages)
-    return LLMS + f"""
+    info = {"about", "techniques", "channels"}
+    tech = "\n".join(f"- [{n}]({URL}{k}/)" for k, n in pages if k not in info)
+    return LLMS + f"""- [About the library]({URL}about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
+- [All techniques]({URL}techniques/): every technique with its meaning and number of videos.
+- [Video channels]({URL}channels/): every YouTube channel, who runs it, its lineage and style.
+
 ## Techniques
 
 {tech}

@@ -9,6 +9,7 @@ import json
 import os
 import re
 
+from .config import TECHNIQUES
 from .llms import STYLE, URL, techniques
 
 BRAND = "Takemusu aikido video library"
@@ -22,6 +23,13 @@ h1{font-size:30px;line-height:1.2;margin:26px 0 6px;color:var(--or)}h2{font-size
 .mean{color:var(--mute);margin:0 0 16px}.go{display:inline-block;border:1px solid var(--or);border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600}
 ul{padding-left:20px}li{margin:4px 0}.ch{color:var(--mute);font-size:14px}.n{color:var(--mute);font-size:14px}
 .cite{color:var(--mute);font-size:13px}h2.iw{color:var(--or)}h2.kai{color:var(--kai)}h2.oth{color:var(--oth)}
+.lbl{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 6px;color:#222}.lbl.iw{background:var(--or)}.lbl.kai{background:var(--kai)}.lbl.oth{background:var(--oth)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto}details{margin:8px 0}summary{cursor:pointer;font-weight:600}h3 a,h4 a{color:inherit}.anchor{display:none}
+nav.crumb{font-size:14px;color:var(--mute);margin-top:10px}nav.crumb a{color:var(--mute)}.tl li{margin:6px 0}
+.chan-h{display:block;font-weight:600}.chan-tn{display:block}.chan-tc{white-space:nowrap;color:var(--mute)}
+@media (max-width:640px){.chan-tab,.chan-tab tbody,.chan-tab tr,.chan-tab td,.chan-tab th{display:block;width:auto}.chan-tab thead{display:none}
+.chan-tab td{border:0;padding:2px 0}.chan-tab tr{border-bottom:1px solid var(--line);padding:8px 0}}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:13px}"""
 
 
@@ -31,6 +39,148 @@ def esc(s):
 
 def cut(s, n):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+NAV = (f'<nav class="crumb"><a href="{URL}about/">About the library</a> · <a href="{URL}techniques/">All techniques</a> · '
+       f'<a href="{URL}channels/">Video channels</a></nav>')
+
+
+def shell(url, title, desc, h1, body, crumbs, og_type="website"):
+    """A plain static page: head tags for search and sharing, one h1, the site's look without its script."""
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": "en-GB",
+         "isPartOf": {"@type": "WebSite", "name": BRAND, "url": URL}, "isAccessibleForFree": True},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate([(BRAND, URL)] + crumbs)]}]}
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:title" content="{esc(h1)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{URL}share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style>
+</head>
+<body><div class="w">
+<div class="top"><a href="{URL}">{BRAND}</a><small>free · Iwama and Kai</small></div>
+{NAV}
+<h1>{esc(h1)}</h1>
+{body}
+<footer>Videos are linked, not copied, and stay with their owners. Learn aikido from a qualified teacher.
+<a href="{URL}">{BRAND}</a></footer>
+</div></body>
+</html>
+"""
+
+
+def local_links(h):
+    """The library's in-page links (#x) point back into the library from a separate page."""
+    return re.sub(r'href="#', f'href="{URL}#', h)
+
+
+def section(page, sid):
+    """A finished section of the library page, without its own header."""
+    i = page.find(f'<section class="tab" id="{sid}">')
+    b = page.find("</section>", i)
+    h = page[i:b]
+    return local_links(re.sub(r"^<section[^>]*>(<header.*?</header>)?", "", h, flags=re.S))
+
+
+def about_page(page, techs, keys):
+    n = len(set(re.findall(r'data-u="https://www\.youtube\.com/watch\?v=([\w-]{11})', page)))
+    n = round(n, -1)
+    tae = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    body = f"""<p class="mean">A free, unofficial library of about {n} aikido videos from YouTube, sorted by technique and by grade,
+for two syllabuses in the Takemusu (Iwama) tradition.</p>
+<p><a class="go" href="{URL}">Open the library ›</a></p>
+<h2>What it is</h2>
+<p>The {BRAND} gathers short, focused YouTube videos of aikido techniques from teachers and dojos, and files each one
+under the technique it shows: the pins (ikkyo to rokkyo), the throws (shiho nage, irimi nage, kote gaeshi, kokyu nage
+and more), the foundations (tai sabaki, ukemi, shikko), sword and staff (ken and jo suburi, kumitachi, kumijo) and the
+ways of practising (suwari waza, hanmi handachi, ushiro waza, buki dori). It is a personal reference, offered free for
+anyone’s benefit. It doesn’t replace a teacher.</p>
+<h2>The two syllabuses</h2>
+<ul>
+<li><b>Traditional Aikido Europe (Iwama)</b>: the <a href="{tae}" {NEW_TAB}>TAE Grading Syllabus, December 2025</a>, 6th to 1st kyu.</li>
+<li><b>Takemusu Aikido Kai</b>: the Takemusu Aikido Kai Norwich grading syllabus, 7th to 1st kyu, available on request from the club.</li>
+</ul>
+<p>The library’s Syllabus tab lists what each grade asks for, stage by stage, with videos for every item. Visitors choose the syllabus they follow, or see both side by side.</p>
+<h2>Iwama, Kai and other styles</h2>
+<p>Every video is tagged by its teacher’s line: <span class="lbl iw">Iwama</span> for Morihiro Saito’s line,
+<span class="lbl kai">Kai</span> for Takemusu Aikido Kai, and <span class="lbl oth">Aikido</span> for every other line.
+Where a teacher’s Iwama lineage can’t be confirmed, the video is tagged Aikido. Each video also names its YouTube channel;
+every channel, with who runs it and its lineage, is listed under <a href="{URL}channels/">Video channels</a>.</p>
+<h2>How videos are chosen</h2>
+<ul>
+<li>Focused videos of one technique or topic, checked before they are added. Whole classes and seminars are kept apart, under Seminars, with chapter links.</li>
+<li>Videos are linked, never copied: they play in YouTube’s own player and stay with their owners.</li>
+<li>Teachers are credited only where a video’s own title or description names them.</li>
+</ul>
+<h2>Notes and sources</h2>
+<p>Each technique has short notes: what the name means and key points, each citing its source. A statement about how
+Iwama or Kai practise needs a source of that style (such as Traditional Aikido Europe, the Takemusu Aikido Online Dojo,
+Morihiro Saito’s writings, or the Takemusu Aikido Kai clubs); general sources are used only for what a word means or for
+general history.</p>
+{section(page, "ref-sources-and-credits")}
+<h2>Tracking your progress</h2>
+<p>Visitors can mark each technique Aware, Learnt, Practised or Confident, and each video Watched, Favourite or Not
+useful. Progress stays in the browser, or follows you to any device if you sign in with a name and password. Which
+videos are opened and marked is counted anonymously, and that can be switched off.</p>
+<h2>Techniques</h2>
+<p>Each has its own page with its names, meaning, notes and videos: see <a href="{URL}techniques/">all techniques</a>.</p>
+<h2>For language models and tools</h2>
+<ul>
+<li><a href="{URL}llms-full.txt">llms-full.txt</a>: every technique as Markdown, with notes, sources and videos.</li>
+<li><a href="{URL}videos.json">videos.json</a>: every video filed under a technique, with channel and style.</li>
+</ul>
+<h2>Feedback</h2>
+<p>Corrections and suggestions are welcome: <a href="mailto:barrie@tyger.com?subject=Aikido%20site%20feedback">email</a>.</p>"""
+    return shell(f"{URL}about/", f"About the {BRAND}: aikido videos for Iwama and Kai",
+                 cut(f"What the {BRAND} is: about {n} free aikido videos sorted by technique and grade for the TAE (Iwama) "
+                     "and Takemusu Aikido Kai syllabuses, with sourced notes.", 155),
+                 f"About the {BRAND}", body, [("About", f"{URL}about/")])
+
+
+def techniques_page(techs, keys):
+    by = dict(zip(keys, techs))
+    body = ['<p class="mean">Every technique in the library, with its names, what it means and how many videos it has.</p>']
+    for title, items in TECHNIQUES:
+        body.append(f"<h2>{esc(title)}</h2><ul class=\"tl\">")
+        for t in items:
+            if t.key not in by:
+                continue
+            names, mean, _, _, vids = by[t.key]
+            n = sum(len(v) for v in vids.values())
+            body.append(f'<li><a href="{URL}{t.key}/"><b>{esc(names)}</b></a>: {esc(mean)}'
+                        + (f' <span class="n">({n} video{"s" if n != 1 else ""})</span>' if n else "") + "</li>")
+        body.append("</ul>")
+    return shell(f"{URL}techniques/", f"Aikido techniques: pins, throws, weapons | {BRAND}",
+                 "Every aikido technique in the library, from ikkyo to kokyu nage, ken and jo: names, meaning and videos "
+                 "from Iwama, Kai and other styles.", "Aikido techniques", "\n".join(body),
+                 [("Techniques", f"{URL}techniques/")])
+
+
+def channels_page(page):
+    body = '<p class="mean">The YouTube channels the library’s videos come from: who runs each, its lineage and style, and why it’s here.</p>' + section(page, "ref-video-channels")
+    body = re.sub(r"<h2[^>]*>Video channels.*?</h2>", "", body, count=1, flags=re.S)
+    body = body.replace(f'href="{URL}#chan-', 'href="#chan-')  # the detail cards are on this page too
+    return shell(f"{URL}channels/", f"Aikido YouTube channels: Iwama, Kai and others | {BRAND}",
+                 "The aikido YouTube channels behind the library, by line: Iwama (Morihiro Saito), Takemusu Aikido Kai and "
+                 "other styles, with who runs each and its lineage.", "Video channels", body,
+                 [("Video channels", f"{URL}channels/")])
 
 
 def page_for(key, names, mean, summ, points, vids):
@@ -85,6 +235,7 @@ def page_for(key, names, mean, summ, points, vids):
 </head>
 <body><div class="w">
 <div class="top"><a href="{URL}">{BRAND}</a><small>free · Iwama and Kai</small></div>
+{NAV}
 <h1>{esc(names)}</h1>
 <p class="mean">{esc(mean)}</p>
 <p><a class="go" href="{URL}#tech-{key}">Watch in the library ›</a></p>
@@ -117,6 +268,12 @@ def write(out_html):
                     continue
                 e = videos.setdefault(vid.group(1), {"title": t, "url": u, "channel": c, "style": STYLE[st], "techniques": []})
                 e["techniques"].append(names)
+    for name, html_ in (("about", about_page(page, techs, keys)), ("techniques", techniques_page(techs, keys)),
+                        ("channels", channels_page(page))):
+        os.makedirs(os.path.join(root, name), exist_ok=True)
+        with open(os.path.join(root, name, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html_)
+    written = [("about", "About the library"), ("techniques", "All techniques"), ("channels", "Video channels")] + written
     with open(os.path.join(root, "videos.json"), "w", encoding="utf-8") as f:
         json.dump({"about": f"Videos filed under techniques in the {BRAND} ({URL}), with channel and style. "
                             "The videos belong to their owners.", "updated": datetime.date.today().isoformat(),
