@@ -1,8 +1,56 @@
 # tyger.com
 
-> Barrie Hadfield's site. Its main content is a free aikido video library.
+> Barrie Hadfield's site. Its main content is a free aikido video library, the Takemusu aikido video library.
 
 ## Aikido video library
 
-- [Aikido video library](https://tyger.com/aikido/): about 730 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Takemusu aikido video library](https://tyger.com/aikido/): about 730 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown](https://tyger.com/aikido/llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
+
+## Techniques
+
+- [tai sabaki](https://tyger.com/aikido/tai-sabaki/)
+- [tai no henko / tai no henka](https://tyger.com/aikido/tai-no-henko/)
+- [ukemi](https://tyger.com/aikido/ukemi/)
+- [seiza / shikko](https://tyger.com/aikido/shikko/)
+- [kokyu ho](https://tyger.com/aikido/kokyu-ho/)
+- [te sabaki](https://tyger.com/aikido/te-sabaki/)
+- [ikkyo](https://tyger.com/aikido/ikkyo/)
+- [nikkyo / nikyo](https://tyger.com/aikido/nikkyo/)
+- [sankyo](https://tyger.com/aikido/sankyo/)
+- [yonkyo](https://tyger.com/aikido/yonkyo/)
+- [gokyo](https://tyger.com/aikido/gokyo/)
+- [rokkyo / hiji kime osae / hiji shime / hiji waza](https://tyger.com/aikido/rokkyo/)
+- [shiho nage / shihonage](https://tyger.com/aikido/shiho-nage/)
+- [irimi nage](https://tyger.com/aikido/irimi-nage/)
+- [sokumen irimi nage](https://tyger.com/aikido/sokumen-irimi-nage/)
+- [kote gaeshi / kotegaeshi](https://tyger.com/aikido/kote-gaeshi/)
+- [kokyu nage](https://tyger.com/aikido/kokyu-nage/)
+- [kaiten nage](https://tyger.com/aikido/kaiten-nage/)
+- [tenchi nage](https://tyger.com/aikido/tenchi-nage/)
+- [sumi otoshi](https://tyger.com/aikido/sumi-otoshi/)
+- [koshi nage](https://tyger.com/aikido/koshi-nage/)
+- [juji nage / juji garami](https://tyger.com/aikido/juji-nage/)
+- [aiki otoshi](https://tyger.com/aikido/aiki-otoshi/)
+- [ushiro kiri otoshi / ushiro ate](https://tyger.com/aikido/ushiro-kiri-otoshi/)
+- [ude kime nage](https://tyger.com/aikido/ude-kime-nage/)
+- [ken suburi / bokken suburi](https://tyger.com/aikido/ken-suburi/)
+- [kumitachi](https://tyger.com/aikido/kumitachi/)
+- [jo suburi](https://tyger.com/aikido/jo-suburi/)
+- [31 jo kata / 13 jo kata / roku no jo](https://tyger.com/aikido/jo-kata/)
+- [kumijo / ken tai jo](https://tyger.com/aikido/kumijo/)
+- [aiki taiso](https://tyger.com/aikido/aiki-taiso/)
+- [suwari waza](https://tyger.com/aikido/suwari-waza/)
+- [hanmi handachi](https://tyger.com/aikido/hanmi-handachi/)
+- [ushiro waza](https://tyger.com/aikido/ushiro-waza/)
+- [jiyu waza / randori](https://tyger.com/aikido/jiyu-waza/)
+- [tachi dori / bokken dori / tachi tori](https://tyger.com/aikido/tachi-dori/)
+- [jo dori / jo tori](https://tyger.com/aikido/jo-dori/)
+- [tanken dori / tanto dori / tanto tori](https://tyger.com/aikido/tanto-dori/)
+- [kubi shime](https://tyger.com/aikido/kubi-shime/)
+
+## Data
+
+- [videos.json](https://tyger.com/aikido/videos.json): every video filed under a technique, with title, link, YouTube channel, style and techniques.
+
+Updated 2026-12-27.

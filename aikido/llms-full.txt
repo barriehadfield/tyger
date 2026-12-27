@@ -1,4 +1,4 @@
-# Aikido video library
+# Takemusu aikido video library
 
 > A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-27).
 
@@ -7,6 +7,8 @@ Each technique below has its names, what it means, short notes with numbered sou
 Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) (Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.
 
 ## tai sabaki
+
+Page: https://tyger.com/aikido/tai-sabaki/
 
 Body movement: stepping and turning to blend with or evade an attack
 
@@ -37,6 +39,8 @@ Videos, Other styles:
 
 ## tai no henko / tai no henka
 
+Page: https://tyger.com/aikido/tai-no-henko/
+
 Body change: the basic turning movement, aligning with the partner's attack
 
 Tai no henko (turn of the body): uke holds the wrist firmly and nage turns to face the same way as uke. It is learnt first as kihon against a firm hold, and Takemusu Iwama Aikido Europe's dictionary calls katate dori tai no henko the basis of all ura waza.
@@ -60,6 +64,8 @@ Videos, Other styles:
 - [beginner's guide to tai no henko, four variations](https://www.youtube.com/watch?v=3PBTlR2HmDc) (@AIKIDOSILVERDALE)
 
 ## ukemi
+
+Page: https://tyger.com/aikido/ukemi/
 
 Receiving with the body: falling and rolling safely when you are thrown or pinned
 
@@ -98,6 +104,8 @@ Videos, Other styles:
 
 ## seiza / shikko
 
+Page: https://tyger.com/aikido/shikko/
+
 Correct sitting, and knee walking: kneeling in seiza, and moving on the knees for suwari waza
 
 Seiza is the kneeling position from which suwari waza is done, and shikko is walking on the knees. Takemusu Iwama Aikido Europe's dictionary says shikko improves the balance and stability of the hips.
@@ -114,6 +122,8 @@ Videos, Other styles:
 - [Kneeling and knee walking](https://www.youtube.com/watch?v=jWDN6bxlC98) (@howcast)
 
 ## kokyu ho
+
+Page: https://tyger.com/aikido/kokyu-ho/
 
 Breath method: an exercise harmonising breathing and movement, done standing from a two-hand grab (morote dori) or kneeling (suwari waza)
 
@@ -150,6 +160,8 @@ Videos, Other styles:
 
 ## te sabaki
 
+Page: https://tyger.com/aikido/te-sabaki/
+
 Hand movement. Not on either syllabus
 
 Te sabaki means hand work, the partner term to tai sabaki (body movement) and ashi sabaki (footwork). In a BUDO JAPAN account of irimi nage at Hitohiro Saito's Tanrenkan dojo, it is the hand release that goes with the body opening.
@@ -165,6 +177,8 @@ Videos, Other styles:
 - [How to Do Te Sabaki](https://www.youtube.com/watch?v=qa_FqblUxLU&list=PL970B7BDB368DB950&index=3) (@howcast)
 
 ## ikkyo
+
+Page: https://tyger.com/aikido/ikkyo/
 
 First teaching: the first pin, controlling the arm and taking the partner to the mat
 
@@ -223,6 +237,8 @@ Videos, Other styles:
 
 ## nikkyo / nikyo
 
+Page: https://tyger.com/aikido/nikkyo/
+
 Second teaching: the second pin, a wrist lock
 
 Nikkyo (second teaching) bends the arm at the wrist and elbow. The Iwama pin locks uke's arm against nage's chest and presses down without twisting the elbow, which immobilises the arm and shoulder. Saito taught ikkyo, nikkyo, sankyo and yonkyo as a series from the same attack.
@@ -273,6 +289,8 @@ Videos, Other styles:
 
 ## sankyo
 
+Page: https://tyger.com/aikido/sankyo/
+
 Third teaching: the third pin, a turning wrist control that takes the partner off balance
 
 Sankyo (third teaching) twists uke's wrist and fingers to reach the final pin. Lewis Bernaldo de Quiros calls it the core pin that twists the arm, and Saito taught it in a series with ikkyo, nikkyo and yonkyo from the same attack.
@@ -306,6 +324,8 @@ Videos, Other styles:
 
 ## yonkyo
 
+Page: https://tyger.com/aikido/yonkyo/
+
 Fourth teaching: the fourth pin, with pressure on a nerve point in the forearm or wrist
 
 Yonkyo (fourth teaching) pins uke through pressure on the lower forearm. Saito taught it as the last of the ikkyo-to-yonkyo series from one attack.
@@ -331,6 +351,8 @@ Videos, Other styles:
 
 ## gokyo
 
+Page: https://tyger.com/aikido/gokyo/
+
 Fifth teaching: the fifth pin, a variation of ikkyo with the hold reversed, often used against a knife
 
 Gokyo (fifth teaching) is the fifth pin.
@@ -349,6 +371,8 @@ Videos, Other styles:
 - [How to Do Gokyo](https://www.youtube.com/watch?v=b3MGSYIzUFw&list=PL970B7BDB368DB950&index=23) (@howcast)
 
 ## rokkyo / hiji kime osae / hiji shime / hiji waza
+
+Page: https://tyger.com/aikido/rokkyo/
 
 Sixth teaching: the sixth pin, a straight-arm control. Kai also calls it hiji shime; hiji kime osae (elbow-locking pin) is a general name
 
@@ -373,6 +397,8 @@ Videos, Other styles:
 - [How to Do Hiji Waza](https://www.youtube.com/watch?v=mjbZDCkIZeU&list=PL970B7BDB368DB950&index=25) (@howcast)
 
 ## shiho nage / shihonage
+
+Page: https://tyger.com/aikido/shiho-nage/
 
 Four-direction throw: a throw done with a movement like a sword cut
 
@@ -427,6 +453,8 @@ Videos, Other styles:
 
 ## irimi nage
 
+Page: https://tyger.com/aikido/irimi-nage/
+
 Entering throw: entering close and taking the partner's balance
 
 Irimi nage (entering throw) is the third core throw in Lewis Bernaldo de Quiros's grouping. Nage enters mainly behind uke, takes the collar or neck, and throws across the line of the neck. In Iwama it is first trained from a strong static hold, then with the movement starting as the attack comes.
@@ -470,6 +498,8 @@ Videos, Other styles:
 
 ## sokumen irimi nage
 
+Page: https://tyger.com/aikido/sokumen-irimi-nage/
+
 Side entering throw
 
 Sokumen irimi nage (side entering throw). Wikipedia (general) gives the name to a throw from beside uke that takes them backwards.
@@ -486,6 +516,8 @@ Videos, Kai:
 - [gyaku morote tori sokumen irimi nage](https://www.youtube.com/watch?v=llodwnJVK_E) (@takemusuaikidokai7328)
 
 ## kote gaeshi / kotegaeshi
+
+Page: https://tyger.com/aikido/kote-gaeshi/
 
 Wrist turn-over: turning the partner's wrist so that they fall
 
@@ -537,6 +569,8 @@ Videos, Other styles:
 
 ## kokyu nage
 
+Page: https://tyger.com/aikido/kokyu-nage/
+
 Breath throw: throws that use blending and timing rather than a joint lock
 
 Kokyu nage (breath throw) is less one technique than a heading: Takemusu Iwama Aikido Europe's dictionary calls it a cover-all term for blending techniques with no common mechanics. Lewis Bernaldo de Quiros puts it among the advanced throws as the biggest catch-all group.
@@ -577,6 +611,8 @@ Videos, Other styles:
 
 ## kaiten nage
 
+Page: https://tyger.com/aikido/kaiten-nage/
+
 Rotary throw: a circular throw using the partner's extended arm. In uchi kaiten nage you pass under their arm; in soto kaiten nage you come to the outside of it
 
 Kaiten nage (rotary throw) throws uke forward, with pressure on the head or neck while their arm is raised over the head. Lewis Bernaldo de Quiros puts it among the advanced throws.
@@ -607,6 +643,8 @@ Videos, Other styles:
 
 ## tenchi nage
 
+Page: https://tyger.com/aikido/tenchi-nage/
+
 Heaven-and-earth throw
 
 Tenchi nage (heaven-and-earth throw). Wikipedia (general) describes one hand sweeping low (earth) and the other high (heaven) to unbalance uke.
@@ -626,6 +664,8 @@ Videos, Other styles:
 
 ## sumi otoshi
 
+Page: https://tyger.com/aikido/sumi-otoshi/
+
 Corner drop
 
 Sumi otoshi (corner drop). Lewis Bernaldo de Quiros files it under kokyu nage.
@@ -643,6 +683,8 @@ Videos, Other styles:
 - [Sumi otoshi](https://www.youtube.com/watch?v=ZGOtPXAPYx0) (@howcast)
 
 ## koshi nage
+
+Page: https://tyger.com/aikido/koshi-nage/
 
 Hip throw: using the hips as a lever
 
@@ -673,6 +715,8 @@ Videos, Other styles:
 
 ## juji nage / juji garami
 
+Page: https://tyger.com/aikido/juji-nage/
+
 Cross throw: the partner's arms are locked across each other. The Kai syllabus calls it juji garami (arm-entangling throw)
 
 Juji nage (cross throw, also called juji garami). Morihiro Saito's Takemusu Aikido vol. 3 shows it from munadori, ushiro ryotedori and ushiro katate munadori.
@@ -698,6 +742,8 @@ Videos, Other styles:
 
 ## aiki otoshi
 
+Page: https://tyger.com/aikido/aiki-otoshi/
+
 Aiki drop: sweeping the partner's legs away with your arms
 
 Aiki otoshi (aiki drop).
@@ -711,6 +757,8 @@ Videos, Other styles:
 
 ## ushiro kiri otoshi / ushiro ate
 
+Page: https://tyger.com/aikido/ushiro-kiri-otoshi/
+
 Rear cutting drop. The Kai syllabus calls it ushiro ate (rear pull down)
 
 Ushiro kiri otoshi means cutting down from behind.
@@ -719,6 +767,8 @@ Videos, Iwama:
 - [shomenuchi ushiro kiri otoshi](https://www.youtube.com/watch?v=Iqshc56s_3c) (@HaraKai)
 
 ## aiki nage
+
+Page: https://tyger.com/aikido/aiki-nage/
 
 Aiki throw. The Kai syllabus glosses its hanmi handachi form as a low pass through
 
@@ -731,11 +781,15 @@ Key points:
 
 ## tenbin nage / tenbinage
 
+Page: https://tyger.com/aikido/tenbinage/
+
 Balance throw (tenbin: weighing scales)
 
 Tenbin nage (balance-beam throw). Wikipedia's general list of techniques gives it as another name for ude kime nage.
 
 ## ude kime nage
+
+Page: https://tyger.com/aikido/ude-kime-nage/
 
 Arm-locking throw. Not on either syllabus
 
@@ -745,6 +799,8 @@ Videos, Other styles:
 - [How to Do Udekime Nage](https://www.youtube.com/watch?v=tpkrD9hxiJE&list=PL970B7BDB368DB950&index=14) (@howcast)
 
 ## ken suburi / bokken suburi
+
+Page: https://tyger.com/aikido/ken-suburi/
 
 Sword cuts: the basic solo exercises with the wooden sword (bokken), seven in each syllabus
 
@@ -797,6 +853,8 @@ Videos, Kai:
 - [basic bokken training](https://www.youtube.com/watch?v=6lNwfob0RQY) (@takemusuaikidokai7328)
 
 ## kumitachi
+
+Page: https://tyger.com/aikido/kumitachi/
 
 Paired sword: set forms (kata) for two partners with wooden swords
 
@@ -860,6 +918,8 @@ Videos, Kai:
 - [paired kesa giri](https://www.youtube.com/watch?v=04soGyr_HnU) (@takemusuaikidokai7328)
 
 ## jo suburi
+
+Page: https://tyger.com/aikido/jo-suburi/
 
 Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)
 
@@ -936,6 +996,8 @@ Videos, Kai:
 
 ## 31 jo kata / 13 jo kata / roku no jo
 
+Page: https://tyger.com/aikido/jo-kata/
+
 Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form
 
 The jo kata are solo staff forms. Morihiro Saito's system has the 31 jo kata, which he learned from O-Sensei, the 13 jo kata, which Saito made himself, and roku no jo (the 6 jo kata), a short form.
@@ -982,6 +1044,8 @@ Videos, Kai:
 - [five-count kata, Bristol](https://www.youtube.com/watch?v=1hgVLf4i6_A) (@uktakemusuaikidokai4488)
 
 ## kumijo / ken tai jo
+
+Page: https://tyger.com/aikido/kumijo/
 
 Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)
 
@@ -1043,6 +1107,8 @@ Videos, Iwama:
 
 ## aiki taiso
 
+Page: https://tyger.com/aikido/aiki-taiso/
+
 Aiki exercises
 
 Aiki taiso are aikido warm-up exercises. Morihiro Saito's classes began with tai no henko and morote dori kokyu ho and finished with suwari waza kokyu ho, and he reminded students that O-Sensei taught his Iwama classes this way.
@@ -1066,6 +1132,8 @@ Videos, Kai:
 - [happo undo with the hand blade](https://www.youtube.com/watch?v=DAr3ny3bEqY) (@takemusuaikidokai7328)
 
 ## suwari waza
+
+Page: https://tyger.com/aikido/suwari-waza/
 
 Seated techniques: both partners kneel
 
@@ -1095,6 +1163,8 @@ Videos, Kai:
 
 ## hanmi handachi
 
+Page: https://tyger.com/aikido/hanmi-handachi/
+
 Half-sitting, half-standing: you kneel while your partner attacks standing
 
 Hanmi handachi: nage kneels and uke stands. In Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) it is the middle one of three postures, between suwari waza and tachi waza.
@@ -1109,6 +1179,8 @@ Videos, Iwama:
 - [hanmi handachi katate-dori shihonage](https://www.youtube.com/watch?v=uOx8IVTlNpc) (@AikidoVirtualDojo)
 
 ## ushiro waza
+
+Page: https://tyger.com/aikido/ushiro-waza/
 
 Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)
 
@@ -1139,6 +1211,8 @@ Videos, Other styles:
 - [ushiro tekubi tori kote gaeshi](https://www.youtube.com/watch?v=fsXi9RPy9Hs) (@roaringforkaikikai9214)
 
 ## jiyu waza / randori
+
+Page: https://tyger.com/aikido/jiyu-waza/
 
 Free techniques: practice without a set attack or response. Later grades add more than one attacker
 
@@ -1173,6 +1247,8 @@ Videos, Kai:
 
 ## buki dori
 
+Page: https://tyger.com/aikido/buki-dori/
+
 Weapon taking: disarming an attacker armed with a sword, staff or knife
 
 Buki dori is unarmed defence against a weapon: tachi dori (sword), jo dori (staff) and tanto dori (knife). Morihiro Saito counted all three as part of aikido and called bare-handed defence against the sword valuable training.
@@ -1187,6 +1263,8 @@ Key points:
 [3]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
 
 ## tachi dori / bokken dori / tachi tori
+
+Page: https://tyger.com/aikido/tachi-dori/
 
 Sword taking (Kai bokken dori, wooden-sword taking): taking the sword from an attacker
 
@@ -1210,6 +1288,8 @@ Videos, Other styles:
 - [How to Do Tachi Tori](https://www.youtube.com/watch?v=0chEhBFIT1M&list=PL970B7BDB368DB950&index=29) (@howcast)
 
 ## jo dori / jo tori
+
+Page: https://tyger.com/aikido/jo-dori/
 
 Staff taking: disarming an attacker's staff. The TIA syllabus lists it apart from jo nage, throwing with the staff
 
@@ -1236,6 +1316,8 @@ Videos, Other styles:
 
 ## tanken dori / tanto dori / tanto tori
 
+Page: https://tyger.com/aikido/tanto-dori/
+
 Short-sword taking, or knife taking: taking the knife from an attacker
 
 Tanto dori is knife taking (tanken dori in the Takemusu Iwama Aikido dictionary). Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists ten techniques, a supplementary group based on taijutsu.
@@ -1259,6 +1341,8 @@ Videos, Other styles:
 - [How to Do Tanto Tori](https://www.youtube.com/watch?v=iLU5Q5vt2QQ&list=PL970B7BDB368DB950&index=27) (@howcast)
 
 ## kubi shime
+
+Page: https://tyger.com/aikido/kubi-shime/
 
 Neck choke. Not on either syllabus
 

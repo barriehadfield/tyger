@@ -117,13 +117,18 @@ def page_data(nav, sem_tech):
 
 
 SITE_URL = "https://tyger.com/aikido/"
-SITE_DESC = ("A free library of about 730 aikido videos from teachers and dojos, sorted by technique and by grade for two "
-             "syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai.")
+SITE_DESC = ("Free aikido videos sorted by technique and grade for the TAE (Iwama) and Takemusu Aikido Kai syllabuses, "
+             "with notes, sources and progress.")
+
+
+def tech_pages():
+    """Plain links to each technique's own page (sitegen/seo.py), so crawlers find them from the library."""
+    return " · ".join(f'<a href="{t.key}/">{esc(t.key.replace("-", " "))}</a>' for _, items in TECHNIQUES for t in items)
 
 
 def site_ld():
     """schema.org data for search engines: the page as a free collection of videos."""
-    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Aikido video library",
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Takemusu aikido video library",
             "url": SITE_URL, "description": SITE_DESC, "inLanguage": "en-GB", "isAccessibleForFree": True,
             "about": [{"@type": "Thing", "name": "Aikido"}, {"@type": "Thing", "name": "Iwama style aikido"},
                       {"@type": "Thing", "name": "Takemusu Aikido Kai"}]}
@@ -154,19 +159,19 @@ def build(path_xml, grades_xml, ref_xml, out):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Aikido video library: Iwama and Takemusu Aikido Kai, by technique and grade</title>
+<title>Takemusu aikido video library: Iwama and Kai, by technique</title>
 <meta name="description" content="{esc(SITE_DESC)}">
 <link rel="canonical" href="{SITE_URL}">
 <link rel="alternate" type="text/markdown" href="{SITE_URL}llms-full.txt" title="The library as Markdown, for language models">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="tyger.com">
-<meta property="og:title" content="Aikido video library">
+<meta property="og:site_name" content="Takemusu aikido video library">
+<meta property="og:title" content="Takemusu aikido video library">
 <meta property="og:description" content="{esc(SITE_DESC)}">
 <meta property="og:url" content="{SITE_URL}">
 <meta property="og:image" content="{SITE_URL}share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aikido video library: Iwama and Takemusu Aikido Kai, by technique and grade">
+<meta property="og:image:alt" content="Takemusu aikido video library: Iwama and Kai, by technique and grade">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#333333">
@@ -181,7 +186,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <nav class="side">{nav_html(nav)}</nav>
 <main>
 {''.join(main)}
-<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it.</footer>
+<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it.<br>Technique pages: {tech_pages()}</footer>
 </main>
 </div>
 {syllabus_section(b.parts)}

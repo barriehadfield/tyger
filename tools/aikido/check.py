@@ -120,6 +120,25 @@ def site_checks():
         errs.append("robots.txt disallows a path")
     if not os.path.exists(os.path.join(config.REPO, "aikido", "share.png")):
         errs.append("aikido/share.png is missing: run node share_image.mjs in tools/aikido")
+    # the technique pages (sitegen/seo.py): each in the sitemap has its own title, canonical and one h1, and no noindex
+    sm = open(os.path.join(config.REPO, "sitemap.xml"), encoding="utf-8").read() if os.path.exists(os.path.join(config.REPO, "sitemap.xml")) else ""
+    pages = re.findall(r"<loc>https://tyger\.com/aikido/([^<]+)/</loc>", sm)
+    if len(pages) < 30:
+        errs.append(f"sitemap lists only {len(pages)} technique pages")
+    for k in pages:
+        p = os.path.join(config.REPO, "aikido", k, "index.html")
+        if not os.path.exists(p):
+            errs.append(f"sitemap lists /aikido/{k}/ but the page is missing")
+            continue
+        h = open(p, encoding="utf-8").read()
+        if (f'<link rel="canonical" href="https://tyger.com/aikido/{k}/">' not in h or h.count("<h1") != 1
+                or "noindex" in h or "<title>" not in h or 'name="description"' not in h):
+            errs.append(f"aikido/{k}/index.html: canonical, title, description, one h1 or noindex wrong")
+        for href in re.findall(r'href="(https://tyger\.com/aikido/#[^"]+)"', h):
+            if href.split("#")[1] and f'id="{href.split("#")[1]}"' not in open(os.path.join(config.REPO, "aikido", "index.html"), encoding="utf-8").read():
+                errs.append(f"aikido/{k}/: link {href} lands nowhere")
+    if not os.path.exists(os.path.join(config.REPO, "aikido", "videos.json")):
+        errs.append("aikido/videos.json is missing")
     return errs
 
 

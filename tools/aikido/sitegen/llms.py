@@ -54,7 +54,7 @@ def techniques(page):
 
 def full_md(page):
     today = datetime.date.today().isoformat()
-    L = ["# Aikido video library", "",
+    L = ["# Takemusu aikido video library", "",
          f"> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: "
          f"Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: {URL} (updated {today}).", "",
          "Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by "
@@ -63,8 +63,9 @@ def full_md(page):
          "Learn aikido from a qualified teacher.", "",
          "Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) "
          "(Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.", ""]
-    for names, mean, summ, points, vids in techniques(page):
-        L += [f"## {names}", ""]
+    keys = re.findall(r'<h3 id="tech-([^"]+)"', page[page.find('id="techniques"'):])
+    for key, (names, mean, summ, points, vids) in zip(keys, techniques(page)):
+        L += [f"## {names}", "", f"Page: {URL}{key}/", ""]
         if mean:
             L += [mean, ""]
         L += [s + "\n" for s in summ]
@@ -84,27 +85,46 @@ def full_md(page):
     return "\n".join(L).replace("\n\n\n", "\n\n").strip() + "\n"
 
 
+def llms_txt(pages):
+    today = datetime.date.today().isoformat()
+    tech = "\n".join(f"- [{n}]({URL}{k}/)" for k, n in pages)
+    return LLMS + f"""
+## Techniques
+
+{tech}
+
+## Data
+
+- [videos.json]({URL}videos.json): every video filed under a technique, with title, link, YouTube channel, style and techniques.
+
+Updated {today}.
+"""
+
+
 LLMS = f"""# tyger.com
 
-> Barrie Hadfield's site. Its main content is a free aikido video library.
+> Barrie Hadfield's site. Its main content is a free aikido video library, the Takemusu aikido video library.
 
 ## Aikido video library
 
-- [Aikido video library]({URL}): about 730 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Takemusu aikido video library]({URL}): about 730 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown]({URL}llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 """
 
 
-def write(out_html):
+def write(out_html, pages=()):
+    """pages: [(technique key, names)] from seo.write(), for llms.txt and the sitemap."""
     page = open(out_html, encoding="utf-8").read()
+    today = datetime.date.today().isoformat()
     files = {
         os.path.join(os.path.dirname(out_html), "llms-full.txt"): full_md(page),
-        os.path.join(REPO, "llms.txt"): LLMS,
+        os.path.join(REPO, "llms.txt"): llms_txt(pages),
         os.path.join(REPO, "robots.txt"): f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
         os.path.join(REPO, "sitemap.xml"): ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                            f'<url><loc>{URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n'
-                                            "</urlset>\n"),
+                                            f'<url><loc>{URL}</loc><lastmod>{today}</lastmod></url>\n'
+                                            + "".join(f'<url><loc>{URL}{k}/</loc><lastmod>{today}</lastmod></url>\n' for k, _ in pages)
+                                            + "</urlset>\n"),
     }
     for p, s in files.items():
         with open(p, "w", encoding="utf-8") as f:
