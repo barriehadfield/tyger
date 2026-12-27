@@ -26,7 +26,7 @@ try {
     await pg.close();
   }
   const pg = await b.newPage({ viewport: { width: 1400, height: 900 } });
-  await pg.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
+  await pg.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); } catch (e) {} });
   await pg.goto(url);
   // every nav link lands its target just under the top bar
   const [n, off] = await pg.evaluate(async () => {
@@ -65,8 +65,9 @@ try {
     if (!r[0]) fail(`syllabus ${v}: the Techniques tab hid the other style's videos`);
     if (r[1] || !r[2]) fail(`syllabus ${v}: Syllabus tab columns wrong ${JSON.stringify(r)}`);
   }
-  const last = await pg.evaluate(() => { const b = document.querySelector('.syl-pick input:checked'); b.click(); return [...document.querySelectorAll('.syl-pick input')].filter((x) => x.checked).length; });
-  if (last !== 1) fail(`syllabus picker: unticking the last one left ${last} ticked`);
+  // unticking the last one leaves none, and the tab asks again (body.syl-unset)
+  const last = await pg.evaluate(() => { const b = document.querySelector('.syl-pick input:checked'); b.click(); return [[...document.querySelectorAll('.syl-pick input')].filter((x) => x.checked).length, document.body.classList.contains('syl-unset')]; });
+  if (last[0] !== 0 || !last[1]) fail(`syllabus picker: unticking the last one should leave none and the empty state ${JSON.stringify(last)}`);
   await pick('both');
   // typing in search must not scroll the page, and common searches find something
   await pg.evaluate(() => window.scrollTo(0, 3000));
@@ -79,7 +80,8 @@ try {
   if ((await pg.evaluate(() => scrollY)) !== y0) fail('typing in search scrolled the page');
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
-  done.push(await checkTicks(b), await checkDialog(b), await checkDialogControls(b), await checkTip(b), await checkSyllabus(b), await checkDialogHistory(b), await checkUnsure(b), await checkLevels(b), await checkHelp(b), await checkSeminars(b), await checkStyleDefault(b), await checkWelcome(b), await checkChannel(b), await checkUsage(b), await checkCards(b), await checkVideoProgress(b), await checkSync(b));
+  const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -149,7 +151,7 @@ async function checkCards(b) {
   const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
   await fakeYT(ctx);
-  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`cards: page error: ${e.message}`));
   await pg.goto(url);
@@ -222,7 +224,7 @@ async function checkUsage(b) {
   const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
   await ctx.route(/127\.0\.0\.1:8787/, (r) => { const q = r.request(); if (new URL(q.url()).pathname === '/usage') posts.push(JSON.parse(q.postData())); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }); });
-  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '1'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`usage: page error: ${e.message}`));
   const openOne = async (n) => { await pg.evaluate((n) => document.querySelectorAll('main .tw .vid a.yt:not(.yt-out)')[n].click(), n); await pg.waitForTimeout(300); return pg.evaluate(() => { const u = document.querySelector('#vd iframe')?.src || ''; return (u.match(/embed\/([\w-]{11})/) || [])[1]; }); };
@@ -263,87 +265,99 @@ async function checkWelcome(b) {
   await pg.goto(url);
   const st = () => pg.evaluate(() => ({ open: document.getElementById('welcome').open,
     start: !document.querySelector('#welcome .wz-next').disabled, x: !document.querySelector('#welcome .wz-x').hidden }));
-  const picked = () => pg.evaluate(() => [...document.querySelectorAll('#welcome .wz-opts input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
-  // a first visit: open, nothing chosen, Start disabled, no close button
+  // a first visit: open, Start disabled, no close button, and no syllabus choice (that's on the Syllabus tab)
   let v = await st();
   if (!v.open || v.start || v.x) fail(`welcome: should open on a first visit, with Start disabled and no close button ${JSON.stringify(v)}`);
-  if ((await picked()) !== 'iw- kai- none-') fail('welcome: a syllabus was ticked before the visitor chose');
+  if (await pg.evaluate(() => document.querySelectorAll('#welcome input').length !== 1)) fail('welcome: it should hold only the "I understand" tick');
   for (let i = 0; i < 3; i++) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(50); }
   if (!(await st()).open) fail('welcome: Esc closed it before it was accepted');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.getElementById('welcome').scrollWidth > document.getElementById('welcome').clientWidth + 1
     || document.querySelector('#welcome .wz-body').scrollWidth > document.querySelector('#welcome .wz-body').clientWidth + 1);
   if (wide) fail('welcome: wider than a 390px screen');
-  // the page behind the open welcome doesn't scroll
   if (await pg.evaluate(() => getComputedStyle(document.documentElement).overflow !== 'hidden')) fail('welcome: the page behind it can still scroll');
   await pg.mouse.wheel(0, 600); await pg.waitForTimeout(150);
   if (await pg.evaluate(() => scrollY > 0)) fail('welcome: the page behind it scrolled');
-  // Start needs both a choice and the tick
-  await pg.click('#welcome .wz-opt.kai');
-  if ((await st()).start) fail('welcome: Start enabled with a choice but no tick');
+  // Start needs only the tick
   await pg.click('#welcome .wz-agree');
-  if (!(await st()).start) fail('welcome: Start still disabled with a choice and the tick');
-  await pg.click('#welcome .wz-opt.kai');
-  if ((await st()).start) fail('welcome: Start enabled with the tick but no choice');
-  // one choice only: ticking one clears the others
-  await pg.click('#welcome .wz-opt.kai');
-  await pg.click('#welcome .wz-opt.iw');
-  if ((await picked()) !== 'iw+ kai- none-') fail(`welcome: choosing TAE should clear Kai: ${await picked()}`);
-  await pg.click('#welcome .wz-opt.none');
-  if ((await picked()) !== 'iw- kai- none+') fail(`welcome: None should clear the others: ${await picked()}`);
-  await pg.click('#welcome .wz-opt.kai');
-  if ((await picked()) !== 'iw- kai+ none-') fail(`welcome: a syllabus should clear None: ${await picked()}`);
+  if (!(await st()).start) fail('welcome: Start still disabled with the tick');
   await pg.click('#welcome .wz-next');
   if ((await st()).open) fail('welcome: Start did not close it');
-  // the choice is set: saved, and the Syllabus tab shows only Kai
-  const sylNow = () => pg.evaluate(() => [localStorage.getItem('aikido-view'), [...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '),
-    document.body.classList.contains('only-kai'), getComputedStyle(document.querySelector('.tabsw button[data-tab=syl]')).display !== 'none']);
-  let sv = await sylNow();
-  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+' || !sv[2] || !sv[3]) fail(`welcome: choosing Kai did not set the Syllabus tab ${JSON.stringify(sv)}`);
+  if (await pg.evaluate(() => localStorage.getItem('aikido-view'))) fail('welcome: accepting it should leave the syllabus unchosen');
   await pg.reload();
   if ((await st()).open) fail('welcome: came back after being accepted');
-  sv = await sylNow();
-  if (sv[0] !== 'kai' || sv[1] !== 'iw- kai+') fail(`welcome: the Kai choice was not kept after a reload ${JSON.stringify(sv)}`);
-  // reopened from About: closable, showing the current choice, Start ready; choosing TAE there sets TAE only
+  // reopened from About: closable with Esc and ✕
   await pg.evaluate(() => document.querySelector('.wl-again').click());
   v = await st();
   if (!v.open || !v.x || !v.start) fail(`welcome: About should reopen it, closable ${JSON.stringify(v)}`);
-  if ((await picked()) !== 'iw- kai+ none-') fail(`welcome: reopened, it should show the current choice, got ${await picked()}`);
-  await pg.click('#welcome .wz-opt.iw'); await pg.click('#welcome .wz-next');
-  sv = await sylNow();
-  if (sv[0] !== 'iw' || sv[1] !== 'iw+ kai-' || sv[2]) fail(`welcome: choosing TAE did not set TAE ${JSON.stringify(sv)}`);
-  // None hides the Syllabus tab; About's choice brings it back
-  await pg.evaluate(() => document.querySelector('.wl-again').click());
-  await pg.click('#welcome .wz-opt.none'); await pg.click('#welcome .wz-next');
-  sv = await sylNow();
-  if (sv[0] !== 'none' || sv[3]) fail(`welcome: None should hide the Syllabus tab ${JSON.stringify(sv)}`);
-  const hs = await pg.evaluate(() => [...document.querySelectorAll('.help-syl input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '));
-  if (hs !== 'iw- kai- none+') fail(`welcome: About's syllabus choice should show No syllabus, got ${hs}`);
-  await pg.evaluate(() => document.querySelector('.help-syl input[value=iw]').click());
-  sv = await sylNow();
-  if (sv[0] !== 'iw' || !sv[3] || sv[1] !== 'iw+ kai-') fail(`welcome: About's choice should bring the Syllabus tab back ${JSON.stringify(sv)}`);
-  // someone with both syllabuses on sees both ticked when it reopens
-  await pg.evaluate(() => localStorage.setItem('aikido-view', 'both')); await pg.reload();
-  await pg.evaluate(() => document.querySelector('.wl-again').click());
-  if ((await picked()) !== 'iw+ kai+ none-') fail(`welcome: with both on, both should show ticked, got ${await picked()}`);
   await pg.keyboard.press('Escape');
   if ((await st()).open) fail('welcome: Esc should close it once accepted');
   await pg.evaluate(() => document.querySelector('.wl-again').click());
   await pg.click('#welcome .wz-x');
   if ((await st()).open) fail('welcome: ✕ should close it once accepted');
-  if ((await sylNow())[0] !== 'both') fail('welcome: closing it without Start changed the choice');
+  // an older acceptance (version 1) sees the new welcome once
+  await pg.evaluate(() => localStorage.setItem('aikido-welcome', '1')); await pg.reload();
+  if (!(await st()).open) fail('welcome: someone who accepted the old version should see the new one');
   await ctx.close();
   return 'welcome';
 }
-// a new visitor sees Iwama only
+// a new visitor's Syllabus tab asks which syllabus they follow; choosing one (or unticking all) works both ways
 async function checkStyleDefault(b) {
   const ctx = await b.newContext();
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); } catch (e) {} });
   const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`syllabus default: page error: ${e.message}`));
   await pg.goto(url);
-  const v = await pg.evaluate(() => [[...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '), document.body.classList.contains('only-iw')]);
-  if (v[0] !== 'iw+ kai-' || !v[1]) fail(`syllabus: a new visitor should get the TAE syllabus only ${JSON.stringify(v)}`);
+  await pg.click('.tabsw button[data-tab=syl]');
+  const now = () => pg.evaluate(() => ({ unset: document.body.classList.contains('syl-unset'), view: localStorage.getItem('aikido-view'),
+    pick: [...document.querySelectorAll('.syl-pick input')].map((b) => b.value + (b.checked ? '+' : '-')).join(' '),
+    empty: getComputedStyle(document.querySelector('.syl-empty')).display !== 'none',
+    stage: [...document.querySelectorAll('#syllabus .syl-stage')].some((s) => s.offsetParent !== null),
+    tab: getComputedStyle(document.querySelector('.tabsw button[data-tab=syl]')).display !== 'none' }));
+  let v = await now();
+  if (!v.unset || v.pick !== 'iw- kai-' || !v.empty || v.stage) fail(`syllabus: a new visitor should see the empty state ${JSON.stringify(v)}`);
+  await pg.click('.syl-empty button[data-v=kai]');
+  v = await now();
+  if (v.unset || v.view !== 'kai' || v.pick !== 'iw- kai+' || v.empty || !v.stage) fail(`syllabus: choosing Kai in the empty state ${JSON.stringify(v)}`);
+  await pg.reload();
+  v = await now();
+  if (v.view !== 'kai' || v.pick !== 'iw- kai+' || v.unset) fail(`syllabus: the Kai choice was not kept ${JSON.stringify(v)}`);
+  await pg.click('.tabsw button[data-tab=syl]');
+  await pg.click('.syl-pick input[value=kai]');
+  v = await now();
+  if (!v.unset || !v.empty) fail(`syllabus: unticking every box should bring back the empty state ${JSON.stringify(v)}`);
+  await pg.click('.syl-empty button[data-v=iw]');
+  v = await now();
+  if (v.view !== 'iw' || v.pick !== 'iw+ kai-') fail(`syllabus: choosing TAE in the empty state ${JSON.stringify(v)}`);
+  // About: No syllabus hides the tab; unticking it brings the tab back, unchosen
+  await pg.evaluate(() => document.querySelector('.help-syl input[value=none]').click());
+  v = await now();
+  if (v.view !== 'none' || v.tab) fail(`syllabus: About's No syllabus should hide the tab ${JSON.stringify(v)}`);
+  await pg.evaluate(() => document.querySelector('.help-syl input[value=none]').click());
+  v = await now();
+  if (!v.tab || !v.unset) fail(`syllabus: unticking No syllabus should bring the tab back, unchosen ${JSON.stringify(v)}`);
+  // the top bar's Share: a box with Copy link and web sharing links, all for the public address; no system share sheet
+  await pg.evaluate(() => { window.__sheet = false; navigator.share = () => { window.__sheet = true; return Promise.resolve(); }; });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin }).catch(() => {});
+  await pg.click('#sharebtn');
+  const box = await pg.evaluate(() => { const b = document.getElementById('sharebox'); return { open: !b.hidden,
+    links: [...b.querySelectorAll('.sh-a')].map((a) => a.textContent + ' ' + a.href), sheet: window.__sheet }; });
+  if (!box.open || box.sheet) fail(`share: Share should open its own box, not the system sheet ${JSON.stringify(box)}`);
+  for (const n of ['Email', 'WhatsApp', 'Facebook', 'X', 'LinkedIn'])
+    if (!box.links.some((l) => l.startsWith(n + ' ') && /tyger\.com(%2F|\/)aikido/.test(l))) fail(`share: no ${n} link for tyger.com/aikido ${JSON.stringify(box.links)}`);
+  await pg.click('#sharebox .sh-copy'); await pg.waitForTimeout(200);
+  const copied = await pg.evaluate(async () => [document.querySelector('#sharebox .sh-msg').textContent, await navigator.clipboard.readText().catch(() => '')]);
+  if (!/Link copied|tyger\.com\/aikido/.test(copied[0])) fail(`share: Copy link said "${copied[0]}"`);
+  if (copied[1] && copied[1] !== 'https://tyger.com/aikido/') fail(`share: copied ${copied[1]}`);
+  await pg.keyboard.press('Escape');
+  if (await pg.evaluate(() => !document.getElementById('sharebox').hidden)) fail('share: Esc should close the share box');
+  // and it is there at both sizes
+  for (const w of [390, 1400]) {
+    await pg.setViewportSize({ width: w, height: 800 });
+    if (!(await pg.evaluate(() => { const b = document.getElementById('sharebtn'); return b && b.offsetParent !== null; }))) fail(`share: no Share button in the top bar at ${w}px`);
+  }
   await ctx.close();
-  return 'style default';
+  return 'syllabus default';
 }
 async function fresh(b, w = 1400, sync = null, yt = false) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 900, hasTouch: w < 900 });
@@ -353,7 +367,7 @@ async function fresh(b, w = 1400, sync = null, yt = false) {
   // the checks expect both styles showing (a new visitor gets Iwama: checked in checkStyleDefault)
   // the technique detail behind the cards (main .tcx) is hidden; these checks drive its controls directly
   await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = 'main .tcx{display:revert!important}'; document.head.appendChild(s); }));
-  await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); if (!localStorage.getItem('aikido-welcome')) localStorage.setItem('aikido-welcome', '1'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { if (!localStorage.getItem('aikido-view')) localStorage.setItem('aikido-view', 'both'); if (!localStorage.getItem('aikido-welcome')) localStorage.setItem('aikido-welcome', '2'); } catch (e) {} });
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => fail(`${w}px: page error: ${e.message}`));
   await pg.goto(url);

@@ -5,7 +5,9 @@ Barrie Hadfield's personal site. GitHub Pages serves this repo (`barriehadfield/
 | Path | What it is |
 |---|---|
 | `index.html` | Home page: dark #333, orange #FFA500, Poppins, "Tyger Tyger, burning bright." Don't change it unless asked. |
-| `aikido/index.html` | **Private** aikido reference site, served at tyger.com/aikido. It's generated, so never hand-edit it (see below). |
+| `aikido/index.html` | The aikido video library, served at tyger.com/aikido and open to search engines. It's generated, so never hand-edit it (see below). |
+| `aikido/llms-full.txt`, `llms.txt`, `robots.txt`, `sitemap.xml` | Written by the build (`sitegen/llms.py`): the techniques as Markdown for language models, and the root files crawlers look for. Never hand-edit. |
+| `aikido/share.png` | The link-preview picture (og:image), made by `node share_image.mjs` in `tools/aikido`. |
 | `tools/aikido/build.py` | Builds `aikido/index.html`, then runs `check.py`. A failed check exits 1: don't push. |
 | `tools/aikido/data/*.xml` | The latest exports of the three doc tabs. Content, from the doc. |
 | `tools/aikido/data/*.json` | Hand-kept content tables (see "Where to change what"). |
@@ -51,11 +53,15 @@ git add -A && git commit -m "aikido: <what changed>" && git push
 
 Run any Python here with `python3 -I`. The scripts put their own folder on the path, so the `sitegen` package still loads.
 
-## Keep /aikido private
+## Search engines, sharing and language models
 
-- Never link to it from `index.html` or anywhere else on the site.
-- The page has robots `noindex, nofollow, noarchive, nosnippet`, a googlebot noindex and `referrer no-referrer`. Keep them.
-- Don't add a sitemap or a robots.txt that names the path.
+Since 27 Dec 2026 (Barrie) the library is meant to be found, shared and read by language models. It used to be private (noindex, no robots.txt naming it); that's over.
+- **Head** (`sitegen/page.py`): a title and description (`SITE_DESC`), `canonical` https://tyger.com/aikido/, Open Graph and Twitter card tags with `share.png`, schema.org `CollectionPage` JSON-LD, and a `<link rel="alternate" type="text/markdown">` to `llms-full.txt`. No `noindex` anywhere; `referrer no-referrer` stays. `check.py` checks these.
+- **Root files** (crawlers look only at the domain root, so they sit there although the site is in `/aikido/`): `robots.txt` (allow all, names the sitemap), `sitemap.xml` (lists /aikido/), `llms.txt` (points at the library and `llms-full.txt`). All written by `sitegen/llms.py` on every build.
+- **llms-full.txt** is read back from the finished page: every technique's names, meaning, notes with numbered sources, and videos by style with channel and link. It follows the page, so change content in `data/` as usual.
+- **Still don't link the library from `index.html`** (Barrie's choice: discovery is by sitemap and Search Console). `check.py` fails if the home page mentions aikido.
+- **Sharing:** a Share button in the top bar (`#sharebtn`, an arrow on phones) opens `#sharebox` (`page/top.html`, `page/js/16-share.js`): Copy link first, then Email, WhatsApp, Facebook, X and LinkedIn share links. Not the system share sheet: on a Mac it offers AirDrop, Notes and the like (Barrie, Dec 2026). Always the public address, never the current #anchor. Also a line in About › Feedback; not in the welcome (Barrie: too loud there).
+- Barrie verifies the domain and submits the sitemap in Google Search Console himself.
 
 ## The aikido site
 
@@ -199,7 +205,7 @@ The modules keep build state in module globals, so a build runs once per process
 
 The generator writes one self-contained HTML page with no external JS. Layout:
 - Left nav and top bar. Which syllabuses the Syllabus tab shows is picked by checkboxes at the top of that tab (`syllabus.py` `picker()`, `page/js/10-view.js`, stored as `aikido-view`). It changes only the Syllabus tab: the Techniques tab, video window, search and Progress always show every style.
-- A new visitor starts on Iwama (`aikido-view` unset); the browser check sets Both for its tests (`fresh()`) and checks the default separately.
+- A new visitor (`aikido-view` unset) sees the Syllabus tab's empty state, "Which syllabus do you follow?" (`.syl-empty`, `body.syl-unset`), with a button for each syllabus (not Both: Barrie doesn't advertise it). Unticking every box brings it back. The browser check sets Both for its tests (`fresh()`) and checks the default separately (`checkStyleDefault`).
 - The dropdown hides `.c-iw` / `.c-kai` columns and `.vid-iw` / `.vid-kai` video lines. The choice is saved in localStorage, inside try/catch.
 - A search box with three result groups:
   - **Names**: Japanese and English names from `name_index`.
@@ -244,9 +250,9 @@ Other behaviour:
   - Video marks are separate and not in the diary.
 - In-page jumps (links and search results) go through `jump()`. It pushes a history entry and saves the scroll position, so Back returns you to where you were. `pushState` throws a SecurityError in the Claude artifact sandbox, so it's wrapped in try/catch, and the artifact falls back to a plain `scrollIntoView` without history.
 - External links always open in a new tab, through `target="_blank"` at build time and a click handler as a backstop.
-- Keep the `claude:search` meta and the reduced-motion rule.
+- Keep the `claude:search` meta, the head tags under "Search engines, sharing and language models", and the reduced-motion rule.
 
-Before pushing, `build.py` must end with "checks passed". It checks for broken `#` links, duplicate ids, leftover markers, privacy tags, external links without a new tab, untagged videos, data-file consistency, and whether the root `index.html` mentions aikido. For layout or JS changes, also run `check.py --browser`: it checks for console errors and sideways scroll at 390px and 1400px, nav link landing, the view switch, and that search doesn't scroll the page.
+Before pushing, `build.py` must end with "checks passed". It checks for broken `#` links, duplicate ids, leftover markers, the head tags for search and sharing, the root files (robots.txt, sitemap, llms.txt), external links without a new tab, untagged videos, data-file consistency, and whether the root `index.html` mentions aikido. For layout or JS changes, also run `check.py --browser`: it checks for console errors and sideways scroll at 390px and 1400px, nav link landing, the view switch, and that search doesn't scroll the page.
 
 ## Where the content came from
 
@@ -281,7 +287,7 @@ Who runs each channel, its lineage and style, and why it's included: researched 
 
 **Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied by `video_styles()` in `sitegen/finish.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE. (The Saito and Hikitsuchi side-by-side 31 jo kata stays Iwama: Barrie's call, Dec 2026.)
 
-**Video count.** The library has about 650 distinct videos (1,270 links, since many videos appear in several places). Say "about 650", not "over 1,200".
+**Video count.** The library has about 730 distinct videos (727 on 27 Dec 2026: 506 Iwama, 92 Kai, 129 other styles; 1,419 links, since many videos appear in several places). Say "about 730", not "over 1,400". Recount from the page: distinct `data-u` ids on `.vid` spans.
 
 | Label | Tag | Channel |
 |---|---|---|
@@ -361,13 +367,12 @@ To learn which videos people find useful, the page sends video opens and marks t
 
 ## Welcome dialog
 
-One plain screen: `page/welcome.html` (markup and the terms), `page/js/15-welcome.js` (choice, accepting). Styles are the short `.wz-*` block in `page.css`. No steps, demos or animation. Keep the wording plain (Barrie approved it, Dec 2026): a title, two sentences on what the site is, "Which syllabus do you follow?", "Terms of use" (four terms), and "I understand" + Start.
-- **Syllabus:** TAE (Iwama), Takemusu Aikido Kai or **None**, one choice (`aikido-view` = `'iw'`, `'kai'` or `'none'`; none sets `body.no-syl`, which hides the Syllabus tab). The TAE option links to its PDF; the Kai option says the syllabus is available on request from the club (members-only file, not linked). Ticking one clears the others; reopened by someone who has both on, both show ticked until they choose. About › Choosing a syllabus has the same choice (`.help-syl`, js/10-view.js), the only way back from none apart from reopening the welcome.
-- **Don't advertise showing both syllabuses** (Barrie's choice): the welcome offers one syllabus or none. Both stays possible on the Syllabus tab's own picker and in About.
-- A first visit must choose and tick before Start is enabled; Esc can't skip it. Reopened from About it shows the current choice and can be closed (✕ or Esc). The page behind doesn't scroll while it's open (`html:has(#welcome[open])`).
+One plain screen: `page/welcome.html` (markup and the terms), `page/js/15-welcome.js` (accepting). Styles are the short `.wz-*` block in `page.css`. No steps, demos, links or animation (Barrie: keep it subtle). The wording: a title, two sentences on what the site is, "Terms of use" (five terms, the first that the site is free, offered for anyone's benefit), and "I understand" + Start.
+- **No syllabus choice here** (Barrie, 27 Dec 2026): it's made on the Syllabus tab's empty state, its picker, or About › Choosing a syllabus (`.help-syl`, which also has No syllabus: `aikido-view` = `'none'`, `body.no-syl`, hides the tab).
+- A first visit must tick "I understand" before Start is enabled; Esc can't skip it. Reopened from About it can be closed (✕ or Esc). The page behind doesn't scroll while it's open (`html:has(#welcome[open])`).
 - The last term says the counting can be switched off in About, as plain text (no link: Barrie's choice).
 - Don't reuse a `.wz-` class name for two things (`.wz-x` is the close button), and never use the site's own classes inside the welcome.
-- `aikido-welcome` in localStorage holds the version accepted. To show it to everyone again (changed terms, or a "what's new"), raise `WELCOME` in 15-welcome.js. About › Terms of use (`.wl-again`) reopens it. Not synced: it shows before anyone can sign in, so syncing it would change nothing. The browser checks set `aikido-welcome` for every page except `checkWelcome`, which covers: opens on a first visit, Esc can't close it, Start needs a choice and the tick, one choice only, None hides the Syllabus tab, reopening shows the current choice (both when both are on) and closes with ✕ or Esc, the page behind doesn't scroll, no sideways scroll at 390px.
+- `aikido-welcome` in localStorage holds the version accepted (now 2). To show it to everyone again (changed terms, or a "what's new"), raise `WELCOME` in 15-welcome.js, and the `'2'` the browser checks set. About › Terms of use (`.wl-again`) reopens it. Not synced. `checkWelcome` covers: opens on a first visit, Esc can't close it, only the tick in it, Start needs the tick and leaves the syllabus unchosen, reopening and closing with ✕ or Esc, an old acceptance sees the new version, the page behind doesn't scroll, no sideways scroll at 390px.
 
 ## Watching the channels for new videos
 

@@ -116,6 +116,19 @@ def page_data(nav, sem_tech):
     return "<script>" + "".join(f"var {k}={v};" for k, v in data.items()) + "</script>"
 
 
+SITE_URL = "https://tyger.com/aikido/"
+SITE_DESC = ("A free library of about 730 aikido videos from teachers and dojos, sorted by technique and by grade for two "
+             "syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai.")
+
+
+def site_ld():
+    """schema.org data for search engines: the page as a free collection of videos."""
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Aikido video library",
+            "url": SITE_URL, "description": SITE_DESC, "inLanguage": "en-GB", "isAccessibleForFree": True,
+            "about": [{"@type": "Thing", "name": "Aikido"}, {"@type": "Thing", "name": "Iwama style aikido"},
+                      {"@type": "Thing", "name": "Takemusu Aikido Kai"}]}
+
+
 def build(path_xml, grades_xml, ref_xml, out):
     set_glossary(harvest(ref_xml, path_xml))
     b = Builder()
@@ -140,11 +153,25 @@ def build(path_xml, grades_xml, ref_xml, out):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Takemusu aikido video library</title>
-<meta name="claude:search" content="A private reference site for aikido training at two clubs, Iwama and Takemusu Aikido Kai. Grade-by-grade checklists for the two syllabuses with linked training videos, and every technique name links to its definition. Dark, searchable, works on phone and desktop, with a column switch for one style.">
+<title>Aikido video library: Iwama and Takemusu Aikido Kai, by technique and grade</title>
+<meta name="description" content="{esc(SITE_DESC)}">
+<link rel="canonical" href="{SITE_URL}">
+<link rel="alternate" type="text/markdown" href="{SITE_URL}llms-full.txt" title="The library as Markdown, for language models">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tyger.com">
+<meta property="og:title" content="Aikido video library">
+<meta property="og:description" content="{esc(SITE_DESC)}">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:image" content="{SITE_URL}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aikido video library: Iwama and Takemusu Aikido Kai, by technique and grade">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<script type="application/ld+json">{json.dumps(site_ld(), ensure_ascii=False)}</script>
+<meta name="claude:search" content="{esc(SITE_DESC)} Every technique has its videos, notes with sources, and a progress level you can record; search covers names, page text and videos.">
 <link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
@@ -154,7 +181,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <nav class="side">{nav_html(nav)}</nav>
 <main>
 {''.join(main)}
-<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Private page: not linked from tyger.com and not indexed.</footer>
+<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it.</footer>
 </main>
 </div>
 {syllabus_section(b.parts)}

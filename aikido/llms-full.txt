@@ -1,0 +1,1269 @@
+# Aikido video library
+
+> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-27).
+
+Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. Learn aikido from a qualified teacher.
+
+Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) (Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.
+
+## tai sabaki
+
+Body movement: stepping and turning to blend with or evade an attack
+
+Tai sabaki (body movement) is the general term for movements such as irimi (entering) and tenkan (turning).
+
+Key points:
+- Takemusu Iwama Aikido Europe's dictionary links omote with irimi (entering), and calls katate dori tai no henko the basis of all ura waza. [1]
+- Morihiro Saito taught that all taijutsu, ken and jo techniques are based on hanmi, so hanmi comes first. [2]
+- At Hitohiro Saito's Tanrenkan dojo, irimi nage is taught with more opening of the body and less stepping round behind uke, the toes lined up with uke's as in tai no henko. [3]
+- The Tanrenkan account also warns that moving too quickly disconnects you from the attack and lets uke re-aim, so the blending is done with calm, subtle movement. [3]
+
+[1]: Aikido dictionary (Takemusu Iwama Aikido Europe) <https://takemusu-iwama-aikido.org/aikido-dictionary/>
+[2]: Interview with Hitohiro Saito (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/>
+[3]: Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo) (BUDO JAPAN, Tim Haffner) <https://budojapan.com/aiki-jujutsu/20230514iwr/>
+
+Videos, Iwama:
+- [tai sabaki footwork](https://www.youtube.com/watch?v=frMiYrH8E1k) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [tai no henka, irimi tenkan, tai sabaki](https://www.youtube.com/watch?v=vIoTZsYmw9E) (@takemusuaikidokai7328)
+- [two, four and eight directions](https://www.youtube.com/watch?v=94B-zmFYZ5M) (@takemusuaikidokai7328)
+- [eight-direction body turn](https://www.youtube.com/watch?v=bkb63kRu5WQ) (@jnr9870)
+
+Videos, Other styles:
+- [tai sabaki, basic footwork drill](https://www.youtube.com/watch?v=4mk5pT3QB8E) (@MartialFusion)
+- [advanced footwork drill (tai sabaki)](https://www.youtube.com/watch?v=-P4pcjCTHbE) (@MartialFusion)
+- [how to do tai sabaki](https://www.youtube.com/watch?v=OQ7e-8yKfI4) (@howcast)
+
+## tai no henko / tai no henka
+
+Body change: the basic turning movement, aligning with the partner's attack
+
+Tai no henko (turn of the body): uke holds the wrist firmly and nage turns to face the same way as uke. It is learnt first as kihon against a firm hold, and Takemusu Iwama Aikido Europe's dictionary calls katate dori tai no henko the basis of all ura waza.
+
+Key points:
+- Hitohiro Saito: training starts with uke holding firmly, and you can't forge yourself by practising ki no nagare from the beginning. [2]
+- The pivot is on the front foot, turning around the big toe so that nage's toes end up level with uke's. [2]
+- Morihiro Saito would let uke grip his wrist with all their strength and still turn freely, then say chikara nai (no strength). [3]
+- Uke holds firmly but correctly, not in a nasty or devious way, and attacks at half power when much stronger than nage. [2]
+
+[2]: Interview with Hitohiro Saito (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/>
+[3]: Saito Sensei's trick (Aikido Takemusu, Philippe Voarino) <https://www.aikidotakemusu.net/saito-senseis-trick/>
+
+Videos, Iwama:
+- [tai no henko for attacks from behind, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=6VX1PZ6rxo0) (@TraditionalAikidoEurope)
+- [tai no henko, three levels](https://www.youtube.com/watch?v=I8dY2RhowoU) (@TakemusuAikidoNL)
+- [katate-dori tai no henko](https://www.youtube.com/watch?v=q63Tl4hiNWg) (@AikidoVirtualDojo)
+- [katate-dori tai no henko, kihon and ki no nagare](https://www.youtube.com/watch?v=awrTZ-0dnDE) (@AikidoVirtualDojo)
+
+Videos, Other styles:
+- [beginner's guide to tai no henko, four variations](https://www.youtube.com/watch?v=3PBTlR2HmDc) (@AIKIDOSILVERDALE)
+
+## ukemi
+
+Receiving with the body: falling and rolling safely when you are thrown or pinned
+
+Ukemi is receiving a technique and falling safely, forwards (mae ukemi) and backwards (ushiro ukemi). Iwama Ryu Aikido (Australia) calls it the other half of learning: it keeps training safe and lets uke feel good technique. Lewis Bernaldo de Quiros recalls Saito stressing that uke's job is to look after themselves, not to make the technique easier for nage.
+
+Key points:
+- Morihiro Saito's saying waza wa kibishiku, nage wa shizuka ni: apply the technique severely, but throw softly. [3] [4]
+
+[3]: Backward falls vs forward falls: Who decides? (Stanley Pranin, quoting Morihiro Saito) (Aikido Journal) <https://aikidojournal.com/2015/09/04/backward-falls-vs-forward-falls-who-decides-by-stanley-pranin/>
+[4]: TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf>
+
+Videos, Iwama:
+- [mae ukemi variations, Lewis Bernaldo de Quiros and seniors](https://www.youtube.com/watch?v=T4oLtXXwPCw) (@TraditionalAikidoEurope)
+- [ushiro ukemi, slow motion](https://www.youtube.com/watch?v=ZCfB8L3dHIw) (@TraditionalAikidoEurope)
+- [ushiro ukemi exercises](https://www.youtube.com/watch?v=ZD4r-ch8pZo) (@TraditionalAikidoEurope)
+- [ukemi with bokken, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=k9hY97T5CZQ) (@TraditionalAikidoEurope)
+- [ukemi preparation](https://www.youtube.com/watch?v=BP5yh1kHM1E) (@TAKEMUSUAIKIDO)
+- [ukemi session, mae and ushiro](https://www.youtube.com/watch?v=-Pfff0FNA_c) (@nickregnier1)
+- [ushiro ukemi](https://www.youtube.com/watch?v=B6-Q4vJtnMw) (@nickregnier1)
+- [contact game, ukemi exercise, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=NH2BlARGNgU) (@TakemusuAikidoNL)
+- [rolling practice, Lewis Bernaldo de Quiros, 2026](https://www.youtube.com/watch?v=Veb73EzplkA) (@WestCumbriaAikido)
+- [forward ukemi, Lewis Bernaldo de Quiros, 2026](https://www.youtube.com/watch?v=kON5q4cPDLM) (@WestCumbriaAikido)
+- [forward ukemi and variations, Lewis Bernaldo de Quiros, 2026](https://www.youtube.com/watch?v=mFS-PgsL-Vw) (@WestCumbriaAikido)
+- [ukemi practice, St Bees 2023, Michael Ormerod](https://www.youtube.com/watch?v=hEBKSZtehwg) (@WestCumbriaAikido)
+
+Videos, Kai:
+- [forward breakfalls](https://www.youtube.com/watch?v=nJcdYxz7ihw) (@jnr9870)
+- [backward breakfalls](https://www.youtube.com/watch?v=jLyZbtpdNE8) (@jnr9870)
+
+Videos, Other styles:
+- [backward roll and standing up](https://www.youtube.com/watch?v=mYcWWSfLosk) (@AikidoCenterLA)
+- [Back roll, then forward roll](https://www.youtube.com/watch?v=CQRrpGQWtoo) (@howcast)
+- [mae ukemi, basic forward roll](https://www.youtube.com/watch?v=kSEhwgRwjVs) (@MartialFusion)
+- [forward roll application](https://www.youtube.com/watch?v=Cf9xDUHBmjs) (@MartialFusion)
+- [forward roll, 3-point](https://www.youtube.com/watch?v=DR9vHJEIxH0) (@MartialFusion)
+
+## seiza / shikko
+
+Correct sitting, and knee walking: kneeling in seiza, and moving on the knees for suwari waza
+
+Seiza is the kneeling position from which suwari waza is done, and shikko is walking on the knees. Takemusu Iwama Aikido Europe's dictionary says shikko improves the balance and stability of the hips.
+
+Videos, Iwama:
+- [seiza, bowing and shikko](https://www.youtube.com/watch?v=StyOBgg6j3w) (@nickregnier1)
+- [how to move on the knees](https://www.youtube.com/watch?v=llR8Na5uecQ) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [shikko basics](https://www.youtube.com/watch?v=IZAFVIdlcQI) (@takemusuaikidokai7328)
+- [knee walking](https://www.youtube.com/watch?v=Gn7jXDBGo8Q) (@jnr9870)
+
+Videos, Other styles:
+- [Kneeling and knee walking](https://www.youtube.com/watch?v=jWDN6bxlC98) (@howcast)
+
+## kokyu ho
+
+Breath method: an exercise harmonising breathing and movement, done standing from a two-hand grab (morote dori) or kneeling (suwari waza)
+
+Kokyu ho (breath method) is done standing as morote dori kokyu ho, with uke holding one arm in both hands, and kneeling as suwari waza kokyu ho (also kokyu dosa), at the end of class with uke holding both wrists. Takemusu Iwama Aikido Europe's dictionary says it develops kokyu and the right way of blending.
+
+Key points:
+- Hitohiro Saito: train hard in tai no henko and morote dori kokyu ho, or you can't even start explaining ikkyo. [3]
+- In morote dori, the unbalancing comes from turning rather than a straight-line push, and the turn sets the direction uke falls. [4]
+- Saito often repeated O-Sensei's kuden kata mo hiji mo koshi mo kimochi o sagete: lower the shoulder, the elbow, the hips and the feeling. The elbow drops before the arm rises. [4]
+- In suwari waza kokyu ho, uke's arms should be straightened for a moment so that nage's power travels through the elbows to the shoulders; bent arms let uke resist with strength. [5]
+- The seated form sends uke up and then back down to the mat, an example of the ten-chi (heaven and earth) idea that also appears standing. [5]
+- The seated version can be practised from several grips, such as holding from inside, outside, below or above the wrists. [1]
+
+[1]: Aikido dictionary (Takemusu Iwama Aikido Europe) <https://takemusu-iwama-aikido.org/aikido-dictionary/>
+[3]: Interview with Hitohiro Saito (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/>
+[4]: Morote dori kokyu ho: how to create a loss of balance (Aikido Takemusu, Philippe Voarino) <https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/>
+[5]: Suwari waza kokyu ho (Aikido Takemusu, Philippe Voarino) <https://www.aikidotakemusu.net/suwari-waza-kokyu-ho/>
+
+Videos, Iwama:
+- [suwari waza ryote dori kokyu ho](https://www.youtube.com/watch?v=4YzDVWWrTYs) (@AikidoVirtualDojo)
+- [morote dori kokyu ho](https://www.youtube.com/watch?v=P2sUiaDm3KQ) (@AikidoTakemusu)
+- [morote dori, how to hold](https://www.youtube.com/watch?v=ZzZxKSVhKS4) (@AikidoTakemusu)
+- [morote dori kokyu ho with variations, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=UEEpzGy5Mq4) (@TakemusuAikidoNL)
+- [Saito Sensei explains morote dori kokyu ho](https://www.youtube.com/watch?v=uk1xOHyhbeY) (@takemusuaikidoassociationitaly)
+- [morote dori kokyu ho, Daniel Toutain, 2007](https://www.youtube.com/watch?v=tOtv0DqSrj4) (@carlovanparysaikido)
+- [seiza, shikko and suwari waza kokyu ho](https://www.youtube.com/watch?v=StyOBgg6j3w) (@nickregnier1)
+- [suwari waza kokyu ho with variations, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=2yae6g48gbw) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [suwari waza kokyu ho](https://www.youtube.com/watch?v=Vi_Avst1ZOU) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [kokyu ho, Mitsuteru Ueshiba](https://www.youtube.com/watch?v=kV5avldKKW0) (@aikidobook8876)
+
+## te sabaki
+
+Hand movement. Not on either syllabus
+
+Te sabaki means hand work, the partner term to tai sabaki (body movement) and ashi sabaki (footwork). In a BUDO JAPAN account of irimi nage at Hitohiro Saito's Tanrenkan dojo, it is the hand release that goes with the body opening.
+
+Key points:
+- The hand release and the unbalancing are trained as one action, not two. [2]
+- At the Tanrenkan, katate dori irimi nage uses three basic hand releases, from high, low and middle positions. [2]
+- In the throw, O-Sensei's kuden is applied: turn the thumb down and make the arm like a ring of iron. [2]
+
+[2]: Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo) (BUDO JAPAN, Tim Haffner) <https://budojapan.com/aiki-jujutsu/20230514iwr/>
+
+Videos, Other styles:
+- [How to Do Te Sabaki](https://www.youtube.com/watch?v=qa_FqblUxLU&list=PL970B7BDB368DB950&index=3) (@howcast)
+
+## ikkyo
+
+First teaching: the first pin, controlling the arm and taking the partner to the mat
+
+Ikkyo (first teaching) unbalances uke through pressure on the elbow and shoulder of the outstretched arm, then pins the arm. Lewis Bernaldo de Quiros puts it first of the core pins, working with a straight arm. In shomen uchi ikkyo omote, nage starts the technique, as in O-Sensei's 1938 Budo.
+
+Key points:
+- In Morihiro Saito's basic shomen uchi ikkyo, nage opens with a tegatana strike to uke's face, and uke's blocking arm is the one taken. [3]
+- Nage grips the elbow firmly while the tegatana presses the wrist down, bringing uke's arm in front of nage's abdomen. [3]
+- Hands and feet move together, finishing with a big diagonal step forward; moving them separately leaves the technique weak against a partner who resists. [3]
+- Morihiro Saito's Complete Guide pins uke's arm at a right angle to the body. [3]
+
+[3]: Morihiro Saito Sensei demonstrates Shomenuchi Ikkyo Omote from the Complete Guide to Aikido (Aikido Journal) <https://aikidojournal.com/?p=47514>
+
+Videos, Iwama:
+- [ikkyo, nikkyo, sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=gj2d_sgAT5E) (@TraditionalAikidoEurope)
+- [ryote-dori ikkyo](https://www.youtube.com/watch?v=rMXsd-RGbcI) (@AikidoVirtualDojo)
+- [ushiro ryote-dori ikkyo](https://www.youtube.com/watch?v=VXUECiXu5xo) (@AikidoVirtualDojo)
+- [kata-dori ikkyo](https://www.youtube.com/watch?v=nxKxc7zxaLY) (@AikidoVirtualDojo)
+- [ryokata-dori ikkyo](https://www.youtube.com/watch?v=fj2dfAl6les) (@AikidoVirtualDojo)
+- [yokomen uchi ikkyo](https://www.youtube.com/watch?v=SEdVT-hoF6Y) (@AikidoVirtualDojo)
+- [mune-tsuki ikkyo](https://www.youtube.com/watch?v=HB-nURqW25o) (@AikidoVirtualDojo)
+- [ushiro ryote dori ikkyo kihon](https://www.youtube.com/watch?v=7nK9tU4e4OU) (@AikidoTakemusu)
+- [ikkyo ki no nagare](https://www.youtube.com/watch?v=L8OM9NBDjPA) (@AikidoTakemusu)
+- [knife, tsuki ikkyo](https://www.youtube.com/watch?v=dpy2ZaGt0m0) (@AikidoVirtualDojo)
+- [katate dori ikkyo, front](https://www.youtube.com/watch?v=1hZRriESBDU) (@AikidoVirtualDojo)
+- [katate dori ikkyo, rear](https://www.youtube.com/watch?v=RUFvSm5Zvb0) (@AikidoVirtualDojo)
+- [gyakute-dori ikkyo](https://www.youtube.com/watch?v=g0Uu7ANrJtY) (@AikidoVirtualDojo)
+- [katate dori gyaku hanmi ikkyo omote, kihon](https://www.youtube.com/watch?v=KAaHJky9yRE) (@TakemusuAikidoNL)
+- [ikkyo ura, kihon](https://www.youtube.com/watch?v=HHNvGzh10S4) (@TakemusuAikidoNL)
+- [short-form ikkyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=0LQEmnJGqMk) (@TAKEMUSUAIKIDO)
+- [ikkyo applied, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=4KiS1SL_XBk) (@TAKEMUSUAIKIDO)
+- [shomen uchi ikkyo, front](https://www.youtube.com/watch?v=tH7sBiIQY3M) (@AikidoVirtualDojo)
+- [shomen uchi ikkyo, rear](https://www.youtube.com/watch?v=_4AwI6-RjG4) (@AikidoVirtualDojo)
+- [ikkyo, nikkyo and sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=q3gsEmdewng) (@TakemusuAikidoNL)
+- [suwari waza ikkyo, front](https://www.youtube.com/watch?v=zdPz6a3UBlk) (@AikidoVirtualDojo)
+- [suwari waza ikkyo, rear](https://www.youtube.com/watch?v=WBajRTEtJ_k) (@AikidoVirtualDojo)
+- [jo-tori tsuki ikkyo](https://www.youtube.com/watch?v=4onaG966iy0) (@AikidoVirtualDojo)
+- [kneeling ikkyo to gokyo](https://www.youtube.com/watch?v=KeWHNESeu7o) (@TAKEMUSUAIKIDO)
+- [morote-dori ikkyo front](https://www.youtube.com/watch?v=RuESIbiwkQE) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [ikkyo to nikkyo](https://www.youtube.com/watch?v=mJ967tvDWL8) (@takemusuaikidonorwich9874)
+- [katate tori gyaku hanmi ikkyo](https://www.youtube.com/watch?v=ueQBO8ufTPw) (@takemusuaikidokai7328)
+- [shomen uchi ikkyo](https://www.youtube.com/watch?v=ppw5vmI7-GY) (@takemusuaikidokai7328)
+- [katate tori ai hanmi ikkyo, kneeling](https://www.youtube.com/watch?v=kRcrMlhGXfc) (@takemusuaikidokai7328)
+- [gyaku morote tori ikkyo, omote and ura](https://www.youtube.com/watch?v=eNQw83A9GkM) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [ai hanmi pins: ikkyo, nikyo, sankyo and yonkyo](https://www.youtube.com/watch?v=q2bd3PhlLOk) (@AIKIDOSILVERDALE)
+- [ikkyo atemi](https://www.youtube.com/watch?v=TV98pPGngPI) (@AikidoCenterLA)
+- [katame-waza grip changes from ikkyo](https://www.youtube.com/watch?v=YKG7Snj8D7g) (@AikidoCenterLA)
+- [the atemi in katatori ikkyo](https://www.youtube.com/watch?v=I1L3Wxk5hSc) (@AikidoCenterLA)
+- [shomen uchi ikkyo](https://www.youtube.com/watch?v=LPVDoiKPHYw) (@roaringforkaikikai9214)
+- [ikkyo to irimi nage, henka waza](https://www.youtube.com/watch?v=XXSUkEM_6hI) (@roaringforkaikikai9214)
+- [Ikkyo, front and rear](https://www.youtube.com/watch?v=SVdY3AwlH_w) (@howcast)
+
+## nikkyo / nikyo
+
+Second teaching: the second pin, a wrist lock
+
+Nikkyo (second teaching) bends the arm at the wrist and elbow. The Iwama pin locks uke's arm against nage's chest and presses down without twisting the elbow, which immobilises the arm and shoulder. Saito taught ikkyo, nikkyo, sankyo and yonkyo as a series from the same attack.
+
+Key points:
+- For the Iwama pin, the rear hand grips near tori's own lapel to trap uke's hand against the chest, while the front hand's tegatana steadies uke's elbow. [2]
+- Tori's rear knee goes into uke's armpit and the front knee slides out past uke's head for a wide, stable seated base. [2]
+- The lapel hand rolls inwards so the underside of the forearm presses into uke's wrist. Saito quoted O-Sensei's kuden aodake wo heshigu yo ni: as if breaking a young bamboo shoot. [2]
+- Done well, the pin lengthens the arm and presses down and forward over uke's head without twisting the elbow, so it immobilises rather than hurts. [2]
+
+[2]: Nikyo Osae Kuden (Ethan Weisgard, June 2023) (Copenhagen Aiki Shuren Dojo) <https://www.aiki-shuren-dojo.com/wp-content/uploads/2023/06/Nikyo_Osae_Kuden-June_2023.pdf>
+
+Videos, Iwama:
+- [ikkyo, nikkyo, sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=gj2d_sgAT5E) (@TraditionalAikidoEurope)
+- [katate dori nikkyo, front](https://www.youtube.com/watch?v=UIQyPF5FnpE) (@AikidoVirtualDojo)
+- [katate dori nikkyo, rear](https://www.youtube.com/watch?v=mD8G7mzd2ps) (@AikidoVirtualDojo)
+- [kata dori nikkyo, front](https://www.youtube.com/watch?v=TcqPonaM3Ww) (@AikidoVirtualDojo)
+- [kata dori nikkyo, rear](https://www.youtube.com/watch?v=4nYTutjd6GY) (@AikidoVirtualDojo)
+- [katadori nikyo](https://www.youtube.com/watch?v=I673E6MILUM) (@HaraKai)
+- [nikkyo omote, kihon, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=RWFT2b65HVA) (@TakemusuAikidoNL)
+- [nikkyo ura, kihon, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=Y0yhe3nyJrk) (@TakemusuAikidoNL)
+- [nikkyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=dtNldlGS2Bw) (@TakemusuAikidoNL)
+- [nikkyo ura, Lewis Bernaldo de Quiros, 2024](https://www.youtube.com/watch?v=XeLkZXtcbUE) (@WestCumbriaAikido)
+- [ikkyo, nikkyo and sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=q3gsEmdewng) (@TakemusuAikidoNL)
+- [shomen uchi nikkyo, front](https://www.youtube.com/watch?v=fW0PCEGogd8) (@AikidoVirtualDojo)
+- [shomen uchi nikkyo, rear](https://www.youtube.com/watch?v=KrwnIX3N1sw) (@AikidoVirtualDojo)
+- [suwari waza katadori nikyo](https://www.youtube.com/watch?v=9tKFwva4MgA) (@HaraKai)
+- [yokomen uchi nikkyo, front](https://www.youtube.com/watch?v=X2OlWtMzzZ4) (@AikidoVirtualDojo)
+- [yokomen uchi nikkyo, rear](https://www.youtube.com/watch?v=pM4N5urQDwA) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [ikkyo to nikkyo](https://www.youtube.com/watch?v=mJ967tvDWL8) (@takemusuaikidonorwich9874)
+- [katate tori gyaku hanmi nikkyo, omote and ura](https://www.youtube.com/watch?v=DIP-wvA3gGE) (@takemusuaikidokai7328)
+- [shomen uchi nikkyo, front](https://www.youtube.com/watch?v=IYP9DE6yk2U) (@takemusuaikidokai7328)
+- [shomen uchi nikkyo, rear](https://www.youtube.com/watch?v=Eo9hZx5qpQ0) (@takemusuaikidokai7328)
+- [katate tori gyaku hanmi nikkyo, rear](https://www.youtube.com/watch?v=kdhPOwN2E38) (@takemusuaikidokai7328)
+- [ushiro ryote tori sankyo and nikkyo](https://www.youtube.com/watch?v=7aJXhx_Xgnc) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [ai hanmi pins: ikkyo, nikyo, sankyo and yonkyo](https://www.youtube.com/watch?v=q2bd3PhlLOk) (@AIKIDOSILVERDALE)
+- [nikkyo, 2 minute technique](https://www.youtube.com/watch?v=5d1wtnabbq4) (@AikidoCenterLA)
+- [nikkyo grip change](https://www.youtube.com/watch?v=4mvFgakR-IQ) (@AikidoCenterLA)
+- [jo nage nikkyo](https://www.youtube.com/watch?v=ZYsFGeqaqHo) (@AikidoCenterLA)
+- [nikkyo and kote gaeshi: two sides of the same arm](https://www.youtube.com/watch?v=LeSAfhbOnlE) (@AikidoCenterLA)
+- [nikkyo grip change (short)](https://www.youtube.com/watch?v=WR6smoJJGSo) (@AikidoCenterLA)
+- [kata dori nikkyo ura, Mitsuteru Ueshiba](https://www.youtube.com/watch?v=TyGtJXvn8KE) (@株式会社内外出版社)
+- [How to Do Nikyo](https://www.youtube.com/watch?v=ummLn3M_Sk8&list=PL970B7BDB368DB950&index=20) (@howcast)
+
+## sankyo
+
+Third teaching: the third pin, a turning wrist control that takes the partner off balance
+
+Sankyo (third teaching) twists uke's wrist and fingers to reach the final pin. Lewis Bernaldo de Quiros calls it the core pin that twists the arm, and Saito taught it in a series with ikkyo, nikkyo and yonkyo from the same attack.
+
+Videos, Iwama:
+- [the essence of sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=s-hrAuLOn9c) (@TraditionalAikidoEurope)
+- [ikkyo, nikkyo, sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=gj2d_sgAT5E) (@TraditionalAikidoEurope)
+- [ushiro waza koshi nage and sankyo, Daniel Toutain](https://www.youtube.com/watch?v=4XAjRWhSfTU) (@carlovanparysaikido)
+- [ushiro ryote-dori sankyo ki no nagare](https://www.youtube.com/watch?v=qBP8-4hA6zg) (@AikidoVirtualDojo)
+- [sankyo key points](https://www.youtube.com/watch?v=C20H-LczE8s) (@aikidomedia-saidsebbagh5324)
+- [ikkyo, nikkyo and sankyo, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=q3gsEmdewng) (@TakemusuAikidoNL)
+- [shomen uchi sankyo, front](https://www.youtube.com/watch?v=N6F5Bbf0p3M) (@AikidoVirtualDojo)
+- [shomen uchi sankyo, rear](https://www.youtube.com/watch?v=Mqu_4yTmT-Y) (@AikidoVirtualDojo)
+- [shomen uchi sankyo henka waza, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ihVwIUpGsZw) (@TakemusuAikidoNL)
+- [katate-dori sankyo](https://www.youtube.com/watch?v=7MNAUPgeqqI) (@AikidoVirtualDojo)
+- [suwari waza sankyo, front](https://www.youtube.com/watch?v=a3rU0wOLPAE) (@AikidoVirtualDojo)
+- [suwari waza sankyo, rear](https://www.youtube.com/watch?v=0b-TGfZ0Xl0) (@AikidoVirtualDojo)
+- [yokomen uchi sankyo](https://www.youtube.com/watch?v=HRV_op5uUJo) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [shomen uchi sankyo, front](https://www.youtube.com/watch?v=Ls5Uqs5BHvc) (@takemusuaikidokai7328)
+- [shomen uchi sankyo, rear](https://www.youtube.com/watch?v=4sIt2r7iBvU) (@takemusuaikidokai7328)
+- [sankyo, rear](https://www.youtube.com/watch?v=5sRPbVoHsq0) (@jnr9870)
+- [katate tori gyaku hanmi sankyo, variations](https://www.youtube.com/watch?v=YKgPGzXht-Q) (@takemusuaikidokai7328)
+- [ushiro ryote tori sankyo and nikkyo](https://www.youtube.com/watch?v=7aJXhx_Xgnc) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [ai hanmi pins: ikkyo, nikyo, sankyo and yonkyo](https://www.youtube.com/watch?v=q2bd3PhlLOk) (@AIKIDOSILVERDALE)
+- [techniques from sankyo](https://www.youtube.com/watch?v=J-erbePThn0) (@AikidoCenterLA)
+- [How to Do Sankyo](https://www.youtube.com/watch?v=u71nroaAXnM&list=PL970B7BDB368DB950&index=21) (@howcast)
+
+## yonkyo
+
+Fourth teaching: the fourth pin, with pressure on a nerve point in the forearm or wrist
+
+Yonkyo (fourth teaching) pins uke through pressure on the lower forearm. Saito taught it as the last of the ikkyo-to-yonkyo series from one attack.
+
+Videos, Iwama:
+- [yonkyo](https://www.youtube.com/watch?v=JIraEuMuEJw) (@aikidomedia-saidsebbagh5324)
+- [shomen uchi yonkyo, front, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=J-TFpRPgXz4) (@TAKEMUSUAIKIDO)
+- [shomen uchi yonkyo, rear, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=qvLrEBcnRvs) (@TAKEMUSUAIKIDO)
+- [shomen uchi yonkyo](https://www.youtube.com/watch?v=Db75IbBHZ7s) (@AikidoVirtualDojo)
+- [yonkyo in slow motion, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=icdwy0t7vv8) (@TAKEMUSUAIKIDO)
+- [gyakute-dori yonkyo](https://www.youtube.com/watch?v=DHXIusxWLjE) (@AikidoVirtualDojo)
+- [suwari waza katatedori yonkyo](https://www.youtube.com/watch?v=Kc674kohNP0) (@HaraKai)
+
+Videos, Kai:
+- [katate tori ai hanmi yonkyo](https://www.youtube.com/watch?v=c82ommOEsgg) (@takemusuaikidokai7328)
+- [suwari waza shomen uchi yonkyo](https://www.youtube.com/watch?v=O6i5j8NPjn8) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [ai hanmi pins: ikkyo, nikyo, sankyo and yonkyo](https://www.youtube.com/watch?v=q2bd3PhlLOk) (@AIKIDOSILVERDALE)
+- [yonkyo, 2 minute technique](https://www.youtube.com/watch?v=rMrdIr1vYog) (@AikidoCenterLA)
+- [katate tori ai hanmi yonkyo](https://www.youtube.com/watch?v=kHO3vbGhWh4) (@aikidoryu7489)
+- [How to Do Yonkyo](https://www.youtube.com/watch?v=ksGerDJYcc8&list=PL970B7BDB368DB950&index=22) (@howcast)
+
+## gokyo
+
+Fifth teaching: the fifth pin, a variation of ikkyo with the hold reversed, often used against a knife
+
+Gokyo (fifth teaching) is the fifth pin.
+
+Videos, Iwama:
+- [gokyo, Daniel Toutain, 2006](https://www.youtube.com/watch?v=u7uonVza3ao) (@carlovanparysaikido)
+- [kosadori gokyo, ura](https://www.youtube.com/watch?v=P2tO5xOqcu4) (@HaraKai)
+- [kneeling ikkyo to gokyo](https://www.youtube.com/watch?v=KeWHNESeu7o) (@TAKEMUSUAIKIDO)
+- [against a knife](https://www.youtube.com/watch?v=-5E_ZpIq9o4) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [katate tori gyaku hanmi gokyo](https://www.youtube.com/watch?v=Dtv4dvCiKEg) (@takemusuaikidonorwich9874)
+
+Videos, Other styles:
+- [gokyo, 2 minute technique](https://www.youtube.com/watch?v=uMu0rn3c0xE) (@AikidoCenterLA)
+- [How to Do Gokyo](https://www.youtube.com/watch?v=b3MGSYIzUFw&list=PL970B7BDB368DB950&index=23) (@howcast)
+
+## rokkyo / hiji kime osae / hiji shime / hiji waza
+
+Sixth teaching: the sixth pin, a straight-arm control. Kai also calls it hiji shime; hiji kime osae (elbow-locking pin) is a general name
+
+Rokkyo (sixth teaching) is an elbow arm-barring pin. Lewis Bernaldo de Quiros counts it among the advanced pins, with yonkyo and gokyo.
+
+Videos, Iwama:
+- [tanto rokkyo](https://www.youtube.com/watch?v=vTW7Db9JDxY) (@HaraKai)
+- [katadori rokkyo](https://www.youtube.com/watch?v=Itdy9sftxaM) (@HaraKai)
+- [suwari waza katatedori rokkyo](https://www.youtube.com/watch?v=duSzkyo8R2I) (@HaraKai)
+- [tsuki rokkyo](https://www.youtube.com/watch?v=rvXzITrYbcM) (@HaraKai)
+- [rokkyo (i), Lewis Bernaldo de Quiros, Lancaster 2026](https://www.youtube.com/watch?v=u-3TOdaOa4A) (@WestCumbriaAikido)
+- [rokkyo (ii), Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=uaNgfFsAAng) (@WestCumbriaAikido)
+- [rokkyo (iii), Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ZwYz62y5JcY) (@WestCumbriaAikido)
+- [rokkyo (iv), Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=h0uEzIWiSIY) (@WestCumbriaAikido)
+
+Videos, Kai:
+- [tsuki gyaku hiji shime variations](https://www.youtube.com/watch?v=4eqVLk6CVz8) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [rokkyo, 2 minute technique](https://www.youtube.com/watch?v=9lcpQTs5ev8) (@AikidoCenterLA)
+- [hiji otoshi](https://www.youtube.com/watch?v=knehOtrtydk) (@roaringforkaikikai9214)
+- [How to Do Hiji Waza](https://www.youtube.com/watch?v=mjbZDCkIZeU&list=PL970B7BDB368DB950&index=25) (@howcast)
+
+## shiho nage / shihonage
+
+Four-direction throw: a throw done with a movement like a sword cut
+
+Shiho nage (four-direction throw) is one of the three core throws in Lewis Bernaldo de Quiros's grouping, with kote gaeshi and irimi nage. Nage passes under uke's arm, lifts it overhead, turns 180 degrees and throws. In regular Iwama training it was a tight spiral to the ground, not a high fall.
+
+Key points:
+- In Lewis Bernaldo de Quiros's scheme, the arc of shiho nage completes at middle distance, just in front of uke's shoulder: closer than kote gaeshi, wider than irimi nage. [1]
+- Saito's grip also holds uke's thumb and fingers. Stanley Pranin, who learnt the interlaced-fingers grip first, found it odd when he began training with Saito, but more effective. [4]
+- Lewis Bernaldo de Quiros: uke takes a high fall from shiho nage only if nage allows it or changes the angle on the elbow. [2]
+
+[1]: TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf>
+[2]: TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf>
+[4]: Watch where you put your hands! Shihonage Revisited (Stanley Pranin) (Aikido Journal) <https://aikidojournal.com/?p=39234>
+
+Videos, Iwama:
+- [ryote dori shiho nage, Tony Sargeant](https://www.youtube.com/watch?v=aBuZIzu9QR8) (@tiaeurope87)
+- [shiho nage from different holds, Saito Sensei](https://www.youtube.com/watch?v=WlkomK9jtYk) (@IwamaAikidoLegacy)
+- [yokomen uchi shiho nage, Tony Sargeant](https://www.youtube.com/watch?v=k5zlr0lBhNw) (@tiaeurope87)
+- [yokomen uchi shiho nage, Saito Sensei, Italy 1992](https://www.youtube.com/watch?v=loygm64q2U8) (@takemusuaikidoassociationitaly)
+- [shiho nage, Saito Sensei, Italy 1992](https://www.youtube.com/watch?v=VMpl6HVu9N8) (@takemusuaikidoassociationitaly)
+- [ken shiho nage, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=TIU1qBrOv3Q) (@TakemusuAikidoNL)
+- [jo dori shiho nage, Saito Sensei with Giorgio Oscari](https://www.youtube.com/watch?v=WAnG4h38Ibo) (@AtagoAikido)
+- [katate dori shiho nage, front](https://www.youtube.com/watch?v=gJ1CWTqOE6U) (@AikidoVirtualDojo)
+- [katate dori shiho nage, rear](https://www.youtube.com/watch?v=lK_j366Pa7Y) (@AikidoVirtualDojo)
+- [shiho nage omote, kihon](https://www.youtube.com/watch?v=3cEIQW7eM-s) (@TakemusuAikidoNL)
+- [shiho nage ura, kihon](https://www.youtube.com/watch?v=oEhCM96Og44) (@TakemusuAikidoNL)
+- [katate dori shiho nage, kihon and flow, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=Oex5jstvPLc) (@TakemusuAikidoNL)
+- [shiho nage, Lewis Bernaldo de Quiros, 2026](https://www.youtube.com/watch?v=ZV68Mi52Sko) (@WestCumbriaAikido)
+- [the 4 directions of shiho nage](https://www.youtube.com/watch?v=qVQ0IC9fvuY) (@AikidoVirtualDojo)
+- [gyakute-dori shihonage](https://www.youtube.com/watch?v=xjHxkMmZ-WE) (@AikidoVirtualDojo)
+- [shiho nage ura, Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=9F4YBPLtJvc) (@WestCumbriaAikido)
+- [shomen uchi shihonage](https://www.youtube.com/watch?v=vpPRsYzT03w) (@AikidoVirtualDojo)
+- [hanmi handachi katatedori shihonage](https://www.youtube.com/watch?v=h5tn1FHV9Bo) (@HaraKai)
+- [hanmi handachi katate-dori shihonage](https://www.youtube.com/watch?v=uOx8IVTlNpc) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [shihonage in slow motion](https://www.youtube.com/watch?v=BEtvhBf0-iQ) (@takemusuaikidonorwich9874)
+- [shihonage and others](https://www.youtube.com/watch?v=9ZoLFndfzxA) (@takemusuaikidokai7328)
+- [katate tori ai hanmi shihonage](https://www.youtube.com/watch?v=z4Q4F4MhQCQ) (@takemusuaikidokai7328)
+- [yokomen uchi shihonage, Ashikaga camp 2019](https://www.youtube.com/watch?v=ItlnIVn6ufk) (@takemusuaikidokai7328)
+- [yokomen uchi shihonage](https://www.youtube.com/watch?v=5gCqK7jEiv8) (@takemusuaikidonorwich9874)
+
+Videos, Other styles:
+- [shiho nage irimi/omote](https://www.youtube.com/watch?v=M00zxD3VOQ8) (@AikidoCenterLA)
+- [katatori shiho nage](https://www.youtube.com/watch?v=Rvbg3QwRETs) (@AikidoCenterLA)
+- [double strike shiho nage](https://www.youtube.com/watch?v=gITZQG3HDuc) (@AikidoCenterLA)
+- [double shiho nage (short)](https://www.youtube.com/watch?v=4obatmP1ZlE) (@AikidoCenterLA)
+- [katate dori shiho nage, Mitsuteru Ueshiba](https://www.youtube.com/watch?v=nWG6o7qsCHw) (@株式会社内外出版社)
+- [yokomen uchi shiho nage ura](https://www.youtube.com/watch?v=UIg5v0ZrFSU) (@aikidobook8876)
+- [katate tori shiho nage, how to](https://www.youtube.com/watch?v=BBhOd5lM3bE) (@roaringforkaikikai9214)
+- [Shihonage](https://www.youtube.com/watch?v=T9vWR7EdQdM) (@howcast)
+
+## irimi nage
+
+Entering throw: entering close and taking the partner's balance
+
+Irimi nage (entering throw) is the third core throw in Lewis Bernaldo de Quiros's grouping. Nage enters mainly behind uke, takes the collar or neck, and throws across the line of the neck. In Iwama it is first trained from a strong static hold, then with the movement starting as the attack comes.
+
+Key points:
+- At Hitohiro Saito's Tanrenkan dojo, the entry comes from opening the body as in tai no henko: pivoting on the big toe with the hand release draws uke forward and off balance, ending in the dead angle (shikaku). [4]
+- At the Tanrenkan, the freed hand goes straight to uke's collar, and the wrist and collar holds together unbalance uke forward before the throw. [4] [3]
+- The hand release and the unbalancing are trained as one action, even from a static hold. [4]
+- Lewis Bernaldo de Quiros: as with shiho nage, uke takes a high fall from irimi nage only if nage allows it. [2]
+
+[2]: TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf>
+[3]: Aikido dictionary (Takemusu Iwama Aikido Europe) <https://takemusu-iwama-aikido.org/aikido-dictionary/>
+[4]: Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo) (BUDO JAPAN, Tim Haffner) <https://budojapan.com/aiki-jujutsu/20230514iwr/>
+
+Videos, Iwama:
+- [morote dori irimi nage, high to low](https://www.youtube.com/watch?v=W2sCeS2HHog) (@AikidoVirtualDojo)
+- [shomen uchi irimi nage](https://www.youtube.com/watch?v=L_1VBlyC0Eg) (@AikidoVirtualDojo)
+- [katate dori irimi nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=aljkvxk0VoI) (@TakemusuAikidoNL)
+- [tsuki irimi nage](https://www.youtube.com/watch?v=zHlE0NyYgqw) (@AikidoVirtualDojo)
+- [katate-dori irimi nage](https://www.youtube.com/watch?v=DLU0KDtamNQ) (@AikidoVirtualDojo)
+- [gyakute-dori irimi nage](https://www.youtube.com/watch?v=Ct4S2HKBS-M) (@AikidoVirtualDojo)
+- [ushiro ryote dori irimi nage](https://www.youtube.com/watch?v=Qq_vDMhQyDM) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [katate tori ai hanmi irimi nage](https://www.youtube.com/watch?v=yfCwkw2sAMY) (@takemusuaikidokai7328)
+- [shomen uchi irimi nage](https://www.youtube.com/watch?v=rPw34dwFYtg) (@takemusuaikidokai7328)
+- [5 kinds of irimi nage](https://www.youtube.com/watch?v=8gRgomz-D2M) (@takemusuaikidokai7328)
+- [tsuki irimi nage](https://www.youtube.com/watch?v=tUM7NIG4XY0) (@takemusuaikidokai7328)
+- [katate tori gyaku hanmi irimi nage, ura](https://www.youtube.com/watch?v=s9O5l0W01hA) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [chokusen irimi nage](https://www.youtube.com/watch?v=EU23AEykAfQ) (@AikidoCenterLA)
+- [shomenuchi irimi nage gyaku hanmi](https://www.youtube.com/watch?v=ct__tf8Wr6U) (@AikidoCenterLA)
+- [reverse irimi nage](https://www.youtube.com/watch?v=-DhrAVBx__o) (@AikidoCenterLA)
+- [the three types of irimi nage](https://www.youtube.com/watch?v=6OqUPSI7Kvo) (@AikidoCenterLA)
+- [reverse irimi nage (short)](https://www.youtube.com/watch?v=qtegeEOsuZw) (@AikidoCenterLA)
+- [katate dori irimi nage, gyaku hanmi, Mitsuteru Ueshiba](https://www.youtube.com/watch?v=DZ7pdxLkabg) (@aikidobook8876)
+- [shomen uchi irimi nage ura, Doshu Moriteru Ueshiba](https://www.youtube.com/watch?v=aSpKFh5MudM) (@aikidobook8876)
+- [ikkyo to irimi nage, henka waza](https://www.youtube.com/watch?v=XXSUkEM_6hI) (@roaringforkaikikai9214)
+- [Irimi nage](https://www.youtube.com/watch?v=KihiVy0in4E) (@howcast)
+
+## sokumen irimi nage
+
+Side entering throw
+
+Sokumen irimi nage (side entering throw). Wikipedia (general) gives the name to a throw from beside uke that takes them backwards.
+
+Key points:
+- Philippe Voarino gives sokumen irimi nage as another name for morote dori kokyu ho. [2]
+
+[2]: Morote dori kokyu ho: how to create a loss of balance (Aikido Takemusu, Philippe Voarino) <https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/>
+
+Videos, Kai:
+- [sokumen irimi nage and kaiten nage, Australia 2019](https://www.youtube.com/watch?v=ACWpAkwmNKA) (@takemusuaikidokai7328)
+- [ryote tori sokumen irimi nage](https://www.youtube.com/watch?v=mBZpwjmt6BA) (@takemusuaikidonorwich9874)
+- [sokumen irimi nage and kaiten nage](https://www.youtube.com/watch?v=3Gi9hh0YsNk) (@takemusuaikidokai7328)
+- [gyaku morote tori sokumen irimi nage](https://www.youtube.com/watch?v=llodwnJVK_E) (@takemusuaikidokai7328)
+
+## kote gaeshi / kotegaeshi
+
+Wrist turn-over: turning the partner's wrist so that they fall
+
+Kote gaeshi (wrist-turn throw) applies outward pressure against the back of uke's wrist and throws them. It is one of the three core throws in Lewis Bernaldo de Quiros's grouping, and Saito's teaching relies on position and breaking balance rather than forcing the wrist, which a strong partner can resist.
+
+Key points:
+- In Lewis Bernaldo de Quiros's scheme, kote gaeshi has the widest arc of the three core throws, working furthest from uke's central axis. [2]
+- Saito had beginners learn it from a chest grab (mune dori), with nage moving to about 90 degrees beside uke rather than standing in front. [4]
+- Rather than forcing the wrist, Saito suggested imagining bending uke's elbow and moving to their diagonal rear, so the throw comes from upsetting their balance backwards. [4]
+- An atemi during the turn stops uke following through with a punch, but in Iwama Saito had it practised first without atemi to build good joining and body movement, adding the strike later. [3]
+- The turning step also frees nage from the grip and lets them look away from uke towards any other attacker. [2]
+
+[2]: TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf>
+[3]: TAE Journal, Edition 14: Questions and Answers with Lewis Bernaldo de Quiros (atemi) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf>
+[4]: Kotegaeshi wrist twist: Overcoming the obstacles to success (Stanley Pranin on Saito's teaching) (Aikido Journal) <https://aikidojournal.com/?p=51442>
+
+Videos, Iwama:
+- [kote gaeshi kaeshi waza progression](https://www.youtube.com/watch?v=ztNMdMT-C9I) (@TraditionalAikidoEurope)
+- [kote gaeshi explained, Saito Sensei, Italy 1992](https://www.youtube.com/watch?v=5er1Ttj1fTw) (@takemusuaikidoassociationitaly)
+- [knife, tsuki kote gaeshi](https://www.youtube.com/watch?v=vg-1Aw0E0gg) (@AikidoVirtualDojo)
+- [gyakute-dori kotegaeshi](https://www.youtube.com/watch?v=fAPUfc_Tu4U) (@AikidoVirtualDojo)
+- [katate dori ai hanmi kote gaeshi, kihon](https://www.youtube.com/watch?v=EwNboRZqy9o) (@TakemusuAikidoNL)
+- [kote gaeshi variation, freeing the hand, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=iHrRRblN5uk) (@TakemusuAikidoNL)
+- [mune-tsuki kotegaeshi](https://www.youtube.com/watch?v=FG9cTRVK3is) (@AikidoVirtualDojo)
+- [tanto dori kote gaeshi from tsuki, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=xFZnjDnsSEU) (@TakemusuAikidoNL)
+- [shomen uchi kote gaeshi](https://www.youtube.com/watch?v=rk-CokuZEdg) (@AikidoVirtualDojo)
+- [katate-dori kote gaeshi](https://www.youtube.com/watch?v=zmSDDyIuJNY) (@AikidoVirtualDojo)
+- [suwari waza katatedori kote gaeshi](https://www.youtube.com/watch?v=qyM7YBGvB54) (@HaraKai)
+- [ushiro ryote dori kote gaeshi](https://www.youtube.com/watch?v=t7Exa69_7tQ) (@AikidoVirtualDojo)
+- [tachi-tori kote gaeshi](https://www.youtube.com/watch?v=SCZSMWWSK38) (@AikidoVirtualDojo)
+- [jo-tori kote gaeshi](https://www.youtube.com/watch?v=b4uPx4aYEFs) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [katate tori ai hanmi kote gaeshi](https://www.youtube.com/watch?v=5Gx7YkJelVc) (@takemusuaikidokai7328)
+- [tsuki kote gaeshi](https://www.youtube.com/watch?v=KhlZxDbFNks) (@takemusuaikidokai7328)
+- [katate tori gyaku hanmi kote gaeshi](https://www.youtube.com/watch?v=pmooXIytrTA) (@takemusuaikidokai7328)
+- [ushiro ryote tori kote gaeshi](https://www.youtube.com/watch?v=nWQS6nJrCxo) (@takemusuaikidokai7328)
+- [shomen uchi kokyu nage and kote gaeshi against the bokken](https://www.youtube.com/watch?v=IT9A5d7hyFk) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [gyakute or reverse kote gaeshi](https://www.youtube.com/watch?v=NZHOFHmRTek) (@AikidoCenterLA)
+- [nikkyo and kote gaeshi: two sides of the same arm](https://www.youtube.com/watch?v=LeSAfhbOnlE) (@AikidoCenterLA)
+- [kote gaeshi pin](https://www.youtube.com/watch?v=9HUcEOM0MNM) (@AikidoCenterLA)
+- [kote gaeshi gun takeaway](https://www.youtube.com/watch?v=AdMX_7_Hssk) (@AikidoCenterLA)
+- [tsuki kote gaeshi, Mitsuteru Ueshiba](https://www.youtube.com/watch?v=k4qL1XY4Wfs) (@aikidobook8876)
+- [tsuki kote gaeshi](https://www.youtube.com/watch?v=Ebe642JSmaA) (@roaringforkaikikai9214)
+- [ushiro tekubi tori kote gaeshi](https://www.youtube.com/watch?v=fsXi9RPy9Hs) (@roaringforkaikikai9214)
+- [Kote gaeshi](https://www.youtube.com/watch?v=ll1GCzl4Bxg) (@howcast)
+
+## kokyu nage
+
+Breath throw: throws that use blending and timing rather than a joint lock
+
+Kokyu nage (breath throw) is less one technique than a heading: Takemusu Iwama Aikido Europe's dictionary calls it a cover-all term for blending techniques with no common mechanics. Lewis Bernaldo de Quiros puts it among the advanced throws as the biggest catch-all group.
+
+Key points:
+- Lewis Bernaldo de Quiros files many specific throws, including ago oshi, kubi nage, sumi otoshi, juji garami and aiki otoshi, under the kokyu nage heading. [2]
+- Unlike Iwama shiho nage and irimi nage, various kokyu nage need uke to take a high fall, spreading the impact over a curved area of the body. [3]
+
+[2]: TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf>
+[3]: TAE Journal, Edition 11 (Spring 2024): Questions and Answers with Lewis Bernaldo de Quiros (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf>
+
+Videos, Iwama:
+- [ni nin dori kokyu nage](https://www.youtube.com/watch?v=2TeK7vS8Fjg) (@HaraKai)
+- [yokomen uchi kokyu nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=jIoPAoM4WJQ) (@TAKEMUSUAIKIDO)
+- [yokomen uchi kokyu nage](https://www.youtube.com/watch?v=TSVjPRlwa4M) (@AikidoVirtualDojo)
+- [katate-dori kokyu nage, 2 variants](https://www.youtube.com/watch?v=668X_jl8zTA) (@AikidoVirtualDojo)
+- [kokyu nage 1, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=_KkNHL_EViY) (@TakemusuAikidoNL)
+- [kokyu nage 2, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=NDaIwvetkjQ) (@TakemusuAikidoNL)
+- [kokyu nage 3, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=HJwu2sZ80bY) (@TakemusuAikidoNL)
+- [kokyu nage applied, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=yYwBuqFOl4k) (@TakemusuAikidoNL)
+- [jo dori kokyu nage](https://www.youtube.com/watch?v=IiU3dwFMVL0) (@AikidoTakemusu)
+
+Videos, Kai:
+- [ushiro ryokata tori kokyu nage](https://www.youtube.com/watch?v=skrXtgZeGwY) (@takemusuaikidokai7328)
+- [gyaku morote tori kokyu nage](https://www.youtube.com/watch?v=ELGDnTGtBIg) (@takemusuaikidokai7328)
+- [yokumen uchi kokyu nage](https://www.youtube.com/watch?v=Z-_ma495gXU) (@takemusuaikidokai7328)
+- [ryote tori kokyu nage](https://www.youtube.com/watch?v=-s_DGhrdgMM) (@takemusuaikidokai7328)
+- [katate tori gyaku hanmi kokyu nage](https://www.youtube.com/watch?v=i4d0IZ2ripY) (@takemusuaikidokai7328)
+- [ushiro ryote tori kokyu nage](https://www.youtube.com/watch?v=I5ve-6Jv5qQ) (@takemusuaikidokai7328)
+- [shomen uchi kokyu nage and kote gaeshi against the bokken](https://www.youtube.com/watch?v=IT9A5d7hyFk) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [kokyu nage, 2 minute technique](https://www.youtube.com/watch?v=qwBO21eVVso) (@AikidoCenterLA)
+- [uchimawari & sotomawari kokyu nage](https://www.youtube.com/watch?v=1asMgADHD0o) (@AikidoCenterLA)
+- [makiotoshi kokyu nage](https://www.youtube.com/watch?v=L7EkVOzSSds) (@AikidoCenterLA)
+- [ryote tori kokyu nage](https://www.youtube.com/watch?v=zHHgvH2mxv4) (@roaringforkaikikai9214)
+- [How to Do Kokyu Nage](https://www.youtube.com/watch?v=tLsXsaGlMWQ&list=PL970B7BDB368DB950&index=12) (@howcast)
+
+## kaiten nage
+
+Rotary throw: a circular throw using the partner's extended arm. In uchi kaiten nage you pass under their arm; in soto kaiten nage you come to the outside of it
+
+Kaiten nage (rotary throw) throws uke forward, with pressure on the head or neck while their arm is raised over the head. Lewis Bernaldo de Quiros puts it among the advanced throws.
+
+Key points:
+- Lewis Bernaldo de Quiros singles out kaiten nage as a technique that stays dependent on uke's cooperation for a long time, until nage can genuinely lead uke so that they fall into it. [2]
+- The Takemusu Iwama Aikido Europe syllabus (a different Iwama organisation) lists katate dori kaiten nage in both uchi mawari and soto mawari forms. [3]
+
+[2]: TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf>
+[3]: Takemusu Iwama Aikido Europe Grading Syllabus (v4.0, Feb 2026) (Takemusu Iwama Aikido Europe) <https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf>
+
+Videos, Iwama:
+- [katate-dori kaiten nage](https://www.youtube.com/watch?v=sp0TX_b9fsc) (@AikidoVirtualDojo)
+- [kaiten nage, uchi and soto](https://www.youtube.com/watch?v=tqzZ2rLoXfY) (@TakemusuAikidoNL)
+- [soto mawari kaiten nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=sUeXuNeZa2w) (@TAKEMUSUAIKIDO)
+- [soto mawari kaiten nage, part 2, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=CBvp-2ueUNs) (@TAKEMUSUAIKIDO)
+- [shomen uchi kaiten nage soto mawari](https://www.youtube.com/watch?v=0Rl9VDSXgH0) (@HaraKai)
+- [soto mawari kaiten nage, part 3, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=u39r47W7iP8) (@TAKEMUSUAIKIDO)
+
+Videos, Kai:
+- [sokumen irimi nage and kaiten nage, Australia 2019](https://www.youtube.com/watch?v=ACWpAkwmNKA) (@takemusuaikidokai7328)
+- [katate tori gyaku hanmi sumi otoshi and kaiten nage](https://www.youtube.com/watch?v=qA_e5JVWD3M) (@takemusuaikidokai7328)
+- [sokumen irimi nage and kaiten nage](https://www.youtube.com/watch?v=3Gi9hh0YsNk) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [kaiten nage, rotary throw](https://www.youtube.com/watch?v=t0IkjGJ15pg) (@AikidoCenterLA)
+- [How to Do Kaiten Nage](https://www.youtube.com/watch?v=gqvZ4KzIESw&list=PL970B7BDB368DB950&index=13) (@howcast)
+
+## tenchi nage
+
+Heaven-and-earth throw
+
+Tenchi nage (heaven-and-earth throw). Wikipedia (general) describes one hand sweeping low (earth) and the other high (heaven) to unbalance uke.
+
+Videos, Iwama:
+- [ryote-dori tenchinage](https://www.youtube.com/watch?v=G_TMbj0Q1Ts) (@AikidoVirtualDojo)
+- [tenchi nage, Hoa Newens Sensei](https://www.youtube.com/watch?v=42pS1_Hi_Jc) (@TAKEMUSUAIKIDO)
+- [ryote dori tenchi nage, kihon and flow, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=z99an4M2OT8) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [ryote tori tenchi nage](https://www.youtube.com/watch?v=1-Z9a_2cZvY) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [tenchi nage, 2 minute technique](https://www.youtube.com/watch?v=Uyrba7DdiSE) (@AikidoCenterLA)
+- [tenchi nage in aikido](https://www.youtube.com/watch?v=QGL-kiOrPMk) (@AikidoCenterLA)
+- [ryote tori tenchi nage](https://www.youtube.com/watch?v=kvCUkiLzrQw) (@roaringforkaikikai9214)
+
+## sumi otoshi
+
+Corner drop
+
+Sumi otoshi (corner drop). Lewis Bernaldo de Quiros files it under kokyu nage.
+
+Videos, Iwama:
+- [katate dori sumi otoshi](https://www.youtube.com/watch?v=He4zuJB28ms) (@HaraKai)
+
+Videos, Kai:
+- [katate tori gyaku hanmi sumi otoshi](https://www.youtube.com/watch?v=tGx_eFvxsag) (@takemusuaikidokai7328)
+- [sumi otoshi](https://www.youtube.com/watch?v=dvdpbDnDir0) (@takemusuaikidonorwich9874)
+- [katate tori gyaku hanmi sumi otoshi and kaiten nage](https://www.youtube.com/watch?v=qA_e5JVWD3M) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [sumi otoshi, 2 minute technique](https://www.youtube.com/watch?v=9cLSeuOtcAY) (@AikidoCenterLA)
+- [Sumi otoshi](https://www.youtube.com/watch?v=ZGOtPXAPYx0) (@howcast)
+
+## koshi nage
+
+Hip throw: using the hips as a lever
+
+Koshi nage (hip throw) takes uke over nage's hips. Saito's Takemusu Aikido volume 3 describes bringing uke's stomach onto the small of nage's back so the two bodies form a cross. Lewis Bernaldo de Quiros counts it among the advanced throws, and among those that need uke to take a high fall.
+
+Key points:
+- Saito: step in with the right foot between uke's feet and extend the left arm diagonally upward, as if pointing at the top corner of the wall. [1]
+
+[1]: Reflections on the Origin of Ueshiba Morihei's Koshinage (John Driscoll), quoting Saito's Takemusu Aikido vol. 3 (Kogen Budo, Ellis Amdur) <https://kogenbudo.org/reflections-on-the-origin-of-ueshiba-moriheis-koshinage-the-relationship-of-daito-ryu-and-aikido-waza/>
+
+Videos, Iwama:
+- [ushiro waza koshi nage and sankyo, Daniel Toutain](https://www.youtube.com/watch?v=4XAjRWhSfTU) (@carlovanparysaikido)
+- [koshi nage, Saito Sensei, Iwama 1984](https://www.youtube.com/watch?v=rLeN1dYlqLI) (@takemusuaikidoassociationitaly)
+- [basic koshi nage](https://www.youtube.com/watch?v=v4LV9Oxv8Mk) (@aikidomedia-saidsebbagh5324)
+- [katate-dori koshi nage](https://www.youtube.com/watch?v=BWvcGmTH1as) (@AikidoVirtualDojo)
+- [katate dori gyaku hanmi koshi nage](https://www.youtube.com/watch?v=yURXTSfrFXE) (@TakemusuAikidoNL)
+- [ushiro ryote dori koshi nage](https://www.youtube.com/watch?v=Ef3_ZP-a318) (@TakemusuAikidoNL)
+- [ryote dori gyaku hanmi koshi nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=Q0SbR-VlaJM) (@TakemusuAikidoNL)
+- [mune dori koshi nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=nVKfBWQV6F0) (@TAKEMUSUAIKIDO)
+
+Videos, Kai:
+- [koshi nage](https://www.youtube.com/watch?v=kexG0Zt9xqk) (@jnr9870)
+- [katate tori ai hanmi koshinage](https://www.youtube.com/watch?v=mHI3UDf3bpU) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [koshi nage, 2 minute technique](https://www.youtube.com/watch?v=C-87N3_CnHc) (@AikidoCenterLA)
+- [How to Do Koshi Nage](https://www.youtube.com/watch?v=i8uu52XeZno&list=PL970B7BDB368DB950&index=16) (@howcast)
+
+## juji nage / juji garami
+
+Cross throw: the partner's arms are locked across each other. The Kai syllabus calls it juji garami (arm-entangling throw)
+
+Juji nage (cross throw, also called juji garami). Morihiro Saito's Takemusu Aikido vol. 3 shows it from munadori, ushiro ryotedori and ushiro katate munadori.
+
+Key points:
+- Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts it among the specialised techniques. [2]
+
+[2]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+
+Videos, Iwama:
+- [ushiro waza juji nage, Daniel Toutain](https://www.youtube.com/watch?v=jNYrmKFk8qQ) (@carlovanparysaikido)
+- [jo dori juji nage](https://www.youtube.com/watch?v=5HHeSKEUXnM) (@AikidoTakemusu)
+- [ryote-dori jujinage](https://www.youtube.com/watch?v=mZBtif0ZlFY) (@AikidoVirtualDojo)
+- [ryotedori jujinage](https://www.youtube.com/watch?v=FugyucIl2v8) (@HaraKai)
+- [katate-dori jujinage](https://www.youtube.com/watch?v=ruxgsnUnv3U) (@AikidoVirtualDojo)
+
+Videos, Kai:
+- [ryote tori juji nage](https://www.youtube.com/watch?v=6ZNbrgxl-mg) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [juji nage, 2 minute technique](https://www.youtube.com/watch?v=_1bcMYSn6SA) (@AikidoCenterLA)
+- [How to Do Juji Nage](https://www.youtube.com/watch?v=JT9b4ZnLF6E&list=PL970B7BDB368DB950&index=15) (@howcast)
+
+## aiki otoshi
+
+Aiki drop: sweeping the partner's legs away with your arms
+
+Aiki otoshi (aiki drop).
+
+Videos, Iwama:
+- [ryokatadori aiki otoshi](https://www.youtube.com/watch?v=3R7l5p9IiQA) (@HaraKai)
+
+Videos, Other styles:
+- [aiki otoshi, 2 minute technique](https://www.youtube.com/watch?v=BwjPId2Gq64) (@AikidoCenterLA)
+- [How to Do Aiki Otoshi](https://www.youtube.com/watch?v=uEEV-ZzoWgo&list=PL970B7BDB368DB950&index=17) (@howcast)
+
+## ushiro kiri otoshi / ushiro ate
+
+Rear cutting drop. The Kai syllabus calls it ushiro ate (rear pull down)
+
+Ushiro kiri otoshi means cutting down from behind.
+
+Videos, Iwama:
+- [shomenuchi ushiro kiri otoshi](https://www.youtube.com/watch?v=Iqshc56s_3c) (@HaraKai)
+
+## aiki nage
+
+Aiki throw. The Kai syllabus glosses its hanmi handachi form as a low pass through
+
+Aiki nage (aiki throw).
+
+Key points:
+- Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts it among the specialised techniques. [2]
+
+[2]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+
+## tenbin nage / tenbinage
+
+Balance throw (tenbin: weighing scales)
+
+Tenbin nage (balance-beam throw). Wikipedia's general list of techniques gives it as another name for ude kime nage.
+
+## ude kime nage
+
+Arm-locking throw. Not on either syllabus
+
+Ude kime nage (arm-lock throw). Sources disagree on what it names: Wikipedia gives it as the same throw as tenbin nage, a kind of breath throw, while the London Aikido Club glossary gives it as another name for juji nage.
+
+Videos, Other styles:
+- [How to Do Udekime Nage](https://www.youtube.com/watch?v=tpkrD9hxiJE&list=PL970B7BDB368DB950&index=14) (@howcast)
+
+## ken suburi / bokken suburi
+
+Sword cuts: the basic solo exercises with the wooden sword (bokken), seven in each syllabus
+
+Ken suburi are the solo cuts with the bokken. Morihiro Saito made seven, saying students must master them before kumitachi.
+
+Key points:
+- Saito recalled that in early Iwama O-Sensei had the students strike a wooden stand (tanren uchi), and that for three or four years he taught them only the first paired sword practice (ichi no tachi). [1]
+- Jason Wotherspoon (Takemusu Aiki Association) describes the seven as vertical cuts with variations in stepping and hip turning, teaching grip, stance, posture and how to raise, cut and thrust. [3]
+- Saito: the suburi are the basics for both kumitachi and kumijo, and practising kumitachi before mastering the seven risks injury. [1]
+- Saito said the feeling of blending (awase) is the same in taijutsu, jo and ken, and that he corrects the hip movement of university students training at Iwama every morning during weapons training. [1] [2]
+
+[1]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
+[2]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+[3]: A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/organisation-of-aikido-weapons/>
+
+Videos, Iwama:
+- [7th suburi](https://www.youtube.com/watch?v=mniAbz2oIhU) (@TAKEMUSUAIKIDO)
+- [7 ken suburi](https://www.youtube.com/watch?v=s7-1XGpWRxE) (@AikidoVirtualDojo)
+- [shiho giri and happo giri](https://www.youtube.com/watch?v=Dzc470Ob2cU) (@AikidoVirtualDojo)
+- [happo giri](https://www.youtube.com/watch?v=nNT4RDrfO8k) (@AikidoTakemusu)
+- [zengo giri, shiho giri, happo giri, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=vs157f6dlXs) (@TakemusuAikidoNL)
+- [shomen uchi cut in three levels](https://www.youtube.com/watch?v=ecorU63651Y) (@chetvalleyaikido)
+- [shomen and yokomen cuts on the spot](https://www.youtube.com/watch?v=q-zwlVPqolg) (@chetvalleyaikido)
+- [solo bokken slicing, Michael Ormerod](https://www.youtube.com/watch?v=T40Sa6WPbpg) (@chetvalleyaikido)
+- [tanren uchi, O-Sensei and Saito Sensei](https://www.youtube.com/watch?v=Wojq0OeO_PM) (@TAKEMUSUAIKIDO)
+- [7 ken suburi, Francesco Corallini](https://www.youtube.com/watch?v=DMhJ1QBVmqw) (@takemusuaikidoassociationitaly)
+- [happo giri 1, 2, 4 and 6, Francesco Corallini](https://www.youtube.com/watch?v=kPj4_tKzgGM) (@takemusuaikidoassociationitaly)
+- [1st suburi: finding the arc](https://www.youtube.com/watch?v=clE-9TkTIu0) (@TAKEMUSUAIKIDO)
+- [bokken basics for beginners](https://www.youtube.com/watch?v=cYMcoBvL5Uk) (@TAKEMUSUAIKIDO)
+- [ken suburi 1–3, instruction](https://www.youtube.com/watch?v=5yAA5oKVQgY) (@TakemusuAikidoNL)
+- [bokken basics, finding the arc, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=IjzQp8K_61g) (@TAKEMUSUAIKIDO)
+- [ken suburi 1–3](https://www.youtube.com/watch?v=_UpVokkc72c) (@AikidoVirtualDojo)
+- [7 bokken suburi tutorial, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=glLN5mlovto) (@TAKEMUSUAIKIDO)
+- [ken suburi 4–7, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=6keXUcYUE3M) (@TakemusuAikidoNL)
+- [ken suburi 4–5](https://www.youtube.com/watch?v=R11TOm4lBy4) (@AikidoVirtualDojo)
+- [bokken suburi 1–7, full video, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=aV0shvq8HnM) (@TAKEMUSUAIKIDO)
+- [ken suburi 2 and 3, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ToI5ZwhjUNw) (@TAKEMUSUAIKIDO)
+- [Saito Sensei, 7 suburi in slow motion](https://www.youtube.com/watch?v=LGFRQp-GSDE) (@TAKEMUSUAIKIDO)
+- [ken suburi 6–7](https://www.youtube.com/watch?v=LUGvMsiWtFw) (@AikidoVirtualDojo)
+- [ken suburi 1–3, tutorial](https://www.youtube.com/watch?v=2sLLhWPiyiY) (@nickregnier1)
+
+Videos, Kai:
+- [basic sword movements 4](https://www.youtube.com/watch?v=LhPBIcEHjdY) (@takemusuaikidokai7328)
+- [basic sword movements 5](https://www.youtube.com/watch?v=2Td8MuknWjo) (@takemusuaikidokai7328)
+- [eight-direction cutting](https://www.youtube.com/watch?v=HpIfvhZ5n-s) (@jnr9870)
+- [eight-direction cutting, right](https://www.youtube.com/watch?v=K0zef6LM5vo) (@jnr9870)
+- [eight-direction cutting, left](https://www.youtube.com/watch?v=E0KJtKtJAwI) (@jnr9870)
+- [how to hold and swing the bokken](https://www.youtube.com/watch?v=douZO5pYHEY) (@takemusuaikidokai7328)
+- [shomen, yokumen and kesa giri](https://www.youtube.com/watch?v=DGdUOh4m7T4) (@takemusuaikidokai7328)
+- [basic bokken training](https://www.youtube.com/watch?v=6lNwfob0RQY) (@takemusuaikidokai7328)
+
+## kumitachi
+
+Paired sword: set forms (kata) for two partners with wooden swords
+
+Kumitachi are paired sword forms: one partner attacks (uchitachi), the other answers (uketachi). Morihiro Saito wrote that they came from an old sword school and that O-Sensei modified them to include aiki.
+
+Key points:
+- Saito wrote that kumitachi are useless without a good understanding of suburi, that practising only kumitachi and partner forms will not give stable hips, and that each session should begin with suburi. [1]
+- Saito: they are practices, not competition, and the partners don't vie for an attacking or superior position. [1]
+- There are many variations; Saito wrote that O-Sensei called them first-attack and second-attack variations. [1]
+- Morihiro Saito's system has five kumitachi plus a sixth, ki musubi no tachi, which begins with both partners raising the sword together, breathing in, and lowering it with the same movement. [2] [3]
+- Jason Wotherspoon (Takemusu Aiki Association) writes that O-Sensei studied Kashima Shinto-ryu, as can be seen in the kumitachi. [4]
+
+[1]: Before Practice: kumitachi (Morihiro Saito) (OMLC Aikido pages) <https://omlc.org/aikido/talk/saito/kumitachi.html>
+[2]: Sixth kumitachi: Ki Musubi no Tachi (OMLC Aikido pages) <https://omlc.org/aikido/weapons/bokken/kumitachi6.html>
+[3]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+[4]: Short history of aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/short-history-of-aikido-weapons/>
+
+Videos, Iwama:
+- [go and shichi no awase explained](https://www.youtube.com/watch?v=COqD2dkyhcc) (@TraditionalAikidoEurope)
+- [5th kumi tachi, step by step](https://www.youtube.com/watch?v=HjAW5eHwdu0) (@TraditionalAikidoEurope)
+- [Morihiro Saito, kumitachi, Cambridge 1989](https://www.youtube.com/watch?v=PWhHh2bWo-o) (@TakemusuAikidoNL)
+- [go no awase, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=Iw8UsFd2BWY) (@TAKEMUSUAIKIDO)
+- [Nemoto Sensei, ken awase variations in Iwama](https://www.youtube.com/watch?v=QZMOE7mfnmo) (@TAKEMUSUAIKIDO)
+- [go no awase](https://www.youtube.com/watch?v=jRko4kM_9_w) (@AikidoVirtualDojo)
+- [kumi tachi 1–5, ki no nagare](https://www.youtube.com/watch?v=0lvHoG7Nzrc) (@TAKEMUSUAIKIDO)
+- [kumi tachi 4 with variations](https://www.youtube.com/watch?v=iVHsFpG3Pac) (@TakemusuAikidoNL)
+- [kumi tachi 1, 3 and 4 with variations](https://www.youtube.com/watch?v=AtTj5gMSgX0) (@TakemusuAikidoNL)
+- [1st ken partner practice](https://www.youtube.com/watch?v=fCXGycDqrhw) (@Tony_Sargeant)
+- [ki musubi no tachi, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=gU3Ro9GN_mI) (@TAKEMUSUAIKIDO)
+- [ki musubi no tachi](https://www.youtube.com/watch?v=t9EpY6PirZw) (@TakemusuAikidoNL)
+- [ken go no awase, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=_kFEcl6KW_M) (@TakemusuAikidoNL)
+- [kumitachi 1–5, Naarden demonstration 2007](https://www.youtube.com/watch?v=8wPyWc_hPN4) (@TakemusuAikidoNL)
+- [bokken awase, Lewis Bernaldo de Quiros, TAE summer camp 2020](https://www.youtube.com/watch?v=BpIK-tA7wZ8) (@TAKEMUSUAIKIDO)
+- [ken awase from katate dori, Saito Sensei](https://www.youtube.com/watch?v=IoFPuPnoz_U) (@chetvalleyaikido)
+- [1st kumitachi](https://www.youtube.com/watch?v=3W_ouNj4rZw) (@tiaeurope87)
+- [kumi tachi 1–5, Weesp 2006](https://www.youtube.com/watch?v=9B1Z7Q9m0Ck) (@TakemusuAikidoNL)
+- [1st kumi tachi explained, Saito Sensei, Berlin 2000](https://www.youtube.com/watch?v=ZrDJNxSKN_k) (@takemusuaikidoassociationitaly)
+- [2nd kumi tachi explained, Saito Sensei, Berlin 2000](https://www.youtube.com/watch?v=hvsDwiOV0gg) (@takemusuaikidoassociationitaly)
+- [1st kumi tachi variations, Saito Sensei, Berlin 2000](https://www.youtube.com/watch?v=v5Y1G8MpYYo) (@takemusuaikidoassociationitaly)
+- [go no awase explained, Saito Sensei, Berlin 2000](https://www.youtube.com/watch?v=hLTQTqt08cg) (@takemusuaikidoassociationitaly)
+- [1st kumi tachi, O-Sensei and Saito Sensei](https://www.youtube.com/watch?v=umX2zisuo6I) (@takemusuaikidoassociationitaly)
+- [ken awase, O-Sensei and Saito Sensei](https://www.youtube.com/watch?v=igx61_lWh2E) (@takemusuaikidoassociationitaly)
+- [kumitachi 1, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=PPfvzhCnNZ4) (@TakemusuAikidoNL)
+- [kumi tachi 1 tachi dori](https://www.youtube.com/watch?v=JRJ6lpPWiOs) (@AikidoTakemusu)
+- [kumitachi 1](https://www.youtube.com/watch?v=Kxv_t--dOho) (@AikidoVirtualDojo)
+- [kumitachi 2](https://www.youtube.com/watch?v=5VQRkcy_P0Y) (@AikidoVirtualDojo)
+- [kumitachi 3](https://www.youtube.com/watch?v=f6d3m_1Dgfw) (@AikidoVirtualDojo)
+- [kumitachi 1, variations](https://www.youtube.com/watch?v=9Ysa97c4o54) (@TakemusuAikidoNL)
+- [kumitachi 2, variations](https://www.youtube.com/watch?v=rLUyFlyzvjc) (@TakemusuAikidoNL)
+- [kumitachi 3, variations](https://www.youtube.com/watch?v=E2KbDrP0PfQ) (@TakemusuAikidoNL)
+- [kumitachi 2, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=H-HgssdjLpk) (@TakemusuAikidoNL)
+- [kumitachi 3, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=Vglkf0V4tEM) (@TakemusuAikidoNL)
+- [ken awase](https://www.youtube.com/watch?v=kVltk-m1crw) (@nickregnier1)
+- [kumitachi 4](https://www.youtube.com/watch?v=xnxIMuBVoDE) (@AikidoVirtualDojo)
+- [kumitachi 5](https://www.youtube.com/watch?v=UHTzNuKjujg) (@AikidoVirtualDojo)
+- [kumitachi 4, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=D-HmElSTMyk) (@TakemusuAikidoNL)
+- [kumitachi 5, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=zbwRwNBppco) (@TakemusuAikidoNL)
+- [kumitachi 1–5 in sequence, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=5LboTh8Zx2A) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [paired kesa giri](https://www.youtube.com/watch?v=04soGyr_HnU) (@takemusuaikidokai7328)
+
+## jo suburi
+
+Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)
+
+Jo suburi are the twenty solo exercises with the jo. Morihiro Saito arranged and numbered them himself, because O-Sensei taught without names and that did not work for classes of 30 or 40 students.
+
+Key points:
+- The twenty fall into thrusts (tsuki, 1–5), strikes (uchikomi, 6–10), one-handed (katate, 11–13), hasso gaeshi (14–18) and flowing (nagare, 19–20). [2] [1]
+- Saito recalled O-Sensei swinging the jo in a flash and saying, “If you watch carefully you'll understand!” [1]
+- Jason Wotherspoon (Takemusu Aiki Association) calls them the building blocks of all the more complex staff movements. [3]
+
+[1]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
+[2]: Jo Suburi (Saito Style), Jinshinkan Dojo (OMLC Aikido pages) <https://omlc.org/aikido/jo/saito-suburi.html>
+[3]: A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/organisation-of-aikido-weapons/>
+
+Videos, Iwama:
+- [hasso gaeshi, basic to flow](https://www.youtube.com/watch?v=KIhsTsKb6qM) (@TraditionalAikidoEurope)
+- [jo turning skills, Michael Ormerod](https://www.youtube.com/watch?v=1GktCB-ooAA) (@TraditionalAikidoEurope)
+- [nagare no bu](https://www.youtube.com/watch?v=yA93C7UD1mw) (@AikidoVirtualDojo)
+- [happo tsuki](https://www.youtube.com/watch?v=H0ThPeHwQtg) (@HaraKai)
+- [jo suburi 1–20, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=G2KAa4bYIL8) (@TakemusuAikidoNL)
+- [jo suburi 1–5, Paul Keessen](https://www.youtube.com/watch?v=tksVkgCg6Os) (@TakemusuAikidoNL)
+- [zengo tsuki, Arjan de Haan](https://www.youtube.com/watch?v=ote84Po2YDc) (@TakemusuAikidoNL)
+- [20 jo suburi, Francesco Corallini](https://www.youtube.com/watch?v=V8GdsqU0N-w) (@takemusuaikidoassociationitaly)
+- [jo suburi 1–5, basic to flow](https://www.youtube.com/watch?v=SzshZ-Wf96Q) (@AikidoAliveUK)
+- [jo suburi 6–10, basic to flow](https://www.youtube.com/watch?v=6oXIhWln7pA) (@AikidoAliveUK)
+- [jo suburi 11–13, basic to flow](https://www.youtube.com/watch?v=uu1NPyQ_J28) (@AikidoAliveUK)
+- [jo suburi 14–18, hasso gaeshi, basic to flow](https://www.youtube.com/watch?v=OTvjVZLNTU8) (@AikidoAliveUK)
+- [jo suburi 19–20, basic to flow](https://www.youtube.com/watch?v=GCYwnNAZQ80) (@AikidoAliveUK)
+- [jo tsuki basics](https://www.youtube.com/watch?v=I0prA_UV0as) (@TAKEMUSUAIKIDO)
+- [suburi 1, slow motion](https://www.youtube.com/watch?v=1O6BCEe_Th0) (@TakemusuAikidoNL)
+- [suburi 1](https://www.youtube.com/watch?v=Kq5NQdSjp1s) (@nickregnier1)
+- [jo tsuki, basic thrust, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=xzcYjEOjjuI) (@chetvalleyaikido)
+- [jo kamae and suburi 1–5](https://www.youtube.com/watch?v=hywP2_Fqlgg) (@TakemusuAikidoNL)
+- [jo suburi 1](https://www.youtube.com/watch?v=ECjyigJIm5s) (@TakemusuAikidoNL)
+- [tsuki no bu](https://www.youtube.com/watch?v=mwpcEft_kyE) (@AikidoVirtualDojo)
+- [20 jo suburi, Saito Sensei in Iwama](https://www.youtube.com/watch?v=0bvOsGx5uaY) (@TAKEMUSUAIKIDO)
+- [jo suburi 2](https://www.youtube.com/watch?v=QIJpkzgEyWw) (@TakemusuAikidoNL)
+- [jo suburi 3](https://www.youtube.com/watch?v=WqeynyOFvd8) (@TakemusuAikidoNL)
+- [jo suburi 4](https://www.youtube.com/watch?v=uZ1fdql0BGs) (@TakemusuAikidoNL)
+- [jo suburi 5](https://www.youtube.com/watch?v=hbUdkxaKfDc) (@TakemusuAikidoNL)
+- [jo suburi 2, kaeshi tsuki, in-depth tutorial](https://www.youtube.com/watch?v=Tm7s7UrcUkU) (@nickregnier1)
+- [jo suburi 3, ushiro tsuki, in-depth tutorial](https://www.youtube.com/watch?v=uAkFT_srUXA) (@nickregnier1)
+- [jo suburi 6, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=6W9VJMnvLpo) (@TakemusuAikidoNL)
+- [jo suburi 8, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=BUq10YC2DZc) (@TakemusuAikidoNL)
+- [uchi no bu](https://www.youtube.com/watch?v=tlujRcr1D98) (@AikidoVirtualDojo)
+- [jo suburi 6](https://www.youtube.com/watch?v=vKLETVl65sY) (@nickregnier1)
+- [jo suburi 7](https://www.youtube.com/watch?v=DBgmHEDebS0) (@nickregnier1)
+- [jo suburi 11, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=shUjzoSlHPE) (@TakemusuAikidoNL)
+- [katate no bu](https://www.youtube.com/watch?v=h6Dp5boyfew) (@AikidoVirtualDojo)
+- [hasso no bu](https://www.youtube.com/watch?v=eVlqpkLt3ns) (@AikidoVirtualDojo)
+- [jo suburi 8](https://www.youtube.com/watch?v=OZUyH7cXO0o) (@nickregnier1)
+- [jo suburi 9](https://www.youtube.com/watch?v=pyqf9z03Cv0) (@nickregnier1)
+- [jo suburi 10](https://www.youtube.com/watch?v=Z-QvWShMcj8) (@nickregnier1)
+- [jo suburi 11](https://www.youtube.com/watch?v=sr8OIHun1Gs) (@nickregnier1)
+- [jo suburi 12](https://www.youtube.com/watch?v=HzTFAPQZ_ck) (@nickregnier1)
+- [jo suburi 13](https://www.youtube.com/watch?v=qupsX6UsMzI) (@nickregnier1)
+- [jo suburi 14](https://www.youtube.com/watch?v=NGJi0aiF8mE) (@nickregnier1)
+- [jo suburi 15](https://www.youtube.com/watch?v=gICp17q6KAQ) (@nickregnier1)
+- [jo suburi 16](https://www.youtube.com/watch?v=sbL7pl2LzUU) (@nickregnier1)
+- [jo suburi 17](https://www.youtube.com/watch?v=D_26n5V_pbg) (@nickregnier1)
+- [jo suburi 18](https://www.youtube.com/watch?v=HRII50xH6GE) (@nickregnier1)
+- [jo suburi 14, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=M3DWTBdQiKg) (@TakemusuAikidoNL)
+- [jo suburi 15, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=uWj4OljT6a8) (@TakemusuAikidoNL)
+- [suburi 19 and 20](https://www.youtube.com/watch?v=6jJBMdoureg) (@TAKEMUSUAIKIDO)
+- [jo suburi 19](https://www.youtube.com/watch?v=jV6ehojf9zQ) (@nickregnier1)
+- [jo suburi 20](https://www.youtube.com/watch?v=4Fz82B7-6Jo) (@nickregnier1)
+- [jo suburi 19, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=P6Wx8h6I5UU) (@TakemusuAikidoNL)
+- [jo suburi 19, explained, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ht2xkugcK4A) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [ten-count kata](https://www.youtube.com/watch?v=EDBPIkJXPoM) (@jnr9870)
+- [thirteen-count kata](https://www.youtube.com/watch?v=uqrFEuLlPr0) (@jnr9870)
+- [20 jo suburi run-through](https://www.youtube.com/watch?v=c4C9Rr5FBxo) (@takemusuaikidonorwich9874)
+
+## 31 jo kata / 13 jo kata / roku no jo
+
+Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form
+
+The jo kata are solo staff forms. Morihiro Saito's system has the 31 jo kata, which he learned from O-Sensei, the 13 jo kata, which Saito made himself, and roku no jo (the 6 jo kata), a short form.
+
+Key points:
+- Saito said the form had 24 movements in the early days and that he divided it into 31 to make it easier to learn; people came to call it the 31-movement jo kata without his realising it. [1] [2]
+- Saito said that when Koichi Tohei trained at Iwama the kata was not yet perfected, so what Tohei learned was different. [2]
+- Saito made the 13 jo kata by imitating kata O-Sensei had shown him, of which he remembered only half. [1]
+- Roku no jo, as Takemusu Iwama Aikido gives it, runs from tsuki no kamae: choku tsuki, a high parry moving to the rear right, a stepping strike to the head (shomen uchikomi), drawing the jo to the rear left, and a low counter (gedan gaeshi). [3]
+
+[1]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
+[2]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+[3]: The 6 Jo Kata (Takemusu Iwama Aikido) <https://takemusu-iwama-aikido.org/the-6-jo-kata/>
+
+Videos, Iwama:
+- [31 jo kata](https://www.youtube.com/watch?v=QMfN6EtKJHg) (@TakemusuAikidoNL)
+- [13 jo kata, slow motion](https://www.youtube.com/watch?v=NXNh7Kyu_M8) (@TAKEMUSUAIKIDO)
+- [hasso gaeshi and 13 jo kata, learning progression, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=p0W8mSLwkM4) (@TAKEMUSUAIKIDO)
+- [13 jo kata, finer details](https://www.youtube.com/watch?v=HcuzE-6NMh8) (@Tony_Sargeant)
+- [13 jo kata](https://www.youtube.com/watch?v=j5f1-UwwtMg) (@TakemusuAikidoNL)
+- [31 jo kata, demonstration](https://www.youtube.com/watch?v=JYSMT8lvpAc) (@TakemusuAikidoNL)
+- [13 jo kata, demonstration](https://www.youtube.com/watch?v=EDwiRLNbOsc) (@TakemusuAikidoNL)
+- [hasso gaeshi and 13 jo kata, in-depth tutorial, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=gYmUHZP6A68) (@chetvalleyaikido)
+- [hasso gaeshi and 13 jo kata, short instructional, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=nArA7DCw1VE) (@TAKEMUSUAIKIDO)
+- [31 jo kata, Lewis Bernaldo de Quiros, TAE summer camp 2020](https://www.youtube.com/watch?v=m_XgU3ghzXo) (@TAKEMUSUAIKIDO)
+- [6-count jo kata, Lewis Bernaldo de Quiros, 2025](https://www.youtube.com/watch?v=lOfkx1XDUUk) (@WestCumbriaAikido)
+- [31 jo kata, Saito and Hikitsuchi side by side](https://www.youtube.com/watch?v=3nac4sL9rEI) (@TAKEMUSUAIKIDO)
+- [13 jo awase explained, Saito Sensei](https://www.youtube.com/watch?v=1cq6D6E_GJo) (@takemusuaikidoassociationitaly)
+- [31 jo kata, Saito Sensei, Italy 1990](https://www.youtube.com/watch?v=CVOKMLVK3Jg) (@takemusuaikidoassociationitaly)
+- [13 jo kata, Saito Sensei](https://www.youtube.com/watch?v=gQBteKkaIjo) (@IwamaAikidoLegacy)
+- [31 jo awase, Saito Sensei](https://www.youtube.com/watch?v=92GGfkdjdlc) (@AtagoAikido)
+- [roku no jo, Hitohiro Saito](https://www.youtube.com/watch?v=mWmpuI7c9ic) (@IwamaAikido)
+- [13 jo kata, Hitohiro Saito](https://www.youtube.com/watch?v=BC9XlOpJbE8) (@IwamaAikido)
+- [13 jo kata explained](https://www.youtube.com/watch?v=z1T0qZ-lTJs) (@AikidoAliveUK)
+- [roku no jo kata](https://www.youtube.com/watch?v=-gPNSv6dNmE) (@AikidoVirtualDojo)
+- [six-count kata, three levels, slow motion](https://www.youtube.com/watch?v=aeiKX-xF99k) (@TakemusuAikidoNL)
+- [six-count kata](https://www.youtube.com/watch?v=kME3EwCs-SM) (@TakemusuAikidoNL)
+- [31 jo kata, full flow](https://www.youtube.com/watch?v=v5AAyFkV2x8) (@TAKEMUSUAIKIDO)
+- [31 jo kata, slow](https://www.youtube.com/watch?v=ndrfVian_ZY) (@TAKEMUSUAIKIDO)
+- [31 jo kata, slow motion, Arjan de Haan](https://www.youtube.com/watch?v=sYWtK6NhFYU) (@TakemusuAikidoNL)
+
+Videos, Kai:
+- [five-count kata](https://www.youtube.com/watch?v=0XKayN34j1A) (@jnr9870)
+- [five-count kata, Bristol](https://www.youtube.com/watch?v=1hgVLf4i6_A) (@uktakemusuaikidokai4488)
+
+## kumijo / ken tai jo
+
+Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)
+
+Kumijo are paired staff forms, and ken tai jo are paired forms of sword against staff.
+
+Key points:
+- Morihiro Saito said kumijo began when university students asked him what to do in a demonstration, and that he created the 31 kumijo only recently, while practising with a partner. [1]
+- Aikido Journal TV describes the ten kumijo as developed by Saito. [2]
+- Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo. [1]
+- Jason Wotherspoon (Takemusu Aiki Association) counts three introductory ken tai jo awase and ten sets, and says they show the distance relationships between body, sword and staff. [4] [5]
+
+[1]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
+[2]: Morihiro Saito: Aiki-jo (video listing) (Aikido Journal TV) <https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2>
+[4]: A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/organisation-of-aikido-weapons/>
+[5]: Ken tai jo (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/ken-tai-jo/>
+
+Videos, Iwama:
+- [31 kumijo, Iwama Shibu Dojo](https://www.youtube.com/watch?v=CZeXfZjg-2M) (@TraditionalAikidoEurope)
+- [13 kata no awase with three attackers](https://www.youtube.com/watch?v=G4K5C1IdLl4) (@TraditionalAikidoEurope)
+- [13 kumijo partner progression](https://www.youtube.com/watch?v=q7gZzBsRJoY) (@TraditionalAikidoEurope)
+- [13 jo kata partner practice](https://www.youtube.com/watch?v=gM390ZRT7Ho) (@TraditionalAikidoEurope)
+- [jo tsuki awase progression, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=AlRpY-NZHic) (@TraditionalAikidoEurope)
+- [slow flow, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=nO49WHpK1KE) (@TAKEMUSUAIKIDO)
+- [31 kumijo, full](https://www.youtube.com/watch?v=SHZnOcn5MO0) (@TakemusuAikidoNL)
+- [31 kumijo in sections, with connections](https://www.youtube.com/watch?v=ZrbY7gmSDis) (@TakemusuAikidoNL)
+- [31 kumijo](https://www.youtube.com/watch?v=QYvUL1x1vXM) (@AikidoVirtualDojo)
+- [13 no jo awase](https://www.youtube.com/watch?v=9F0UOvHOHFw) (@HaraKai)
+- [10 kumijo with explanations](https://www.youtube.com/watch?v=io8d0WazNqs) (@TakemusuAikidoNL)
+- [ichi no kumijo](https://www.youtube.com/watch?v=qJgd_os94HY) (@AikidoVirtualDojo)
+- [kumijo 6](https://www.youtube.com/watch?v=EZXV4Xg-nJg) (@TakemusuAikidoNL)
+- [kumijo 7](https://www.youtube.com/watch?v=Zpya2oxaPLI) (@TakemusuAikidoNL)
+- [kumijo 8](https://www.youtube.com/watch?v=LM6cLnPMlZ4) (@TakemusuAikidoNL)
+- [jo awase from tsuki and hayagaeshi, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=JevBHA7uapw) (@TakemusuAikidoNL)
+- [31 kumijo, demonstration](https://www.youtube.com/watch?v=y2jVkKPWiVw) (@TakemusuAikidoNL)
+- [31 kumijo, fast, Naarden demonstration 2007](https://www.youtube.com/watch?v=pg1wImh2tXM) (@TakemusuAikidoNL)
+- [partnered jo practice, Lewis Bernaldo de Quiros, 2026](https://www.youtube.com/watch?v=04b_AbmjMgI) (@WestCumbriaAikido)
+- [partnered jo practice, Lewis Bernaldo de Quiros, St Bees 2026](https://www.youtube.com/watch?v=dHbf5kxlUb8) (@WestCumbriaAikido)
+- [partnered jo practice, Lewis Bernaldo de Quiros, Lancaster 2025](https://www.youtube.com/watch?v=E6oliFE8KG8) (@WestCumbriaAikido)
+- [partnered jo sequences (i), Lewis Bernaldo de Quiros, 2025](https://www.youtube.com/watch?v=o6K4KE17mO4) (@WestCumbriaAikido)
+- [partnered jo sequences (ii), Lewis Bernaldo de Quiros, 2025](https://www.youtube.com/watch?v=KNo_HHADplo) (@WestCumbriaAikido)
+- [13 jo awase explained, Saito Sensei](https://www.youtube.com/watch?v=1cq6D6E_GJo) (@takemusuaikidoassociationitaly)
+- [kumijo no kanren 3–4, Saito Sensei](https://www.youtube.com/watch?v=Zt6V6Hrs2R4) (@takemusuaikidoassociationitaly)
+- [kumijo 4–7, Saito Sensei](https://www.youtube.com/watch?v=Mc6ywkYzFqI) (@IwamaAikidoLegacy)
+- [kumijo 6–10, Saito Sensei](https://www.youtube.com/watch?v=eVBHJw5uUDI) (@AtagoAikido)
+- [31 jo awase, Saito Sensei](https://www.youtube.com/watch?v=92GGfkdjdlc) (@AtagoAikido)
+- [ken tai jo 1–5](https://www.youtube.com/watch?v=uoLsSYqs8B4) (@TAKEMUSUAIKIDO)
+- [ken tai jo 1](https://www.youtube.com/watch?v=wPXl1dYt7Sw) (@AikidoVirtualDojo)
+- [ken tai jo 1–7](https://www.youtube.com/watch?v=i0fSrwwhGVk) (@TakemusuAikidoNL)
+- [ken tai jo 1–3 with variations](https://www.youtube.com/watch?v=mZThmU-Ocd8) (@TakemusuAikidoNL)
+- [ken tai jo 4–5 with variations](https://www.youtube.com/watch?v=QoubYrChhRw) (@TakemusuAikidoNL)
+- [ken tai jo 6–7 with variations](https://www.youtube.com/watch?v=fuzzQeqI5Po) (@TakemusuAikidoNL)
+- [ken tai jo, Lewis Bernaldo de Quiros, 2024](https://www.youtube.com/watch?v=b9KIHMZ_6Z0) (@WestCumbriaAikido)
+- [kumijo 1, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=2C2VhlSi-QQ) (@TakemusuAikidoNL)
+- [kumijo 2, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=E4cvjIgQnrA) (@TakemusuAikidoNL)
+- [kumijo 2 (i), Lewis Bernaldo de Quiros, 2024](https://www.youtube.com/watch?v=kwjeMcqklxA) (@WestCumbriaAikido)
+- [kumijo 2 (ii), Lewis Bernaldo de Quiros, 2024](https://www.youtube.com/watch?v=oy_DLvvqOq0) (@WestCumbriaAikido)
+- [10 kumijo, Lewis Bernaldo de Quiros and Arjan de Haan, indoors](https://www.youtube.com/watch?v=v9ODXl2mMtY) (@TAKEMUSUAIKIDO)
+- [10 kumijo, Lewis Bernaldo de Quiros and Arjan de Haan, outdoors](https://www.youtube.com/watch?v=zHAdF1pRmvU) (@TAKEMUSUAIKIDO)
+
+## aiki taiso
+
+Aiki exercises
+
+Aiki taiso are aikido warm-up exercises. Morihiro Saito's classes began with tai no henko and morote dori kokyu ho and finished with suwari waza kokyu ho, and he reminded students that O-Sensei taught his Iwama classes this way.
+
+Key points:
+- Bill Witt describes the same three basic exercises, with kokyu dosa at the end. [3]
+- Hitohiro Saito remembers Iwama practice starting with tai no henko. He says O-Sensei did long warm-ups in his last years, but taught more technique when Hitohiro began. [2]
+- Hitohiro Saito urges hard training in tai no henko and morote dori kokyu ho, and regrets that people neglect tai no henko. [2]
+
+[2]: Interview with Hitohiro Saito (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/>
+[3]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
+
+Videos, Iwama:
+- [Full Body Warmup #1](https://www.youtube.com/watch?v=dS1ntc3EKKg) (@TAKEMUSUAIKIDO)
+- [Whole Body Warmup + Mobility, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=jdWqS9gXFVo) (@TAKEMUSUAIKIDO)
+- [30-minute wake-up and warm-up](https://www.youtube.com/watch?v=eVdjNR331Bk) (@TAKEMUSUAIKIDO)
+- [aiki taiso, Hoa Newens Sensei](https://www.youtube.com/watch?v=zi777mAGiy8) (@TAKEMUSUAIKIDO)
+
+Videos, Kai:
+- [zengo, shiho and happo undo](https://www.youtube.com/watch?v=94B-zmFYZ5M) (@takemusuaikidokai7328)
+- [happo undo with the hand blade](https://www.youtube.com/watch?v=DAr3ny3bEqY) (@takemusuaikidokai7328)
+
+## suwari waza
+
+Seated techniques: both partners kneel
+
+Suwari waza are techniques with both partners kneeling. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) treats it as basic training, learned first because it teaches the principles of body movement and develops the hips.
+
+Key points:
+- Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) has three postures: suwari waza (both kneeling), hanmi handachi (nage kneeling, uke standing) and tachi waza (both standing). [1]
+- Morihiro Saito's classes finished with suwari waza kokyu ho. [2]
+
+[1]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+[2]: Remembering Morihiro Saito Sensei, Part 1 (Stanley Pranin) (Aikido Journal) <https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/>
+
+Videos, Iwama:
+- [suwari waza ryote dori kokyu ho](https://www.youtube.com/watch?v=4YzDVWWrTYs) (@AikidoVirtualDojo)
+- [seiza, shikko and suwari waza kokyu ho](https://www.youtube.com/watch?v=StyOBgg6j3w) (@nickregnier1)
+- [suwari waza kokyu ho with variations, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=2yae6g48gbw) (@TakemusuAikidoNL)
+- [suwari waza ikkyo, front](https://www.youtube.com/watch?v=zdPz6a3UBlk) (@AikidoVirtualDojo)
+- [suwari waza ikkyo, rear](https://www.youtube.com/watch?v=WBajRTEtJ_k) (@AikidoVirtualDojo)
+- [suwari waza katadori nikyo](https://www.youtube.com/watch?v=9tKFwva4MgA) (@HaraKai)
+- [suwari waza katatedori kote gaeshi](https://www.youtube.com/watch?v=qyM7YBGvB54) (@HaraKai)
+- [suwari waza katatedori rokkyo](https://www.youtube.com/watch?v=duSzkyo8R2I) (@HaraKai)
+- [suwari waza katatedori yonkyo](https://www.youtube.com/watch?v=Kc674kohNP0) (@HaraKai)
+
+Videos, Kai:
+- [suwari waza kokyu ho](https://www.youtube.com/watch?v=Vi_Avst1ZOU) (@takemusuaikidokai7328)
+- [suwari waza shomen uchi yonkyo](https://www.youtube.com/watch?v=O6i5j8NPjn8) (@takemusuaikidokai7328)
+
+## hanmi handachi
+
+Half-sitting, half-standing: you kneel while your partner attacks standing
+
+Hanmi handachi: nage kneels and uke stands. In Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) it is the middle one of three postures, between suwari waza and tachi waza.
+
+Key points:
+- Bill Witt cites a teaching for hanmi handachi irimi nage from shomen uchi, one of O-Sensei's sayings that Morihiro Saito uses: as you step aside and enter, “you have to fold your partner up.” [2]
+
+[2]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
+
+Videos, Iwama:
+- [hanmi handachi katatedori shihonage](https://www.youtube.com/watch?v=h5tn1FHV9Bo) (@HaraKai)
+- [hanmi handachi katate-dori shihonage](https://www.youtube.com/watch?v=uOx8IVTlNpc) (@AikidoVirtualDojo)
+
+## ushiro waza
+
+Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)
+
+Ushiro waza are techniques against attacks from behind: both wrists, both shoulders, the collar, or the collar and a wrist. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) says they repeat the frontal techniques but count as more advanced, because the grip comes from the rear, outside the field of view.
+
+Videos, Iwama:
+- [tai no henko for attacks from behind, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=6VX1PZ6rxo0) (@TraditionalAikidoEurope)
+- [ushiro ryote-dori ikkyo](https://www.youtube.com/watch?v=VXUECiXu5xo) (@AikidoVirtualDojo)
+- [three techniques from ushiro ryote dori, Jonas Palm](https://www.youtube.com/watch?v=ONvYVVLFDuU) (@TakemusuAikidoNL)
+- [ushiro waza juji nage, Daniel Toutain](https://www.youtube.com/watch?v=jNYrmKFk8qQ) (@carlovanparysaikido)
+- [ushiro waza koshi nage and sankyo, Daniel Toutain](https://www.youtube.com/watch?v=4XAjRWhSfTU) (@carlovanparysaikido)
+- [ushiro ryote dori ikkyo kihon](https://www.youtube.com/watch?v=7nK9tU4e4OU) (@AikidoTakemusu)
+- [ushiro ryote-dori sankyo ki no nagare](https://www.youtube.com/watch?v=qBP8-4hA6zg) (@AikidoVirtualDojo)
+- [ushiro ryote dori koshi nage](https://www.youtube.com/watch?v=Ef3_ZP-a318) (@TakemusuAikidoNL)
+- [ushiro waza](https://www.youtube.com/watch?v=C6ogF8TQJDw) (@TAKEMUSUAIKIDO)
+- [ushiro waza variations](https://www.youtube.com/watch?v=jhp5t9SXwMs) (@TakemusuAikidoNL)
+- [ushiro ryote dori kote gaeshi](https://www.youtube.com/watch?v=t7Exa69_7tQ) (@AikidoVirtualDojo)
+- [ushiro ryote dori irimi nage](https://www.youtube.com/watch?v=Qq_vDMhQyDM) (@AikidoVirtualDojo)
+- [ushiro ryotedori tenchinage](https://www.youtube.com/watch?v=8q7HvbbcgFw) (@HaraKai)
+
+Videos, Kai:
+- [ushiro ryokata tori kokyu nage](https://www.youtube.com/watch?v=skrXtgZeGwY) (@takemusuaikidokai7328)
+- [ushiro ryote tori sankyo and nikkyo](https://www.youtube.com/watch?v=7aJXhx_Xgnc) (@takemusuaikidokai7328)
+- [ushiro ryote tori kokyu nage](https://www.youtube.com/watch?v=I5ve-6Jv5qQ) (@takemusuaikidokai7328)
+- [ushiro ryote tori kote gaeshi](https://www.youtube.com/watch?v=nWQS6nJrCxo) (@takemusuaikidokai7328)
+
+Videos, Other styles:
+- [ushiro tekubi tori kote gaeshi](https://www.youtube.com/watch?v=fsXi9RPy9Hs) (@roaringforkaikikai9214)
+
+## jiyu waza / randori
+
+Free techniques: practice without a set attack or response. Later grades add more than one attacker
+
+Jiyu waza is free practice, answering attacks with whatever technique suits. Morihiro Saito said practice starts hard and ki no nagare, free-style included, is the last level: start with flow and, unless you are extremely skilful, you can do nothing when your arms are held strongly.
+
+Key points:
+- Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists jiyu waza last of seven training methods in order of difficulty, after kihon, henka, oyo, sutemi, kaeshi and iko waza. [2]
+- The Takemusu Iwama dictionary gives randori as free-style practice, often against several attackers. [3]
+- A Kai club blog post on self-defence says confidence comes from testing technique in increasingly aggressive scenarios with non-compliant partners. [4]
+
+[2]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+[3]: Aikido Dictionary (Takemusu Iwama Aikido) <https://takemusu-iwama-aikido.org/?p=376>
+[4]: The principles of effective self defence (Takemusu Aikido Kai Norwich (blog)) <https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence>
+
+Videos, Iwama:
+- [henka waza game, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=LYyMQKvti9E) (@TraditionalAikidoEurope)
+- [atemi and oyo waza, Lewis Bernaldo de Quiros, Weesp](https://www.youtube.com/watch?v=hjDGDhM2hxQ) (@TraditionalAikidoEurope)
+- [renraku waza, combination techniques](https://www.youtube.com/watch?v=egTd4kVeRYc) (@TAKEMUSUAIKIDO)
+- [jiyu waza with 2 attackers](https://www.youtube.com/watch?v=l_nvCM7VChM) (@AikidoVirtualDojo)
+- [randori, Tony Sargeant Sensei](https://www.youtube.com/watch?v=MDIOdo8atSg) (@tiaeurope87)
+- [Lund seminar 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=PZYsWaDiAk4) (@TakemusuAikidoNL)
+- [technique against a front kick, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=q9LE5hXfw7o) (@TAKEMUSUAIKIDO)
+- [sequence of six attacks and responses, St Bees 2026](https://www.youtube.com/watch?v=Emx6wLw6C9w) (@WestCumbriaAikido)
+- [katate dori jiyu waza](https://www.youtube.com/watch?v=BawFPNS4AqA) (@TakemusuAikidoNL)
+- [demonstration, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=f-zDXW-g8_U) (@TAKEMUSUAIKIDO)
+
+Videos, Kai:
+- [freestyle training](https://www.youtube.com/watch?v=pWGy_911sBw) (@takemusuaikidonorwich9874)
+- [freestyle aikido](https://www.youtube.com/watch?v=hjadcXYXUIs) (@takemusuaikidonorwich9874)
+- [kaishu’s class on two attackers](https://www.youtube.com/watch?v=WC9O2wZW4RY) (@takemusuaikidokai7328)
+- [3rd Dan grading, Bristol 2018](https://www.youtube.com/watch?v=2oxra5TnSNI) (@jnr9870)
+
+## buki dori
+
+Weapon taking: disarming an attacker armed with a sword, staff or knife
+
+Buki dori is unarmed defence against a weapon: tachi dori (sword), jo dori (staff) and tanto dori (knife). Morihiro Saito counted all three as part of aikido and called bare-handed defence against the sword valuable training.
+
+Key points:
+- Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts 10 tachi dori, 11 jo dori and 10 tanto dori techniques, the knife set based on taijutsu, and 10 jo nage, where you hold the jo and your partner grabs it. [2]
+- Bill Witt, describing Saito's teaching, says the techniques for taking a sword or a stick are the same as taijutsu. [3]
+- Saito said taijutsu and weapons techniques should have a relationship that is “neither too close nor too remote”, with the weapons techniques expressed in the form of taijutsu. He recommended plenty of tachi dori practice. [1]
+
+[1]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+[2]: The technical curriculum of Iwama Aikido (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/>
+[3]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
+
+## tachi dori / bokken dori / tachi tori
+
+Sword taking (Kai bokken dori, wooden-sword taking): taking the sword from an attacker
+
+Tachi dori is unarmed defence against a sword, ending with the sword taken away. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) counts ten techniques.
+
+Key points:
+- Morihiro Saito: a sword need only make slight contact to seriously injure or kill, yet we practise defending against it with bare hands; if we always bear this in mind, it is valuable training. [1]
+- Saito recommended plenty of practice of yokomen uchi and tachi dori. [1]
+- Bill Witt, describing Saito's teaching, says the techniques for taking a sword or a stick are the same as taijutsu. [4]
+
+[1]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+[4]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
+
+Videos, Iwama:
+- [tachi dori](https://www.youtube.com/watch?v=NEGoGvqxTpQ) (@TakemusuAikidoNL)
+- [kumi tachi 1 tachi dori](https://www.youtube.com/watch?v=JRJ6lpPWiOs) (@AikidoTakemusu)
+- [tachi-tori kote gaeshi](https://www.youtube.com/watch?v=SCZSMWWSK38) (@AikidoVirtualDojo)
+- [tachi dori, Hilversum](https://www.youtube.com/watch?v=ajkjDWwEbQM) (@TakemusuAikidoNL)
+
+Videos, Other styles:
+- [How to Do Tachi Tori](https://www.youtube.com/watch?v=0chEhBFIT1M&list=PL970B7BDB368DB950&index=29) (@howcast)
+
+## jo dori / jo tori
+
+Staff taking: disarming an attacker's staff. The TIA syllabus lists it apart from jo nage, throwing with the staff
+
+Jo dori is unarmed defence against a jo, taking the staff away. Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists 11 jo dori and, separately, 10 jo nage, where you hold the jo and throw a partner who grabs it.
+
+Key points:
+- Aikido Journal TV has Morihiro Saito teaching jo dori and jo nage at the Iwama dojo in 1988. [3]
+
+[3]: Morihiro Saito: Aiki-jo (video listing) (Aikido Journal TV) <https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2>
+
+Videos, Iwama:
+- [jo dori, Saito Sensei, Italy 1990](https://www.youtube.com/watch?v=Peua4SU9ajA) (@takemusuaikidoassociationitaly)
+- [jo dori, Saito Sensei with Giorgio Oscari](https://www.youtube.com/watch?v=mQYgFziTk_E) (@AtagoAikido)
+- [jo dori, Saito Sensei with Giorgio Oscari (longer)](https://www.youtube.com/watch?v=3Oq0jUj-F5Y) (@AtagoAikido)
+- [jo dori shiho nage, Saito Sensei with Giorgio Oscari](https://www.youtube.com/watch?v=WAnG4h38Ibo) (@AtagoAikido)
+- [jo dori](https://www.youtube.com/watch?v=4mn3347rq5w) (@AikidoAliveUK)
+- [jo-tori tsuki ikkyo](https://www.youtube.com/watch?v=4onaG966iy0) (@AikidoVirtualDojo)
+- [jo dori juji nage](https://www.youtube.com/watch?v=5HHeSKEUXnM) (@AikidoTakemusu)
+- [jo dori kokyu nage](https://www.youtube.com/watch?v=IiU3dwFMVL0) (@AikidoTakemusu)
+- [jo-tori kote gaeshi](https://www.youtube.com/watch?v=b4uPx4aYEFs) (@AikidoVirtualDojo)
+
+Videos, Other styles:
+- [How to Do Jo Tori](https://www.youtube.com/watch?v=oEbok4Ckddc&list=PL970B7BDB368DB950&index=28) (@howcast)
+
+## tanken dori / tanto dori / tanto tori
+
+Short-sword taking, or knife taking: taking the knife from an attacker
+
+Tanto dori is knife taking (tanken dori in the Takemusu Iwama Aikido dictionary). Jason Wotherspoon's Iwama curriculum (Takemusu Aiki Association) lists ten techniques, a supplementary group based on taijutsu.
+
+Key points:
+- Morihiro Saito names tanto dori with tachi dori and jo dori as part of aikido. [2]
+
+[2]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+
+Videos, Iwama:
+- [tanto dori](https://www.youtube.com/watch?v=dGZ4ZdVkaEU) (@AikidoAliveUK)
+- [tanto dori kote gaeshi from tsuki, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=xFZnjDnsSEU) (@TakemusuAikidoNL)
+- [tanto / tanken dori](https://www.youtube.com/watch?v=WSV4gvsoHFA) (@TAKEMUSUAIKIDO)
+- [tanto dori (i), Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=y6GWE8X66sY) (@WestCumbriaAikido)
+- [tanto dori (ii), Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=B1-vK5R2Lrw) (@WestCumbriaAikido)
+- [tanto dori (iii), Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=NRhEEYTBm8Y) (@WestCumbriaAikido)
+- [tanto dori, Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=XyfCfBFrxGI) (@WestCumbriaAikido)
+
+Videos, Other styles:
+- [tanto tori tsuki](https://www.youtube.com/watch?v=v5Xg6KUHbEs) (@AikidoCenterLA)
+- [How to Do Tanto Tori](https://www.youtube.com/watch?v=iLU5Q5vt2QQ&list=PL970B7BDB368DB950&index=27) (@howcast)
+
+## kubi shime
+
+Neck choke. Not on either syllabus
+
+Kubi shime is a choke from behind, as the Takemusu Iwama Aikido dictionary defines it. Morihiro Saito's Takemusu Aikido vol. 3 includes kubishime koshinage, a hip throw against it.
+
+Videos, Other styles:
+- [kubi shime, 2 minute technique](https://www.youtube.com/watch?v=YLiz5bpm66E) (@AikidoCenterLA)
+- [How to Do Kubishime](https://www.youtube.com/watch?v=05hBVD0tHgg&list=PL970B7BDB368DB950&index=26) (@howcast)

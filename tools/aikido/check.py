@@ -16,10 +16,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sitegen import config, markers  # noqa: E402
 
-PRIVACY_META = [
-    '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">',
-    '<meta name="googlebot" content="noindex, nofollow">',
+# Open to search engines since 27 Dec 2026 (Barrie): these must be in the head, and nothing may say noindex.
+HEAD_META = [
     '<meta name="referrer" content="no-referrer">',
+    '<link rel="canonical" href="https://tyger.com/aikido/">',
+    '<meta property="og:image" content="https://tyger.com/aikido/share.png">',
+    '<meta name="twitter:card" content="summary_large_image">',
 ]
 
 
@@ -36,9 +38,11 @@ def page_checks(h):
     for c in markers.ALL:
         if c in h:
             errs.append(f"leftover build marker {c!r} ({h.count(c)}x)")
-    for m in PRIVACY_META:
+    for m in HEAD_META:
         if m not in h:
-            errs.append(f"missing privacy tag: {m}")
+            errs.append(f"missing head tag: {m}")
+    if re.search(r'<meta name="(robots|googlebot)"[^>]*noindex', h):
+        errs.append("the page says noindex; it is meant to be indexed")
     plain = re.findall(r'<a [^>]*href="http://[^"]*"', h)
     if plain:
         errs.append(f"{len(plain)} plain http:// links, e.g. {plain[0][:100]}")
@@ -100,15 +104,22 @@ def data_checks():
 
 
 def site_checks():
-    """The microsite must not be discoverable from the main site."""
+    """The home page doesn't link the library (Barrie's choice); robots.txt, the sitemap, llms.txt, llms-full.txt and
+    the share picture are in place (sitegen/llms.py, share_image.mjs)."""
     errs = []
     root = os.path.join(config.REPO, "index.html")
     if os.path.exists(root) and re.search(r"aikido", open(root, encoding="utf-8").read(), re.I):
-        errs.append("index.html at the site root mentions aikido; the microsite must not be linked")
-    for f in ("robots.txt", "sitemap.xml"):
+        errs.append("index.html at the site root mentions aikido; the home page doesn't link the library")
+    need = {"robots.txt": "Sitemap: https://tyger.com/sitemap.xml", "sitemap.xml": "https://tyger.com/aikido/",
+            "llms.txt": "https://tyger.com/aikido/llms-full.txt", "aikido/llms-full.txt": "## ikkyo"}
+    for f, want in need.items():
         p = os.path.join(config.REPO, f)
-        if os.path.exists(p) and "aikido" in open(p, encoding="utf-8").read().lower():
-            errs.append(f"{f} names the aikido path")
+        if not os.path.exists(p) or want not in open(p, encoding="utf-8").read():
+            errs.append(f"{f} is missing or lacks {want!r}")
+    if re.search(r"(?im)^disallow:\s*/\S", open(os.path.join(config.REPO, "robots.txt")).read() if os.path.exists(os.path.join(config.REPO, "robots.txt")) else ""):
+        errs.append("robots.txt disallows a path")
+    if not os.path.exists(os.path.join(config.REPO, "aikido", "share.png")):
+        errs.append("aikido/share.png is missing: run node share_image.mjs in tools/aikido")
     return errs
 
 

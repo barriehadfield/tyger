@@ -234,11 +234,7 @@ var paintProg = (function () {
       return;
     }
     box.appendChild(
-      el(
-        'p',
-        'prog-lead',
-        'Where you are with each technique and item, and the date you got there.'
-      )
+      el('p', 'prog-lead', 'Where you are with each technique and item, and the date you got there.')
     );
     // the tiles: how many at each level (click one to show only that level)
     var sum = el('div', 'prog-sum');

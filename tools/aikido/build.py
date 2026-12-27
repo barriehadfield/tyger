@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # explicit, so `python3 -I` still finds sitegen/
 
-from sitegen import config, page  # noqa: E402
+from sitegen import config, llms, page  # noqa: E402
 import check  # noqa: E402
 
 
@@ -24,6 +24,8 @@ def main(argv):
         sys.exit(__doc__)
     path_xml, grades_xml, ref_xml, out = args or [os.path.join(config.DATA, f"{t}.xml") for t in ("path", "grades", "ref")] + [config.OUT]
     page.build(path_xml, grades_xml, ref_xml, out)
+    if out == config.OUT:
+        llms.write(out)  # llms-full.txt beside the page; llms.txt, robots.txt, sitemap.xml at the site root
     if "--no-check" not in argv:
         sys.exit(0 if check.main([out]) else 1)
 

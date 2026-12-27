@@ -1,0 +1,112 @@
+"""Files for search engines and language models, written after the page (build.py):
+
+- aikido/llms-full.txt: the techniques as Markdown (names, meaning, notes with their sources, every video by style
+  with its channel and link), read back from the finished page so it never drifts from it.
+- llms.txt, robots.txt and sitemap.xml at the site root (tyger.com/…), since crawlers only look there. robots.txt
+  allows everything and names the sitemap; the sitemap lists /aikido/ only (the home page isn't linked to it).
+"""
+import datetime
+import html
+import os
+import re
+
+from .config import REPO
+
+SITE = "https://tyger.com"
+URL = SITE + "/aikido/"
+STYLE = {"iw": "Iwama", "kai": "Kai", "oth": "Other styles"}
+
+
+def text(h):
+    """HTML → plain text: tags dropped, entities decoded, spaces tidied."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
+
+
+def techniques(page):
+    """[(names, meaning, summary paragraphs, [(point, [(n, title, url)])], {style: [(title, channel, url)]})]."""
+    out = []
+    start = page.find('id="techniques"')
+    heads = list(re.finditer(r'<h3 id="tech-([^"]+)"[^>]*>(.*?)</h3>', page[start:]))
+    for i, m in enumerate(heads):
+        a = start + m.end()
+        b = start + heads[i + 1].start() if i + 1 < len(heads) else page.find("</table>", a) + 8
+        seg = page[a:b]
+        names = text(re.sub(r'<a class="anchor".*?</a>', "", m.group(2)))
+        mean = re.search(r'<p class="sub">(.*?)</p>', seg)
+        note = re.search(r'<details class="tnote">(.*?)</details>', seg, re.S)
+        summ, points = [], []
+        if note:
+            n = note.group(1)
+            body = n.split('<p class="kp">')[0]
+            summ = [text(p) for p in re.findall(r"<p>(.*?)</p>", body, re.S) if text(p)]
+            for li in re.findall(r"<li>(.*?)</li>", n, re.S):
+                refs = re.findall(r'<a class="sref" href="([^"]+)" title="([^"]*)"[^>]*>(\d+)</a>', li)
+                pt = text(re.sub(r'<span class="kps cite">.*?</span>', "", li))
+                points.append((pt, [(int(k), html.unescape(t), html.unescape(u)) for u, t, k in refs]))
+        vids = {}
+        table = seg[seg.find('<table class="t tech">'):] if '<table class="t tech">' in seg else ""
+        for v in re.finditer(r'<span class="vid vid-(\w+)" data-u="([^"]+)"><a class="yt"[^>]*>(.*?)</a>(.*?)</span></span>', table, re.S):
+            ch = re.search(r'<span class="src"[^>]*>([^<]*)', v.group(4))
+            vids.setdefault(v.group(1), []).append((text(v.group(3)), text(ch.group(1)) if ch else "", html.unescape(v.group(2))))
+        out.append((names, text(mean.group(1)) if mean else "", summ, points, vids))
+    return out
+
+
+def full_md(page):
+    today = datetime.date.today().isoformat()
+    L = ["# Aikido video library", "",
+         f"> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: "
+         f"Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: {URL} (updated {today}).", "",
+         "Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by "
+         "style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. "
+         "Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. "
+         "Learn aikido from a qualified teacher.", "",
+         "Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) "
+         "(Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.", ""]
+    for names, mean, summ, points, vids in techniques(page):
+        L += [f"## {names}", ""]
+        if mean:
+            L += [mean, ""]
+        L += [s + "\n" for s in summ]
+        if points:
+            L.append("Key points:")
+            for pt, refs in points:
+                L.append(f"- {pt}" + "".join(f" [{n}]" for n, _, _ in refs))
+            srcs = sorted({r for _, refs in points for r in refs})
+            L.append("")
+            L += [f"[{n}]: {t} <{u}>" for n, t, u in srcs]
+            L.append("")
+        for st in ("iw", "kai", "oth"):
+            if vids.get(st):
+                L.append(f"Videos, {STYLE[st]}:")
+                L += [f"- [{t}]({u})" + (f" ({c})" if c else "") for t, c, u in vids[st]]
+                L.append("")
+    return "\n".join(L).replace("\n\n\n", "\n\n").strip() + "\n"
+
+
+LLMS = f"""# tyger.com
+
+> Barrie Hadfield's site. Its main content is a free aikido video library.
+
+## Aikido video library
+
+- [Aikido video library]({URL}): about 730 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [The library as Markdown]({URL}llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
+"""
+
+
+def write(out_html):
+    page = open(out_html, encoding="utf-8").read()
+    files = {
+        os.path.join(os.path.dirname(out_html), "llms-full.txt"): full_md(page),
+        os.path.join(REPO, "llms.txt"): LLMS,
+        os.path.join(REPO, "robots.txt"): f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
+        os.path.join(REPO, "sitemap.xml"): ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                            f'<url><loc>{URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n'
+                                            "</urlset>\n"),
+    }
+    for p, s in files.items():
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s)
+    return files

@@ -178,6 +178,13 @@ def syllabus_section(parts):
     pills.append(f'<button type="button" data-stage="{n}"><b>Dan</b><span>for reference</span></button>')
     panels.append(f'<div class="syl-stage" id="syllabus-{n}" data-stage="{n}" hidden><h2 class="vh">Dan grades, for reference</h2>'
                   f'<p class="syl-new">What each syllabus asks for at the first Dan grade. There is nothing to tick here.</p><div class="syl-cols">{cols}</div></div>')
-    return (f'<section id="syllabus" class="syl" hidden>{picker()}'
+    # shown until a syllabus is chosen (body.syl-unset, page/js/10-view.js)
+    empty = ('<div class="syl-empty"><h2>Which syllabus do you follow?</h2>'
+             '<p>Choose one to see what each grade asks for, stage by stage, with videos for every item.</p>'
+             '<p class="syl-eb"><button type="button" data-v="iw" class="c-iw">Traditional Aikido Europe (Iwama)</button>'
+             '<button type="button" data-v="kai" class="c-kai">Takemusu Aikido Kai</button>'
+             '</p>'
+             '<p class="syl-en">You can change it at any time with the boxes above.</p></div>')
+    return (f'<section id="syllabus" class="syl" hidden>{picker()}{empty}'
             f'<details class="syl-about" id="syllabus-intro"><summary>About the two syllabuses</summary>{intro}</details>'
             f'<div class="syl-pills" role="tablist" aria-label="Stage">{"".join(pills)}</div>{"".join(panels)}</section>')
