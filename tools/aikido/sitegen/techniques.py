@@ -32,6 +32,9 @@ def tech_names(names, short=False):
     return " / ".join(f'<span class="{ORIGIN_CLS[o]}">{esc(n)}</span>' for n, o in names)
 
 
+OTH_MAX = 10  # other-style videos shown per technique; the rest stay in their topic rows
+
+
 def howto_vid(n):
     """Howcast's 'How to Do Aikido' video number n (data/howcast.json), as a video line tagged Aikido."""
     vid, title, dur = HOWCAST[n]
@@ -173,5 +176,6 @@ def fill_techniques(page):
             first = TECH_FIRST.get(t.key, [])
             rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)), 'data-l="TAE"' not in v)
             f = {c: sorted(vs, key=rank) for c, vs in f.items()}
+            f["oth"] = f["oth"][:OTH_MAX]  # other styles: at most 10 per technique (Barrie, Dec 2026)
             page = page.replace(wrap(TECH, t.key), video_table(f), 1)
     return page
