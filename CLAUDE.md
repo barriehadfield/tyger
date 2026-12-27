@@ -65,7 +65,7 @@ Since 27 Dec 2026 (Barrie) the library is meant to be found, shared and read by 
 - **llms-full.txt** is read back from the finished page: every technique's names, meaning, notes with numbered sources, and videos by style with channel and link. It follows the page, so change content in `data/` as usual.
 - **Still don't link the library from `index.html`** (Barrie's choice: discovery is by sitemap and Search Console). `check.py` fails if the home page mentions aikido.
 - **Sharing:** a Share button in the top bar (`#sharebtn`, an arrow on phones) opens `#sharebox` (`page/top.html`, `page/js/16-share.js`): Copy link first, then Email, WhatsApp, Facebook, X and LinkedIn share links. Not the system share sheet: on a Mac it offers AirDrop, Notes and the like (Barrie, Dec 2026). Always the public address, never the current #anchor. Also a line in About › Feedback; not in the welcome (Barrie: too loud there).
-- Barrie verifies the domain and submits the sitemap in Google Search Console himself.
+- **Google Search Console:** the property is the URL prefix `https://tyger.com/` under Barrie's tyger.com Google account, verified by `googlea73c5824f0cd73d0.html` at the repo root (Dec 2026). Never remove that file, or the site loses verification.
 
 ## The aikido site
 
