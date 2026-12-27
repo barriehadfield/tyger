@@ -257,7 +257,6 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
 - **Kai grades:** the Kai club syllabus (Takemusu Aikido Kai Norwich grading syllabus, 7th to 1st kyu, PDF supplied by Barrie), plus the promotion guidance on the [club website](https://www.takemusu-aikido-kai-norwich.com/). This PDF and the TAE Grading Syllabus are the site's only two syllabuses. The club's promotion process and Dan grading requirements pages are accepted Kai sources too (Barrie, Dec 2026).
   - The Kai philosophy sections draw on the club blog. Posts used:
     - [correct grip](https://www.takemusu-aikido-kai-norwich.com/post/correct-grip)
-    - [relaxation](https://www.takemusu-aikido-kai-norwich.com/post/the-challenge-of-relaxation-in-aikido-mastery)
     - [the dilemma at the heart of aikido](https://www.takemusu-aikido-kai-norwich.com/post/the-dilemma-at-the-heart-of-aikido)
     - [the unbendable arm](https://www.takemusu-aikido-kai-norwich.com/post/the-unbendable-arm)
     - [why strength is inefficient](https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient)
@@ -266,7 +265,8 @@ All of this is also listed in the doc's Reference tab under "Sources and credits
     - [benefits and requirements of training](https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training)
     - [finding the spiritual in aikido](https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido)
     - [Tom's stream of consciousness](https://www.takemusu-aikido-kai-norwich.com/post/tom-s-stream-of-consciousness)
-- **Kai lineage:** [Takemusu Aikido Kai, Japan](https://takemusuaikidokai.org/) ([history](https://takemusuaikidokai.org/history/)), [UK Takemusu Aikido Kai](https://www.takemusukai.co.uk/), [Bristol](https://www.atk-bristol.co.uk/) and [Australia](https://tak.org.au/).
+- **Never cite** the Norwich blog post "The challenge of relaxation in aikido mastery": it says it was largely AI generated (removed 27 Dec 2026). Check any new blog post for the same note.
+- **Kai lineage:** [Takemusu Aikido Kai, Japan](https://takemusuaikidokai.org/) ([history](https://takemusuaikidokai.org/history/), and Suzuki Shigeyuki's 2019 article on Morihei Ueshiba and Toshinobu Suzuki, listed in Sources and credits), [UK Takemusu Aikido Kai](https://www.takemusukai.co.uk/), [Bristol](https://www.atk-bristol.co.uk/) and [Australia](https://tak.org.au/).
 - **Online Dojo:** [aikidoonline.org](https://aikidoonline.org/).
 - **Background:** Wikipedia on [Iwama style](https://en.wikipedia.org/wiki/Iwama_style) and [Morihiro Saito](https://en.wikipedia.org/wiki/Morihiro_Saito).
 
