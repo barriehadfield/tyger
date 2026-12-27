@@ -46,6 +46,15 @@
    "channel_id": "UCdOoVGKNpgf-XMrerhTt6dA",
    "handle": "@HaraKai"
   },
+  "RL": {
+   "style": "iw",
+   "youtube": [
+    "USDC by Rokas Leo",
+    "AikidoSiauliai"
+   ],
+   "people": "Rokas Leonavičius, Rokas Leo, Aikido Siauliai, Aikido Šiauliai",
+   "handle": "@usdc.rokasleo"
+  },
   "PV": {
    "style": "iw",
    "youtube": [
@@ -403,7 +412,8 @@
   "paolo corallini": "Paolo Corallini",
   "landberg": "Lars Landberg",
   "toutain": "Daniel Toutain",
-  "corallini": "Paolo Corallini"
+  "corallini": "Paolo Corallini",
+  "cassidy": "Patrick Cassidy"
  },
  "_video_styles": "Single videos tagged differently from their channel, by YouTube id: a guest teacher from another line, or one whose Iwama lineage isn't confirmed ('oth', shown as Aikido). From research/channels.md.",
  "video_styles": {

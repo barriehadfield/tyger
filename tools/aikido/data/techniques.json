@@ -150,7 +150,8 @@
      ],
      "include": [
       "0b-TGfZ0Xl0",
-      "a3rU0wOLPAE"
+      "a3rU0wOLPAE",
+      "7Vtbw7MkQGU"
      ],
      "first": [
       "s-hrAuLOn9c"
@@ -615,7 +616,10 @@
      "english": "Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)",
      "match": "ushiro ?waza|attacks from behind|ushiro (ryote|ryo te|eri|kubi|katate|tekubi|ryokata|hiji)",
      "howcast": [],
-     "form": true
+     "form": true,
+     "include": [
+      "7Vtbw7MkQGU"
+     ]
     },
     {
      "key": "jiyu-waza",

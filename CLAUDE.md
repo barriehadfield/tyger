@@ -153,7 +153,7 @@ To preview locally: `python3 -m http.server 8000 --bind 127.0.0.1` from the repo
 
 Every video is tagged on the site as **Iwama** (orange), **Kai** (teal) or **Aikido** (purple, other styles). After the tag, a video shows its channel as the YouTube handle (`@Name`, from `handle` in `sources.json`). The build writes every source as `<span class="src" data-l="LABEL">@handle</span>` (`src_span()` in `sitegen/markup.py`), so scripts read the label from `data-l`. The short labels below are internal: readers never see them.
 
-- **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
+- **Iwama:** TAOD (Takemusu Aikido Online Dojo), TAE (Traditional Aikido Europe), TAKN (TakemusuAikidoNL, mostly Lewis), AVD (Aikido Virtual Dojo), HK (Hara Kai), RL (Rokas Leonavičius, Aikido Šiauliai: a 2015–16 tutorial series, Patrick Cassidy's line; no `channel_id`, since the channel now posts MMA, so add its videos one by one), PV (Philippe Voarino), NR (Nick Regnier), TS, TIA, CV (Chet Valley Aikido), WCA (West Cumbria Aikido), AW (aikiweesp), WMAA (West Midlands Aikido Association, archive footage of Morihiro Saito)
 - **Kai:** TAN (Takemusu Aikido Norwich), TAK (Takemusu Aikido Kai, Japan), UK (UK Takemusu Aikido Kai), BR
 - **Aikido:** AR (FFAB, André Nocquet's line, Aikikai-style), Howcast (Aikikai), ASD, MF, ACLA (Aikido Center of Los Angeles, Aikikai: its "Aiki Dojo 2 Minute Technique" series), AB and NGS (Hombu Dojo book and DVD clips, Mitsuteru Ueshiba), RFA (Roaring Fork Aikikai, Mike Jones; its "How to Do" uploads are Howcast copies, skipped)
 
@@ -290,7 +290,7 @@ Who runs each channel, its lineage and style, and why it's included: researched 
 
 **Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied by `video_styles()` in `sitegen/finish.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE. (The Saito and Hikitsuchi side-by-side 31 jo kata stays Iwama: Barrie's call, Dec 2026.)
 
-**Video count.** The library has about 730 distinct videos (727 on 27 Dec 2026: 506 Iwama, 92 Kai, 129 other styles; 1,419 links, since many videos appear in several places). Say "about 730", not "over 1,400". Recount from the page: distinct `data-u` ids on `.vid` spans.
+**Video count.** The library has about 740 distinct videos (743 on 27 Dec 2026, after the Aikido Šiauliai series; 727 before it: 506 Iwama, 92 Kai, 129 other styles; 1,450 links, since many videos appear in several places). Say "about 740", not "over 1,400". Recount from the page: distinct `data-u` ids on `.vid` spans.
 
 | Label | Tag | Channel |
 |---|---|---|

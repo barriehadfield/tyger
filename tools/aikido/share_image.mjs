@@ -14,7 +14,7 @@ p{font-size:30px;line-height:1.4;margin:0;color:#cfcfcf;max-width:900px}
 .iw{color:#FFA500}.kai{color:#5ec4b6}.oth{color:#b39ddb}
 .u{position:absolute;left:90px;bottom:40px;font-size:24px;color:#a8a8a8}
 </style></head><body><div class="dot"></div>
-<div class="k">Free · about 730 videos</div>
+<div class="k">Free · about 740 videos</div>
 <h1>Aikido video library</h1>
 <p>Sorted by technique and by grade, for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses.</p>
 <div class="tags"><span class="t iw">Iwama</span><span class="t kai">Kai</span><span class="t oth">Aikido</span></div>
