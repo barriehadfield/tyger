@@ -172,9 +172,12 @@ def fill_techniques(page):
                     seen[t.key].add(HOWCAST[n][0])
                     f["oth"].append(howto_vid(n))
             # videos picked to lead their column ('first' in techniques.json) in that order, then TAE's own
-            # videos (Barrie, Dec 2026), then the rest in page order (sorted() is stable)
+            # videos, then the Aikido Šiauliai tutorials (RL; Barrie, Dec 2026), then the rest in page order
+            # (sorted() is stable)
             first = TECH_FIRST.get(t.key, [])
-            rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)), 'data-l="TAE"' not in v)
+            lead = {'data-l="TAE"': 0, 'data-l="RL"': 1}
+            rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)),
+                              next((n for k, n in lead.items() if k in v), len(lead)))
             f = {c: sorted(vs, key=rank) for c, vs in f.items()}
             f["oth"] = f["oth"][:OTH_MAX]  # other styles: at most 10 per technique (Barrie, Dec 2026)
             page = page.replace(wrap(TECH, t.key), video_table(f), 1)

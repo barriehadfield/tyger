@@ -532,6 +532,16 @@
    ]
   },
   {
+   "id": "dHo1JX_ar_o",
+   "title": "ikkyo, how to do it",
+   "url": "https://www.youtube.com/watch?v=dHo1JX_ar_o",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ]
+  },
+  {
    "id": "rMXsd-RGbcI",
    "title": "ryote-dori ikkyo",
    "url": "https://www.youtube.com/watch?v=rMXsd-RGbcI",
@@ -611,6 +621,17 @@
    "style": "Iwama",
    "techniques": [
     "ikkyo"
+   ]
+  },
+  {
+   "id": "gmnW2k2eTcM",
+   "title": "solo taijutsu with a jo as a training aid: ikkyo and nikkyo, Michael Ormerod",
+   "url": "https://www.youtube.com/watch?v=gmnW2k2eTcM",
+   "channel": "@TAKEMUSUAIKIDO",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "nikkyo / nikyo"
    ]
   },
   {
@@ -915,6 +936,18 @@
    ]
   },
   {
+   "id": "1d6IYJxtD_8",
+   "title": "nikkyo, sankyo and yonkyo endings explained",
+   "url": "https://www.youtube.com/watch?v=1d6IYJxtD_8",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "nikkyo / nikyo",
+    "sankyo",
+    "yonkyo"
+   ]
+  },
+  {
    "id": "UIQyPF5FnpE",
    "title": "katate dori nikkyo, front",
    "url": "https://www.youtube.com/watch?v=UIQyPF5FnpE",
@@ -1189,6 +1222,27 @@
    ]
   },
   {
+   "id": "UmChsd2MmvE",
+   "title": "sankyo, an easy way to learn it",
+   "url": "https://www.youtube.com/watch?v=UmChsd2MmvE",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo"
+   ]
+  },
+  {
+   "id": "7Vtbw7MkQGU",
+   "title": "ushiro waza sankyo, from behind",
+   "url": "https://www.youtube.com/watch?v=7Vtbw7MkQGU",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo",
+    "ushiro waza"
+   ]
+  },
+  {
    "id": "4XAjRWhSfTU",
    "title": "ushiro waza koshi nage and sankyo, Daniel Toutain",
    "url": "https://www.youtube.com/watch?v=4XAjRWhSfTU",
@@ -1219,27 +1273,6 @@
    "style": "Iwama",
    "techniques": [
     "sankyo"
-   ]
-  },
-  {
-   "id": "UmChsd2MmvE",
-   "title": "sankyo, an easy way to learn it",
-   "url": "https://www.youtube.com/watch?v=UmChsd2MmvE",
-   "channel": "@usdc.rokasleo",
-   "style": "Iwama",
-   "techniques": [
-    "sankyo"
-   ]
-  },
-  {
-   "id": "7Vtbw7MkQGU",
-   "title": "ushiro waza sankyo, from behind",
-   "url": "https://www.youtube.com/watch?v=7Vtbw7MkQGU",
-   "channel": "@usdc.rokasleo",
-   "style": "Iwama",
-   "techniques": [
-    "sankyo",
-    "ushiro waza"
    ]
   },
   {
@@ -1676,6 +1709,16 @@
    ]
   },
   {
+   "id": "dpf91wIdoKc",
+   "title": "shiho nage principles",
+   "url": "https://www.youtube.com/watch?v=dpf91wIdoKc",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage"
+   ]
+  },
+  {
    "id": "aBuZIzu9QR8",
    "title": "ryote dori shiho nage, Tony Sargeant",
    "url": "https://www.youtube.com/watch?v=aBuZIzu9QR8",
@@ -1999,20 +2042,20 @@
    ]
   },
   {
-   "id": "W2sCeS2HHog",
-   "title": "morote dori irimi nage, high to low",
-   "url": "https://www.youtube.com/watch?v=W2sCeS2HHog",
-   "channel": "@AikidoVirtualDojo",
+   "id": "seG7OfF5b-s",
+   "title": "irimi nage",
+   "url": "https://www.youtube.com/watch?v=seG7OfF5b-s",
+   "channel": "@usdc.rokasleo",
    "style": "Iwama",
    "techniques": [
     "irimi nage"
    ]
   },
   {
-   "id": "seG7OfF5b-s",
-   "title": "irimi nage",
-   "url": "https://www.youtube.com/watch?v=seG7OfF5b-s",
-   "channel": "@usdc.rokasleo",
+   "id": "W2sCeS2HHog",
+   "title": "morote dori irimi nage, high to low",
+   "url": "https://www.youtube.com/watch?v=W2sCeS2HHog",
+   "channel": "@AikidoVirtualDojo",
    "style": "Iwama",
    "techniques": [
     "irimi nage"
@@ -2262,6 +2305,16 @@
    ]
   },
   {
+   "id": "TePwfd1xDXM",
+   "title": "kote gaeshi principles",
+   "url": "https://www.youtube.com/watch?v=TePwfd1xDXM",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi"
+   ]
+  },
+  {
    "id": "5er1Ttj1fTw",
    "title": "kote gaeshi explained, Saito Sensei, Italy 1992",
    "url": "https://www.youtube.com/watch?v=5er1Ttj1fTw",
@@ -2276,16 +2329,6 @@
    "title": "knife, tsuki kote gaeshi",
    "url": "https://www.youtube.com/watch?v=vg-1Aw0E0gg",
    "channel": "@AikidoVirtualDojo",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi"
-   ]
-  },
-  {
-   "id": "TePwfd1xDXM",
-   "title": "kote gaeshi principles",
-   "url": "https://www.youtube.com/watch?v=TePwfd1xDXM",
-   "channel": "@usdc.rokasleo",
    "style": "Iwama",
    "techniques": [
     "kote gaeshi / kotegaeshi"
@@ -2530,20 +2573,20 @@
    ]
   },
   {
-   "id": "2TeK7vS8Fjg",
-   "title": "ni nin dori kokyu nage",
-   "url": "https://www.youtube.com/watch?v=2TeK7vS8Fjg",
-   "channel": "@HaraKai",
+   "id": "mLMR30IkUjk",
+   "title": "kokyu nage, the main ones explained",
+   "url": "https://www.youtube.com/watch?v=mLMR30IkUjk",
+   "channel": "@usdc.rokasleo",
    "style": "Iwama",
    "techniques": [
     "kokyu nage"
    ]
   },
   {
-   "id": "mLMR30IkUjk",
-   "title": "kokyu nage, the main ones explained",
-   "url": "https://www.youtube.com/watch?v=mLMR30IkUjk",
-   "channel": "@usdc.rokasleo",
+   "id": "2TeK7vS8Fjg",
+   "title": "ni nin dori kokyu nage",
+   "url": "https://www.youtube.com/watch?v=2TeK7vS8Fjg",
+   "channel": "@HaraKai",
    "style": "Iwama",
    "techniques": [
     "kokyu nage"
@@ -2964,6 +3007,16 @@
    ]
   },
   {
+   "id": "UvS2HmSqWcE",
+   "title": "koshi nage explained",
+   "url": "https://www.youtube.com/watch?v=UvS2HmSqWcE",
+   "channel": "@usdc.rokasleo",
+   "style": "Iwama",
+   "techniques": [
+    "koshi nage"
+   ]
+  },
+  {
    "id": "rLeN1dYlqLI",
    "title": "koshi nage, Saito Sensei, Iwama 1984",
    "url": "https://www.youtube.com/watch?v=rLeN1dYlqLI",
@@ -2978,16 +3031,6 @@
    "title": "basic koshi nage",
    "url": "https://www.youtube.com/watch?v=v4LV9Oxv8Mk",
    "channel": "@aikidomedia-saidsebbagh5324",
-   "style": "Iwama",
-   "techniques": [
-    "koshi nage"
-   ]
-  },
-  {
-   "id": "UvS2HmSqWcE",
-   "title": "koshi nage explained",
-   "url": "https://www.youtube.com/watch?v=UvS2HmSqWcE",
-   "channel": "@usdc.rokasleo",
    "style": "Iwama",
    "techniques": [
     "koshi nage"
@@ -3330,6 +3373,16 @@
    "id": "clE-9TkTIu0",
    "title": "1st suburi: finding the arc",
    "url": "https://www.youtube.com/watch?v=clE-9TkTIu0",
+   "channel": "@TAKEMUSUAIKIDO",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ]
+  },
+  {
+   "id": "_A6RzdF5LoA",
+   "title": "ken suburi: centring the cut",
+   "url": "https://www.youtube.com/watch?v=_A6RzdF5LoA",
    "channel": "@TAKEMUSUAIKIDO",
    "style": "Iwama",
    "techniques": [

@@ -4,7 +4,7 @@
 
 ## Aikido video library
 
-- [Takemusu aikido video library](https://tyger.com/aikido/): about 740 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Takemusu aikido video library](https://tyger.com/aikido/): about 750 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown](https://tyger.com/aikido/llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 - [About the library](https://tyger.com/aikido/about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
 - [All techniques](https://tyger.com/aikido/techniques/): every technique with its meaning and number of videos.
