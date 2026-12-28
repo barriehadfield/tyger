@@ -89,8 +89,12 @@ li.chk input:focus-visible,.happy input:focus-visible,.rowchk input:focus-visibl
 li.chk input:checked+span{color:var(--mute)}
 .happy{display:inline-flex;gap:7px;align-items:center;margin:0 0 6px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}.happy input{margin:0}
 
-.tk.done::after,.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}.tk[data-lv="2"]::after,.tk[data-lv="2"] .tkm{color:var(--l2)}.tk[data-lv="3"]::after,.tk[data-lv="3"] .tkm{color:var(--l3)}
-.tkm{display:none;color:#8fd694;font-weight:700;margin:0 4px}td.tkrow.done .tkm{display:inline}td.tkrow.done::after{content:none}td.tk.done::after{display:inline}h3.tk.done::after{content:'\2713';font-size:12px;font-weight:400;margin-left:10px}
+.okmark{content:'\2713';color:#8fd694;font-weight:700;margin-left:6px}
+.tkm{display:inline;margin:0 4px}
+/* a technique's level, wherever its name is (paint() in 20-ticks.js): the same four dots as its card (.tc-d) */
+.tkd{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle;line-height:0}.tkd i{width:8px;height:8px;border-radius:50%;border:1.5px solid #6a6a6a;background:#232323;box-sizing:border-box}
+.tk[data-lv="1"] .tkd i:nth-child(-n+1){background:var(--l1);border-color:var(--l1)}.tk[data-lv="2"] .tkd i:nth-child(-n+2){background:var(--l2);border-color:var(--l2)}
+.tk[data-lv="3"] .tkd i:nth-child(-n+3){background:var(--l3);border-color:var(--l3)}.tk[data-lv="4"] .tkd i{background:var(--l4);border-color:var(--l4)}
 /* the Syllabus tab's choice of syllabus (js/10-view.js) hides only that tab's other column */
 body.only-iw #syllabus .c-kai,body.only-kai #syllabus .c-iw,body.only-iw #syllabus .syl-sep,body.only-kai #syllabus .syl-sep{display:none!important}
 body #syllabus .syl-pick .syl-opt{display:inline-flex!important}
@@ -357,8 +361,8 @@ li.chk label{align-items:flex-start}li.chk .lvl{margin-top:1px}
 .prog-more{font:inherit;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 14px;cursor:pointer}
 @media (max-width:600px){.prog{padding:12px 14px 60px}.prog-ev{grid-template-columns:44px minmax(0,1fr)}.prog-ev .ch,.prog-ev .lvl{grid-column:2}}
 /* the side menu: small dots for the level instead of a tick */
-nav.side a.tk.done::after{content:'\2022';font-size:15px;line-height:0;letter-spacing:1px;margin-left:5px}
-nav.side a.tk[data-lv="2"]::after{content:'\2022\2022'}nav.side a.tk[data-lv="3"]::after{content:'\2022\2022\2022'}nav.side a.tk[data-lv="4"]::after{content:'\2022\2022\2022\2022'}
+nav.side a.tk .tkd{gap:2px;margin-left:5px}nav.side a.tk .tkd i{width:6px;height:6px;border-width:1px}
+
 .prog.flash{animation:none}
 /* Progress: the next thing to look at again, and the count on the tab */
 .prog-go{border:1px solid var(--or)!important;border-radius:8px;padding:5px 12px!important;background:rgba(255,165,0,.12)!important}
@@ -423,7 +427,7 @@ nav.side a.tk[data-lv="2"]::after{content:'\2022\2022'}nav.side a.tk[data-lv="3"
 .lvl[data-lv="1"] button.on::before{background:var(--l1);border-color:var(--l1)}
 .lvl.big[data-lv="1"] button.on{background:rgba(232,214,107,.15);color:var(--l1)}
 .syl-p.p1{background:var(--l1)}.syl-n .l1,.prog .l1,.help .l1{color:var(--l1)}.prog-tile.l1 .n{color:var(--l1)}
-.tk[data-lv="1"]::after,.tk[data-lv="1"] .tkm{color:var(--l1)}
+
 .syl-item:has(.syl-tick .lvl[data-lv="1"]){border-color:#6e6636}.syl-also-i:has(.lvl[data-lv="1"]){border-left-color:var(--l1)}
 /* Progress by level: tiles are filters, then each level's items with the date they reached it */
 button.prog-tile{font:inherit;text-align:left;color:inherit;cursor:pointer}button.prog-tile:hover{border-color:#666}

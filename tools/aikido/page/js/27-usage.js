@@ -3,6 +3,8 @@
 // Off when switched off in Help (aikido-usage-off = '1', which also forgets the id and anything unsent) or when the
 // browser sends Global Privacy Control. Sent only from tyger.com, or to the local test service with ?localsync,
 // so previews and the browser checks send nothing. Stored by the sync Worker's /usage (tools/aikido/sync-worker).
+// Not while signed in (SES, 20-ticks.js): that browser's marks and views are already kept under its account, so the
+// anonymous counts are signed-out visitors only (Barrie, Dec 2026). Anything queued is dropped on signing in.
 var usage = (function () {
   var OFF = 'aikido-usage-off',
     ID = 'aikido-usage-id',
@@ -18,6 +20,9 @@ var usage = (function () {
   }
   function on() {
     return store.get(OFF) !== '1' && !gpc();
+  }
+  function signedIn() {
+    return !!store.get(SES);
   }
   function id() {
     var v = store.get(ID) || '';
@@ -39,6 +44,10 @@ var usage = (function () {
   }
   function send() {
     if (!api || busy || !on()) return;
+    if (signedIn()) {
+      if (queue().length) store.set(Q, '[]');
+      return;
+    }
     var part = queue().slice(0, 200);
     if (!part.length) return;
     busy = true;
@@ -59,7 +68,7 @@ var usage = (function () {
   }
   // kind 'o' = opened in the video window, 'm' = marked ('w' watched, 's' favourite, 'x' not useful, '0' cleared)
   function note(kind, vid, val) {
-    if (!api || !on() || !/^[\w-]{11}$/.test(vid || '')) return;
+    if (!api || !on() || signedIn() || !/^[\w-]{11}$/.test(vid || '')) return;
     var q = queue();
     q.push([kind, vid, val || '', Date.now()]);
     store.set(Q, JSON.stringify(q.slice(-500)));

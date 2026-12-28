@@ -92,7 +92,7 @@ for r in q("SELECT SUBSTR(key, 12) v, value, COUNT(*) n FROM ticks WHERE key LIK
 # anonymous
 a = q("SELECT COUNT(DISTINCT aid) b, SUM(kind='o') o, COUNT(DISTINCT CASE WHEN kind='o' THEN vid END) vids, "
       f"COUNT(DISTINCT CASE WHEN ts > {now - 7 * DAY} THEN aid END) w7, COUNT(DISTINCT CASE WHEN ts > {now - 30 * DAY} THEN aid END) d30, MIN(ts) first FROM usage")[0]
-print("ANONYMOUS USAGE (browsers that share it, signed in or not)")
+print("ANONYMOUS USAGE (signed-out browsers that share it; signed-in browsers stopped sending on 28 Dec 2026)")
 print(f"  browsers: {a['b'] or 0} (active in the last 7 days: {a['w7'] or 0}, last 30 days: {a['d30'] or 0}); since {day(a['first'])}")
 print(f"  video opens: {a['o'] or 0}, of {a['vids'] or 0} different videos; "
       f"{(a['o'] or 0) / max(a['b'] or 1, 1):.1f} opens per browser")

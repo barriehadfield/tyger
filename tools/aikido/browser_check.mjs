@@ -241,6 +241,15 @@ async function checkUsage(b) {
   if (ev.some((e) => e[0] === 'o') || !ev.some((e) => e[0] === 'm' && e[1] === id && e[2] === 's')) fail(`usage: expected just a favourite for ${id} (opening alone isn't a view), got ${JSON.stringify(ev)}`);
   if (Object.keys(posts[0]).sort().join() !== 'a,ev') fail(`usage: sent more than the id and events: ${Object.keys(posts[0])}`);
   if (await pg.evaluate(() => JSON.parse(localStorage.getItem('aikido-usage-q') || '[]').length)) fail('usage: sent events were not cleared');
+  // signed in, nothing is sent: that browser's marks are already kept under its account
+  const n0 = posts.length;
+  await pg.evaluate(() => localStorage.setItem('aikido-sync-session', 'test-token'));
+  await pg.goto(url + '?localsync');
+  await openOne(3); await pg.click('.vd-marks button[data-s=w]'); await pg.keyboard.press('Escape');
+  await pg.waitForTimeout(4600);
+  const qIn = await pg.evaluate(() => JSON.parse(localStorage.getItem('aikido-usage-q') || '[]').length);
+  if (posts.length !== n0 || qIn) fail(`usage: a signed-in browser sent or queued anonymous usage ${JSON.stringify({ sent: posts.length - n0, qIn })}`);
+  await pg.evaluate(() => localStorage.removeItem('aikido-sync-session'));
   // switching it off in Help forgets the id and sends nothing more
   await pg.goto(url + '?localsync#help-privacy'); await pg.waitForTimeout(300);
   if (!(await pg.isChecked('#usage-on'))) fail('usage: the Help switch should start on');

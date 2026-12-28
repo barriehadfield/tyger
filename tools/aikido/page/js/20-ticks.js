@@ -170,10 +170,22 @@ document.addEventListener('click', function (e) {
 });
 function paint() {
   document.querySelectorAll('input[data-techs], input[data-key]').forEach(draw);
+  // every technique name with a level shows the card's four dots (.tkd), filled to its level; the technique
+  // headings get theirs from their card (28-techcards.js)
   document.querySelectorAll('.tk[data-techs]').forEach(function (e) {
     var l = lvOf(e);
     e.classList.toggle('done', l > 0);
     e.dataset.lv = l;
+    if (e.tagName === 'H3' || e.querySelector('.tkd')) return;
+    var d = document.createElement('span');
+    d.className = 'tkd';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<i></i><i></i><i></i><i></i>';
+    var m = e.querySelector('.tkm');
+    if (m) {
+      m.textContent = '';
+      m.appendChild(d);
+    } else e.appendChild(d);
   });
   var d = document.querySelectorAll('h3.tk.done').length,
     t = document.querySelectorAll('h3.tk').length;

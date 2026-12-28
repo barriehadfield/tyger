@@ -56,4 +56,4 @@
 
 - [videos.json](https://tyger.com/aikido/videos.json): every video filed under a technique, with title, link, YouTube channel, style and techniques.
 
-Updated 2026-12-27.
+Updated 2026-12-28.
