@@ -1,6 +1,6 @@
 # Takemusu aikido video library
 
-> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-28).
+> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-29).
 
 Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. Learn aikido from a qualified teacher.
 
@@ -178,6 +178,9 @@ Key points:
 
 [2]: Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo) (BUDO JAPAN, Tim Haffner) <https://budojapan.com/aiki-jujutsu/20230514iwr/>
 
+Videos, Iwama:
+- [te sabaki, the role of the hand (in French)](https://www.youtube.com/watch?v=z7rggvmQ1kU) (@AikidoTakemusu)
+
 Videos, Other styles:
 - [How to Do Te Sabaki](https://www.youtube.com/watch?v=qa_FqblUxLU&list=PL970B7BDB368DB950&index=3) (@howcast)
 
@@ -225,6 +228,9 @@ Videos, Iwama:
 - [jo-tori tsuki ikkyo](https://www.youtube.com/watch?v=4onaG966iy0) (@AikidoVirtualDojo)
 - [kneeling ikkyo to gokyo](https://www.youtube.com/watch?v=KeWHNESeu7o) (@TAKEMUSUAIKIDO)
 - [morote-dori ikkyo front](https://www.youtube.com/watch?v=RuESIbiwkQE) (@AikidoVirtualDojo)
+- [ushiro kubi shime ikkyo, omote](https://www.youtube.com/watch?v=UXZ6SjIUP8k) (@AikidoVirtualDojo)
+- [ushiro kubi shime ikkyo, ura](https://www.youtube.com/watch?v=GsnPewuVrnk) (@AikidoVirtualDojo)
+- [ushiro katate dori kubi shime ikkyo](https://www.youtube.com/watch?v=DAZ7mxoulAc) (@HaraKai)
 
 Videos, Kai:
 - [ikkyo to nikkyo](https://www.youtube.com/watch?v=mJ967tvDWL8) (@takemusuaikidonorwich9874)
@@ -322,6 +328,7 @@ Videos, Iwama:
 - [suwari waza sankyo, front](https://www.youtube.com/watch?v=a3rU0wOLPAE) (@AikidoVirtualDojo)
 - [suwari waza sankyo, rear](https://www.youtube.com/watch?v=0b-TGfZ0Xl0) (@AikidoVirtualDojo)
 - [yokomen uchi sankyo](https://www.youtube.com/watch?v=HRV_op5uUJo) (@AikidoVirtualDojo)
+- [ushiro kubi shime sankyo](https://www.youtube.com/watch?v=-tjxq9XMtMM) (@AikidoVirtualDojo)
 
 Videos, Kai:
 - [shomen uchi sankyo, front](https://www.youtube.com/watch?v=Ls5Uqs5BHvc) (@takemusuaikidokai7328)
@@ -493,6 +500,7 @@ Videos, Iwama:
 - [katate-dori irimi nage](https://www.youtube.com/watch?v=DLU0KDtamNQ) (@AikidoVirtualDojo)
 - [gyakute-dori irimi nage](https://www.youtube.com/watch?v=Ct4S2HKBS-M) (@AikidoVirtualDojo)
 - [ushiro ryote dori irimi nage](https://www.youtube.com/watch?v=Qq_vDMhQyDM) (@AikidoVirtualDojo)
+- [ushiro kubi shime irimi nage](https://www.youtube.com/watch?v=_kcYS80cB5w) (@AikidoVirtualDojo)
 
 Videos, Kai:
 - [katate tori ai hanmi irimi nage](https://www.youtube.com/watch?v=yfCwkw2sAMY) (@takemusuaikidokai7328)
@@ -564,6 +572,7 @@ Videos, Iwama:
 - [katate-dori kote gaeshi](https://www.youtube.com/watch?v=zmSDDyIuJNY) (@AikidoVirtualDojo)
 - [suwari waza katatedori kote gaeshi](https://www.youtube.com/watch?v=qyM7YBGvB54) (@HaraKai)
 - [ushiro ryote dori kote gaeshi](https://www.youtube.com/watch?v=t7Exa69_7tQ) (@AikidoVirtualDojo)
+- [ushiro kubi shime kote gaeshi](https://www.youtube.com/watch?v=Vj1DUnU0oQI) (@AikidoVirtualDojo)
 - [tachi-tori kote gaeshi](https://www.youtube.com/watch?v=SCZSMWWSK38) (@AikidoVirtualDojo)
 - [jo-tori kote gaeshi](https://www.youtube.com/watch?v=b4uPx4aYEFs) (@AikidoVirtualDojo)
 
@@ -602,6 +611,8 @@ Key points:
 Videos, Iwama:
 - [kokyu nage, the main ones explained](https://www.youtube.com/watch?v=mLMR30IkUjk) (@usdc.rokasleo)
 - [ni nin dori kokyu nage](https://www.youtube.com/watch?v=2TeK7vS8Fjg) (@HaraKai)
+- [jo dori, gyaku hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=uupD6eijfZQ) (@HaraKai)
+- [jo dori, ai hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=hkUJPumCcBA) (@HaraKai)
 - [yokomen uchi kokyu nage, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=jIoPAoM4WJQ) (@TAKEMUSUAIKIDO)
 - [yokomen uchi kokyu nage](https://www.youtube.com/watch?v=TSVjPRlwa4M) (@AikidoVirtualDojo)
 - [katate-dori kokyu nage, 2 variants](https://www.youtube.com/watch?v=668X_jl8zTA) (@AikidoVirtualDojo)
@@ -609,6 +620,8 @@ Videos, Iwama:
 - [kokyu nage 2, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=NDaIwvetkjQ) (@TakemusuAikidoNL)
 - [kokyu nage 3, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=HJwu2sZ80bY) (@TakemusuAikidoNL)
 - [kokyu nage applied, Lund 2006, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=yYwBuqFOl4k) (@TakemusuAikidoNL)
+- [ushiro kubi shime kokyu nage](https://www.youtube.com/watch?v=2CCMl_CYX08) (@AikidoVirtualDojo)
+- [kubi shime kokyu nage](https://www.youtube.com/watch?v=qWluaEkqSX8) (@AikidoTakemusu)
 - [jo dori kokyu nage](https://www.youtube.com/watch?v=IiU3dwFMVL0) (@AikidoTakemusu)
 
 Videos, Kai:
@@ -770,6 +783,7 @@ Aiki otoshi (aiki drop).
 
 Videos, Iwama:
 - [ryokatadori aiki otoshi](https://www.youtube.com/watch?v=3R7l5p9IiQA) (@HaraKai)
+- [soft aiki otoshi](https://www.youtube.com/watch?v=uEGIfYU7TRU) (@HaraKai)
 
 Videos, Other styles:
 - [aiki otoshi, 2 minute technique](https://www.youtube.com/watch?v=BwjPId2Gq64) (@AikidoCenterLA)
@@ -785,6 +799,7 @@ Ushiro kiri otoshi means cutting down from behind.
 
 Videos, Iwama:
 - [shomenuchi ushiro kiri otoshi](https://www.youtube.com/watch?v=Iqshc56s_3c) (@HaraKai)
+- [ushiro kiri otoshi](https://www.youtube.com/watch?v=_QheRruzJc8) (@AtagoAikido)
 
 ## aiki nage
 
@@ -814,6 +829,19 @@ Page: https://tyger.com/aikido/ude-kime-nage/
 Arm-locking throw. Not on either syllabus
 
 Ude kime nage (arm-lock throw). Sources disagree on what it names: Wikipedia gives it as the same throw as tenbin nage, a kind of breath throw, while the London Aikido Club glossary gives it as another name for juji nage.
+
+Videos, Iwama:
+- [katate dori ude kime nage](https://www.youtube.com/watch?v=kz1xOrzNa2o) (@HaraKai)
+- [tsuki ude kime nage](https://www.youtube.com/watch?v=WJhJXySlHY8) (@HaraKai)
+- [yokomen uchi ude kime nage](https://www.youtube.com/watch?v=iADykO6fDYU) (@HaraKai)
+- [suwari waza shomen uchi ude kime nage](https://www.youtube.com/watch?v=Jk5bq1rtDII) (@HaraKai)
+- [suwari waza yokomen uchi ude kime nage](https://www.youtube.com/watch?v=CcEckjqAb_I) (@HaraKai)
+- [suwari waza kosa dori ude kime nage](https://www.youtube.com/watch?v=Y77lduOZRpo) (@HaraKai)
+- [tanken dori, tsuki, ude kime nage](https://www.youtube.com/watch?v=0Gmw21OeMYc) (@HaraKai)
+- [jo dori, gyaku hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=uupD6eijfZQ) (@HaraKai)
+- [jo dori, ai hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=hkUJPumCcBA) (@HaraKai)
+- [ryo muna dori ude kime nage](https://www.youtube.com/watch?v=i7fnkC4Zf2Y) (@AikidoTakemusu)
+- [kubi shime ude kime nage](https://www.youtube.com/watch?v=wVpNs7iqG18) (@AikidoTakemusu)
 
 Videos, Other styles:
 - [How to Do Udekime Nage](https://www.youtube.com/watch?v=tpkrD9hxiJE&list=PL970B7BDB368DB950&index=14) (@howcast)
@@ -1169,6 +1197,9 @@ Key points:
 
 Videos, Iwama:
 - [suwari waza techniques](https://www.youtube.com/watch?v=mCWiFPE3DRI) (@usdc.rokasleo)
+- [suwari waza shomen uchi ude kime nage](https://www.youtube.com/watch?v=Jk5bq1rtDII) (@HaraKai)
+- [suwari waza yokomen uchi ude kime nage](https://www.youtube.com/watch?v=CcEckjqAb_I) (@HaraKai)
+- [suwari waza kosa dori ude kime nage](https://www.youtube.com/watch?v=Y77lduOZRpo) (@HaraKai)
 - [suwari waza ryote dori kokyu ho](https://www.youtube.com/watch?v=4YzDVWWrTYs) (@AikidoVirtualDojo)
 - [seiza, shikko and suwari waza kokyu ho](https://www.youtube.com/watch?v=StyOBgg6j3w) (@nickregnier1)
 - [suwari waza kokyu ho with variations, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=2yae6g48gbw) (@TakemusuAikidoNL)
@@ -1224,6 +1255,16 @@ Videos, Iwama:
 - [ushiro ryote dori kote gaeshi](https://www.youtube.com/watch?v=t7Exa69_7tQ) (@AikidoVirtualDojo)
 - [ushiro ryote dori irimi nage](https://www.youtube.com/watch?v=Qq_vDMhQyDM) (@AikidoVirtualDojo)
 - [ushiro ryotedori tenchinage](https://www.youtube.com/watch?v=8q7HvbbcgFw) (@HaraKai)
+- [ushiro kubi shime ikkyo, omote](https://www.youtube.com/watch?v=UXZ6SjIUP8k) (@AikidoVirtualDojo)
+- [ushiro kubi shime ikkyo, ura](https://www.youtube.com/watch?v=GsnPewuVrnk) (@AikidoVirtualDojo)
+- [ushiro kubi shime sankyo](https://www.youtube.com/watch?v=-tjxq9XMtMM) (@AikidoVirtualDojo)
+- [ushiro kubi shime kote gaeshi](https://www.youtube.com/watch?v=Vj1DUnU0oQI) (@AikidoVirtualDojo)
+- [ushiro kubi shime irimi nage](https://www.youtube.com/watch?v=_kcYS80cB5w) (@AikidoVirtualDojo)
+- [ushiro kubi shime kokyu nage](https://www.youtube.com/watch?v=2CCMl_CYX08) (@AikidoVirtualDojo)
+- [ushiro katate dori kubi shime ikkyo](https://www.youtube.com/watch?v=DAZ7mxoulAc) (@HaraKai)
+- [ushiro kubi shime](https://www.youtube.com/watch?v=XZ7x_rjOeoY) (@AtagoAikido)
+- [ushiro katate dori kubi shime](https://www.youtube.com/watch?v=I_7w9mf3q78) (@AtagoAikido)
+- [ushiro katate dori kubi shime, another take](https://www.youtube.com/watch?v=BuaEZ3vDMYc) (@AtagoAikido)
 
 Videos, Kai:
 - [ushiro ryokata tori kokyu nage](https://www.youtube.com/watch?v=skrXtgZeGwY) (@takemusuaikidokai7328)
@@ -1330,6 +1371,8 @@ Videos, Iwama:
 - [jo dori, Saito Sensei with Giorgio Oscari (longer)](https://www.youtube.com/watch?v=3Oq0jUj-F5Y) (@AtagoAikido)
 - [jo dori shiho nage, Saito Sensei with Giorgio Oscari](https://www.youtube.com/watch?v=WAnG4h38Ibo) (@AtagoAikido)
 - [jo dori](https://www.youtube.com/watch?v=4mn3347rq5w) (@AikidoAliveUK)
+- [jo dori, gyaku hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=uupD6eijfZQ) (@HaraKai)
+- [jo dori, ai hanmi, kokyu nage and ude kime nage](https://www.youtube.com/watch?v=hkUJPumCcBA) (@HaraKai)
 - [jo-tori tsuki ikkyo](https://www.youtube.com/watch?v=4onaG966iy0) (@AikidoVirtualDojo)
 - [jo dori juji nage](https://www.youtube.com/watch?v=5HHeSKEUXnM) (@AikidoTakemusu)
 - [jo dori kokyu nage](https://www.youtube.com/watch?v=IiU3dwFMVL0) (@AikidoTakemusu)
@@ -1353,6 +1396,7 @@ Key points:
 
 Videos, Iwama:
 - [tanto dori](https://www.youtube.com/watch?v=dGZ4ZdVkaEU) (@AikidoAliveUK)
+- [tanken dori, tsuki, ude kime nage](https://www.youtube.com/watch?v=0Gmw21OeMYc) (@HaraKai)
 - [tanto dori kote gaeshi from tsuki, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=xFZnjDnsSEU) (@TakemusuAikidoNL)
 - [tanto / tanken dori](https://www.youtube.com/watch?v=WSV4gvsoHFA) (@TAKEMUSUAIKIDO)
 - [tanto dori (i), Lewis Bernaldo de Quiros, 2023](https://www.youtube.com/watch?v=y6GWE8X66sY) (@WestCumbriaAikido)
@@ -1371,6 +1415,20 @@ Page: https://tyger.com/aikido/kubi-shime/
 Neck choke. Not on either syllabus
 
 Kubi shime is a choke from behind, as the Takemusu Iwama Aikido dictionary defines it. Morihiro Saito's Takemusu Aikido vol. 3 includes kubishime koshinage, a hip throw against it.
+
+Videos, Iwama:
+- [ushiro kubi shime ikkyo, omote](https://www.youtube.com/watch?v=UXZ6SjIUP8k) (@AikidoVirtualDojo)
+- [ushiro kubi shime ikkyo, ura](https://www.youtube.com/watch?v=GsnPewuVrnk) (@AikidoVirtualDojo)
+- [ushiro kubi shime sankyo](https://www.youtube.com/watch?v=-tjxq9XMtMM) (@AikidoVirtualDojo)
+- [ushiro kubi shime kote gaeshi](https://www.youtube.com/watch?v=Vj1DUnU0oQI) (@AikidoVirtualDojo)
+- [ushiro kubi shime irimi nage](https://www.youtube.com/watch?v=_kcYS80cB5w) (@AikidoVirtualDojo)
+- [ushiro kubi shime kokyu nage](https://www.youtube.com/watch?v=2CCMl_CYX08) (@AikidoVirtualDojo)
+- [ushiro katate dori kubi shime ikkyo](https://www.youtube.com/watch?v=DAZ7mxoulAc) (@HaraKai)
+- [kubi shime kokyu nage](https://www.youtube.com/watch?v=qWluaEkqSX8) (@AikidoTakemusu)
+- [kubi shime ude kime nage](https://www.youtube.com/watch?v=wVpNs7iqG18) (@AikidoTakemusu)
+- [ushiro kubi shime](https://www.youtube.com/watch?v=XZ7x_rjOeoY) (@AtagoAikido)
+- [ushiro katate dori kubi shime](https://www.youtube.com/watch?v=I_7w9mf3q78) (@AtagoAikido)
+- [ushiro katate dori kubi shime, another take](https://www.youtube.com/watch?v=BuaEZ3vDMYc) (@AtagoAikido)
 
 Videos, Other styles:
 - [kubi shime, 2 minute technique](https://www.youtube.com/watch?v=YLiz5bpm66E) (@AikidoCenterLA)

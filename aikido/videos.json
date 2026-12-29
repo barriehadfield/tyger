@@ -1,6 +1,6 @@
 {
  "about": "Videos filed under techniques in the Takemusu aikido video library (https://tyger.com/aikido/), with channel and style. The videos belong to their owners.",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "videos": [
   {
    "id": "lbgtIH7ZhTs",
@@ -510,6 +510,16 @@
    ]
   },
   {
+   "id": "z7rggvmQ1kU",
+   "title": "te sabaki, the role of the hand (in French)",
+   "url": "https://www.youtube.com/watch?v=z7rggvmQ1kU",
+   "channel": "@AikidoTakemusu",
+   "style": "Iwama",
+   "techniques": [
+    "te sabaki"
+   ]
+  },
+  {
    "id": "qa_FqblUxLU",
    "title": "How to Do Te Sabaki",
    "url": "https://www.youtube.com/watch?v=qa_FqblUxLU&list=PL970B7BDB368DB950&index=3",
@@ -798,6 +808,42 @@
    "style": "Iwama",
    "techniques": [
     "ikkyo"
+   ]
+  },
+  {
+   "id": "UXZ6SjIUP8k",
+   "title": "ushiro kubi shime ikkyo, omote",
+   "url": "https://www.youtube.com/watch?v=UXZ6SjIUP8k",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
+   "id": "GsnPewuVrnk",
+   "title": "ushiro kubi shime ikkyo, ura",
+   "url": "https://www.youtube.com/watch?v=GsnPewuVrnk",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
+   "id": "DAZ7mxoulAc",
+   "title": "ushiro katate dori kubi shime ikkyo",
+   "url": "https://www.youtube.com/watch?v=DAZ7mxoulAc",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "ushiro waza",
+    "kubi shime"
    ]
   },
   {
@@ -1343,6 +1389,18 @@
    "style": "Iwama",
    "techniques": [
     "sankyo"
+   ]
+  },
+  {
+   "id": "-tjxq9XMtMM",
+   "title": "ushiro kubi shime sankyo",
+   "url": "https://www.youtube.com/watch?v=-tjxq9XMtMM",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo",
+    "ushiro waza",
+    "kubi shime"
    ]
   },
   {
@@ -2123,6 +2181,18 @@
    ]
   },
   {
+   "id": "_kcYS80cB5w",
+   "title": "ushiro kubi shime irimi nage",
+   "url": "https://www.youtube.com/watch?v=_kcYS80cB5w",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "irimi nage",
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
    "id": "yfCwkw2sAMY",
    "title": "katate tori ai hanmi irimi nage",
    "url": "https://www.youtube.com/watch?v=yfCwkw2sAMY",
@@ -2428,6 +2498,18 @@
    ]
   },
   {
+   "id": "Vj1DUnU0oQI",
+   "title": "ushiro kubi shime kote gaeshi",
+   "url": "https://www.youtube.com/watch?v=Vj1DUnU0oQI",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi",
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
    "id": "SCZSMWWSK38",
    "title": "tachi-tori kote gaeshi",
    "url": "https://www.youtube.com/watch?v=SCZSMWWSK38",
@@ -2593,6 +2675,30 @@
    ]
   },
   {
+   "id": "uupD6eijfZQ",
+   "title": "jo dori, gyaku hanmi, kokyu nage and ude kime nage",
+   "url": "https://www.youtube.com/watch?v=uupD6eijfZQ",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "ude kime nage",
+    "jo dori / jo tori"
+   ]
+  },
+  {
+   "id": "hkUJPumCcBA",
+   "title": "jo dori, ai hanmi, kokyu nage and ude kime nage",
+   "url": "https://www.youtube.com/watch?v=hkUJPumCcBA",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "ude kime nage",
+    "jo dori / jo tori"
+   ]
+  },
+  {
    "id": "jIoPAoM4WJQ",
    "title": "yokomen uchi kokyu nage, Lewis Bernaldo de Quiros",
    "url": "https://www.youtube.com/watch?v=jIoPAoM4WJQ",
@@ -2660,6 +2766,29 @@
    "style": "Iwama",
    "techniques": [
     "kokyu nage"
+   ]
+  },
+  {
+   "id": "2CCMl_CYX08",
+   "title": "ushiro kubi shime kokyu nage",
+   "url": "https://www.youtube.com/watch?v=2CCMl_CYX08",
+   "channel": "@AikidoVirtualDojo",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
+   "id": "qWluaEkqSX8",
+   "title": "kubi shime kokyu nage",
+   "url": "https://www.youtube.com/watch?v=qWluaEkqSX8",
+   "channel": "@AikidoTakemusu",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "kubi shime"
    ]
   },
   {
@@ -3220,6 +3349,16 @@
    ]
   },
   {
+   "id": "uEGIfYU7TRU",
+   "title": "soft aiki otoshi",
+   "url": "https://www.youtube.com/watch?v=uEGIfYU7TRU",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "aiki otoshi"
+   ]
+  },
+  {
    "id": "BwjPId2Gq64",
    "title": "aiki otoshi, 2 minute technique",
    "url": "https://www.youtube.com/watch?v=BwjPId2Gq64",
@@ -3247,6 +3386,111 @@
    "style": "Iwama",
    "techniques": [
     "ushiro kiri otoshi / ushiro ate"
+   ]
+  },
+  {
+   "id": "_QheRruzJc8",
+   "title": "ushiro kiri otoshi",
+   "url": "https://www.youtube.com/watch?v=_QheRruzJc8",
+   "channel": "@AtagoAikido",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro kiri otoshi / ushiro ate"
+   ]
+  },
+  {
+   "id": "kz1xOrzNa2o",
+   "title": "katate dori ude kime nage",
+   "url": "https://www.youtube.com/watch?v=kz1xOrzNa2o",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage"
+   ]
+  },
+  {
+   "id": "WJhJXySlHY8",
+   "title": "tsuki ude kime nage",
+   "url": "https://www.youtube.com/watch?v=WJhJXySlHY8",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage"
+   ]
+  },
+  {
+   "id": "iADykO6fDYU",
+   "title": "yokomen uchi ude kime nage",
+   "url": "https://www.youtube.com/watch?v=iADykO6fDYU",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage"
+   ]
+  },
+  {
+   "id": "Jk5bq1rtDII",
+   "title": "suwari waza shomen uchi ude kime nage",
+   "url": "https://www.youtube.com/watch?v=Jk5bq1rtDII",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "suwari waza"
+   ]
+  },
+  {
+   "id": "CcEckjqAb_I",
+   "title": "suwari waza yokomen uchi ude kime nage",
+   "url": "https://www.youtube.com/watch?v=CcEckjqAb_I",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "suwari waza"
+   ]
+  },
+  {
+   "id": "Y77lduOZRpo",
+   "title": "suwari waza kosa dori ude kime nage",
+   "url": "https://www.youtube.com/watch?v=Y77lduOZRpo",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "suwari waza"
+   ]
+  },
+  {
+   "id": "0Gmw21OeMYc",
+   "title": "tanken dori, tsuki, ude kime nage",
+   "url": "https://www.youtube.com/watch?v=0Gmw21OeMYc",
+   "channel": "@HaraKai",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "tanken dori / tanto dori / tanto tori"
+   ]
+  },
+  {
+   "id": "i7fnkC4Zf2Y",
+   "title": "ryo muna dori ude kime nage",
+   "url": "https://www.youtube.com/watch?v=i7fnkC4Zf2Y",
+   "channel": "@AikidoTakemusu",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage"
+   ]
+  },
+  {
+   "id": "wVpNs7iqG18",
+   "title": "kubi shime ude kime nage",
+   "url": "https://www.youtube.com/watch?v=wVpNs7iqG18",
+   "channel": "@AikidoTakemusu",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "kubi shime"
    ]
   },
   {
@@ -5330,6 +5574,39 @@
    "style": "Iwama",
    "techniques": [
     "ushiro waza"
+   ]
+  },
+  {
+   "id": "XZ7x_rjOeoY",
+   "title": "ushiro kubi shime",
+   "url": "https://www.youtube.com/watch?v=XZ7x_rjOeoY",
+   "channel": "@AtagoAikido",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
+   "id": "I_7w9mf3q78",
+   "title": "ushiro katate dori kubi shime",
+   "url": "https://www.youtube.com/watch?v=I_7w9mf3q78",
+   "channel": "@AtagoAikido",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro waza",
+    "kubi shime"
+   ]
+  },
+  {
+   "id": "BuaEZ3vDMYc",
+   "title": "ushiro katate dori kubi shime, another take",
+   "url": "https://www.youtube.com/watch?v=BuaEZ3vDMYc",
+   "channel": "@AtagoAikido",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro waza",
+    "kubi shime"
    ]
   },
   {
