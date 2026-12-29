@@ -184,7 +184,6 @@ def build(path_xml, grades_xml, ref_xml, out):
 <style>{asset('page.css')}</style>
 </head>
 <body data-noembed="{noembed()}" data-unsure="{unsure()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
-<p class="vh">Takemusu aikido video library: about 775 free YouTube aikido videos sorted by technique and by grade for the TAE (Iwama) and Takemusu Aikido Kai syllabuses, with sourced notes on every technique. <a href="about/">About the library</a>.</p>
 {asset('top.html')}<div class="wrap">
 <nav class="side">{nav_html(nav)}</nav>
 <main>
