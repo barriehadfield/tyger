@@ -12,48 +12,52 @@
 
 ## Techniques
 
-- [tai sabaki](https://tyger.com/aikido/tai-sabaki/)
-- [tai no henko / tai no henka](https://tyger.com/aikido/tai-no-henko/)
-- [ukemi](https://tyger.com/aikido/ukemi/)
-- [seiza / shikko](https://tyger.com/aikido/shikko/)
-- [kokyu ho](https://tyger.com/aikido/kokyu-ho/)
-- [te sabaki](https://tyger.com/aikido/te-sabaki/)
-- [ikkyo](https://tyger.com/aikido/ikkyo/)
-- [nikkyo / nikyo](https://tyger.com/aikido/nikkyo/)
-- [sankyo](https://tyger.com/aikido/sankyo/)
-- [yonkyo](https://tyger.com/aikido/yonkyo/)
-- [gokyo](https://tyger.com/aikido/gokyo/)
-- [rokkyo / hiji kime osae / hiji shime / hiji waza](https://tyger.com/aikido/rokkyo/)
-- [shiho nage / shihonage](https://tyger.com/aikido/shiho-nage/)
-- [irimi nage](https://tyger.com/aikido/irimi-nage/)
-- [sokumen irimi nage](https://tyger.com/aikido/sokumen-irimi-nage/)
-- [kote gaeshi / kotegaeshi](https://tyger.com/aikido/kote-gaeshi/)
-- [kokyu nage](https://tyger.com/aikido/kokyu-nage/)
-- [kaiten nage](https://tyger.com/aikido/kaiten-nage/)
-- [tenchi nage](https://tyger.com/aikido/tenchi-nage/)
-- [sumi otoshi](https://tyger.com/aikido/sumi-otoshi/)
-- [koshi nage](https://tyger.com/aikido/koshi-nage/)
-- [juji nage / juji garami](https://tyger.com/aikido/juji-nage/)
-- [aiki otoshi](https://tyger.com/aikido/aiki-otoshi/)
-- [ushiro kiri otoshi / ushiro ate](https://tyger.com/aikido/ushiro-kiri-otoshi/)
-- [ude kime nage](https://tyger.com/aikido/ude-kime-nage/)
-- [ken suburi / bokken suburi](https://tyger.com/aikido/ken-suburi/)
-- [kumitachi](https://tyger.com/aikido/kumitachi/)
-- [jo suburi](https://tyger.com/aikido/jo-suburi/)
-- [31 jo kata / 13 jo kata / roku no jo](https://tyger.com/aikido/jo-kata/)
-- [kumijo / ken tai jo](https://tyger.com/aikido/kumijo/)
-- [aiki taiso](https://tyger.com/aikido/aiki-taiso/)
-- [suwari waza](https://tyger.com/aikido/suwari-waza/)
-- [hanmi handachi](https://tyger.com/aikido/hanmi-handachi/)
-- [ushiro waza](https://tyger.com/aikido/ushiro-waza/)
-- [jiyu waza / randori](https://tyger.com/aikido/jiyu-waza/)
-- [tachi dori / bokken dori / tachi tori](https://tyger.com/aikido/tachi-dori/)
-- [jo dori / jo tori](https://tyger.com/aikido/jo-dori/)
-- [tanken dori / tanto dori / tanto tori](https://tyger.com/aikido/tanto-dori/)
-- [kubi shime](https://tyger.com/aikido/kubi-shime/)
+- [tai sabaki](https://tyger.com/aikido/tai-sabaki/): Body movement: stepping and turning to blend with or evade an attack
+- [tai no henko / tai no henka](https://tyger.com/aikido/tai-no-henko/): Body change: the basic turning movement, aligning with the partner's attack
+- [ukemi](https://tyger.com/aikido/ukemi/): Receiving with the body: falling and rolling safely when you are thrown or pinned
+- [seiza / shikko](https://tyger.com/aikido/shikko/): Correct sitting, and knee walking: kneeling in seiza, and moving on the knees for suwari waza
+- [kokyu ho](https://tyger.com/aikido/kokyu-ho/): Breath method: an exercise harmonising breathing and movement, done standing from a two-hand grab (morote dori) or kneeling (suwari waza)
+- [te sabaki](https://tyger.com/aikido/te-sabaki/): Hand movement. Not on either syllabus
+- [ikkyo](https://tyger.com/aikido/ikkyo/): First teaching: the first pin, controlling the arm and taking the partner to the mat
+- [nikkyo / nikyo](https://tyger.com/aikido/nikkyo/): Second teaching: the second pin, a wrist lock
+- [sankyo](https://tyger.com/aikido/sankyo/): Third teaching: the third pin, a turning wrist control that takes the partner off balance
+- [yonkyo](https://tyger.com/aikido/yonkyo/): Fourth teaching: the fourth pin, with pressure on a nerve point in the forearm or wrist
+- [gokyo](https://tyger.com/aikido/gokyo/): Fifth teaching: the fifth pin, a variation of ikkyo with the hold reversed, often used against a knife
+- [rokkyo / hiji kime osae / hiji shime / hiji waza](https://tyger.com/aikido/rokkyo/): Sixth teaching: the sixth pin, a straight-arm control. Kai also calls it hiji shime; hiji kime osae (elbow-locking pin) is a general name
+- [shiho nage / shihonage](https://tyger.com/aikido/shiho-nage/): Four-direction throw: a throw done with a movement like a sword cut
+- [irimi nage](https://tyger.com/aikido/irimi-nage/): Entering throw: entering close and taking the partner's balance
+- [sokumen irimi nage](https://tyger.com/aikido/sokumen-irimi-nage/): Side entering throw
+- [kote gaeshi / kotegaeshi](https://tyger.com/aikido/kote-gaeshi/): Wrist turn-over: turning the partner's wrist so that they fall
+- [kokyu nage](https://tyger.com/aikido/kokyu-nage/): Breath throw: throws that use blending and timing rather than a joint lock
+- [kaiten nage](https://tyger.com/aikido/kaiten-nage/): Rotary throw: a circular throw using the partner's extended arm. In uchi kaiten nage you pass under their arm; in soto kaiten nage you come to the outside of it
+- [tenchi nage](https://tyger.com/aikido/tenchi-nage/): Heaven-and-earth throw
+- [sumi otoshi](https://tyger.com/aikido/sumi-otoshi/): Corner drop
+- [koshi nage](https://tyger.com/aikido/koshi-nage/): Hip throw: using the hips as a lever
+- [juji nage / juji garami](https://tyger.com/aikido/juji-nage/): Cross throw: the partner's arms are locked across each other. The Kai syllabus calls it juji garami (arm-entangling throw)
+- [aiki otoshi](https://tyger.com/aikido/aiki-otoshi/): Aiki drop: sweeping the partner's legs away with your arms
+- [ushiro kiri otoshi / ushiro ate](https://tyger.com/aikido/ushiro-kiri-otoshi/): Rear cutting drop. The Kai syllabus calls it ushiro ate (rear pull down)
+- [ude kime nage](https://tyger.com/aikido/ude-kime-nage/): Arm-locking throw. Not on either syllabus
+- [ken suburi / bokken suburi](https://tyger.com/aikido/ken-suburi/): Sword cuts: the basic solo exercises with the wooden sword (bokken), seven in each syllabus
+- [kumitachi](https://tyger.com/aikido/kumitachi/): Paired sword: set forms (kata) for two partners with wooden swords
+- [jo suburi](https://tyger.com/aikido/jo-suburi/): Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)
+- [31 jo kata / 13 jo kata / roku no jo](https://tyger.com/aikido/jo-kata/): Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form
+- [kumijo / ken tai jo](https://tyger.com/aikido/kumijo/): Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)
+- [aiki taiso](https://tyger.com/aikido/aiki-taiso/): Aiki exercises
+- [suwari waza](https://tyger.com/aikido/suwari-waza/): Seated techniques: both partners kneel
+- [hanmi handachi](https://tyger.com/aikido/hanmi-handachi/): Half-sitting, half-standing: you kneel while your partner attacks standing
+- [ushiro waza](https://tyger.com/aikido/ushiro-waza/): Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)
+- [jiyu waza / randori](https://tyger.com/aikido/jiyu-waza/): Free techniques: practice without a set attack or response. Later grades add more than one attacker
+- [tachi dori / bokken dori / tachi tori](https://tyger.com/aikido/tachi-dori/): Sword taking (Kai bokken dori, wooden-sword taking): taking the sword from an attacker
+- [jo dori / jo tori](https://tyger.com/aikido/jo-dori/): Staff taking: disarming an attacker's staff. The TIA syllabus lists it apart from jo nage, throwing with the staff
+- [tanken dori / tanto dori / tanto tori](https://tyger.com/aikido/tanto-dori/): Short-sword taking, or knife taking: taking the knife from an attacker
+- [kubi shime](https://tyger.com/aikido/kubi-shime/): Neck choke. Not on either syllabus
 
-## Data
+## Optional
 
-- [videos.json](https://tyger.com/aikido/videos.json): every video filed under a technique, with title, link, YouTube channel, style and techniques.
+- [videos.json](https://tyger.com/aikido/videos.json): every video filed under a technique, with title, link, YouTube channel, style, teacher where its title names them, and techniques.
+
+## Citing and licence
+
+Cite as: Takemusu aikido video library, https://tyger.com/aikido/ (the technique's own page where there is one). The site's own text and data are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the notes paraphrase the sources they number, and the videos belong to their owners.
 
 Updated 2026-12-29.

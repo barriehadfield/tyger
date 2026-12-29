@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-from .config import (CACHE, CONCEPTS, LAB_PEOPLE, SOURCES, SYNC_LOCAL, SYNC_URL, TECHNIQUES, TITLE_PEOPLE, ATTACKS,
+from .config import (SHARE_PNG, CACHE, CONCEPTS, LAB_PEOPLE, SOURCES, SYNC_LOCAL, SYNC_URL, TECHNIQUES, TITLE_PEOPLE, ATTACKS,
                      ATTACK_ALIASES, asset, load, page_js)
 from .doc import Builder, EN_NAMES, ROWS, harvest
 from .finish import finish
@@ -130,6 +130,8 @@ def site_ld():
     """schema.org data for search engines: the page as a free collection of videos."""
     return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Takemusu aikido video library",
             "url": SITE_URL, "description": SITE_DESC, "inLanguage": "en-GB", "isAccessibleForFree": True,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "hasPart": [{"@type": "WebPage", "url": SITE_URL + k + "/"} for k in ("about", "techniques", "channels")],
             "about": [{"@type": "Thing", "name": "Aikido"}, {"@type": "Thing", "name": "Iwama style aikido"},
                       {"@type": "Thing", "name": "Takemusu Aikido Kai"}]}
 
@@ -168,7 +170,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <meta property="og:title" content="Takemusu aikido video library">
 <meta property="og:description" content="{esc(SITE_DESC)}">
 <meta property="og:url" content="{SITE_URL}">
-<meta property="og:image" content="{SITE_URL}share.png">
+<meta property="og:image" content="{SITE_URL}{SHARE_PNG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Takemusu aikido video library: Iwama and Kai, by technique and grade">
@@ -182,11 +184,12 @@ def build(path_xml, grades_xml, ref_xml, out):
 <style>{asset('page.css')}</style>
 </head>
 <body data-noembed="{noembed()}" data-unsure="{unsure()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
+<p class="vh">Takemusu aikido video library: about 775 free YouTube aikido videos sorted by technique and by grade for the TAE (Iwama) and Takemusu Aikido Kai syllabuses, with sourced notes on every technique. <a href="about/">About the library</a>.</p>
 {asset('top.html')}<div class="wrap">
 <nav class="side">{nav_html(nav)}</nav>
 <main>
 {''.join(main)}
-<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it.<br><a href="about/">About the library</a> · <a href="techniques/">All techniques</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
+<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it. The site’s own text and data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, crediting the Takemusu aikido video library; videos and linked sources belong to their owners.<br><a href="about/">About the library</a> · <a href="techniques/">All techniques</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
 </main>
 </div>
 {syllabus_section(b.parts)}

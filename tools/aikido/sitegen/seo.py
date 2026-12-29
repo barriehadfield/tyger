@@ -4,13 +4,16 @@ page (llms.techniques), with a link into the library. Also videos.json (every vi
 techniques). Written by build.py after the page; listed in the sitemap and llms.txt (llms.py). Never hand-edit them.
 """
 import datetime
+import glob
 import html
 import json
 import os
 import re
 
-from .config import TECHNIQUES
-from .llms import STYLE, URL, techniques
+from . import lastmod
+from .config import ATTACK_ITEMS, SHARE_PNG, ATTACKS, SOURCES, TECHNIQUES, TITLE_PEOPLE, load, tech_for
+from .llms import LICENCE, LICENCE_URL, STYLE, URL, techniques
+from .markup import slug
 
 BRAND = "Takemusu aikido video library"
 NEW_TAB = 'target="_blank" rel="noopener noreferrer"'
@@ -33,6 +36,33 @@ nav.crumb{font-size:14px;color:var(--mute);margin-top:10px}nav.crumb a{color:var
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:13px}"""
 
 
+LICENCE_LINE = (f'The site’s own text and data are free to reuse under <a href="{LICENCE_URL}" {NEW_TAB}>{LICENCE}</a>, '
+                f'crediting the {BRAND} ({URL}); videos and linked sources belong to their owners.')
+FOOT = (f'<footer>Updated {{{{MOD}}}}. Videos are linked, not copied, and stay with their owners. Learn aikido from a qualified '
+        f'teacher. {LICENCE_LINE} <a href="{URL}">{BRAND}</a></footer>')
+
+
+def channels():
+    """{@handle: (channel title, its card on the channels page)}, from channels.json and the labels' handles."""
+    out = {}
+    for c in load("channels.json")["channels"]:
+        for lab in c["labels"]:
+            h = SOURCES["labels"].get(lab, {}).get("handle")
+            if h:
+                out.setdefault(h, (re.sub(r"[*_]", "", c["title"]), f"{URL}channels/#chan-{slug(c['labels'][0])}"))
+    return out
+
+
+CHANNELS = channels()
+PEOPLE = sorted(TITLE_PEOPLE.items(), key=lambda kv: -len(kv[0]))
+
+
+def teacher(title):
+    """A teacher named in the video's own title (title_people, longest key first), else ''."""
+    t = title.lower()
+    return next((name for k, name in PEOPLE if k in t), "")
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -49,7 +79,8 @@ def shell(url, title, desc, h1, body, crumbs, og_type="website"):
     """A plain static page: head tags for search and sharing, one h1, the site's look without its script."""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": "en-GB",
-         "isPartOf": {"@type": "WebSite", "name": BRAND, "url": URL}, "isAccessibleForFree": True},
+         "isPartOf": {"@type": "WebSite", "name": BRAND, "url": URL}, "isAccessibleForFree": True,
+         "dateModified": "{{MODISO}}", "license": LICENCE_URL},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate([(BRAND, URL)] + crumbs)]}]}
     return f"""<!DOCTYPE html>
@@ -66,7 +97,7 @@ def shell(url, title, desc, h1, body, crumbs, og_type="website"):
 <meta property="og:title" content="{esc(h1)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}share.png">
+<meta property="og:image" content="{URL}{SHARE_PNG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#333333">
 <link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
@@ -79,8 +110,7 @@ def shell(url, title, desc, h1, body, crumbs, og_type="website"):
 {NAV}
 <h1>{esc(h1)}</h1>
 {body}
-<footer>Videos are linked, not copied, and stay with their owners. Learn aikido from a qualified teacher.
-<a href="{URL}">{BRAND}</a></footer>
+{FOOT}
 </div></body>
 </html>
 """
@@ -144,8 +174,13 @@ videos are opened and marked is counted anonymously, and that can be switched of
 <h2>For language models and tools</h2>
 <ul>
 <li><a href="{URL}llms-full.txt">llms-full.txt</a>: every technique as Markdown, with notes, sources and videos.</li>
-<li><a href="{URL}videos.json">videos.json</a>: every video filed under a technique, with channel and style.</li>
+<li><a href="{URL}videos.json">videos.json</a>: every video filed under a technique, with channel, style and teacher.</li>
+<li><a href="https://tyger.com/llms.txt">llms.txt</a>: a map of the site for language models.</li>
 </ul>
+<h2>Reusing this</h2>
+<p>The site’s own text and data (the notes, names, meanings and video lists) are free to reuse under
+<a href="{LICENCE_URL}" {NEW_TAB}>{LICENCE}</a>: credit the {BRAND} and link to {URL}. The videos belong to their owners,
+and the notes paraphrase the sources they cite.</p>
 <h2>Feedback</h2>
 <p>Corrections and suggestions are welcome: <a href="mailto:barrie@tyger.com?subject=Aikido%20site%20feedback">email</a>.</p>"""
     return shell(f"{URL}about/", f"About the {BRAND}: aikido videos for Iwama and Kai",
@@ -183,32 +218,77 @@ def channels_page(page):
                  [("Video channels", f"{URL}channels/")])
 
 
+TAG = {"iw": "Iwama", "kai": "Kai", "oth": "Aikido"}
+
+
+def video_meta(st, title, handle):
+    """After a video's link: its style tag, the teacher its title names, and its channel by name (linked to its card)."""
+    who = teacher(title)
+    name, card = CHANNELS.get(handle, (handle, ""))
+    ch = (f'<a href="{card}">{esc(name)}</a>' if card else esc(name)) + (f" ({esc(handle)})" if handle and name != handle else "")
+    return (f'<span class="lbl {st}">{TAG[st]}</span>' + (f" {esc(who)}," if who else "")
+            + (f' <span class="ch">{ch}</span>' if handle else ""))
+
+
+def _attacks_by_tech():
+    names = {k: n.split(" / ")[0] for k, n, _ in ATTACKS}
+    out = {}
+    for atk, tech, *_ in ATTACK_ITEMS:
+        for k in tech_for(tech):
+            if atk in names and (names[atk], atk) not in out.setdefault(k, []):
+                out[k].append((names[atk], atk))
+    return out
+
+
+ATTACKS_BY_TECH = _attacks_by_tech()
+GROUP_OF = {t.key: (g, items) for g, items in TECHNIQUES for t in items}
+INDEXED = set()  # filled by write(): the technique pages with videos, the only ones worth linking
+
+
+def related(key):
+    """Links from a technique page: the attacks the Index by attack files it under, and the other techniques in its group."""
+    out = ""
+    atks = ATTACKS_BY_TECH.get(key, [])
+    if atks:
+        out += ("<h2>Attacks</h2><p>In the library’s Index by attack under: " + ", ".join(
+            f'<a href="{URL}#attack-{a}">{esc(n)}</a>' for n, a in atks) + ".</p>")
+    g, items = GROUP_OF.get(key, ("", []))
+    others = [t for t in items if t.key != key and t.key in INDEXED]
+    if others:
+        out += (f"<h2>More in {esc(g.split(':')[0])}</h2><p>" + " · ".join(
+            f'<a href="{URL}{t.key}/">{esc(t.names[0][0])}</a>' for t in others) + "</p>")
+    return out
+
+
 def page_for(key, names, mean, summ, points, vids):
     first = names.split(" / ")[0]
     title = f"{first[:1].upper() + first[1:]}: aikido videos, Iwama and Kai | {BRAND}"
     n = sum(len(v) for v in vids.values())
-    desc = cut(f"{mean}. {n} videos of {first} from Iwama, Kai and other aikido styles, with notes and their sources.", 155)
+    tail = f" {n} videos, Iwama, Kai and other styles, with sourced notes."
+    desc = cut(mean.rstrip("."), 155 - len(tail) - 1) + "." + tail
     url = f"{URL}{key}/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": "en-GB",
-         "isPartOf": {"@type": "WebSite", "name": BRAND, "url": URL}, "isAccessibleForFree": True},
+         "isPartOf": {"@type": "WebSite", "name": BRAND, "url": URL}, "isAccessibleForFree": True,
+         "dateModified": "{{MODISO}}", "license": LICENCE_URL},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": BRAND, "item": URL},
             {"@type": "ListItem", "position": 2, "name": names, "item": url}]}]}
-    srcs = sorted({r for _, refs in points for r in refs})
-    notes = "".join(f"<p>{esc(p)}</p>" for p in summ)
+    srcs = sorted({r for _, refs in summ + points for r in refs})
+    cites = lambda refs: ('<span class="cite">' + " ".join(f'[<a href="{esc(u)}" {NEW_TAB}>{k}</a>]' for k, _, u in refs)
+                          + "</span>") if refs else ""
+    notes = ("<p>" + " ".join(f"{esc(t)} {cites(refs)}" for t, refs in summ) + "</p>") if summ else ""
     if points:
-        notes += "<h3>Key points</h3><ul>" + "".join(
-            f'<li>{esc(pt)} <span class="cite">' + " ".join(f'[<a href="{esc(u)}" {NEW_TAB}>{k}</a>]' for k, _, u in refs)
-            + "</span></li>" for pt, refs in points) + "</ul>"
+        notes += "<h3>Key points</h3><ul>" + "".join(f"<li>{esc(pt)} {cites(refs)}</li>" for pt, refs in points) + "</ul>"
+    if srcs:
         notes += '<p class="cite">Sources: ' + "; ".join(
             f'[{k}] <a href="{esc(u)}" {NEW_TAB}>{esc(t)}</a>' for k, t, u in srcs) + "</p>"
     lists = ""
     for st in ("iw", "kai", "oth"):
         if vids.get(st):
             lists += f'<h2 class="{st}">{STYLE[st]} <span class="n">({len(vids[st])})</span></h2><ul>' + "".join(
-                f'<li><a href="{esc(u)}" {NEW_TAB}>{esc(t)}</a>' + (f' <span class="ch">{esc(c)}</span>' if c else "") + "</li>"
-                for t, c, u in vids[st]) + "</ul>"
+                f'<li><a href="{esc(u)}" {NEW_TAB}>{esc(t)}</a> {video_meta(st, t, c)}</li>' for t, c, u in vids[st]) + "</ul>"
+    lists += related(key)
     # a technique with no videos yet is a thin page: kept for links, but not indexed and not in the sitemap
     robots = '' if n else '<meta name="robots" content="noindex">\n'
     return f"""<!DOCTYPE html>
@@ -225,7 +305,7 @@ def page_for(key, names, mean, summ, points, vids):
 <meta property="og:title" content="{esc(names)}: aikido videos and notes">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}share.png">
+<meta property="og:image" content="{URL}{SHARE_PNG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#333333">
 <link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FFA500'/></svg>" rel="icon" type="image/svg+xml">
@@ -241,11 +321,32 @@ def page_for(key, names, mean, summ, points, vids):
 <p><a class="go" href="{URL}#tech-{key}">Watch in the library ›</a></p>
 {('<h2>About ' + esc(first) + '</h2>' + notes) if notes else ''}
 {lists}
-<footer>Videos are linked, not copied, and stay with their owners. Learn aikido from a qualified teacher.
-<a href="{URL}">{BRAND}</a></footer>
+{FOOT}
 </div></body>
 </html>
 """
+
+
+def yt_cache():
+    """{YouTube id: (real title, length)} from the local channel and meta caches (.cache/, not committed), where known."""
+    out = {}
+    base = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".cache")
+    for f in glob.glob(os.path.join(base, "channels", "*.json")):
+        try:
+            for k, v in json.load(open(f, encoding="utf-8")).get("videos", {}).items():
+                out[k] = (v.get("t", ""), v.get("len", ""))
+        except (ValueError, OSError):
+            pass
+    for f in glob.glob(os.path.join(base, "meta", "*.json")):
+        try:
+            m = json.load(open(f, encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        k = os.path.basename(f)[:-5]
+        sec = m.get("len") or 0
+        out[k] = (m.get("title") or out.get(k, ("", ""))[0],
+                  f"{sec // 60}:{sec % 60:02d}" if sec else out.get(k, ("", ""))[1])
+    return out
 
 
 def write(out_html):
@@ -253,29 +354,45 @@ def write(out_html):
     root = os.path.dirname(out_html)
     keys = re.findall(r'<h3 id="tech-([^"]+)"', page[page.find('id="techniques"'):])
     techs = techniques(page)
-    written, videos = [], {}
+    INDEXED.update(k for k, t in zip(keys, techs) if any(t[4].values()))
+    written, videos, yt = [], {}, yt_cache()
     for key, (names, mean, summ, points, vids) in zip(keys, techs):
         d = os.path.join(root, key)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page_for(key, names, mean, summ, points, vids))
-        if any(vids.values()):
-            written.append((key, names))
+            f.write(lastmod.stamp(key, page_for(key, names, mean, summ, points, vids)))
+        if key in INDEXED:
+            written.append((key, names, mean))
         for st, vs in vids.items():
             for t, c, u in vs:
                 vid = re.search(r"v=([\w-]{11})", u)
                 if not vid:
                     continue
-                e = videos.setdefault(vid.group(1), {"title": t, "url": u, "channel": c, "style": STYLE[st], "techniques": []})
+                k = vid.group(1)
+                e = videos.get(k)
+                if not e:
+                    real, length = yt.get(k, ("", ""))
+                    name, card = CHANNELS.get(c, (c, ""))
+                    e = videos[k] = {"title": t, "youtube_title": real or None, "length": length or None,
+                                     "url": u, "channel": name, "channel_handle": c or None,
+                                     "channel_url": f"https://www.youtube.com/{c}" if c.startswith("@") else None,
+                                     "channel_card": card or None, "style": TAG[st], "teacher": teacher(real or t) or None,
+                                     "techniques": [], "pages": []}
                 e["techniques"].append(names)
+                e["pages"].append(f"{URL}{key}/")
     for name, html_ in (("about", about_page(page, techs, keys)), ("techniques", techniques_page(techs, keys)),
                         ("channels", channels_page(page))):
         os.makedirs(os.path.join(root, name), exist_ok=True)
         with open(os.path.join(root, name, "index.html"), "w", encoding="utf-8") as f:
-            f.write(html_)
-    written = [("about", "About the library"), ("techniques", "All techniques"), ("channels", "Video channels")] + written
+            f.write(lastmod.stamp(name, html_))
+    written = [("about", "About the library", ""), ("techniques", "All techniques", ""),
+               ("channels", "Video channels", "")] + written
     with open(os.path.join(root, "videos.json"), "w", encoding="utf-8") as f:
-        json.dump({"about": f"Videos filed under techniques in the {BRAND} ({URL}), with channel and style. "
-                            "The videos belong to their owners.", "updated": datetime.date.today().isoformat(),
-                   "videos": [dict(id=k, **v) for k, v in videos.items()]}, f, ensure_ascii=False, indent=1)
+        json.dump({"about": f"Videos filed under techniques in the {BRAND} ({URL}), with title, channel, style "
+                            "(Iwama, Kai or Aikido for other lines), the teacher where the video's own title names them, "
+                            "and the techniques and pages each is filed under. The videos belong to their owners.",
+                   "license": f"{LICENCE} ({LICENCE_URL}) for this data; credit the {BRAND}, {URL}",
+                   "updated": datetime.date.today().isoformat(),
+                   "videos": [dict(id=k, **{a: b for a, b in v.items() if b is not None}) for k, v in videos.items()]},
+                  f, ensure_ascii=False, indent=1)
     return written

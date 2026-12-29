@@ -63,9 +63,18 @@ def tech_note(key, names=()):
         if isinstance(k, str):
             return f"<li>{lp(k)}</li>"
         text, *idx = k
-        return f'<li>{lp(text)} <span class="kps cite">[' + ", ".join(ref(i) for i in idx) + "]</span></li>"
+        return f'<li>{lp(text)} <span class="kps cite">[' + ", ".join(ref(i) for i in sorted(idx)) + "]</span></li>"
 
-    out = [f'<details class="tnote"><summary>About this technique</summary><p>{lp(n["summary"])}</p>']
+    def sentence(x):
+        """A summary sentence: plain text, or [text, source index, …] like a key point."""
+        if isinstance(x, str):
+            return lp(x)
+        text, *idx = x
+        return f'{lp(text)} <span class="kps cite">[' + ", ".join(ref(i) for i in sorted(idx)) + "]</span>"
+
+    summ = n["summary"] if isinstance(n["summary"], list) else [n["summary"]]
+    out = [f'<details class="tnote"><summary>About this technique</summary><p class="tsum">'
+           + " ".join(sentence(x) for x in summ) + "</p>"]
     if n.get("key_points"):
         out.append('<p class="kp">Key points</p><ul>' + "".join(point(k) for k in n["key_points"]) + "</ul>")
     if srcs:

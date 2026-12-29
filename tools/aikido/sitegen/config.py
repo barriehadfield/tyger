@@ -9,6 +9,8 @@ DATA = os.path.join(TOOLS, "data")
 PAGE = os.path.join(TOOLS, "page")
 CACHE = os.path.join(TOOLS, ".cache")  # helper scripts' caches (gitignored); the build reads only oembed.json
 REPO = os.path.dirname(os.path.dirname(TOOLS))
+# share.png?v=<hash>: a new address whenever the picture changes, so sites that cached the old one fetch it again.
+SHARE_PNG = "share.png?v=" + __import__("hashlib").sha1(open(os.path.join(REPO, "aikido", "share.png"), "rb").read()).hexdigest()[:8]
 OUT = os.path.join(REPO, "aikido", "index.html")
 
 # Claude Doc tab node ids -> data/<tab>.xml (legacy: refresh.py only)

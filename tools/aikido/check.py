@@ -20,7 +20,7 @@ from sitegen import config, markers  # noqa: E402
 HEAD_META = [
     '<meta name="referrer" content="no-referrer">',
     '<link rel="canonical" href="https://tyger.com/aikido/">',
-    '<meta property="og:image" content="https://tyger.com/aikido/share.png">',
+    f'<meta property="og:image" content="https://tyger.com/aikido/{config.SHARE_PNG}">',
     '<meta name="twitter:card" content="summary_large_image">',
 ]
 

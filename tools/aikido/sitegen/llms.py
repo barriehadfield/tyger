@@ -10,11 +10,21 @@ import html
 import os
 import re
 
+from . import lastmod
 from .config import REPO
 
 SITE = "https://tyger.com"
 URL = SITE + "/aikido/"
 STYLE = {"iw": "Iwama", "kai": "Kai", "oth": "Other styles"}
+LICENCE = "CC BY 4.0"
+LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
+CITE = (f"Cite as: Takemusu aikido video library, {URL} (the technique's own page where there is one). "
+        f"The site's own text and data are licensed {LICENCE} ({LICENCE_URL}); the notes paraphrase the sources they number, "
+        "and the videos belong to their owners.")
+# AI and search crawlers named one by one, each allowed in full (a named group replaces "*" for that crawler).
+BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot",
+        "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended",
+        "CCBot", "DuckAssistBot", "Meta-ExternalAgent", "MistralAI-User", "cohere-ai"]
 
 
 def text(h):
@@ -22,8 +32,14 @@ def text(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", h))).strip()
 
 
+def refs_in(h):
+    """[(n, title, url)] of the numbered source links in this HTML."""
+    return [(int(k), html.unescape(t), html.unescape(u))
+            for u, t, k in re.findall(r'<a class="sref" href="([^"]+)" title="([^"]*)"[^>]*>(\d+)</a>', h)]
+
+
 def techniques(page):
-    """[(names, meaning, summary paragraphs, [(point, [(n, title, url)])], {style: [(title, channel, url)]})]."""
+    """[(names, meaning, [(summary sentence, [(n, title, url)])], [(point, [(n, title, url)])], {style: [(title, channel, url)]})]."""
     out = []
     start = page.find('id="techniques"')
     heads = list(re.finditer(r'<h3 id="tech-([^"]+)"[^>]*>(.*?)</h3>', page[start:]))
@@ -38,11 +54,14 @@ def techniques(page):
         if note:
             n = note.group(1)
             body = n.split('<p class="kp">')[0]
-            summ = [text(p) for p in re.findall(r"<p>(.*?)</p>", body, re.S) if text(p)]
+            for p in re.findall(r'<p class="tsum">(.*?)</p>', body, re.S):
+                # each sentence ends with its [n] citations
+                for part in re.findall(r'(.*?)(<span class="kps cite">.*?</span>|$)', p, re.S):
+                    if text(part[0]):
+                        summ.append((text(part[0]), refs_in(part[1])))
             for li in re.findall(r"<li>(.*?)</li>", n, re.S):
-                refs = re.findall(r'<a class="sref" href="([^"]+)" title="([^"]*)"[^>]*>(\d+)</a>', li)
                 pt = text(re.sub(r'<span class="kps cite">.*?</span>', "", li))
-                points.append((pt, [(int(k), html.unescape(t), html.unescape(u)) for u, t, k in refs]))
+                points.append((pt, refs_in(li)))
         vids = {}
         table = seg[seg.find('<table class="t tech">'):] if '<table class="t tech">' in seg else ""
         for v in re.finditer(r'<span class="vid vid-(\w+)" data-u="([^"]+)"><a class="yt"[^>]*>(.*?)</a>(.*?)</span></span>', table, re.S):
@@ -60,7 +79,7 @@ def full_md(page):
          "Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by "
          "style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. "
          "Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. "
-         "Learn aikido from a qualified teacher.", "",
+         "Learn aikido from a qualified teacher.", "", CITE, "",
          "Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) "
          "(Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.", ""]
     keys = re.findall(r'<h3 id="tech-([^"]+)"', page[page.find('id="techniques"'):])
@@ -68,12 +87,14 @@ def full_md(page):
         L += [f"## {names}", "", f"Page: {URL}{key}/", ""]
         if mean:
             L += [mean, ""]
-        L += [s + "\n" for s in summ]
+        if summ:
+            L += [" ".join(st + "".join(f" [{n}]" for n, _, _ in refs) for st, refs in summ), ""]
         if points:
             L.append("Key points:")
             for pt, refs in points:
                 L.append(f"- {pt}" + "".join(f" [{n}]" for n, _, _ in refs))
-            srcs = sorted({r for _, refs in points for r in refs})
+        srcs = sorted({r for _, refs in summ + points for r in refs})
+        if srcs:
             L.append("")
             L += [f"[{n}]: {t} <{u}>" for n, t, u in srcs]
             L.append("")
@@ -88,7 +109,7 @@ def full_md(page):
 def llms_txt(pages):
     today = datetime.date.today().isoformat()
     info = {"about", "techniques", "channels"}
-    tech = "\n".join(f"- [{n}]({URL}{k}/)" for k, n in pages if k not in info)
+    tech = "\n".join(f"- [{n}]({URL}{k}/)" + (f": {m}" if m else "") for k, n, m in pages if k not in info)
     return LLMS + f"""- [About the library]({URL}about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
 - [All techniques]({URL}techniques/): every technique with its meaning and number of videos.
 - [Video channels]({URL}channels/): every YouTube channel, who runs it, its lineage and style.
@@ -97,9 +118,13 @@ def llms_txt(pages):
 
 {tech}
 
-## Data
+## Optional
 
-- [videos.json]({URL}videos.json): every video filed under a technique, with title, link, YouTube channel, style and techniques.
+- [videos.json]({URL}videos.json): every video filed under a technique, with title, link, YouTube channel, style, teacher where its title names them, and techniques.
+
+## Citing and licence
+
+{CITE}
 
 Updated {today}.
 """
@@ -119,18 +144,22 @@ LLMS = f"""# tyger.com
 def write(out_html, pages=()):
     """pages: [(technique key, names)] from seo.write(), for llms.txt and the sitemap."""
     page = open(out_html, encoding="utf-8").read()
-    today = datetime.date.today().isoformat()
+    main = lastmod.when("aikido/", page)
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS)
     files = {
         os.path.join(os.path.dirname(out_html), "llms-full.txt"): full_md(page),
         os.path.join(REPO, "llms.txt"): llms_txt(pages),
-        os.path.join(REPO, "robots.txt"): f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
+        os.path.join(REPO, "robots.txt"): ("# Everyone, search engines and AI crawlers included, is welcome to read and index the whole site.\n\n"
+                                           + robots + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"),
         os.path.join(REPO, "sitemap.xml"): ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                            f'<url><loc>{URL}</loc><lastmod>{today}</lastmod></url>\n'
-                                            + "".join(f'<url><loc>{URL}{k}/</loc><lastmod>{today}</lastmod></url>\n' for k, _ in pages)
+                                            f'<url><loc>{URL}</loc><lastmod>{main}</lastmod></url>\n'
+                                            + "".join(f'<url><loc>{URL}{k}/</loc><lastmod>{lastmod.DATES[k]}</lastmod></url>\n'
+                                                      for k, *_ in pages)
                                             + "</urlset>\n"),
     }
     for p, s in files.items():
         with open(p, "w", encoding="utf-8") as f:
             f.write(s)
+    lastmod.save()
     return files
