@@ -295,7 +295,7 @@ Who runs each channel, its lineage and style, and why it's included: researched 
 
 **Styles of single videos.** A video's tag comes from its label, except for the YouTube ids in `video_styles` in `data/sources.json` (applied by `video_styles()` in `sitegen/finish.py`, wherever the video appears). Use it for a guest teacher from another line on an Iwama or Kai channel. If a teacher's Iwama lineage can't be confirmed, tag the video `oth` (shown as Aikido). Current entries: the Aikikai California sessions and the "Around the World" sessions with unconfirmed lineage on TAE. (The Saito and Hikitsuchi side-by-side 31 jo kata stays Iwama: Barrie's call, Dec 2026.)
 
-**Video count.** The library has about 950 distinct videos (953 on 30 Dec 2026, after Aikido Auckland Seishinkan, Aikidojo Zaragoza and the Aikido Šiauliai ukemi playlist; 776 on 29 Dec; 747 on 28 Dec 2026, after the whole Aikido Šiauliai series; 743 on 27 Dec; 727 before it: 506 Iwama, 92 Kai, 129 other styles; 1,450 links, since many videos appear in several places). Say "about 950", not "over 1,800". Recount from the page: distinct `data-u` ids on `.vid` spans.
+**Video count.** The library has about 950 distinct videos (953 on 30 Dec 2026, after Aikido Auckland Seishinkan, Aikidojo Zaragoza and the Aikido Šiauliai ukemi playlist; 776 on 29 Dec; 747 on 28 Dec 2026, after the whole Aikido Šiauliai series; 743 on 27 Dec; 727 before it: 506 Iwama, 92 Kai, 129 other styles; 1,450 links, since many videos appear in several places). Say "nearly 1,000" (Barrie, 30 Dec 2026), not "over 1,800" or "about 1,000"; recount and change it if the total passes 1,000. Recount from the page: distinct `data-u` ids on `.vid` spans.
 
 | Label | Tag | Channel |
 |---|---|---|
