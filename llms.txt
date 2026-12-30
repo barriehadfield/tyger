@@ -1,10 +1,10 @@
 # tyger.com
 
-> Barrie Hadfield's site. Its main content is a free aikido video library, the Takemusu aikido video library.
+> Barrie Hadfield's site. Its main content is the Aikido video library, a free collection of aikido videos.
 
 ## Aikido video library
 
-- [Takemusu aikido video library](https://tyger.com/aikido/): nearly 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Aikido video library](https://tyger.com/aikido/): nearly 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown](https://tyger.com/aikido/llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 - [About the library](https://tyger.com/aikido/about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
 - [All techniques](https://tyger.com/aikido/techniques/): every technique with its meaning and number of videos.
@@ -58,6 +58,6 @@
 
 ## Citing and licence
 
-Cite as: Takemusu aikido video library, https://tyger.com/aikido/ (the technique's own page where there is one). The site's own text and data are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the notes paraphrase the sources they number, and the videos belong to their owners.
+Cite as: Aikido video library, https://tyger.com/aikido/ (the technique's own page where there is one). The site's own text and data are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the notes paraphrase the sources they number, and the videos belong to their owners.
 
 Updated 2026-12-30.
