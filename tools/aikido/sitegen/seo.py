@@ -166,7 +166,7 @@ Morihiro Saito’s writings, or the Takemusu Aikido Kai clubs); general sources 
 general history.</p>
 {section(page, "ref-sources-and-credits")}
 <h2>Tracking your progress</h2>
-<p>Visitors can mark each technique Aware, Learnt, Practised or Confident, and each video Watched, Favourite or Not
+<p>Visitors can mark each technique Aware, Learning, Practising or Confident, and each video Watched, Favourite or Not
 useful. Progress stays in the browser, or follows you to any device if you sign in with a name and password. Which
 videos are opened and marked is counted anonymously, and that can be switched off.</p>
 <h2>Techniques</h2>

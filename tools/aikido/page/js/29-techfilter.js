@@ -1,4 +1,4 @@
-// Filter on the Techniques tab by your own level (Barrie, Dec 2026): All, Not started, Aware, Learnt, Practised,
+// Filter on the Techniques tab by your own level (Barrie, Dec 2026): All, Not started, Aware, Learning, Practising,
 // Confident, each with its count. It filters the whole Techniques tab: the other techniques' cards, their chips and any
 // group left empty, and in the Index by attack the other techniques' rows, any attack left with none (and its chip),
 // and any attack group left empty (attackFilter). Remembered in this browser (aikido-tech-filter). A jump to a hidden technique (search, menu, a

@@ -285,7 +285,7 @@ var paintProg = (function () {
           'p',
           'prog-empty',
           filter === 'all'
-            ? 'Nothing started yet. Mark any technique or item Aware, Learnt, Practised or Confident and it appears here, dated.'
+            ? 'Nothing started yet. Mark any technique or item Aware, Learning, Practising or Confident and it appears here, dated.'
             : 'Nothing at ' + LVNAME[filter] + ' yet.'
         )
       );

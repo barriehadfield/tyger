@@ -1,23 +1,23 @@
 // Levels: each technique (aikido-chk-tech-<key>) and each item with its own key (aikido-chk-<key>) is at a level:
-// '0' not started, 'a' Aware, '1' Learnt, '2' Practised, '3' Confident (a tick from before levels, '1', reads as Learnt).
+// '0' not started, 'a' Aware, '1' Learning, '2' Practising, '3' Confident (a tick from before levels, '1', reads as Learning).
 // Items about techniques (data-techs) share their techniques' levels: setting one sets them all, and the item shows
 // the lowest. Every change goes through setLevel(), which also writes the diary (LOG) for the Progress tab.
-// The page's checkboxes stay as hidden records of each item (checked = at least Learnt); the three-level control
+// The page's checkboxes stay as hidden records of each item (checked = at least Learning); the three-level control
 // (.lvl) is added after each one at load (lvlize) and drawn by paint().
 var TK = 'aikido-chk-tech-',
   T = function (el) {
     return el.dataset.techs.split(' ');
   },
-  LVNAME = ['Not started', 'Aware', 'Learnt', 'Practised', 'Confident'],
+  LVNAME = ['Not started', 'Aware', 'Learning', 'Practising', 'Confident'],
   NLV = 4,
-  // stored as: Aware 'a', Learnt '1', Practised '2', Confident '3' (Aware came later, so older values keep their meaning)
+  // stored as: Aware 'a', Learning '1', Practising '2', Confident '3' (Aware came later, so older values keep their meaning)
   LVCODE = ['0', 'a', '1', '2', '3'],
   DAY = 864e5;
 function lvk(k) {
   var i = LVCODE.indexOf(store.get(k));
   return i > 0 ? i : 0;
 }
-// diary entries keep their levels as written: 0-3 before Aware (1 Learnt … 3 Confident), 10-14 since (10 + level)
+// diary entries keep their levels as written: 0-3 before Aware (1 Learning … 3 Confident), 10-14 since (10 + level)
 function logLv(x) {
   return x >= 10 ? x - 10 : x > 0 ? x + 1 : 0;
 }
@@ -202,7 +202,7 @@ function paint() {
     b.textContent = d + ' of ' + t;
     e.appendChild(b);
   });
-  // the count at each level, in its colour: " · 2 Aware · 1 Learnt …"
+  // the count at each level, in its colour: " · 2 Aware · 1 Learning …"
   document.querySelectorAll('.tally-lv').forEach(function (e) {
     e.textContent = '';
     [1, 2, 3, 4].forEach(function (l) {
@@ -231,7 +231,7 @@ document.querySelectorAll('input[data-techs]').forEach(function (c) {
 document.querySelectorAll('input[data-techs], input[data-key]').forEach(function (c) {
   lvlize(c, !!c.closest('.happy'));
 });
-// once per browser: every tick made before levels goes into the diary as Learnt, on the date it was ticked
+// once per browser: every tick made before levels goes into the diary as Learning, on the date it was ticked
 if (!store.get(LOG)) {
   var ts0 = jget(TS) || {},
     l0 = [];

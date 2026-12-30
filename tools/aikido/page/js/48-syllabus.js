@@ -93,7 +93,7 @@ function ytId(u) {
 // ticked count per grade, a progress line under each pill, and videos watched per card
 function paintSyl() {
   if (!SYLL) return;
-  // how many of these items have reached each level: [aware or above, learnt or above, practised or above, confident]
+  // how many of these items have reached each level: [aware or above, learning or above, practising or above, confident]
   function counts(box) {
     var n = [0, 0, 0, 0],
       all = box.querySelectorAll('input.lvl-in');

@@ -279,7 +279,7 @@ ul.links{list-style:none;padding:0;max-width:760px}ul.links li{margin:0 0 14px}u
 .syl-pills button:hover{background:#3c3c3c}
 .syl-pills button.on{background:rgba(255,165,0,.16);border-color:var(--or)}.syl-pills button.on b{color:var(--or)}
 /* progress: a separate line under each pill, not part of it */
-/* progress under each pill: three lines, learnt / practised / confident, each the share of the stage at that level or above */
+/* progress under each pill: three lines, learning / practising / confident, each the share of the stage at that level or above */
 .syl-ps{position:absolute;left:14px;right:14px;bottom:-21px;height:18px;display:grid;grid-template-rows:3px 3px 3px 3px;row-gap:2px;background:linear-gradient(var(--line) 0 3px,transparent 3px 5px,var(--line) 5px 8px,transparent 8px 10px,var(--line) 10px 13px,transparent 13px 15px,var(--line) 15px 18px)}
 .syl-p{display:block;height:3px;border-radius:2px;width:0}.syl-p.p2{background:var(--l2)}.syl-p.p3{background:var(--l3)}.syl-p.p4{background:var(--l4)}
 .syl-pills button.done{border-color:#4d7a51}.syl-pills button.done b::after{content:' \2713';color:#8fd694}
@@ -342,7 +342,7 @@ details.fold[open]>summary::before{transform:rotate(90deg)}
 details.fold>summary h2{margin:10px 0}
 details.fold>summary:hover h2{color:var(--or)}
 
-/* levels: Learnt, Practised, Confident. The control (.lvl) follows each item's hidden checkbox (input.lvl-in).
+/* levels: Learning, Practising, Confident. The control (.lvl) follows each item's hidden checkbox (input.lvl-in).
    Compact: three dots, filled up to the level in its colour. Big (techniques, dialog): three labelled segments. */
 input.lvl-in{display:none!important}
 .lvl{display:inline-flex;align-items:center;flex:none;vertical-align:middle}
@@ -829,7 +829,7 @@ body.syl-unset #syllabus .syl-pills,body.syl-unset #syllabus .syl-stage{display:
 
 <section id="help-techniques">
 <h2>Techniques</h2>
-<p>The Techniques tab has a card per technique: how far you've got, one mark per video (a dim ▸ not yet viewed, a bright ▸ viewed, or your mark), how many are left to watch, and <span class="help-b hb">▶ Watch</span>, which opens the first video you haven't viewed, recommended ones first (<b>Watch again</b> once you've seen them all). The buttons above the cards show only the techniques at one level (Not started, Aware, Learnt, Practised or Confident), or All, in the cards and in the Index by attack. Below the techniques is the Index by attack. More videos by topic, Reference, Links, Sources and credits and Video channels are at the end of this About page.</p>
+<p>The Techniques tab has a card per technique: how far you've got, one mark per video (a dim ▸ not yet viewed, a bright ▸ viewed, or your mark), how many are left to watch, and <span class="help-b hb">▶ Watch</span>, which opens the first video you haven't viewed, recommended ones first (<b>Watch again</b> once you've seen them all). The buttons above the cards show only the techniques at one level (Not started, Aware, Learning, Practising or Confident), or All, in the cards and in the Index by attack. Below the techniques is the Index by attack. More videos by topic, Reference, Links, Sources and credits and Video channels are at the end of this About page.</p>
 <p>Name colours say who uses a name: <span class="niw">orange</span> the TAE syllabus or an Iwama source, <span class="nkai">teal</span> the Kai syllabus or club, <span class="noth">purple</span> neither <span class="cite">(Source: <a href="https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf" target="_blank" rel="noopener noreferrer">TAE syllabus</a>; Kai club syllabus; <a href="https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf" target="_blank" rel="noopener noreferrer">TIA Europe syllabus</a>; <a href="https://en.wikipedia.org/wiki/Aikido_techniques" target="_blank" rel="noopener noreferrer">Wikipedia</a>; <a href="https://www.earth.northwestern.edu/public/craig/aikido/glossary.html" target="_blank" rel="noopener noreferrer">Northwestern glossary</a>)</span>.</p>
 <p>Sources are shown in smaller grey text, like this: <span class="cite">(Source: …)</span>. In a technique's notes, a number such as [1] links to the source listed under them.</p>
 </section>
@@ -846,7 +846,7 @@ body.syl-unset #syllabus .syl-pills,body.syl-unset #syllabus .syl-stage{display:
 
 <section id="help-levels">
 <h2>Your progress</h2>
-<p>Mark how well you know each technique with the four dots: <b class="l1">Aware</b>, <b class="l2">Learnt</b>, <b class="l3">Practised</b>, <b class="l4">Confident</b>. Click the one you're at to step back one. It's the same wherever the technique appears.</p>
+<p>Mark how well you know each technique with the four dots: <b class="l1">Aware</b>, <b class="l2">Learning</b>, <b class="l3">Practising</b>, <b class="l4">Confident</b>. Click the one you're at to step back one. It's the same wherever the technique appears.</p>
 <p>The Progress tab lists every technique and item you've marked, with the date it got there, and keeps a history of every change. Its Videos half lists the videos you've marked or viewed. The site never moves you back by itself.</p>
 </section>
 
@@ -1152,25 +1152,25 @@ var SHARE_URL = 'https://tyger.com/aikido/';
 })();
 
 // Levels: each technique (aikido-chk-tech-<key>) and each item with its own key (aikido-chk-<key>) is at a level:
-// '0' not started, 'a' Aware, '1' Learnt, '2' Practised, '3' Confident (a tick from before levels, '1', reads as Learnt).
+// '0' not started, 'a' Aware, '1' Learning, '2' Practising, '3' Confident (a tick from before levels, '1', reads as Learning).
 // Items about techniques (data-techs) share their techniques' levels: setting one sets them all, and the item shows
 // the lowest. Every change goes through setLevel(), which also writes the diary (LOG) for the Progress tab.
-// The page's checkboxes stay as hidden records of each item (checked = at least Learnt); the three-level control
+// The page's checkboxes stay as hidden records of each item (checked = at least Learning); the three-level control
 // (.lvl) is added after each one at load (lvlize) and drawn by paint().
 var TK = 'aikido-chk-tech-',
   T = function (el) {
     return el.dataset.techs.split(' ');
   },
-  LVNAME = ['Not started', 'Aware', 'Learnt', 'Practised', 'Confident'],
+  LVNAME = ['Not started', 'Aware', 'Learning', 'Practising', 'Confident'],
   NLV = 4,
-  // stored as: Aware 'a', Learnt '1', Practised '2', Confident '3' (Aware came later, so older values keep their meaning)
+  // stored as: Aware 'a', Learning '1', Practising '2', Confident '3' (Aware came later, so older values keep their meaning)
   LVCODE = ['0', 'a', '1', '2', '3'],
   DAY = 864e5;
 function lvk(k) {
   var i = LVCODE.indexOf(store.get(k));
   return i > 0 ? i : 0;
 }
-// diary entries keep their levels as written: 0-3 before Aware (1 Learnt … 3 Confident), 10-14 since (10 + level)
+// diary entries keep their levels as written: 0-3 before Aware (1 Learning … 3 Confident), 10-14 since (10 + level)
 function logLv(x) {
   return x >= 10 ? x - 10 : x > 0 ? x + 1 : 0;
 }
@@ -1355,7 +1355,7 @@ function paint() {
     b.textContent = d + ' of ' + t;
     e.appendChild(b);
   });
-  // the count at each level, in its colour: " · 2 Aware · 1 Learnt …"
+  // the count at each level, in its colour: " · 2 Aware · 1 Learning …"
   document.querySelectorAll('.tally-lv').forEach(function (e) {
     e.textContent = '';
     [1, 2, 3, 4].forEach(function (l) {
@@ -1384,7 +1384,7 @@ document.querySelectorAll('input[data-techs]').forEach(function (c) {
 document.querySelectorAll('input[data-techs], input[data-key]').forEach(function (c) {
   lvlize(c, !!c.closest('.happy'));
 });
-// once per browser: every tick made before levels goes into the diary as Learnt, on the date it was ticked
+// once per browser: every tick made before levels goes into the diary as Learning, on the date it was ticked
 if (!store.get(LOG)) {
   var ts0 = jget(TS) || {},
     l0 = [];
@@ -1828,7 +1828,7 @@ function paintCards() {
 }
 paintCards();
 
-// Filter on the Techniques tab by your own level (Barrie, Dec 2026): All, Not started, Aware, Learnt, Practised,
+// Filter on the Techniques tab by your own level (Barrie, Dec 2026): All, Not started, Aware, Learning, Practising,
 // Confident, each with its count. It filters the whole Techniques tab: the other techniques' cards, their chips and any
 // group left empty, and in the Index by attack the other techniques' rows, any attack left with none (and its chip),
 // and any attack group left empty (attackFilter). Remembered in this browser (aikido-tech-filter). A jump to a hidden technique (search, menu, a
@@ -2389,7 +2389,7 @@ function ytId(u) {
 // ticked count per grade, a progress line under each pill, and videos watched per card
 function paintSyl() {
   if (!SYLL) return;
-  // how many of these items have reached each level: [aware or above, learnt or above, practised or above, confident]
+  // how many of these items have reached each level: [aware or above, learning or above, practising or above, confident]
   function counts(box) {
     var n = [0, 0, 0, 0],
       all = box.querySelectorAll('input.lvl-in');
@@ -2879,7 +2879,7 @@ var paintProg = (function () {
           'p',
           'prog-empty',
           filter === 'all'
-            ? 'Nothing started yet. Mark any technique or item Aware, Learnt, Practised or Confident and it appears here, dated.'
+            ? 'Nothing started yet. Mark any technique or item Aware, Learning, Practising or Confident and it appears here, dated.'
             : 'Nothing at ' + LVNAME[filter] + ' yet.'
         )
       );

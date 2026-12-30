@@ -131,7 +131,7 @@ async function checkVideoProgress(b) {
     localStorage.setItem('aikido-vid-zzzzzzzzzzz', 'x'); ts['aikido-vid-zzzzzzzzzzz'] = Date.now(); localStorage.setItem('aikido-sync-ts', JSON.stringify(ts)); });
   await pg.reload(); await pg.click('.tabsw button[data-tab=prog]'); await pg.click('.prog-tile.vt-w');
   const gone = await pg.evaluate(() => ({ x: document.querySelector('.prog-tile.vt-x .n').textContent, w: document.querySelector('.prog-tile.vt-w .n').textContent,
-    where: [...document.querySelectorAll('.prog-vids .where')].map((e) => e.textContent).filter((t) => /Learnt|Aware|Practised|Confident|happy|yes/.test(t)) }));
+    where: [...document.querySelectorAll('.prog-vids .where')].map((e) => e.textContent).filter((t) => /Learning|Aware|Practising|Confident|happy|yes/.test(t)) }));
   if (gone.x !== '0' || gone.w !== '13' || gone.where.length) fail(`progress videos: removed videos counted, or level text in rows ${JSON.stringify(gone)}`);
   await pg.context().close();
   return 'videos in progress';
@@ -181,7 +181,7 @@ async function checkTechFilter(b) {
   const counts = await pg.evaluate(() => [...document.querySelectorAll('.lvf button')].map((x) => x.dataset.f + '=' + x.lastChild.textContent).join(' '));
   if (!/^all=\d+ 0=\d+ 1=1 2=2 3=0 4=0$/.test(counts)) fail(`level filter: wrong counts ${counts}`);
   await pg.click('.lvf button[data-f="2"]'); await pg.waitForTimeout(200);
-  if ((await shown()) !== 'ikkyo kote-gaeshi') fail(`level filter: Learnt shows ${await shown()}`);
+  if ((await shown()) !== 'ikkyo kote-gaeshi') fail(`level filter: Learning shows ${await shown()}`);
   const extra = await pg.evaluate(() => ({ chips: [...document.querySelectorAll('#techniques .chips .tk')].filter((c) => c.offsetParent).length,
     groups: [...document.querySelectorAll('#techniques h2[id^="tech-"]')].filter((g) => g.offsetParent).length }));
   if (extra.chips !== 2 || extra.groups !== 2) fail(`level filter: chips or group headings left showing ${JSON.stringify(extra)}`);
@@ -248,7 +248,7 @@ async function checkCards(b) {
   await lv(pg.locator('#vd .happy input'), 3);
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
   s1 = await st();
-  if (s1.icons[1] !== 's' || s1.left !== `${nv - 2} to watch` || s1.sub !== '2 viewed \u00b7 1 favourite' || s1.lv !== 'Practised') fail(`cards: card did not follow the window ${JSON.stringify(s1)}`);
+  if (s1.icons[1] !== 's' || s1.left !== `${nv - 2} to watch` || s1.sub !== '2 viewed \u00b7 1 favourite' || s1.lv !== 'Practising') fail(`cards: card did not follow the window ${JSON.stringify(s1)}`);
   // all viewed: Watch again, which opens the favourite
   await pg.evaluate(() => { const ts = JSON.parse(localStorage.getItem('aikido-sync-ts') || '{}');
     document.querySelectorAll('#tech-ikkyo ~ .tw .vid[data-u]').forEach((v, i) => { const id = /v=([\w-]{11})/.exec(v.dataset.u)[1]; if (!localStorage.getItem('aikido-seen-' + id)) { localStorage.setItem('aikido-seen-' + id, 'v'); ts['aikido-seen-' + id] = Date.now() - 864e5 * (i + 1); } });
@@ -849,7 +849,7 @@ async function checkUnsure(b) {
 }
 
 // Sign-in and sync between two browsers, against a fake sync service (never the live one).
-// Levels (Aware, Learnt, Practised, Confident): set, step back, multi-technique items, dates, no due-a-revisit UI,
+// Levels (Aware, Learning, Practising, Confident): set, step back, multi-technique items, dates, no due-a-revisit UI,
 // old ticks carried into the diary, pill lines and grade counts, and the Progress tab.
 async function checkLevels(b) {
   const pg = await fresh(b);
@@ -861,7 +861,7 @@ async function checkLevels(b) {
   const l0 = await log();
   if (!(l0.length === 1 && l0[0].v === 12 && l0[0].t < Date.now() - 39 * 864e5)) fail(`levels: old tick not carried into the diary ${JSON.stringify(l0)}`);
   const kg = pg.locator('#techniques .happy input[data-techs="kote-gaeshi"] ~ .lvl');
-  if (!(await kg.evaluate((e) => e.dataset.lv === '2' && /^Learnt 6 weeks ago$/.test(e.nextElementSibling.textContent)))) fail('levels: an old Learnt tick should read "Learnt 6 weeks ago"');
+  if (!(await kg.evaluate((e) => e.dataset.lv === '2' && /^Learning 6 weeks ago$/.test(e.nextElementSibling.textContent)))) fail('levels: an old Learning tick should read "Learning 6 weeks ago"');
   // no revisit reminders anywhere: no due marks, confirm buttons, Look at this again card, Due tile or tab badge
   const noDue = async (where) => {
     const d = await pg.evaluate(() => ({ els: document.querySelectorAll('.due, .lvl-ok, .prog-rev, .prog-skip, .tab-n, .prog-tile.ld').length,
@@ -874,7 +874,7 @@ async function checkLevels(b) {
   await noDue('Progress');
   await pg.click('.tabsw button[data-tab=lib]');
   const ik = pg.locator('#techniques .happy input[data-techs="ikkyo"]');
-  // stored: Aware 'a', Learnt '1', Practised '2', Confident '3'
+  // stored: Aware 'a', Learning '1', Practising '2', Confident '3'
   await lv(ik, 1); const a0 = await get('ikkyo');
   await lv(ik, 3); const a1 = await get('ikkyo');
   await lv(ik, 3); const a2 = await get('ikkyo');
@@ -899,12 +899,12 @@ async function checkLevels(b) {
   // by level, Aware first, each with the date it got there; a tile shows only its level; the full history is folded
   const pr = await pg.evaluate(() => ({ hash: location.hash, levels: [...document.querySelectorAll('.prog-lv-h b')].map((e) => e.textContent),
     first: document.querySelector('.prog-lv .prog-n')?.textContent, date: document.querySelector('.prog-lv .prog-ev .tm')?.textContent,
-    names: [...document.querySelectorAll('#progress .prog-n')].map((e) => e.textContent).filter((t) => /Learnt|Practised|Confident/.test(t)),
+    names: [...document.querySelectorAll('#progress .prog-n')].map((e) => e.textContent).filter((t) => /Learning|Practising|Confident/.test(t)),
     days: document.querySelectorAll('.prog-hist .prog-day').length }));
-  if (pr.hash !== '#progress' || pr.levels.join() !== 'Practised,Confident' || !pr.first || !/\d/.test(pr.date || '') || pr.names.length || pr.days !== 2)
+  if (pr.hash !== '#progress' || pr.levels.join() !== 'Practising,Confident' || !pr.first || !/\d/.test(pr.date || '') || pr.names.length || pr.days !== 2)
     fail(`levels: Progress tab ${JSON.stringify(pr)}`);
   await pg.click('.prog-tile.l3');
-  if ((await pg.$$eval('.prog-lv-h b', (l) => l.map((e) => e.textContent).join())) !== 'Practised') fail('levels: the Practised tile should show only Practised');
+  if ((await pg.$$eval('.prog-lv-h b', (l) => l.map((e) => e.textContent).join())) !== 'Practising') fail('levels: the Practising tile should show only Practising');
   await pg.click('.prog-tile.l3');
   await pg.locator('.prog-lv .prog-n').first().click(); await pg.waitForTimeout(300);
   if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('levels: a diary entry should open its dialog');
