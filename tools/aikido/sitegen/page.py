@@ -133,7 +133,7 @@ def tech_pages():
 
 def site_ld():
     """schema.org data for search engines: the page as a free collection of videos."""
-    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Aikido video library",
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Takemusu aikido video library",
             "url": SITE_URL, "description": SITE_DESC, "inLanguage": "en-GB", "isAccessibleForFree": True,
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "hasPart": [{"@type": "WebPage", "url": SITE_URL + k + "/"} for k in ("about", "techniques", "channels")],
@@ -166,19 +166,19 @@ def build(path_xml, grades_xml, ref_xml, out):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Aikido video library: Iwama and Kai, by technique</title>
+<title>Takemusu aikido video library: Iwama and Kai, by technique</title>
 <meta name="description" content="{esc(SITE_DESC)}">
 <link rel="canonical" href="{SITE_URL}">
 <link rel="alternate" type="text/markdown" href="{SITE_URL}llms-full.txt" title="The library as Markdown, for language models">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Aikido video library">
-<meta property="og:title" content="Aikido video library">
+<meta property="og:site_name" content="Takemusu aikido video library">
+<meta property="og:title" content="Takemusu aikido video library">
 <meta property="og:description" content="{esc(SITE_DESC)}">
 <meta property="og:url" content="{SITE_URL}">
 <meta property="og:image" content="{SITE_URL}{SHARE_PNG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aikido video library: Iwama and Kai, by technique and grade">
+<meta property="og:image:alt" content="Takemusu aikido video library: Iwama and Kai, by technique and grade">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#333333">
@@ -193,7 +193,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <nav class="side">{nav_html(nav)}</nav>
 <main>
 {''.join(main)}
-<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it. The site’s own text and data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, crediting the Aikido video library; videos and linked sources belong to their owners.<br><a href="about/">About the library</a> · <a href="techniques/">All techniques</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
+<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it. The site’s own text and data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, crediting the Takemusu aikido video library; videos and linked sources belong to their owners.<br><a href="about/">About the library</a> · <a href="techniques/">All techniques</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
 </main>
 </div>
 {syllabus_section(b.parts)}

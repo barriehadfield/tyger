@@ -1,10 +1,10 @@
-# Aikido video library
+# Takemusu aikido video library
 
 > A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-30).
 
 Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. Learn aikido from a qualified teacher.
 
-Cite as: Aikido video library, https://tyger.com/aikido/ (the technique's own page where there is one). The site's own text and data are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the notes paraphrase the sources they number, and the videos belong to their owners.
+Cite as: Takemusu aikido video library, https://tyger.com/aikido/ (the technique's own page where there is one). The site's own text and data are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the notes paraphrase the sources they number, and the videos belong to their owners.
 
 Syllabuses: [TAE Grading Syllabus, December 2025](https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf) (Iwama, 6th to 1st kyu); Takemusu Aikido Kai Norwich grading syllabus (Kai, 7th to 1st kyu), available on request from the club.
 
