@@ -15,7 +15,7 @@ from .config import ATTACK_ITEMS, SHARE_PNG, ATTACKS, SOURCES, TECHNIQUES, TITLE
 from .llms import LICENCE, LICENCE_URL, STYLE, URL, techniques
 from .markup import slug
 
-BRAND = "Takemusu aikido video library"
+BRAND = "Takemusu video library"
 NEW_TAB = 'target="_blank" rel="noopener noreferrer"'
 CSS = """:root{--bg:#2a2a2a;--ink:#ececec;--mute:#a8a8a8;--line:#444;--or:#FFA500;--kai:#5ec4b6;--oth:#b39ddb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}

@@ -18,7 +18,7 @@ URL = SITE + "/aikido/"
 STYLE = {"iw": "Iwama", "kai": "Kai", "oth": "Other styles"}
 LICENCE = "CC BY 4.0"
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
-CITE = (f"Cite as: Takemusu aikido video library, {URL} (the technique's own page where there is one). "
+CITE = (f"Cite as: Takemusu video library, {URL} (the technique's own page where there is one). "
         f"The site's own text and data are licensed {LICENCE} ({LICENCE_URL}); the notes paraphrase the sources they number, "
         "and the videos belong to their owners.")
 # AI and search crawlers named one by one, each allowed in full (a named group replaces "*" for that crawler).
@@ -73,7 +73,7 @@ def techniques(page):
 
 def full_md(page):
     today = datetime.date.today().isoformat()
-    L = ["# Takemusu aikido video library", "",
+    L = ["# Takemusu video library", "",
          f"> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: "
          f"Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: {URL} (updated {today}).", "",
          "Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by "
@@ -132,11 +132,11 @@ Updated {today}.
 
 LLMS = f"""# tyger.com
 
-> Barrie Hadfield's site. Its main content is a free aikido video library, the Takemusu aikido video library.
+> Barrie Hadfield's site. Its main content is a free aikido video library, the Takemusu video library.
 
 ## Aikido video library
 
-- [Takemusu aikido video library]({URL}): nearly 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Takemusu video library]({URL}): nearly 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown]({URL}llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 """
 
