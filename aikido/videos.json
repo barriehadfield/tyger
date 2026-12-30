@@ -55,6 +55,23 @@
    ]
   },
   {
+   "id": "bkb63kRu5WQ",
+   "title": "eight-direction body turn",
+   "youtube_title": "Eight Directional Body Turn",
+   "url": "https://www.youtube.com/watch?v=bkb63kRu5WQ",
+   "channel": "Jnr (Bristol)",
+   "channel_handle": "@jnr9870",
+   "channel_url": "https://www.youtube.com/@jnr9870",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-br",
+   "style": "Kai",
+   "techniques": [
+    "tai sabaki"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tai-sabaki/"
+   ]
+  },
+  {
    "id": "vIoTZsYmw9E",
    "title": "tai no henka, irimi tenkan, tai sabaki",
    "youtube_title": "入身転換3種類　基本練習　 Tainohenka (Irimi tankan), Taisabaki jodan and taisabaki Gedan",
@@ -91,15 +108,14 @@
    ]
   },
   {
-   "id": "bkb63kRu5WQ",
-   "title": "eight-direction body turn",
-   "youtube_title": "Eight Directional Body Turn",
-   "url": "https://www.youtube.com/watch?v=bkb63kRu5WQ",
-   "channel": "Jnr (Bristol)",
-   "channel_handle": "@jnr9870",
-   "channel_url": "https://www.youtube.com/@jnr9870",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-br",
-   "style": "Kai",
+   "id": "OQ7e-8yKfI4",
+   "title": "how to do tai sabaki",
+   "url": "https://www.youtube.com/watch?v=OQ7e-8yKfI4",
+   "channel": "How to Do Aikido (New York Aikikai)",
+   "channel_handle": "@howcast",
+   "channel_url": "https://www.youtube.com/@howcast",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
+   "style": "Aikido",
    "techniques": [
     "tai sabaki"
    ],
@@ -142,19 +158,36 @@
    ]
   },
   {
-   "id": "OQ7e-8yKfI4",
-   "title": "how to do tai sabaki",
-   "url": "https://www.youtube.com/watch?v=OQ7e-8yKfI4",
-   "channel": "How to Do Aikido (New York Aikikai)",
-   "channel_handle": "@howcast",
-   "channel_url": "https://www.youtube.com/@howcast",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
-   "style": "Aikido",
+   "id": "QguXyWqJhdY",
+   "title": "tai no henko, technique and philosophy",
+   "url": "https://www.youtube.com/watch?v=QguXyWqJhdY",
+   "channel": "Aikido Šiauliai (Rokas Leonavičius)",
+   "channel_handle": "@usdc.rokasleo",
+   "channel_url": "https://www.youtube.com/@usdc.rokasleo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
+   "style": "Iwama",
    "techniques": [
-    "tai sabaki"
+    "tai no henko / tai no henka"
    ],
    "pages": [
-    "https://tyger.com/aikido/tai-sabaki/"
+    "https://tyger.com/aikido/tai-no-henko/"
+   ]
+  },
+  {
+   "id": "q63Tl4hiNWg",
+   "title": "katate-dori tai no henko",
+   "youtube_title": "Katate-dori tai no henko - 片手取り体の変更 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=q63Tl4hiNWg",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "tai no henko / tai no henka"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tai-no-henko/"
    ]
   },
   {
@@ -178,22 +211,6 @@
    ]
   },
   {
-   "id": "QguXyWqJhdY",
-   "title": "tai no henko, technique and philosophy",
-   "url": "https://www.youtube.com/watch?v=QguXyWqJhdY",
-   "channel": "Aikido Šiauliai (Rokas Leonavičius)",
-   "channel_handle": "@usdc.rokasleo",
-   "channel_url": "https://www.youtube.com/@usdc.rokasleo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
-   "style": "Iwama",
-   "techniques": [
-    "tai no henko / tai no henka"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tai-no-henko/"
-   ]
-  },
-  {
    "id": "I8dY2RhowoU",
    "title": "tai no henko, three levels",
    "youtube_title": "TAN tai no henko, 3 levels",
@@ -202,23 +219,6 @@
    "channel_handle": "@TakemusuAikidoNL",
    "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
    "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "tai no henko / tai no henka"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tai-no-henko/"
-   ]
-  },
-  {
-   "id": "q63Tl4hiNWg",
-   "title": "katate-dori tai no henko",
-   "youtube_title": "Katate-dori tai no henko - 片手取り体の変更 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=q63Tl4hiNWg",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
    "style": "Iwama",
    "techniques": [
     "tai no henko / tai no henka"
@@ -962,23 +962,6 @@
    ]
   },
   {
-   "id": "mYcWWSfLosk",
-   "title": "backward roll and standing up",
-   "youtube_title": "How to Backward Roll &  Stand up in Aikido - The Aiki Dojo 2 Minute Technique #aikido #2minuteaikido",
-   "url": "https://www.youtube.com/watch?v=mYcWWSfLosk",
-   "channel": "Aikido Center of Los Angeles",
-   "channel_handle": "@AikidoCenterLA",
-   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
-   "style": "Aikido",
-   "techniques": [
-    "ukemi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ukemi/"
-   ]
-  },
-  {
    "id": "CQRrpGQWtoo",
    "title": "Back roll, then forward roll",
    "url": "https://www.youtube.com/watch?v=CQRrpGQWtoo",
@@ -1046,6 +1029,40 @@
    ]
   },
   {
+   "id": "mYcWWSfLosk",
+   "title": "backward roll and standing up",
+   "youtube_title": "How to Backward Roll &  Stand up in Aikido - The Aiki Dojo 2 Minute Technique #aikido #2minuteaikido",
+   "url": "https://www.youtube.com/watch?v=mYcWWSfLosk",
+   "channel": "Aikido Center of Los Angeles",
+   "channel_handle": "@AikidoCenterLA",
+   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
+   "style": "Aikido",
+   "techniques": [
+    "ukemi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ukemi/"
+   ]
+  },
+  {
+   "id": "llR8Na5uecQ",
+   "title": "how to move on the knees",
+   "youtube_title": "How to: Move on the knees (shikko) -  膝行 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=llR8Na5uecQ",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "seiza / shikko"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shikko/"
+   ]
+  },
+  {
    "id": "xIFFFSfYF14",
    "title": "shikko (knee walking)",
    "url": "https://www.youtube.com/watch?v=xIFFFSfYF14",
@@ -1096,23 +1113,6 @@
     "https://tyger.com/aikido/shikko/",
     "https://tyger.com/aikido/kokyu-ho/",
     "https://tyger.com/aikido/suwari-waza/"
-   ]
-  },
-  {
-   "id": "llR8Na5uecQ",
-   "title": "how to move on the knees",
-   "youtube_title": "How to: Move on the knees (shikko) -  膝行 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=llR8Na5uecQ",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "seiza / shikko"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shikko/"
    ]
   },
   {
@@ -3121,14 +3121,13 @@
    ]
   },
   {
-   "id": "J-erbePThn0",
-   "title": "techniques from sankyo",
-   "youtube_title": "Techniques From Sankyo - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #2minuteaikido",
-   "url": "https://www.youtube.com/watch?v=J-erbePThn0",
-   "channel": "Aikido Center of Los Angeles",
-   "channel_handle": "@AikidoCenterLA",
-   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
+   "id": "u71nroaAXnM",
+   "title": "How to Do Sankyo",
+   "url": "https://www.youtube.com/watch?v=u71nroaAXnM&list=PL970B7BDB368DB950&index=21",
+   "channel": "How to Do Aikido (New York Aikikai)",
+   "channel_handle": "@howcast",
+   "channel_url": "https://www.youtube.com/@howcast",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
    "style": "Aikido",
    "techniques": [
     "sankyo"
@@ -3138,13 +3137,14 @@
    ]
   },
   {
-   "id": "u71nroaAXnM",
-   "title": "How to Do Sankyo",
-   "url": "https://www.youtube.com/watch?v=u71nroaAXnM&list=PL970B7BDB368DB950&index=21",
-   "channel": "How to Do Aikido (New York Aikikai)",
-   "channel_handle": "@howcast",
-   "channel_url": "https://www.youtube.com/@howcast",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
+   "id": "J-erbePThn0",
+   "title": "techniques from sankyo",
+   "youtube_title": "Techniques From Sankyo - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #2minuteaikido",
+   "url": "https://www.youtube.com/watch?v=J-erbePThn0",
+   "channel": "Aikido Center of Los Angeles",
+   "channel_handle": "@AikidoCenterLA",
+   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
    "style": "Aikido",
    "techniques": [
     "sankyo"
@@ -6347,14 +6347,13 @@
    ]
   },
   {
-   "id": "9cLSeuOtcAY",
-   "title": "sumi otoshi, 2 minute technique",
-   "youtube_title": "Sumi-otoshi - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #aikidosalamancaaikikai",
-   "url": "https://www.youtube.com/watch?v=9cLSeuOtcAY",
-   "channel": "Aikido Center of Los Angeles",
-   "channel_handle": "@AikidoCenterLA",
-   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
+   "id": "ZGOtPXAPYx0",
+   "title": "Sumi otoshi",
+   "url": "https://www.youtube.com/watch?v=ZGOtPXAPYx0",
+   "channel": "How to Do Aikido (New York Aikikai)",
+   "channel_handle": "@howcast",
+   "channel_url": "https://www.youtube.com/@howcast",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
    "style": "Aikido",
    "techniques": [
     "sumi otoshi"
@@ -6364,13 +6363,14 @@
    ]
   },
   {
-   "id": "ZGOtPXAPYx0",
-   "title": "Sumi otoshi",
-   "url": "https://www.youtube.com/watch?v=ZGOtPXAPYx0",
-   "channel": "How to Do Aikido (New York Aikikai)",
-   "channel_handle": "@howcast",
-   "channel_url": "https://www.youtube.com/@howcast",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-howcast",
+   "id": "9cLSeuOtcAY",
+   "title": "sumi otoshi, 2 minute technique",
+   "youtube_title": "Sumi-otoshi - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #aikidosalamancaaikikai",
+   "url": "https://www.youtube.com/watch?v=9cLSeuOtcAY",
+   "channel": "Aikido Center of Los Angeles",
+   "channel_handle": "@AikidoCenterLA",
+   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
    "style": "Aikido",
    "techniques": [
     "sumi otoshi"
@@ -7071,6 +7071,58 @@
    ]
   },
   {
+   "id": "vs157f6dlXs",
+   "title": "zengo giri, shiho giri, happo giri, Lewis Bernaldo de Quiros",
+   "youtube_title": "aikido instruction;  buki waza, ken: zengo giri, shiho giri and happo giri",
+   "url": "https://www.youtube.com/watch?v=vs157f6dlXs",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "T40Sa6WPbpg",
+   "title": "solo bokken slicing, Michael Ormerod",
+   "youtube_title": "Solo Bokken Practice - Slicing movements - Michael Ormerod",
+   "url": "https://www.youtube.com/watch?v=T40Sa6WPbpg",
+   "channel": "Chet Valley Aikido",
+   "channel_handle": "@chetvalleyaikido",
+   "channel_url": "https://www.youtube.com/@chetvalleyaikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-cv",
+   "style": "Iwama",
+   "teacher": "Michael Ormerod",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "5yAA5oKVQgY",
+   "title": "ken suburi 1–3, instruction",
+   "youtube_title": "aikido instruction; ken suburi 1,2 and 3",
+   "url": "https://www.youtube.com/watch?v=5yAA5oKVQgY",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
    "id": "mniAbz2oIhU",
    "title": "7th suburi",
    "youtube_title": "𝗕𝗢𝗞𝗞𝗘𝗡 𝗕𝗔𝗦𝗜𝗖𝗦:  SEVENTH SUBURI with Lewis Bernaldo de Quiros 🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
@@ -7140,23 +7192,6 @@
    ]
   },
   {
-   "id": "vs157f6dlXs",
-   "title": "zengo giri, shiho giri, happo giri, Lewis Bernaldo de Quiros",
-   "youtube_title": "aikido instruction;  buki waza, ken: zengo giri, shiho giri and happo giri",
-   "url": "https://www.youtube.com/watch?v=vs157f6dlXs",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
    "id": "ecorU63651Y",
    "title": "shomen uchi cut in three levels",
    "youtube_title": "Solo Ken Practice / SHOMEN UCHI in three levels",
@@ -7184,24 +7219,6 @@
    "channel_url": "https://www.youtube.com/@chetvalleyaikido",
    "channel_card": "https://tyger.com/aikido/channels/#chan-cv",
    "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "T40Sa6WPbpg",
-   "title": "solo bokken slicing, Michael Ormerod",
-   "youtube_title": "Solo Bokken Practice - Slicing movements - Michael Ormerod",
-   "url": "https://www.youtube.com/watch?v=T40Sa6WPbpg",
-   "channel": "Chet Valley Aikido",
-   "channel_handle": "@chetvalleyaikido",
-   "channel_url": "https://www.youtube.com/@chetvalleyaikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-cv",
-   "style": "Iwama",
-   "teacher": "Michael Ormerod",
    "techniques": [
     "ken suburi / bokken suburi"
    ],
@@ -7730,23 +7747,6 @@
    "channel_handle": "@TAKEMUSUAIKIDO",
    "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
    "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "5yAA5oKVQgY",
-   "title": "ken suburi 1–3, instruction",
-   "youtube_title": "aikido instruction; ken suburi 1,2 and 3",
-   "url": "https://www.youtube.com/watch?v=5yAA5oKVQgY",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
    "style": "Iwama",
    "techniques": [
     "ken suburi / bokken suburi"

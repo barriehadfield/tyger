@@ -30,6 +30,11 @@ def noembed():
     return " ".join(sorted(k for k, v in cache.items() if v.get("channel") is None and v.get("status") in (401, 403)))
 
 
+def picks():
+    """Recommended videos (data/picks.json): a muted star after the title, and Watch opens them first."""
+    return " ".join(load("picks.json")["videos"])
+
+
 def unsure():
     """Videos whose filing is unsure (data/unsure.json): marked with a ? that copies the link."""
     return " ".join(sorted(load("unsure.json")["videos"]))
@@ -183,7 +188,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
 </head>
-<body data-noembed="{noembed()}" data-unsure="{unsure()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
+<body data-noembed="{noembed()}" data-unsure="{unsure()}" data-picks="{picks()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
 {asset('top.html')}<div class="wrap">
 <nav class="side">{nav_html(nav)}</nav>
 <main>

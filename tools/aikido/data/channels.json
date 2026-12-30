@@ -447,6 +447,30 @@
    "style": "Iwama weapons and taijutsu (Takemusu aikido), inside the Aikikai.",
    "why": "one of the fullest sets of Iwama weapon work online: the kumijo and their henka waza, ken tai jo, the awase and kumitachi, the 31 kumijo and 13 jo kata section by section, every jo and ken suburi, and short weapon-taking clips.",
    "sources": "as linked above."
+  },
+  {
+   "labels": [
+    "JPAL"
+   ],
+   "title": "Japanerd Pal",
+   "channel": "\"Japanerd Pal\" (@JapanerdPal). https://www.youtube.com/@JapanerdPal",
+   "runs": "a Japanese-language channel of short pronunciation clips.",
+   "lineage": "not an aikido channel.",
+   "style": "Japanese pronunciation, not aikido.",
+   "why": "how a native speaker says onegaishimasu, linked from Words you'll hear.",
+   "sources": "as linked above."
+  },
+  {
+   "labels": [
+    "YMK"
+   ],
+   "title": "Yonmaru Kendo",
+   "channel": "\"Yonmaru Kendo\" (@yonmaru_kendo). https://www.youtube.com/@yonmaru_kendo",
+   "runs": "a kendo channel with short clips on Japanese dojo words.",
+   "lineage": "not an aikido channel.",
+   "style": "kendo; used only for the Japanese word.",
+   "why": "how arigato gozaimashita is said, linked from Words you'll hear.",
+   "sources": "as linked above."
   }
  ]
 }

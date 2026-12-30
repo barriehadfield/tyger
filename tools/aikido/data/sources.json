@@ -352,6 +352,22 @@
    "people": "Arturo Navarro, Aikidojo Zaragoza, A.T.A.Z",
    "channel_id": "UCLuctFRzeqXedbE5dGRoqlA",
    "handle": "@ZaragozaAikidojo"
+  },
+  "JPAL": {
+   "style": "oth",
+   "youtube": [
+    "Japanerd Pal"
+   ],
+   "people": "Japanerd Pal",
+   "handle": "@JapanerdPal"
+  },
+  "YMK": {
+   "style": "oth",
+   "youtube": [
+    "Yonmaru Kendo"
+   ],
+   "people": "Yonmaru Kendo",
+   "handle": "@yonmaru_kendo"
   }
  },
  "_credit_names": "A credit written in words after a video, e.g. '(Nick Regnier)', and the label it means.",
@@ -495,6 +511,8 @@
   "_mEOk8xgdiw",
   "WPJxjCWeGIs",
   "KMD4bfSTh_4",
-  "BAL5QexxRxE"
+  "BAL5QexxRxE",
+  "AW1qoKV351Y",
+  "Y-7kmoFkGIc"
  ]
 }

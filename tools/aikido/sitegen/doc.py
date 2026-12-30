@@ -4,6 +4,7 @@ While it builds, Builder collects what other modules use (module globals, so one
 ROWDEF/EN_NAMES (glossary), ROWS (stage rows, for search and the attack index), and for the Syllabus tab
 SYL, SYL_REF, STAGES, STAGE_ROWS and Builder.parts.
 """
+import copy
 import re
 import xml.etree.ElementTree as ET
 
@@ -54,6 +55,22 @@ def harvest(ref_xml, path_xml=None):
     return add_technique_terms(g)
 
 
+def def_text(cell):
+    """A cell's plain text for a definition: without video links and the "(LABEL)" credit after them (the
+    onegaishimasu row links a pronunciation video)."""
+    c = copy.deepcopy(cell)
+    for p in c.iter("paragraph"):
+        drop = False
+        for t in list(p):
+            vid = any("youtube.com" in (l.get("href") or "") or "youtu.be" in (l.get("href") or "") for l in t.iter("link"))
+            if vid or (drop and re.fullmatch(r"\s*\([A-Za-z]+\)\s*", "".join(t.itertext()))):
+                p.remove(t)
+                drop = vid
+            else:
+                drop = False
+    return plain_text(c).strip()
+
+
 def harvest_tab(prefix, root, g, used):
     for ti, tb in enumerate(root.iter("table")):
         rows = [r for r in tb if r.tag == "row"]
@@ -66,7 +83,7 @@ def harvest_tab(prefix, root, g, used):
         termcols = [0] + ([1] if two else [])
         defcol = next((i for i, h in enumerate(heads) if h in DEF_HEADS), None)
         for ri, r in enumerate(rows[1:]):
-            cells = [plain_text(c) for c in r if c.tag == "cell"]
+            cells = [def_text(c) for c in r if c.tag == "cell"]
             if not cells or not cells[0]:
                 continue
             base = "def-" + slug(cells[0])

@@ -520,6 +520,7 @@
         t.className = 'vd-t';
         t.textContent = it.t;
         bt.appendChild(t);
+        if (isPick(it.u)) bt.classList.add('pick'); // star drawn by CSS, so the title's text stays the title
         var m = document.createElement('span');
         m.className = 'vd-m';
         m.textContent = [it.src, it.dur].filter(Boolean).join(' ');

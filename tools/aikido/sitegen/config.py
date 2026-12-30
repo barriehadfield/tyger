@@ -88,6 +88,7 @@ _traw = [t for g in _tj for t in g["techniques"]]
 FORM_KEYS = {t["key"] for t in _traw if t.get("form")}
 # technique key -> video ids shown first in their style's column, in this order ('first' in techniques.json)
 TECH_FIRST = {t["key"]: t["first"] for t in _traw if t.get("first")}
+PICKS = load("picks.json")["videos"]  # recommended videos (Barrie's favourites)
 TECH_INCLUDE = {}  # video id -> technique keys, for videos whose title and row say too little ('full', 'in sections')
 for _t in _traw:
     for _v in _t.get("include", []):

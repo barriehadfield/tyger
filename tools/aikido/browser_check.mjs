@@ -81,7 +81,7 @@ try {
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
   const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
-  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -733,6 +733,42 @@ async function checkDialogHistory(b) {
   if (!s.open) fail('history: a #video- address did not open the dialog on load');
   await pg.context().close();
   return 'dialog history';
+}
+
+// Recommended videos (data/picks.json): a muted star after every listing and in the dialog's list, first in their
+// style's column, and Watch opens one first.
+async function checkPicks(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await fakeYT(ctx);
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`picks: page error: ${e.message}`));
+  await pg.goto(url);
+  const ids = await pg.evaluate(() => (document.body.dataset.picks || '').split(' ').filter(Boolean));
+  if (!ids.length) { await ctx.close(); return 'picks (none listed)'; }
+  const r = await pg.evaluate((ids) => {
+    const P = new Set(ids), id = (v) => (v.dataset.u.match(/v=([\w-]{11})/) || [])[1];
+    const vids = [...document.querySelectorAll('.vid[data-u]')];
+    const nostar = vids.filter((v) => P.has(id(v)) && !v.querySelector(':scope > span.pick')).length;
+    const stray = vids.filter((v) => !P.has(id(v)) && v.querySelector(':scope > span.pick')).length;
+    // the first technique whose card lists a recommended video, for the Watch test
+    const h = [...document.querySelectorAll('main h3[id^="tech-"]')].find((h) =>
+      [...document.querySelectorAll(`#${h.id} ~ .tcx .vid, #${h.id} ~ .tw .vid`)].some((v) => P.has(id(v))));
+    const tech = h ? h.id.slice(5) : null;
+    return { nostar, stray, tech };
+  }, ids);
+  if (r.nostar || r.stray) fail(`picks: stars missing on ${r.nostar} listings, on ${r.stray} that aren't picks`);
+  if (!r.tech) fail('picks: no technique lists a recommended video');
+  else {
+    await pg.click(`#tech-${r.tech} ~ .tcard .tc-go`); await pg.waitForTimeout(800);
+    const v = await pg.evaluate(() => document.querySelector('#vd iframe')?.src.match(/embed\/([\w-]{11})/)?.[1]);
+    if (!ids.includes(v)) fail(`picks: Watch on ${r.tech} opened ${v}, not a recommended video`);
+    const st = await pg.locator('#vd .vd-g button.pick').count();
+    if (!st) fail('picks: no star in the video window list');
+  }
+  await ctx.close();
+  return 'recommended videos';
 }
 
 // Unsure videos: a "?" after each listing (page and dialog title); clicking it copies the link and opens nothing.

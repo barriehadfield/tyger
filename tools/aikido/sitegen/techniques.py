@@ -7,7 +7,7 @@ its techniques and replaces the markers with the tables.
 import html
 import re
 
-from .config import (FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES,
+from .config import (PICKS, FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES,
                      TECHNIQUES, handle, norm_title, techs_matching)
 from .markers import TECH, wrap
 from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_open, video_span
@@ -180,12 +180,14 @@ def fill_techniques(page):
                 if HOWCAST[n][0] not in seen[t.key]:
                     seen[t.key].add(HOWCAST[n][0])
                     f["oth"].append(howto_vid(n))
-            # videos picked to lead their column ('first' in techniques.json) in that order, then TAE's own
+            # videos picked to lead their column ('first' in techniques.json) in that order, then recommended ones, then TAE's own
             # videos, then the Aikido Šiauliai tutorials (RL; Barrie, Dec 2026), then the rest in page order
             # (sorted() is stable)
             first = TECH_FIRST.get(t.key, [])
             lead = {'data-l="TAE"': 0, 'data-l="RL"': 1}
+            # (then recommended videos, data/picks.json, ahead of TAE's)
             rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)),
+                              0 if any(f"v={x}" in v for x in PICKS) else 1,
                               next((n for k, n in lead.items() if k in v), len(lead)))
             f = {c: sorted(vs, key=rank) for c, vs in f.items()}
             f["oth"] = f["oth"][:OTH_MAX]  # other styles: at most 10 per technique (Barrie, Dec 2026)

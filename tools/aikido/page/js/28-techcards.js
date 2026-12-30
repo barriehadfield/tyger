@@ -104,7 +104,8 @@ function vwhen(v) {
   var id = vidId(v.dataset.u);
   return since(SEEN + id) || since(VS + id) || 0;
 }
-// what Watch opens: the first video neither viewed nor marked (one that plays here if possible); once all are
+// what Watch opens: the first recommended video (26-picks.js) neither viewed nor marked, else the first video neither
+// viewed nor marked (one that plays here if possible); once all are
 // viewed, a favourite, else the one viewed longest ago. Shared with the syllabus cards (48-syllabus.js).
 function pickVid(vids) {
   var plays = function (v) {
@@ -115,6 +116,9 @@ function pickVid(vids) {
     return !vstate(v);
   });
   return (
+    todo.filter(function (v) {
+      return plays(v) && isPick(v.dataset.u);
+    })[0] ||
     todo.filter(plays)[0] ||
     todo[0] ||
     vids.filter(function (v) {
