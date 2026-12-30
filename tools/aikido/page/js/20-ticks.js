@@ -216,6 +216,7 @@ function paint() {
   });
   paintVids();
   paintSyl();
+  if (typeof techFilter === 'function') techFilter(); // the level filter on the Techniques tab (29-techfilter.js)
   if (typeof paintProg === 'function') paintProg();
 }
 document.querySelectorAll('input[data-techs]').forEach(function (c) {

@@ -40,14 +40,18 @@ try {
     return [document.querySelectorAll('nav.side a').length, out];
   });
   if (off.length) fail(`nav links landing in the wrong place: ${off.slice(0, 5).join(', ')}`);
-  // Sources and credits, then Video channels, end the side menu; each entry lands on its section in <main>, which search indexes
+  // the secondary sections sit at the end of About (.xref), not in the side menu; About's "Further down" links land on
+  // each of them, and search still indexes them
+  const side = await pg.evaluate(() => [...document.querySelectorAll('nav.side a')].map((a) => a.getAttribute('href')).filter((h) => /^#(topics|ref|links|ref-sources-and-credits|ref-video-channels)$/.test(h)));
+  if (side.length) fail(`nav: secondary sections still in the side menu ${side.join(' ')}`);
+  await pg.click('#helpbtn'); await pg.waitForTimeout(200);
   const ends = await pg.evaluate(async () => {
-    const as = [...document.querySelectorAll('nav.side a')].slice(-2), out = [];
-    for (const a of as) { a.click(); await new Promise((r) => setTimeout(r, 50)); const el = document.querySelector(a.getAttribute('href'));
-      out.push([a.getAttribute('href'), !!(el && el.closest('main')), el ? Math.round(el.getBoundingClientRect().top) : null]); }
+    const out = [];
+    for (const a of document.querySelectorAll('.help-toc2 a')) { a.click(); await new Promise((r) => setTimeout(r, 80)); const el = document.querySelector(a.getAttribute('href'));
+      out.push([a.getAttribute('href'), !!(el && el.closest('#help .xref')), el ? Math.round(el.getBoundingClientRect().top) : null]); }
     return out; });
-  if (ends.map((e) => e[0]).join(' ') !== '#ref-sources-and-credits #ref-video-channels' || !ends.every((e) => e[1] && e[2] < 900))
-    fail(`nav: Sources and credits / Video channels entries ${JSON.stringify(ends)}`);
+  if (ends.map((e) => e[0]).join(' ') !== '#topics #ref #links #ref-sources-and-credits #ref-video-channels' || !ends.every((e) => e[1] && e[2] >= 0 && e[2] < 900))
+    fail(`nav: About's links to the secondary sections ${JSON.stringify(ends)}`);
   await pg.fill('#q', 'endorsed'); await pg.waitForTimeout(300);
   if (!(await pg.evaluate(() => /Sources and credits/.test(document.getElementById('dd')?.textContent || '')))) fail('search: Sources and credits text not found');
   await pg.fill('#q', ''); await pg.keyboard.press('Escape');
@@ -57,7 +61,7 @@ try {
     await pick(v);
     const r = await pg.evaluate((v) => {
       const o = v === 'iw' ? 'kai' : 'iw';
-      const main = [...document.querySelectorAll(`main .c-${o}, main .vid-${o}`)].filter((e) => e.offsetParent !== null).length;
+      const main = [...document.querySelectorAll(`main .c-${o}, main .vid-${o}, .xref .c-${o}, .xref .vid-${o}`)].filter((e) => getComputedStyle(e).display !== 'none').length; // nothing outside the Syllabus tab hides them
       const syl = [...document.querySelectorAll(`#syllabus .syl-col.c-${o}`)].filter((e) => getComputedStyle(e).display !== 'none').length;
       const mine = [...document.querySelectorAll(`#syllabus .syl-col.c-${v}`)].filter((e) => getComputedStyle(e).display !== 'none').length;
       return [main, syl, mine];
@@ -81,7 +85,7 @@ try {
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
   const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
-  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -147,6 +151,59 @@ async function checkChannel(b) {
 // a new visitor gets the welcome: Proceed only once the terms are ticked, Esc can't skip it, it doesn't come back; Help reopens it
 // Technique cards: the detail is hidden, the card shows level, one mark per video and what's left; Watch opens the
 // first unmarked video; a search hit on a hidden video opens it
+// Phones: the menu button shows on every tab; from Syllabus or Progress it switches to Techniques and opens the menu.
+async function checkMenuTabs(b) {
+  const pg = await fresh(b, 390);
+  pg.on('pageerror', (e) => fail(`menu on tabs: page error: ${e.message}`));
+  for (const t of ['syl', 'prog']) {
+    await pg.click(`.tabsw button[data-tab=${t}]`); await pg.waitForTimeout(200);
+    if (!(await pg.locator('#menu').isVisible())) { fail(`menu on tabs: no menu button on the ${t} tab`); continue; }
+    await pg.click('#menu'); await pg.waitForTimeout(400);
+    const r = await pg.evaluate(() => ({ tab: document.querySelector('.tabsw button.on')?.dataset.tab, open: document.querySelector('nav.side').classList.contains('open') }));
+    if (r.tab !== 'lib' || !r.open) fail(`menu on tabs: from ${t} the menu should open on Techniques ${JSON.stringify(r)}`);
+    await pg.click('#menu'); await pg.waitForTimeout(200);
+  }
+  await pg.context().close();
+  return 'menu from every tab';
+}
+
+// The level filter on the Techniques tab: shows only that level's techniques (chips and empty groups too), counts
+// each level, is remembered, and a menu jump to a hidden technique brings All back.
+async function checkTechFilter(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both');
+    localStorage.setItem('aikido-chk-tech-ikkyo', '1'); localStorage.setItem('aikido-chk-tech-kote-gaeshi', '1'); localStorage.setItem('aikido-chk-tech-ukemi', 'a'); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`level filter: page error: ${e.message}`));
+  await pg.goto(url + '#techniques'); await pg.waitForTimeout(300);
+  const shown = () => pg.evaluate(() => [...document.querySelectorAll('#techniques h3.tk[id^="tech-"]')].filter((h) => h.offsetParent).map((h) => h.id.slice(5)).sort().join(' '));
+  const counts = await pg.evaluate(() => [...document.querySelectorAll('.lvf button')].map((x) => x.dataset.f + '=' + x.lastChild.textContent).join(' '));
+  if (!/^all=\d+ 0=\d+ 1=1 2=2 3=0 4=0$/.test(counts)) fail(`level filter: wrong counts ${counts}`);
+  await pg.click('.lvf button[data-f="2"]'); await pg.waitForTimeout(200);
+  if ((await shown()) !== 'ikkyo kote-gaeshi') fail(`level filter: Learnt shows ${await shown()}`);
+  const extra = await pg.evaluate(() => ({ chips: [...document.querySelectorAll('#techniques .chips .tk')].filter((c) => c.offsetParent).length,
+    groups: [...document.querySelectorAll('#techniques h2[id^="tech-"]')].filter((g) => g.offsetParent).length }));
+  if (extra.chips !== 2 || extra.groups !== 2) fail(`level filter: chips or group headings left showing ${JSON.stringify(extra)}`);
+  // the Index by attack filters too: only rows for those techniques, attacks with none (and their chips) hidden
+  const att = await pg.evaluate(() => {
+    const vis = (e) => !!e.offsetParent, A = document.getElementById('attacks');
+    const rows = [...A.querySelectorAll('tbody tr')].filter(vis).map((tr) => tr.querySelector('.tk')?.dataset.techs);
+    const heads = [...A.querySelectorAll('h3[id^="attack-"]')].filter(vis);
+    const bare = heads.filter((h) => { let e = h.nextElementSibling; while (e && e.tagName !== 'H3' && e.tagName !== 'H2') { if ([...e.querySelectorAll('tbody tr')].some(vis)) return false; e = e.nextElementSibling; } return true; }).map((h) => h.id);
+    const chips = [...A.querySelectorAll('.chips a')].filter(vis).length;
+    return { rows: [...new Set(rows)].sort().join(' '), n: heads.length, bare, chips };
+  });
+  if (att.rows !== 'ikkyo kote-gaeshi' || !att.n || att.bare.length || att.chips !== att.n) fail(`level filter: Index by attack ${JSON.stringify(att)}`);
+  await pg.reload(); await pg.waitForTimeout(300);
+  if ((await shown()) !== 'ikkyo kote-gaeshi') fail('level filter: the choice was not remembered');
+  await pg.click('nav a[href="#tech-nikkyo"]'); await pg.waitForTimeout(400);
+  const r = await pg.evaluate(() => ({ f: document.querySelector('.lvf button[aria-pressed=true]')?.dataset.f, vis: !!document.getElementById('tech-nikkyo').offsetParent }));
+  if (r.f !== 'all' || !r.vis) fail(`level filter: a jump to a hidden technique should show All ${JSON.stringify(r)}`);
+  await ctx.close();
+  return 'level filter';
+}
+
 async function checkCards(b) {
   const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
   await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
@@ -581,9 +638,10 @@ async function checkDialogControls(b) {
 async function checkTip(b) {
   for (const w of [1400, 390]) {
     const pg = await fresh(b, w);
+    await pg.click('#helpbtn'); await pg.waitForTimeout(200); // the glossary terms are in Reference and the topic rows, at the end of About
     // marks the first visible term of the kind wanted (a technique with videos, or not a technique) with data-pick
     const pick = (tech) => pg.evaluate((tech) => { document.querySelectorAll('[data-pick]').forEach((e) => e.removeAttribute('data-pick'));
-      const a = [...document.querySelectorAll('main a.term')].filter((a) => a.checkVisibility({ contentVisibilityAuto: true }) && a.getClientRects().length).find((a) => { const k = TECHNAMES[a.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
+      const a = [...document.querySelectorAll('.xref a.term')].filter((a) => a.checkVisibility({ contentVisibilityAuto: true }) && a.getClientRects().length).find((a) => { const k = TECHNAMES[a.textContent.replace(/\s+/g, ' ').trim().toLowerCase()];
         if (!tech || !k) return !tech && !k;
         let e = document.querySelector(`#techniques h3.tk[data-techs="${k}"]`); while (e && !e.classList.contains('tw')) e = e.nextElementSibling;
         return !!(e && e.querySelector('.vid')); });
@@ -593,7 +651,7 @@ async function checkTip(b) {
     for (const tech of [false, true]) {
       const i = await pick(tech);
       if (i < 0) { fail(`tip ${w}px: no ${tech ? 'technique' : 'plain'} term to test`); continue; }
-      const t = pg.locator('main a.term[data-pick]');
+      const t = pg.locator('.xref a.term[data-pick]');
       await t.scrollIntoViewIfNeeded();
       if (w < 900) await t.tap(); else await t.hover();
       await pg.waitForTimeout(150);
@@ -889,7 +947,7 @@ async function checkSeminars(b) {
   if (n < 5) fail(`seminars: only ${n} seminars in Reference`);
   const a = pg.locator('.sems a.semt').nth(3);
   const [v, t] = [await a.getAttribute('data-v'), await a.getAttribute('data-t')];
-  await pg.click('a[href="#ref-seminars"]'); await a.scrollIntoViewIfNeeded();
+  await pg.click('#helpbtn'); await pg.waitForTimeout(200); await a.scrollIntoViewIfNeeded(); // Reference is at the end of About
   await pg.locator('.sems .sem-ch').first().locator('summary').click(); await a.click(); await pg.waitForTimeout(300);
   const s1 = await src();
   if (!s1.includes('/embed/' + v) || !s1.includes('start=' + t)) fail(`seminars: chapter link should start ${v} at ${t}: ${s1}`);
@@ -905,6 +963,7 @@ async function checkSeminars(b) {
   await pg.evaluate(() => [...document.querySelectorAll('#vd .vd-g button[data-u]')].find((x) => !x.classList.contains('on')).click()); await pg.waitForTimeout(300);
   if (await pg.evaluate(() => { const c = document.querySelector('#vd .vd-chap'); return !c.hidden && c.open; })) fail('seminars: chapters folded shut should stay shut for the next class');
   await pg.keyboard.press('Escape');
+  await pg.click('.tabsw button[data-tab=lib]'); await pg.waitForTimeout(200); // back from About to Techniques
   await pg.evaluate(() => document.querySelector('#tech-shiho-nage ~ .tw a.yt').scrollIntoView());
   await pg.locator('#tech-shiho-nage ~ .tw a.yt').first().click(); await pg.waitForTimeout(300);
   const sm = pg.locator('#vd .vd-sems .vd-sm');

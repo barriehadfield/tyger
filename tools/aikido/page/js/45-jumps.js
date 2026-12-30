@@ -23,6 +23,7 @@ function flash(el) {
     while (h && !(h.matches && h.matches('h3.tk'))) h = h.previousElementSibling;
     if (h) el = h;
   }
+  if (typeof lvfReveal === 'function') lvfReveal(el); // a technique hidden by the level filter: show All
   var inSyl = el.closest && el.closest('#syllabus');
   showTab(
     inSyl

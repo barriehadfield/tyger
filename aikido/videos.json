@@ -20,15 +20,14 @@
    ]
   },
   {
-   "id": "nRskwEoXniQ",
-   "title": "tenkan tai sabaki, turning the hips",
-   "youtube_title": "Tenkan",
-   "length": "1:22",
-   "url": "https://www.youtube.com/watch?v=nRskwEoXniQ",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "id": "frMiYrH8E1k",
+   "title": "tai sabaki 1–3 (tenkan), Lewis Bernaldo de Quiros",
+   "youtube_title": "aikido instruction: tai-jutu: tai sabaki. Footwork exercises.",
+   "url": "https://www.youtube.com/watch?v=frMiYrH8E1k",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
    "style": "Iwama",
    "techniques": [
     "tai sabaki"
@@ -38,14 +37,15 @@
    ]
   },
   {
-   "id": "frMiYrH8E1k",
-   "title": "tai sabaki footwork",
-   "youtube_title": "aikido instruction: tai-jutu: tai sabaki. Footwork exercises.",
-   "url": "https://www.youtube.com/watch?v=frMiYrH8E1k",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "id": "nRskwEoXniQ",
+   "title": "tenkan tai sabaki, turning the hips",
+   "youtube_title": "Tenkan",
+   "length": "1:22",
+   "url": "https://www.youtube.com/watch?v=nRskwEoXniQ",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
    "style": "Iwama",
    "techniques": [
     "tai sabaki"
@@ -109,7 +109,7 @@
   },
   {
    "id": "OQ7e-8yKfI4",
-   "title": "how to do tai sabaki",
+   "title": "Enter, turn, pivot",
    "url": "https://www.youtube.com/watch?v=OQ7e-8yKfI4",
    "channel": "How to Do Aikido (New York Aikikai)",
    "channel_handle": "@howcast",
@@ -192,7 +192,7 @@
   },
   {
    "id": "6VX1PZ6rxo0",
-   "title": "tai no henko for attacks from behind, Lewis Bernaldo de Quiros",
+   "title": "tai no henko of ushiro waza, Lewis Bernaldo de Quiros",
    "youtube_title": "Traditional Aikido Europe - TAI NO HENKO OF USHIROWAZA - Lewis Bernaldo de Quiros",
    "url": "https://www.youtube.com/watch?v=6VX1PZ6rxo0",
    "channel": "Traditional Aikido Europe",
@@ -211,14 +211,14 @@
    ]
   },
   {
-   "id": "I8dY2RhowoU",
-   "title": "tai no henko, three levels",
-   "youtube_title": "TAN tai no henko, 3 levels",
-   "url": "https://www.youtube.com/watch?v=I8dY2RhowoU",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "id": "awrTZ-0dnDE",
+   "title": "katate-dori tai no henko, kihon and ki no nagare",
+   "youtube_title": "Katate-dori tai no henko ki hon & ki no nagare - 片手取り体の変更",
+   "url": "https://www.youtube.com/watch?v=awrTZ-0dnDE",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
    "style": "Iwama",
    "techniques": [
     "tai no henko / tai no henka"
@@ -228,14 +228,14 @@
    ]
   },
   {
-   "id": "awrTZ-0dnDE",
-   "title": "katate-dori tai no henko, kihon and ki no nagare",
-   "youtube_title": "Katate-dori tai no henko ki hon & ki no nagare - 片手取り体の変更",
-   "url": "https://www.youtube.com/watch?v=awrTZ-0dnDE",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "id": "I8dY2RhowoU",
+   "title": "tai no henko, three levels",
+   "youtube_title": "TAN tai no henko, 3 levels",
+   "url": "https://www.youtube.com/watch?v=I8dY2RhowoU",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
    "style": "Iwama",
    "techniques": [
     "tai no henko / tai no henka"
@@ -769,24 +769,6 @@
    ]
   },
   {
-   "id": "LF4fJF38dU8",
-   "title": "ukemi: ushiro, mae and yoko",
-   "youtube_title": "Ukemi",
-   "length": "2:31",
-   "url": "https://www.youtube.com/watch?v=LF4fJF38dU8",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "ukemi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ukemi/"
-   ]
-  },
-  {
    "id": "BP5yh1kHM1E",
    "title": "ukemi preparation",
    "youtube_title": "UKEMI PREPARATION: Loosening Stretching Strengthening - Michael Ormerod / TAKEMUSU AIKIDO",
@@ -919,6 +901,24 @@
    "channel_handle": "@WestCumbriaAikido",
    "channel_url": "https://www.youtube.com/@WestCumbriaAikido",
    "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
+   "style": "Iwama",
+   "techniques": [
+    "ukemi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ukemi/"
+   ]
+  },
+  {
+   "id": "LF4fJF38dU8",
+   "title": "ukemi: ushiro, mae and yoko",
+   "youtube_title": "Ukemi",
+   "length": "2:31",
+   "url": "https://www.youtube.com/watch?v=LF4fJF38dU8",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
    "style": "Iwama",
    "techniques": [
     "ukemi"
@@ -1201,46 +1201,6 @@
    ]
   },
   {
-   "id": "YUATz74x3UQ",
-   "title": "morote dori kokyu ho and morote dori kokyu nage",
-   "youtube_title": "MOROTEDORI KOKYU HO, MOROTEDORI KOKYUNAGE",
-   "length": "1:51",
-   "url": "https://www.youtube.com/watch?v=YUATz74x3UQ",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu ho",
-    "kokyu nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-ho/",
-    "https://tyger.com/aikido/kokyu-nage/"
-   ]
-  },
-  {
-   "id": "E6098Sp5De0",
-   "title": "suwari waza ryote dori kokyu ho",
-   "youtube_title": "SUWARIWAZA RYOTEDORI KOKYUHO .",
-   "length": "1:28",
-   "url": "https://www.youtube.com/watch?v=E6098Sp5De0",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu ho",
-    "suwari waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-ho/",
-    "https://tyger.com/aikido/suwari-waza/"
-   ]
-  },
-  {
    "id": "P2sUiaDm3KQ",
    "title": "morote dori kokyu ho",
    "youtube_title": "MOROTE DORI KOKYU HO",
@@ -1337,6 +1297,46 @@
    "channel_handle": "@TakemusuAikidoNL",
    "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
    "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu ho",
+    "suwari waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-ho/",
+    "https://tyger.com/aikido/suwari-waza/"
+   ]
+  },
+  {
+   "id": "YUATz74x3UQ",
+   "title": "morote dori kokyu ho and morote dori kokyu nage",
+   "youtube_title": "MOROTEDORI KOKYU HO, MOROTEDORI KOKYUNAGE",
+   "length": "1:51",
+   "url": "https://www.youtube.com/watch?v=YUATz74x3UQ",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu ho",
+    "kokyu nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-ho/",
+    "https://tyger.com/aikido/kokyu-nage/"
+   ]
+  },
+  {
+   "id": "E6098Sp5De0",
+   "title": "suwari waza ryote dori kokyu ho",
+   "youtube_title": "SUWARIWAZA RYOTEDORI KOKYUHO .",
+   "length": "1:28",
+   "url": "https://www.youtube.com/watch?v=E6098Sp5De0",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
    "style": "Iwama",
    "techniques": [
     "kokyu ho",
@@ -1447,258 +1447,6 @@
    "channel_handle": "@usdc.rokasleo",
    "channel_url": "https://www.youtube.com/@usdc.rokasleo",
    "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "rMXsd-RGbcI",
-   "title": "ryote-dori ikkyo",
-   "youtube_title": "Ryote-dori ikkyo omote waza - 両手取り一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=rMXsd-RGbcI",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "VXUECiXu5xo",
-   "title": "ushiro ryote-dori ikkyo",
-   "youtube_title": "Ushiro ryote-dori ikkyo omote waza - 後ろ両手取り一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=VXUECiXu5xo",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo",
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/",
-    "https://tyger.com/aikido/ushiro-waza/"
-   ]
-  },
-  {
-   "id": "nxKxc7zxaLY",
-   "title": "kata-dori ikkyo",
-   "youtube_title": "Kata-dori ikkyo omote waza - 肩取り一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=nxKxc7zxaLY",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "fj2dfAl6les",
-   "title": "ryokata-dori ikkyo",
-   "youtube_title": "Ryokata-dori ikkyo omote waza - 両肩取り一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=fj2dfAl6les",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "SEdVT-hoF6Y",
-   "title": "yokomen uchi ikkyo",
-   "youtube_title": "Yokomen'uchi ikkyo omote waza - 横面打ち一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=SEdVT-hoF6Y",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "HB-nURqW25o",
-   "title": "mune-tsuki ikkyo",
-   "youtube_title": "Mune-tsuki ikkyo omote waza - 胸突き一教表技 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=HB-nURqW25o",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "7nK9tU4e4OU",
-   "title": "ushiro ryote dori ikkyo kihon",
-   "youtube_title": "IKKYO KIHON - Ushiro Ryote Dori (Aikido Iwama)",
-   "url": "https://www.youtube.com/watch?v=7nK9tU4e4OU",
-   "channel": "Aikido Takemusu (Philippe Voarino)",
-   "channel_handle": "@AikidoTakemusu",
-   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo",
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/",
-    "https://tyger.com/aikido/ushiro-waza/"
-   ]
-  },
-  {
-   "id": "L8OM9NBDjPA",
-   "title": "ikkyo ki no nagare",
-   "youtube_title": "IKKYO - Ki no nagare (Aikido Iwama)",
-   "url": "https://www.youtube.com/watch?v=L8OM9NBDjPA",
-   "channel": "Aikido Takemusu (Philippe Voarino)",
-   "channel_handle": "@AikidoTakemusu",
-   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "gmnW2k2eTcM",
-   "title": "solo taijutsu with a jo as a training aid: ikkyo and nikkyo, Michael Ormerod",
-   "youtube_title": "SOLO TAIJUTSU USING A JO - Michael Ormerod - TAKEMUSU AIKIDO ONLINE DOJO",
-   "length": "15:32",
-   "url": "https://www.youtube.com/watch?v=gmnW2k2eTcM",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Michael Ormerod",
-   "techniques": [
-    "ikkyo",
-    "nikkyo / nikyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/",
-    "https://tyger.com/aikido/nikkyo/"
-   ]
-  },
-  {
-   "id": "dpy2ZaGt0m0",
-   "title": "knife, tsuki ikkyo",
-   "youtube_title": "Tanto-tori tsuki ikkyo - 短刀取り突き型一教 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=dpy2ZaGt0m0",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "6_VwhHlMZEI",
-   "title": "kata dori ikkyo omote",
-   "youtube_title": "Katadori Ikkyo Omote",
-   "length": "1:23",
-   "url": "https://www.youtube.com/watch?v=6_VwhHlMZEI",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "tUNm4BUbljc",
-   "title": "kata dori ikkyo ura",
-   "youtube_title": "Katadori Ikkyo Ura",
-   "length": "1:19",
-   "url": "https://www.youtube.com/watch?v=tUNm4BUbljc",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/"
-   ]
-  },
-  {
-   "id": "Mhv2UwF1dpE",
-   "title": "tanken dori: chudan tsuki ikkyo ura",
-   "youtube_title": "TANKEDORI",
-   "length": "1:23",
-   "url": "https://www.youtube.com/watch?v=Mhv2UwF1dpE",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "ikkyo",
-    "tanken dori / tanto dori / tanto tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ikkyo/",
-    "https://tyger.com/aikido/tanto-dori/"
-   ]
-  },
-  {
-   "id": "jEXeNgqwZkU",
-   "title": "chudan tsuki ikkyo, omote and ura",
-   "youtube_title": "Ikkyo omote ura chudan tsuki. Gustavo Hernández 3 kyu / Antonio Calvo  4 kyu. Aikidojo Zaragoza .",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=jEXeNgqwZkU",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
    "style": "Iwama",
    "techniques": [
     "ikkyo"
@@ -2046,15 +1794,157 @@
    ]
   },
   {
-   "id": "mJ967tvDWL8",
-   "title": "ikkyo to nikkyo",
-   "youtube_title": "ikkyo to nikyo",
-   "url": "https://www.youtube.com/watch?v=mJ967tvDWL8",
-   "channel": "Takemusu Aikido Norwich",
-   "channel_handle": "@takemusuaikidonorwich9874",
-   "channel_url": "https://www.youtube.com/@takemusuaikidonorwich9874",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tan",
-   "style": "Kai",
+   "id": "rMXsd-RGbcI",
+   "title": "ryote-dori ikkyo",
+   "youtube_title": "Ryote-dori ikkyo omote waza - 両手取り一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=rMXsd-RGbcI",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "VXUECiXu5xo",
+   "title": "ushiro ryote-dori ikkyo",
+   "youtube_title": "Ushiro ryote-dori ikkyo omote waza - 後ろ両手取り一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=VXUECiXu5xo",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/",
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
+   "id": "nxKxc7zxaLY",
+   "title": "kata-dori ikkyo",
+   "youtube_title": "Kata-dori ikkyo omote waza - 肩取り一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=nxKxc7zxaLY",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "fj2dfAl6les",
+   "title": "ryokata-dori ikkyo",
+   "youtube_title": "Ryokata-dori ikkyo omote waza - 両肩取り一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=fj2dfAl6les",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "SEdVT-hoF6Y",
+   "title": "yokomen uchi ikkyo",
+   "youtube_title": "Yokomen'uchi ikkyo omote waza - 横面打ち一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=SEdVT-hoF6Y",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "HB-nURqW25o",
+   "title": "mune-tsuki ikkyo",
+   "youtube_title": "Mune-tsuki ikkyo omote waza - 胸突き一教表技 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=HB-nURqW25o",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "7nK9tU4e4OU",
+   "title": "ushiro ryote dori ikkyo kihon",
+   "youtube_title": "IKKYO KIHON - Ushiro Ryote Dori (Aikido Iwama)",
+   "url": "https://www.youtube.com/watch?v=7nK9tU4e4OU",
+   "channel": "Aikido Takemusu (Philippe Voarino)",
+   "channel_handle": "@AikidoTakemusu",
+   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/",
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
+   "id": "L8OM9NBDjPA",
+   "title": "ikkyo ki no nagare",
+   "youtube_title": "IKKYO - Ki no nagare (Aikido Iwama)",
+   "url": "https://www.youtube.com/watch?v=L8OM9NBDjPA",
+   "channel": "Aikido Takemusu (Philippe Voarino)",
+   "channel_handle": "@AikidoTakemusu",
+   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "gmnW2k2eTcM",
+   "title": "solo taijutsu with a jo as a training aid: ikkyo and nikkyo, Michael Ormerod",
+   "youtube_title": "SOLO TAIJUTSU USING A JO - Michael Ormerod - TAKEMUSU AIKIDO ONLINE DOJO",
+   "length": "15:32",
+   "url": "https://www.youtube.com/watch?v=gmnW2k2eTcM",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Michael Ormerod",
    "techniques": [
     "ikkyo",
     "nikkyo / nikyo"
@@ -2062,6 +1952,97 @@
    "pages": [
     "https://tyger.com/aikido/ikkyo/",
     "https://tyger.com/aikido/nikkyo/"
+   ]
+  },
+  {
+   "id": "dpy2ZaGt0m0",
+   "title": "knife, tsuki ikkyo",
+   "youtube_title": "Tanto-tori tsuki ikkyo - 短刀取り突き型一教 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=dpy2ZaGt0m0",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "6_VwhHlMZEI",
+   "title": "kata dori ikkyo omote",
+   "youtube_title": "Katadori Ikkyo Omote",
+   "length": "1:23",
+   "url": "https://www.youtube.com/watch?v=6_VwhHlMZEI",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "tUNm4BUbljc",
+   "title": "kata dori ikkyo ura",
+   "youtube_title": "Katadori Ikkyo Ura",
+   "length": "1:19",
+   "url": "https://www.youtube.com/watch?v=tUNm4BUbljc",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "Mhv2UwF1dpE",
+   "title": "tanken dori: chudan tsuki ikkyo ura",
+   "youtube_title": "TANKEDORI",
+   "length": "1:23",
+   "url": "https://www.youtube.com/watch?v=Mhv2UwF1dpE",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo",
+    "tanken dori / tanto dori / tanto tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/",
+    "https://tyger.com/aikido/tanto-dori/"
+   ]
+  },
+  {
+   "id": "jEXeNgqwZkU",
+   "title": "chudan tsuki ikkyo, omote and ura",
+   "youtube_title": "Ikkyo omote ura chudan tsuki. Gustavo Hernández 3 kyu / Antonio Calvo  4 kyu. Aikidojo Zaragoza .",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=jEXeNgqwZkU",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "ikkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/"
    ]
   },
   {
@@ -2113,6 +2094,25 @@
    ],
    "pages": [
     "https://tyger.com/aikido/ikkyo/"
+   ]
+  },
+  {
+   "id": "mJ967tvDWL8",
+   "title": "ikkyo to nikkyo",
+   "youtube_title": "ikkyo to nikyo",
+   "url": "https://www.youtube.com/watch?v=mJ967tvDWL8",
+   "channel": "Takemusu Aikido Norwich",
+   "channel_handle": "@takemusuaikidonorwich9874",
+   "channel_url": "https://www.youtube.com/@takemusuaikidonorwich9874",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tan",
+   "style": "Kai",
+   "techniques": [
+    "ikkyo",
+    "nikkyo / nikyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ikkyo/",
+    "https://tyger.com/aikido/nikkyo/"
    ]
   },
   {
@@ -2292,44 +2292,6 @@
     "https://tyger.com/aikido/nikkyo/",
     "https://tyger.com/aikido/sankyo/",
     "https://tyger.com/aikido/yonkyo/"
-   ]
-  },
-  {
-   "id": "0TA3V0fn4Q4",
-   "title": "nikkyo",
-   "youtube_title": "DAI NIKYO.",
-   "length": "2:12",
-   "url": "https://www.youtube.com/watch?v=0TA3V0fn4Q4",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "nikkyo / nikyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/nikkyo/"
-   ]
-  },
-  {
-   "id": "D9KGDRZPrF8",
-   "title": "jo dori nikkyo",
-   "youtube_title": "JO DORI NIKKYO",
-   "length": "0:12",
-   "url": "https://www.youtube.com/watch?v=D9KGDRZPrF8",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "nikkyo / nikyo",
-    "jo dori / jo tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/nikkyo/",
-    "https://tyger.com/aikido/jo-dori/"
    ]
   },
   {
@@ -2570,6 +2532,44 @@
    ],
    "pages": [
     "https://tyger.com/aikido/nikkyo/"
+   ]
+  },
+  {
+   "id": "0TA3V0fn4Q4",
+   "title": "nikkyo",
+   "youtube_title": "DAI NIKYO.",
+   "length": "2:12",
+   "url": "https://www.youtube.com/watch?v=0TA3V0fn4Q4",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "nikkyo / nikyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/nikkyo/"
+   ]
+  },
+  {
+   "id": "D9KGDRZPrF8",
+   "title": "jo dori nikkyo",
+   "youtube_title": "JO DORI NIKKYO",
+   "length": "0:12",
+   "url": "https://www.youtube.com/watch?v=D9KGDRZPrF8",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "nikkyo / nikyo",
+    "jo dori / jo tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/nikkyo/",
+    "https://tyger.com/aikido/jo-dori/"
    ]
   },
   {
@@ -2834,82 +2834,6 @@
    ]
   },
   {
-   "id": "4XAjRWhSfTU",
-   "title": "ushiro waza koshi nage and sankyo, Daniel Toutain",
-   "youtube_title": "Aikido – Koshi Nage & Sankyo (Ushiro Waza) – Daniel Toutain Sensei | 2007",
-   "url": "https://www.youtube.com/watch?v=4XAjRWhSfTU",
-   "channel": "Carlo Van Parys, Sakura Aikido",
-   "channel_handle": "@carlovanparysaikido",
-   "channel_url": "https://www.youtube.com/@carlovanparysaikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-cvp",
-   "style": "Iwama",
-   "teacher": "Daniel Toutain",
-   "techniques": [
-    "sankyo",
-    "koshi nage",
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/sankyo/",
-    "https://tyger.com/aikido/koshi-nage/",
-    "https://tyger.com/aikido/ushiro-waza/"
-   ]
-  },
-  {
-   "id": "qBP8-4hA6zg",
-   "title": "ushiro ryote-dori sankyo ki no nagare",
-   "youtube_title": "Ushiro ryote-dori sankyo ki no nagare - 後ろ両手取り三教氣の流れ",
-   "url": "https://www.youtube.com/watch?v=qBP8-4hA6zg",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "sankyo",
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/sankyo/",
-    "https://tyger.com/aikido/ushiro-waza/"
-   ]
-  },
-  {
-   "id": "C20H-LczE8s",
-   "title": "sankyo key points",
-   "youtube_title": "Sankyo Key points",
-   "url": "https://www.youtube.com/watch?v=C20H-LczE8s",
-   "channel": "Aikido Media (Said Sebbagh)",
-   "channel_handle": "@aikidomedia-saidsebbagh5324",
-   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
-   "style": "Iwama",
-   "techniques": [
-    "sankyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/sankyo/"
-   ]
-  },
-  {
-   "id": "iJgwvnIY264",
-   "title": "chudan tsuki sankyo from uchi kaiten",
-   "youtube_title": "DAI SANKYO",
-   "length": "1:09",
-   "url": "https://www.youtube.com/watch?v=iJgwvnIY264",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "sankyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/sankyo/"
-   ]
-  },
-  {
    "id": "N6F5Bbf0p3M",
    "title": "shomen uchi sankyo, front",
    "youtube_title": "Shomen'uchi sankyo omote waza - 正面打ち三教表技 - Aikido Virtual Dojo",
@@ -3031,6 +2955,25 @@
    ]
   },
   {
+   "id": "qBP8-4hA6zg",
+   "title": "ushiro ryote-dori sankyo",
+   "youtube_title": "Ushiro ryote-dori sankyo ki no nagare - 後ろ両手取り三教氣の流れ",
+   "url": "https://www.youtube.com/watch?v=qBP8-4hA6zg",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/sankyo/",
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
    "id": "-tjxq9XMtMM",
    "title": "ushiro kubi shime sankyo",
    "youtube_title": "Ushiro kubishime sankyo - 後ろ裸絞三教",
@@ -3050,6 +2993,63 @@
     "https://tyger.com/aikido/sankyo/",
     "https://tyger.com/aikido/ushiro-waza/",
     "https://tyger.com/aikido/kubi-shime/"
+   ]
+  },
+  {
+   "id": "4XAjRWhSfTU",
+   "title": "ushiro waza koshi nage and sankyo, Daniel Toutain",
+   "youtube_title": "Aikido – Koshi Nage & Sankyo (Ushiro Waza) – Daniel Toutain Sensei | 2007",
+   "url": "https://www.youtube.com/watch?v=4XAjRWhSfTU",
+   "channel": "Carlo Van Parys, Sakura Aikido",
+   "channel_handle": "@carlovanparysaikido",
+   "channel_url": "https://www.youtube.com/@carlovanparysaikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-cvp",
+   "style": "Iwama",
+   "teacher": "Daniel Toutain",
+   "techniques": [
+    "sankyo",
+    "koshi nage",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/sankyo/",
+    "https://tyger.com/aikido/koshi-nage/",
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
+   "id": "C20H-LczE8s",
+   "title": "sankyo key points",
+   "youtube_title": "Sankyo Key points",
+   "url": "https://www.youtube.com/watch?v=C20H-LczE8s",
+   "channel": "Aikido Media (Said Sebbagh)",
+   "channel_handle": "@aikidomedia-saidsebbagh5324",
+   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/sankyo/"
+   ]
+  },
+  {
+   "id": "iJgwvnIY264",
+   "title": "chudan tsuki sankyo from uchi kaiten",
+   "youtube_title": "DAI SANKYO",
+   "length": "1:09",
+   "url": "https://www.youtube.com/watch?v=iJgwvnIY264",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "sankyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/sankyo/"
    ]
   },
   {
@@ -3151,23 +3151,6 @@
    ],
    "pages": [
     "https://tyger.com/aikido/sankyo/"
-   ]
-  },
-  {
-   "id": "JIraEuMuEJw",
-   "title": "yonkyo",
-   "youtube_title": "Yonkyo",
-   "url": "https://www.youtube.com/watch?v=JIraEuMuEJw",
-   "channel": "Aikido Media (Said Sebbagh)",
-   "channel_handle": "@aikidomedia-saidsebbagh5324",
-   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
-   "style": "Iwama",
-   "techniques": [
-    "yonkyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/yonkyo/"
    ]
   },
   {
@@ -3278,6 +3261,23 @@
    ]
   },
   {
+   "id": "JIraEuMuEJw",
+   "title": "yonkyo",
+   "youtube_title": "Yonkyo",
+   "url": "https://www.youtube.com/watch?v=JIraEuMuEJw",
+   "channel": "Aikido Media (Said Sebbagh)",
+   "channel_handle": "@aikidomedia-saidsebbagh5324",
+   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
+   "style": "Iwama",
+   "techniques": [
+    "yonkyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/yonkyo/"
+   ]
+  },
+  {
    "id": "c82ommOEsgg",
    "title": "katate tori ai hanmi yonkyo",
    "youtube_title": "相半身片手取り第四教　武産合気道会",
@@ -3314,14 +3314,14 @@
    ]
   },
   {
-   "id": "rMrdIr1vYog",
-   "title": "yonkyo, 2 minute technique",
-   "youtube_title": "Yonkyo - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #aikidosalamancaaikikai #budo",
-   "url": "https://www.youtube.com/watch?v=rMrdIr1vYog",
-   "channel": "Aikido Center of Los Angeles",
-   "channel_handle": "@AikidoCenterLA",
-   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
+   "id": "kHO3vbGhWh4",
+   "title": "katate tori ai hanmi yonkyo",
+   "youtube_title": "Suwariwaza   Aihanmi Katate dori   Yonkyo",
+   "url": "https://www.youtube.com/watch?v=kHO3vbGhWh4",
+   "channel": "Aikido Ryu (Talant, France)",
+   "channel_handle": "@aikidoryu7489",
+   "channel_url": "https://www.youtube.com/@aikidoryu7489",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ar",
    "style": "Aikido",
    "techniques": [
     "yonkyo"
@@ -3331,14 +3331,14 @@
    ]
   },
   {
-   "id": "kHO3vbGhWh4",
-   "title": "katate tori ai hanmi yonkyo",
-   "youtube_title": "Suwariwaza   Aihanmi Katate dori   Yonkyo",
-   "url": "https://www.youtube.com/watch?v=kHO3vbGhWh4",
-   "channel": "Aikido Ryu (Talant, France)",
-   "channel_handle": "@aikidoryu7489",
-   "channel_url": "https://www.youtube.com/@aikidoryu7489",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ar",
+   "id": "rMrdIr1vYog",
+   "title": "yonkyo, 2 minute technique",
+   "youtube_title": "Yonkyo - The Aiki Dojo 2 Minute Technique #aikido #aikidocenterla #aikidosalamancaaikikai #budo",
+   "url": "https://www.youtube.com/watch?v=rMrdIr1vYog",
+   "channel": "Aikido Center of Los Angeles",
+   "channel_handle": "@AikidoCenterLA",
+   "channel_url": "https://www.youtube.com/@AikidoCenterLA",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-acla",
    "style": "Aikido",
    "techniques": [
     "yonkyo"
@@ -3361,6 +3361,40 @@
    ],
    "pages": [
     "https://tyger.com/aikido/yonkyo/"
+   ]
+  },
+  {
+   "id": "P2tO5xOqcu4",
+   "title": "kosadori gokyo, ura",
+   "youtube_title": "Kosadori DAI GOKYO (ura) 2 - Marco Rubatto",
+   "url": "https://www.youtube.com/watch?v=P2tO5xOqcu4",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
+   "techniques": [
+    "gokyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/gokyo/"
+   ]
+  },
+  {
+   "id": "-5E_ZpIq9o4",
+   "title": "against a knife",
+   "youtube_title": "Tanto-tori Yokomen'uchi gokyo - 短刀取り横面打ち五教",
+   "url": "https://www.youtube.com/watch?v=-5E_ZpIq9o4",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "gokyo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/gokyo/"
    ]
   },
   {
@@ -3391,40 +3425,6 @@
    "channel_handle": "@ZaragozaAikidojo",
    "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
    "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "gokyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/gokyo/"
-   ]
-  },
-  {
-   "id": "P2tO5xOqcu4",
-   "title": "kosadori gokyo, ura",
-   "youtube_title": "Kosadori DAI GOKYO (ura) 2 - Marco Rubatto",
-   "url": "https://www.youtube.com/watch?v=P2tO5xOqcu4",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "gokyo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/gokyo/"
-   ]
-  },
-  {
-   "id": "-5E_ZpIq9o4",
-   "title": "against a knife",
-   "youtube_title": "Tanto-tori Yokomen'uchi gokyo - 短刀取り横面打ち五教",
-   "url": "https://www.youtube.com/watch?v=-5E_ZpIq9o4",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
    "style": "Iwama",
    "techniques": [
     "gokyo"
@@ -3481,22 +3481,6 @@
    ],
    "pages": [
     "https://tyger.com/aikido/gokyo/"
-   ]
-  },
-  {
-   "id": "vTW7Db9JDxY",
-   "title": "tanto rokkyo",
-   "url": "https://www.youtube.com/watch?v=vTW7Db9JDxY",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "rokkyo / hiji kime osae / hiji shime / hiji waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/rokkyo/"
    ]
   },
   {
@@ -3624,6 +3608,22 @@
    ]
   },
   {
+   "id": "vTW7Db9JDxY",
+   "title": "tanto rokkyo",
+   "url": "https://www.youtube.com/watch?v=vTW7Db9JDxY",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
+   "techniques": [
+    "rokkyo / hiji kime osae / hiji shime / hiji waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/rokkyo/"
+   ]
+  },
+  {
    "id": "4eqVLk6CVz8",
    "title": "tsuki gyaku hiji shime variations",
    "youtube_title": "正面突き　逆肘締め　変化技",
@@ -3704,213 +3704,6 @@
    ],
    "pages": [
     "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "aBuZIzu9QR8",
-   "title": "ryote dori shiho nage, Tony Sargeant",
-   "youtube_title": "Ryotedori Shihonage ~ Takemusu Iwama Aikido (Tony Sargeant Sensei w/ David Law)",
-   "url": "https://www.youtube.com/watch?v=aBuZIzu9QR8",
-   "channel": "Tony Sargeant and TIA Europe",
-   "channel_handle": "@tiaeurope87",
-   "channel_url": "https://www.youtube.com/@tiaeurope87",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ts",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "WlkomK9jtYk",
-   "title": "shiho nage from different holds, Saito Sensei",
-   "youtube_title": "Morihiro Saito Sensei shihonage",
-   "url": "https://www.youtube.com/watch?v=WlkomK9jtYk",
-   "channel": "Daniel Brasse (Iwama Aikido Legacy)",
-   "channel_handle": "@IwamaAikidoLegacy",
-   "channel_url": "https://www.youtube.com/@IwamaAikidoLegacy",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ialg",
-   "style": "Iwama",
-   "teacher": "Morihiro Saito",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "k5zlr0lBhNw",
-   "title": "yokomen uchi shiho nage, Tony Sargeant",
-   "youtube_title": "Yokomenuchi Shihonage ~ Takemusu Iwama Aikido (Tony Sargeant Sensei w/ David Law)",
-   "url": "https://www.youtube.com/watch?v=k5zlr0lBhNw",
-   "channel": "Tony Sargeant and TIA Europe",
-   "channel_handle": "@tiaeurope87",
-   "channel_url": "https://www.youtube.com/@tiaeurope87",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ts",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "loygm64q2U8",
-   "title": "yokomen uchi shiho nage, Saito Sensei, Italy 1992",
-   "youtube_title": "岩間合氣道 - SAITO SENSEI - Yokomenuchi Shiho nage. Italy (1992), hosted by P. Corallini Shihan #aikido",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=loygm64q2U8",
-   "channel": "Takemusu Aikido Association Italy (Corallini)",
-   "channel_handle": "@takemusuaikidoassociationitaly",
-   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
-   "style": "Iwama",
-   "teacher": "Paolo Corallini",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "VMpl6HVu9N8",
-   "title": "shiho nage, Saito Sensei, Italy 1992",
-   "youtube_title": "IWAMA TAKEMUSU AIKIDO - MORIHIRO SAITO - SHIHONAGE",
-   "url": "https://www.youtube.com/watch?v=VMpl6HVu9N8",
-   "channel": "Takemusu Aikido Association Italy (Corallini)",
-   "channel_handle": "@takemusuaikidoassociationitaly",
-   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
-   "style": "Iwama",
-   "teacher": "Morihiro Saito",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "TIU1qBrOv3Q",
-   "title": "ken shiho nage, Lund 2006, Lewis Bernaldo de Quiros",
-   "youtube_title": "2/6 Aikido Lund 2006, Lewis de Quiros, Ken shiho-nage.",
-   "url": "https://www.youtube.com/watch?v=TIU1qBrOv3Q",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "shiho nage / shihonage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/"
-   ]
-  },
-  {
-   "id": "WAnG4h38Ibo",
-   "title": "jo dori shiho nage, Saito Sensei with Giorgio Oscari",
-   "youtube_title": "Morihiro Saito 9 Dan Aikikai teaching Jo Dori Shihonage with Giorgio Oscari",
-   "url": "https://www.youtube.com/watch?v=WAnG4h38Ibo",
-   "channel": "Atago Aikido (Giorgio Oscari)",
-   "channel_handle": "@AtagoAikido",
-   "channel_url": "https://www.youtube.com/@AtagoAikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-atg",
-   "style": "Iwama",
-   "teacher": "Morihiro Saito",
-   "techniques": [
-    "shiho nage / shihonage",
-    "jo dori / jo tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/",
-    "https://tyger.com/aikido/jo-dori/"
-   ]
-  },
-  {
-   "id": "whvhP7RIVTw",
-   "title": "hanmi handachi ryote dori shiho nage",
-   "youtube_title": "RYOTEDORI SHIHONAGE. HANMI HANDACHI WAZA",
-   "length": "1:26",
-   "url": "https://www.youtube.com/watch?v=whvhP7RIVTw",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage",
-    "hanmi handachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/",
-    "https://tyger.com/aikido/hanmi-handachi/"
-   ]
-  },
-  {
-   "id": "c6EM-dQfWJc",
-   "title": "tachi dori shiho nage",
-   "youtube_title": "Tachidori shihonage",
-   "length": "0:05",
-   "url": "https://www.youtube.com/watch?v=c6EM-dQfWJc",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "FLcTUY4QFyE",
-   "title": "tachi dori shiho nage, another",
-   "youtube_title": "TACHIDORI SHIHONAGE",
-   "length": "0:58",
-   "url": "https://www.youtube.com/watch?v=FLcTUY4QFyE",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "xVF5kfw9NXU",
-   "title": "katate dori kubi shime shiho nage, two ways",
-   "youtube_title": "KATATEDORI KUBISHIME SHIHONAGE . Two ways of working",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=xVF5kfw9NXU",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "shiho nage / shihonage",
-    "kubi shime"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shiho-nage/",
-    "https://tyger.com/aikido/kubi-shime/"
    ]
   },
   {
@@ -4122,6 +3915,213 @@
    "pages": [
     "https://tyger.com/aikido/shiho-nage/",
     "https://tyger.com/aikido/hanmi-handachi/"
+   ]
+  },
+  {
+   "id": "aBuZIzu9QR8",
+   "title": "ryote dori shiho nage, Tony Sargeant",
+   "youtube_title": "Ryotedori Shihonage ~ Takemusu Iwama Aikido (Tony Sargeant Sensei w/ David Law)",
+   "url": "https://www.youtube.com/watch?v=aBuZIzu9QR8",
+   "channel": "Tony Sargeant and TIA Europe",
+   "channel_handle": "@tiaeurope87",
+   "channel_url": "https://www.youtube.com/@tiaeurope87",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ts",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "WlkomK9jtYk",
+   "title": "shiho nage from different holds, Saito Sensei",
+   "youtube_title": "Morihiro Saito Sensei shihonage",
+   "url": "https://www.youtube.com/watch?v=WlkomK9jtYk",
+   "channel": "Daniel Brasse (Iwama Aikido Legacy)",
+   "channel_handle": "@IwamaAikidoLegacy",
+   "channel_url": "https://www.youtube.com/@IwamaAikidoLegacy",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ialg",
+   "style": "Iwama",
+   "teacher": "Morihiro Saito",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "k5zlr0lBhNw",
+   "title": "yokomen uchi shiho nage, Tony Sargeant",
+   "youtube_title": "Yokomenuchi Shihonage ~ Takemusu Iwama Aikido (Tony Sargeant Sensei w/ David Law)",
+   "url": "https://www.youtube.com/watch?v=k5zlr0lBhNw",
+   "channel": "Tony Sargeant and TIA Europe",
+   "channel_handle": "@tiaeurope87",
+   "channel_url": "https://www.youtube.com/@tiaeurope87",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ts",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "loygm64q2U8",
+   "title": "yokomen uchi shiho nage, Saito Sensei, Italy 1992",
+   "youtube_title": "岩間合氣道 - SAITO SENSEI - Yokomenuchi Shiho nage. Italy (1992), hosted by P. Corallini Shihan #aikido",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=loygm64q2U8",
+   "channel": "Takemusu Aikido Association Italy (Corallini)",
+   "channel_handle": "@takemusuaikidoassociationitaly",
+   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
+   "style": "Iwama",
+   "teacher": "Paolo Corallini",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "VMpl6HVu9N8",
+   "title": "shiho nage, Saito Sensei, Italy 1992",
+   "youtube_title": "IWAMA TAKEMUSU AIKIDO - MORIHIRO SAITO - SHIHONAGE",
+   "url": "https://www.youtube.com/watch?v=VMpl6HVu9N8",
+   "channel": "Takemusu Aikido Association Italy (Corallini)",
+   "channel_handle": "@takemusuaikidoassociationitaly",
+   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
+   "style": "Iwama",
+   "teacher": "Morihiro Saito",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "TIU1qBrOv3Q",
+   "title": "ken shiho nage, Lund 2006, Lewis Bernaldo de Quiros",
+   "youtube_title": "2/6 Aikido Lund 2006, Lewis de Quiros, Ken shiho-nage.",
+   "url": "https://www.youtube.com/watch?v=TIU1qBrOv3Q",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "shiho nage / shihonage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/"
+   ]
+  },
+  {
+   "id": "WAnG4h38Ibo",
+   "title": "jo dori shiho nage, Saito Sensei with Giorgio Oscari",
+   "youtube_title": "Morihiro Saito 9 Dan Aikikai teaching Jo Dori Shihonage with Giorgio Oscari",
+   "url": "https://www.youtube.com/watch?v=WAnG4h38Ibo",
+   "channel": "Atago Aikido (Giorgio Oscari)",
+   "channel_handle": "@AtagoAikido",
+   "channel_url": "https://www.youtube.com/@AtagoAikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-atg",
+   "style": "Iwama",
+   "teacher": "Morihiro Saito",
+   "techniques": [
+    "shiho nage / shihonage",
+    "jo dori / jo tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/",
+    "https://tyger.com/aikido/jo-dori/"
+   ]
+  },
+  {
+   "id": "whvhP7RIVTw",
+   "title": "hanmi handachi ryote dori shiho nage",
+   "youtube_title": "RYOTEDORI SHIHONAGE. HANMI HANDACHI WAZA",
+   "length": "1:26",
+   "url": "https://www.youtube.com/watch?v=whvhP7RIVTw",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage",
+    "hanmi handachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/",
+    "https://tyger.com/aikido/hanmi-handachi/"
+   ]
+  },
+  {
+   "id": "c6EM-dQfWJc",
+   "title": "tachi dori shiho nage",
+   "youtube_title": "Tachidori shihonage",
+   "length": "0:05",
+   "url": "https://www.youtube.com/watch?v=c6EM-dQfWJc",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "FLcTUY4QFyE",
+   "title": "tachi dori shiho nage, another",
+   "youtube_title": "TACHIDORI SHIHONAGE",
+   "length": "0:58",
+   "url": "https://www.youtube.com/watch?v=FLcTUY4QFyE",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "xVF5kfw9NXU",
+   "title": "katate dori kubi shime shiho nage, two ways",
+   "youtube_title": "KATATEDORI KUBISHIME SHIHONAGE . Two ways of working",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=xVF5kfw9NXU",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "shiho nage / shihonage",
+    "kubi shime"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shiho-nage/",
+    "https://tyger.com/aikido/kubi-shime/"
    ]
   },
   {
@@ -4362,76 +4362,6 @@
    ]
   },
   {
-   "id": "W2sCeS2HHog",
-   "title": "morote dori irimi nage, high to low",
-   "youtube_title": "Morotedori iriminage: direct version (high-to-low) - 諸手取り入身投げ - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=W2sCeS2HHog",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "irimi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/irimi-nage/"
-   ]
-  },
-  {
-   "id": "4_2jeXWqL9M",
-   "title": "shomen uchi irimi nage",
-   "youtube_title": "Shomenuchi Iriminage",
-   "length": "1:03",
-   "url": "https://www.youtube.com/watch?v=4_2jeXWqL9M",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "irimi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/irimi-nage/"
-   ]
-  },
-  {
-   "id": "7wJPkHP4mtA",
-   "title": "irimi nage (Salvador Pérez, 6th dan)",
-   "youtube_title": "IRIMINAGE . SALVADOR PEREZ 6 DAN",
-   "length": "0:11",
-   "url": "https://www.youtube.com/watch?v=7wJPkHP4mtA",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "irimi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/irimi-nage/"
-   ]
-  },
-  {
-   "id": "EYHoDYmxPro",
-   "title": "kosa dori irimi nage",
-   "youtube_title": "Kosadori Iriminage",
-   "url": "https://www.youtube.com/watch?v=EYHoDYmxPro",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "irimi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/irimi-nage/"
-   ]
-  },
-  {
    "id": "L_1VBlyC0Eg",
    "title": "shomen uchi irimi nage",
    "youtube_title": "Shomen'uchi iriminage - 正面打ち入身投げ",
@@ -4558,15 +4488,68 @@
    ]
   },
   {
-   "id": "yfCwkw2sAMY",
-   "title": "katate tori ai hanmi irimi nage",
-   "youtube_title": "相半身片手取り入り身投げ　武産合気道会",
-   "url": "https://www.youtube.com/watch?v=yfCwkw2sAMY",
-   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
-   "channel_handle": "@takemusuaikidokai7328",
-   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
-   "style": "Kai",
+   "id": "W2sCeS2HHog",
+   "title": "morote dori irimi nage, high to low",
+   "youtube_title": "Morotedori iriminage: direct version (high-to-low) - 諸手取り入身投げ - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=W2sCeS2HHog",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "irimi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/irimi-nage/"
+   ]
+  },
+  {
+   "id": "4_2jeXWqL9M",
+   "title": "shomen uchi irimi nage",
+   "youtube_title": "Shomenuchi Iriminage",
+   "length": "1:03",
+   "url": "https://www.youtube.com/watch?v=4_2jeXWqL9M",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "style": "Iwama",
+   "techniques": [
+    "irimi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/irimi-nage/"
+   ]
+  },
+  {
+   "id": "7wJPkHP4mtA",
+   "title": "irimi nage (Salvador Pérez, 6th dan)",
+   "youtube_title": "IRIMINAGE . SALVADOR PEREZ 6 DAN",
+   "length": "0:11",
+   "url": "https://www.youtube.com/watch?v=7wJPkHP4mtA",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "irimi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/irimi-nage/"
+   ]
+  },
+  {
+   "id": "EYHoDYmxPro",
+   "title": "kosa dori irimi nage",
+   "youtube_title": "Kosadori Iriminage",
+   "url": "https://www.youtube.com/watch?v=EYHoDYmxPro",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
    "techniques": [
     "irimi nage"
    ],
@@ -4630,6 +4613,23 @@
    "title": "katate tori gyaku hanmi irimi nage, ura",
    "youtube_title": "逆半身片手取り入り身投げ裏",
    "url": "https://www.youtube.com/watch?v=s9O5l0W01hA",
+   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
+   "channel_handle": "@takemusuaikidokai7328",
+   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
+   "style": "Kai",
+   "techniques": [
+    "irimi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/irimi-nage/"
+   ]
+  },
+  {
+   "id": "yfCwkw2sAMY",
+   "title": "katate tori ai hanmi irimi nage",
+   "youtube_title": "相半身片手取り入り身投げ　武産合気道会",
+   "url": "https://www.youtube.com/watch?v=yfCwkw2sAMY",
    "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
    "channel_handle": "@takemusuaikidokai7328",
    "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
@@ -4886,119 +4886,6 @@
    ]
   },
   {
-   "id": "5er1Ttj1fTw",
-   "title": "kote gaeshi explained, Saito Sensei, Italy 1992",
-   "youtube_title": "MORIHIRO SAITO - KOTE GAESHI EXPLANATION - ITALY 1992.",
-   "url": "https://www.youtube.com/watch?v=5er1Ttj1fTw",
-   "channel": "Takemusu Aikido Association Italy (Corallini)",
-   "channel_handle": "@takemusuaikidoassociationitaly",
-   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
-   "style": "Iwama",
-   "teacher": "Morihiro Saito",
-   "techniques": [
-    "kote gaeshi / kotegaeshi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/"
-   ]
-  },
-  {
-   "id": "vg-1Aw0E0gg",
-   "title": "knife, tsuki kote gaeshi",
-   "youtube_title": "Tanto-tori tsuki kotegaeshi - 短刀取り突き小手返 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=vg-1Aw0E0gg",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/"
-   ]
-  },
-  {
-   "id": "JyiWdVezlNw",
-   "title": "mune dori kote gaeshi",
-   "youtube_title": "Munadori Kotegaeshi",
-   "length": "1:40",
-   "url": "https://www.youtube.com/watch?v=JyiWdVezlNw",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/"
-   ]
-  },
-  {
-   "id": "YM4JdROUpG8",
-   "title": "tachi dori kote gaeshi",
-   "youtube_title": "TACHIDORI KOTEGAESHI .",
-   "length": "0:32",
-   "url": "https://www.youtube.com/watch?v=YM4JdROUpG8",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "b2QFgy0RbyQ",
-   "title": "tachi dori kote gaeshi, outside variation",
-   "youtube_title": "TACHIDORI KOTEGAESHI",
-   "length": "0:36",
-   "url": "https://www.youtube.com/watch?v=b2QFgy0RbyQ",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "CSBlIzwrbwo",
-   "title": "tachi dori kote gaeshi (short)",
-   "youtube_title": "Tachidori kotegaeshi. ATAZ",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=CSBlIzwrbwo",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kote gaeshi / kotegaeshi",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kote-gaeshi/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
    "id": "fAPUfc_Tu4U",
    "title": "gyakute-dori kotegaeshi",
    "youtube_title": "Gyakute-dori kotegaeshi - 逆手取り小手返し - Aikido Virtual Dojo",
@@ -5216,6 +5103,119 @@
    "pages": [
     "https://tyger.com/aikido/kote-gaeshi/",
     "https://tyger.com/aikido/jo-dori/"
+   ]
+  },
+  {
+   "id": "5er1Ttj1fTw",
+   "title": "kote gaeshi explained, Saito Sensei, Italy 1992",
+   "youtube_title": "MORIHIRO SAITO - KOTE GAESHI EXPLANATION - ITALY 1992.",
+   "url": "https://www.youtube.com/watch?v=5er1Ttj1fTw",
+   "channel": "Takemusu Aikido Association Italy (Corallini)",
+   "channel_handle": "@takemusuaikidoassociationitaly",
+   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
+   "style": "Iwama",
+   "teacher": "Morihiro Saito",
+   "techniques": [
+    "kote gaeshi / kotegaeshi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/"
+   ]
+  },
+  {
+   "id": "vg-1Aw0E0gg",
+   "title": "knife, tsuki kote gaeshi",
+   "youtube_title": "Tanto-tori tsuki kotegaeshi - 短刀取り突き小手返 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=vg-1Aw0E0gg",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/"
+   ]
+  },
+  {
+   "id": "JyiWdVezlNw",
+   "title": "mune dori kote gaeshi",
+   "youtube_title": "Munadori Kotegaeshi",
+   "length": "1:40",
+   "url": "https://www.youtube.com/watch?v=JyiWdVezlNw",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/"
+   ]
+  },
+  {
+   "id": "YM4JdROUpG8",
+   "title": "tachi dori kote gaeshi",
+   "youtube_title": "TACHIDORI KOTEGAESHI .",
+   "length": "0:32",
+   "url": "https://www.youtube.com/watch?v=YM4JdROUpG8",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "b2QFgy0RbyQ",
+   "title": "tachi dori kote gaeshi, outside variation",
+   "youtube_title": "TACHIDORI KOTEGAESHI",
+   "length": "0:36",
+   "url": "https://www.youtube.com/watch?v=b2QFgy0RbyQ",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "CSBlIzwrbwo",
+   "title": "tachi dori kote gaeshi (short)",
+   "youtube_title": "Tachidori kotegaeshi. ATAZ",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=CSBlIzwrbwo",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kote gaeshi / kotegaeshi",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kote-gaeshi/",
+    "https://tyger.com/aikido/tachi-dori/"
    ]
   },
   {
@@ -5444,167 +5444,6 @@
    ]
   },
   {
-   "id": "2TeK7vS8Fjg",
-   "title": "ni nin dori kokyu nage",
-   "youtube_title": "Ninindori KOKYUNAGE 1 - Marco Rubatto",
-   "url": "https://www.youtube.com/watch?v=2TeK7vS8Fjg",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/"
-   ]
-  },
-  {
-   "id": "uupD6eijfZQ",
-   "title": "jo dori, gyaku hanmi, kokyu nage and ude kime nage",
-   "youtube_title": "JODORI gyakuhanmi KOKYUNAGE 2 + UDEKIMENAGE - Marco Rubatto",
-   "length": "1:54",
-   "url": "https://www.youtube.com/watch?v=uupD6eijfZQ",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "ude kime nage",
-    "jo dori / jo tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/ude-kime-nage/",
-    "https://tyger.com/aikido/jo-dori/"
-   ]
-  },
-  {
-   "id": "hkUJPumCcBA",
-   "title": "jo dori, ai hanmi, kokyu nage and ude kime nage",
-   "youtube_title": "JODORI aihanmi KOKYUNAGE 3 / UDEKIMENAGE - Marco Rubatto",
-   "length": "1:35",
-   "url": "https://www.youtube.com/watch?v=hkUJPumCcBA",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "ude kime nage",
-    "jo dori / jo tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/ude-kime-nage/",
-    "https://tyger.com/aikido/jo-dori/"
-   ]
-  },
-  {
-   "id": "FeTt2DCjn7s",
-   "title": "tachi dori kokyu nage",
-   "youtube_title": "Tachidori kokyunage",
-   "length": "0:20",
-   "url": "https://www.youtube.com/watch?v=FeTt2DCjn7s",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "QKVrPSG_gGk",
-   "title": "tachi dori kokyu nage 2",
-   "youtube_title": "Video 6.Tachidori kokyunage 2",
-   "length": "0:05",
-   "url": "https://www.youtube.com/watch?v=QKVrPSG_gGk",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "qWLKp9j62jQ",
-   "title": "tachi dori kokyu nage 3",
-   "youtube_title": "Tachidori kokyunage 3",
-   "length": "0:04",
-   "url": "https://www.youtube.com/watch?v=qWLKp9j62jQ",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "6zY6tXtVfk0",
-   "title": "tachi dori kokyu nage, another",
-   "youtube_title": "TACHIDORI KOKYUNAGE.",
-   "length": "0:18",
-   "url": "https://www.youtube.com/watch?v=6zY6tXtVfk0",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "tdG9tmcjQE4",
-   "title": "tachi dori kokyu nage (short)",
-   "youtube_title": "@tachidori kokyunage",
-   "length": "0:10",
-   "url": "https://www.youtube.com/watch?v=tdG9tmcjQE4",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu nage",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
    "id": "jIoPAoM4WJQ",
    "title": "yokomen uchi kokyu nage, Lewis Bernaldo de Quiros",
    "youtube_title": "Yokomenuchi Kokyunage - Lewis Bernaldo de Quiros 🔥 www.aikidoonline.org",
@@ -5791,22 +5630,164 @@
    ]
   },
   {
-   "id": "skrXtgZeGwY",
-   "title": "ushiro ryokata tori kokyu nage",
-   "youtube_title": "後ろ両肩取り呼吸投げ　武産合気道会",
-   "url": "https://www.youtube.com/watch?v=skrXtgZeGwY",
-   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
-   "channel_handle": "@takemusuaikidokai7328",
-   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
-   "style": "Kai",
+   "id": "2TeK7vS8Fjg",
+   "title": "ni nin dori kokyu nage",
+   "youtube_title": "Ninindori KOKYUNAGE 1 - Marco Rubatto",
+   "url": "https://www.youtube.com/watch?v=2TeK7vS8Fjg",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/"
+   ]
+  },
+  {
+   "id": "uupD6eijfZQ",
+   "title": "jo dori, gyaku hanmi, kokyu nage and ude kime nage",
+   "youtube_title": "JODORI gyakuhanmi KOKYUNAGE 2 + UDEKIMENAGE - Marco Rubatto",
+   "length": "1:54",
+   "url": "https://www.youtube.com/watch?v=uupD6eijfZQ",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
    "techniques": [
     "kokyu nage",
-    "ushiro waza"
+    "ude kime nage",
+    "jo dori / jo tori"
    ],
    "pages": [
     "https://tyger.com/aikido/kokyu-nage/",
-    "https://tyger.com/aikido/ushiro-waza/"
+    "https://tyger.com/aikido/ude-kime-nage/",
+    "https://tyger.com/aikido/jo-dori/"
+   ]
+  },
+  {
+   "id": "hkUJPumCcBA",
+   "title": "jo dori, ai hanmi, kokyu nage and ude kime nage",
+   "youtube_title": "JODORI aihanmi KOKYUNAGE 3 / UDEKIMENAGE - Marco Rubatto",
+   "length": "1:35",
+   "url": "https://www.youtube.com/watch?v=hkUJPumCcBA",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "ude kime nage",
+    "jo dori / jo tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/ude-kime-nage/",
+    "https://tyger.com/aikido/jo-dori/"
+   ]
+  },
+  {
+   "id": "FeTt2DCjn7s",
+   "title": "tachi dori kokyu nage",
+   "youtube_title": "Tachidori kokyunage",
+   "length": "0:20",
+   "url": "https://www.youtube.com/watch?v=FeTt2DCjn7s",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "QKVrPSG_gGk",
+   "title": "tachi dori kokyu nage 2",
+   "youtube_title": "Video 6.Tachidori kokyunage 2",
+   "length": "0:05",
+   "url": "https://www.youtube.com/watch?v=QKVrPSG_gGk",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "qWLKp9j62jQ",
+   "title": "tachi dori kokyu nage 3",
+   "youtube_title": "Tachidori kokyunage 3",
+   "length": "0:04",
+   "url": "https://www.youtube.com/watch?v=qWLKp9j62jQ",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "6zY6tXtVfk0",
+   "title": "tachi dori kokyu nage, another",
+   "youtube_title": "TACHIDORI KOKYUNAGE.",
+   "length": "0:18",
+   "url": "https://www.youtube.com/watch?v=6zY6tXtVfk0",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "tdG9tmcjQE4",
+   "title": "tachi dori kokyu nage (short)",
+   "youtube_title": "@tachidori kokyunage",
+   "length": "0:10",
+   "url": "https://www.youtube.com/watch?v=tdG9tmcjQE4",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu nage",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/tachi-dori/"
    ]
   },
   {
@@ -5882,6 +5863,25 @@
    "title": "ushiro ryote tori kokyu nage",
    "youtube_title": "ushiro ryotedori kokyunage",
    "url": "https://www.youtube.com/watch?v=I5ve-6Jv5qQ",
+   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
+   "channel_handle": "@takemusuaikidokai7328",
+   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
+   "style": "Kai",
+   "techniques": [
+    "kokyu nage",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-nage/",
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
+   "id": "skrXtgZeGwY",
+   "title": "ushiro ryokata tori kokyu nage",
+   "youtube_title": "後ろ両肩取り呼吸投げ　武産合気道会",
+   "url": "https://www.youtube.com/watch?v=skrXtgZeGwY",
    "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
    "channel_handle": "@takemusuaikidokai7328",
    "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
@@ -5997,25 +5997,6 @@
    ]
   },
   {
-   "id": "umTN8O__eCA",
-   "title": "yokomen uchi soto kaiten nage",
-   "youtube_title": "Yokomenuchi Sotokaitennage. Arturo Navarro/Judith Lucas.",
-   "length": "1:35",
-   "url": "https://www.youtube.com/watch?v=umTN8O__eCA",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "teacher": "Arturo Navarro",
-   "techniques": [
-    "kaiten nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kaiten-nage/"
-   ]
-  },
-  {
    "id": "sp0TX_b9fsc",
    "title": "katate-dori kaiten nage",
    "youtube_title": "Katate-dori kaiten'nage - 片手取り回転投げ - Aikido Virtual Dojo",
@@ -6116,6 +6097,25 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
    "style": "Iwama",
    "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "kaiten nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kaiten-nage/"
+   ]
+  },
+  {
+   "id": "umTN8O__eCA",
+   "title": "yokomen uchi soto kaiten nage",
+   "youtube_title": "Yokomenuchi Sotokaitennage. Arturo Navarro/Judith Lucas.",
+   "length": "1:35",
+   "url": "https://www.youtube.com/watch?v=umTN8O__eCA",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "teacher": "Arturo Navarro",
    "techniques": [
     "kaiten nage"
    ],
@@ -6396,78 +6396,6 @@
    ]
   },
   {
-   "id": "rLeN1dYlqLI",
-   "title": "koshi nage, Saito Sensei, Iwama 1984",
-   "youtube_title": "岩間合氣道 - Iwama, 1984-MORIHIRO SAITO: koshi nage. Filmed by: P. Corallini. #aikido #合氣道 #martialarts",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=rLeN1dYlqLI",
-   "channel": "Takemusu Aikido Association Italy (Corallini)",
-   "channel_handle": "@takemusuaikidoassociationitaly",
-   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
-   "style": "Iwama",
-   "teacher": "Paolo Corallini",
-   "techniques": [
-    "koshi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/koshi-nage/"
-   ]
-  },
-  {
-   "id": "v4LV9Oxv8Mk",
-   "title": "basic koshi nage",
-   "youtube_title": "Basic Koshinage",
-   "url": "https://www.youtube.com/watch?v=v4LV9Oxv8Mk",
-   "channel": "Aikido Media (Said Sebbagh)",
-   "channel_handle": "@aikidomedia-saidsebbagh5324",
-   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
-   "style": "Iwama",
-   "techniques": [
-    "koshi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/koshi-nage/"
-   ]
-  },
-  {
-   "id": "PeLIcMIfKjc",
-   "title": "yokomen uchi koshi nage",
-   "youtube_title": "Yokomenuchi Koshinage.",
-   "length": "1:01",
-   "url": "https://www.youtube.com/watch?v=PeLIcMIfKjc",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "koshi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/koshi-nage/"
-   ]
-  },
-  {
-   "id": "JSCxy_3D7aU",
-   "title": "kata dori men uchi koshi nage",
-   "youtube_title": "KATADORI MENUCHI KOSHINAGE",
-   "length": "0:37",
-   "url": "https://www.youtube.com/watch?v=JSCxy_3D7aU",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "koshi nage"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/koshi-nage/"
-   ]
-  },
-  {
    "id": "BWvcGmTH1as",
    "title": "katate-dori koshi nage",
    "youtube_title": "Katate-dori koshinage - 片手取り腰投げ - Aikido Virtual Dojo",
@@ -6557,6 +6485,78 @@
    ]
   },
   {
+   "id": "rLeN1dYlqLI",
+   "title": "koshi nage, Saito Sensei, Iwama 1984",
+   "youtube_title": "岩間合氣道 - Iwama, 1984-MORIHIRO SAITO: koshi nage. Filmed by: P. Corallini. #aikido #合氣道 #martialarts",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=rLeN1dYlqLI",
+   "channel": "Takemusu Aikido Association Italy (Corallini)",
+   "channel_handle": "@takemusuaikidoassociationitaly",
+   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
+   "style": "Iwama",
+   "teacher": "Paolo Corallini",
+   "techniques": [
+    "koshi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/koshi-nage/"
+   ]
+  },
+  {
+   "id": "v4LV9Oxv8Mk",
+   "title": "basic koshi nage",
+   "youtube_title": "Basic Koshinage",
+   "url": "https://www.youtube.com/watch?v=v4LV9Oxv8Mk",
+   "channel": "Aikido Media (Said Sebbagh)",
+   "channel_handle": "@aikidomedia-saidsebbagh5324",
+   "channel_url": "https://www.youtube.com/@aikidomedia-saidsebbagh5324",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-ams",
+   "style": "Iwama",
+   "techniques": [
+    "koshi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/koshi-nage/"
+   ]
+  },
+  {
+   "id": "PeLIcMIfKjc",
+   "title": "yokomen uchi koshi nage",
+   "youtube_title": "Yokomenuchi Koshinage.",
+   "length": "1:01",
+   "url": "https://www.youtube.com/watch?v=PeLIcMIfKjc",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "koshi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/koshi-nage/"
+   ]
+  },
+  {
+   "id": "JSCxy_3D7aU",
+   "title": "kata dori men uchi koshi nage",
+   "youtube_title": "KATADORI MENUCHI KOSHINAGE",
+   "length": "0:37",
+   "url": "https://www.youtube.com/watch?v=JSCxy_3D7aU",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "koshi nage"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/koshi-nage/"
+   ]
+  },
+  {
    "id": "kexG0Zt9xqk",
    "title": "koshi nage",
    "youtube_title": "Koshi Nage - The hip throw",
@@ -6621,26 +6621,6 @@
    ],
    "pages": [
     "https://tyger.com/aikido/koshi-nage/"
-   ]
-  },
-  {
-   "id": "jNYrmKFk8qQ",
-   "title": "ushiro waza juji nage, Daniel Toutain",
-   "youtube_title": "Aikido – Juji Nage (Ushiro Waza) – Daniel Toutain Sensei | Iwama Ryu",
-   "url": "https://www.youtube.com/watch?v=jNYrmKFk8qQ",
-   "channel": "Carlo Van Parys, Sakura Aikido",
-   "channel_handle": "@carlovanparysaikido",
-   "channel_url": "https://www.youtube.com/@carlovanparysaikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-cvp",
-   "style": "Iwama",
-   "teacher": "Daniel Toutain",
-   "techniques": [
-    "juji nage / juji garami",
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/juji-nage/",
-    "https://tyger.com/aikido/ushiro-waza/"
    ]
   },
   {
@@ -6711,6 +6691,26 @@
    ],
    "pages": [
     "https://tyger.com/aikido/juji-nage/"
+   ]
+  },
+  {
+   "id": "jNYrmKFk8qQ",
+   "title": "ushiro waza juji nage, Daniel Toutain",
+   "youtube_title": "Aikido – Juji Nage (Ushiro Waza) – Daniel Toutain Sensei | Iwama Ryu",
+   "url": "https://www.youtube.com/watch?v=jNYrmKFk8qQ",
+   "channel": "Carlo Van Parys, Sakura Aikido",
+   "channel_handle": "@carlovanparysaikido",
+   "channel_url": "https://www.youtube.com/@carlovanparysaikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-cvp",
+   "style": "Iwama",
+   "teacher": "Daniel Toutain",
+   "techniques": [
+    "juji nage / juji garami",
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/juji-nage/",
+    "https://tyger.com/aikido/ushiro-waza/"
    ]
   },
   {
@@ -6831,24 +6831,6 @@
    ]
   },
   {
-   "id": "wn9pd24jXAA",
-   "title": "kata dori ushiro kiri otoshi, omote and ura",
-   "youtube_title": "KATADORI USHIRO KIRI OTOSHI- OMOTE/URA WAZA",
-   "length": "1:36",
-   "url": "https://www.youtube.com/watch?v=wn9pd24jXAA",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "ushiro kiri otoshi / ushiro ate"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ushiro-kiri-otoshi/"
-   ]
-  },
-  {
    "id": "Iqshc56s_3c",
    "title": "shomenuchi ushiro kiri otoshi",
    "url": "https://www.youtube.com/watch?v=Iqshc56s_3c",
@@ -6880,6 +6862,44 @@
    ],
    "pages": [
     "https://tyger.com/aikido/ushiro-kiri-otoshi/"
+   ]
+  },
+  {
+   "id": "wn9pd24jXAA",
+   "title": "kata dori ushiro kiri otoshi, omote and ura",
+   "youtube_title": "KATADORI USHIRO KIRI OTOSHI- OMOTE/URA WAZA",
+   "length": "1:36",
+   "url": "https://www.youtube.com/watch?v=wn9pd24jXAA",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro kiri otoshi / ushiro ate"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ushiro-kiri-otoshi/"
+   ]
+  },
+  {
+   "id": "wVpNs7iqG18",
+   "title": "kubi shime ude kime nage",
+   "youtube_title": "UDE KIME NAGE - Kubi Shime (Aikido Iwama)",
+   "length": "1:23",
+   "url": "https://www.youtube.com/watch?v=wVpNs7iqG18",
+   "channel": "Aikido Takemusu (Philippe Voarino)",
+   "channel_handle": "@AikidoTakemusu",
+   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
+   "style": "Iwama",
+   "techniques": [
+    "ude kime nage",
+    "kubi shime"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ude-kime-nage/",
+    "https://tyger.com/aikido/kubi-shime/"
    ]
   },
   {
@@ -7035,26 +7055,6 @@
    ]
   },
   {
-   "id": "wVpNs7iqG18",
-   "title": "kubi shime ude kime nage",
-   "youtube_title": "UDE KIME NAGE - Kubi Shime (Aikido Iwama)",
-   "length": "1:23",
-   "url": "https://www.youtube.com/watch?v=wVpNs7iqG18",
-   "channel": "Aikido Takemusu (Philippe Voarino)",
-   "channel_handle": "@AikidoTakemusu",
-   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
-   "style": "Iwama",
-   "techniques": [
-    "ude kime nage",
-    "kubi shime"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ude-kime-nage/",
-    "https://tyger.com/aikido/kubi-shime/"
-   ]
-  },
-  {
    "id": "tpkrD9hxiJE",
    "title": "How to Do Udekime Nage",
    "url": "https://www.youtube.com/watch?v=tpkrD9hxiJE&list=PL970B7BDB368DB950&index=14",
@@ -7068,6 +7068,23 @@
    ],
    "pages": [
     "https://tyger.com/aikido/ude-kime-nage/"
+   ]
+  },
+  {
+   "id": "5yAA5oKVQgY",
+   "title": "ken suburi 1–3, instruction",
+   "youtube_title": "aikido instruction; ken suburi 1,2 and 3",
+   "url": "https://www.youtube.com/watch?v=5yAA5oKVQgY",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
    ]
   },
   {
@@ -7106,14 +7123,224 @@
    ]
   },
   {
-   "id": "5yAA5oKVQgY",
-   "title": "ken suburi 1–3, instruction",
-   "youtube_title": "aikido instruction; ken suburi 1,2 and 3",
-   "url": "https://www.youtube.com/watch?v=5yAA5oKVQgY",
+   "id": "clE-9TkTIu0",
+   "title": "1st suburi: finding the arc",
+   "youtube_title": "BOKKEN BASICS: 1st Suburi - Finding the Arc with Lewis Bernaldo de Quiros - www.aikidoonline.org",
+   "url": "https://www.youtube.com/watch?v=clE-9TkTIu0",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "_A6RzdF5LoA",
+   "title": "ken suburi: centring the cut",
+   "youtube_title": "Bokken - Centring the Cut 🔥#takemusu #aikido www.aikidoonline.org",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=_A6RzdF5LoA",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "cYMcoBvL5Uk",
+   "title": "bokken basics for beginners",
+   "youtube_title": "𝗙𝗥𝗘𝗘 AIKIDO ONLINE CLASS - Bokken Basics for Beginners",
+   "url": "https://www.youtube.com/watch?v=cYMcoBvL5Uk",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "IjzQp8K_61g",
+   "title": "bokken basics, finding the arc, Lewis Bernaldo de Quiros",
+   "youtube_title": "Bokken Basics - Finding the Arc - with Lewis Bernaldo de Quiros 6th Dan Aikikai",
+   "url": "https://www.youtube.com/watch?v=IjzQp8K_61g",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "_UpVokkc72c",
+   "title": "ken suburi 1–3",
+   "youtube_title": "Ken suburi: ichi no / ni no / san no - 一の / 二の / 三の剣素振り - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=_UpVokkc72c",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "glLN5mlovto",
+   "title": "7 bokken suburi tutorial, Lewis Bernaldo de Quiros",
+   "youtube_title": "7 Bokken Suburi Tutorial - Lewis Bernaldo de Quiros - English + Español",
+   "url": "https://www.youtube.com/watch?v=glLN5mlovto",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "6keXUcYUE3M",
+   "title": "ken suburi 4–7, Lewis Bernaldo de Quiros",
+   "youtube_title": "aikido instruction; ken suburi 4,5,6 and 7",
+   "url": "https://www.youtube.com/watch?v=6keXUcYUE3M",
    "channel": "TakemusuAikidoNL",
    "channel_handle": "@TakemusuAikidoNL",
    "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
    "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "R11TOm4lBy4",
+   "title": "ken suburi 4–5",
+   "youtube_title": "Ken suburi: yon no / go no - 剣素振り - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=R11TOm4lBy4",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "aV0shvq8HnM",
+   "title": "bokken suburi 1–7, full video, Lewis Bernaldo de Quiros",
+   "youtube_title": "Lewis Bokken Suburi Full Video🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
+   "url": "https://www.youtube.com/watch?v=aV0shvq8HnM",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "ToI5ZwhjUNw",
+   "title": "ken suburi 2 and 3, Lewis Bernaldo de Quiros",
+   "url": "https://www.youtube.com/watch?v=ToI5ZwhjUNw",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "LGFRQp-GSDE",
+   "title": "Saito Sensei, 7 suburi in slow motion",
+   "youtube_title": "Saito Sensei Slow-Motion Seven Suburi🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
+   "url": "https://www.youtube.com/watch?v=LGFRQp-GSDE",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Morihiro Saito",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "LUGvMsiWtFw",
+   "title": "ken suburi 6–7",
+   "youtube_title": "Ken suburi: roku no / shichi no - 剣素振り - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=LUGvMsiWtFw",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "2sLLhWPiyiY",
+   "title": "ken suburi 1–3, tutorial",
+   "youtube_title": "1-3 Ken Suburi tutorial",
+   "url": "https://www.youtube.com/watch?v=2sLLhWPiyiY",
+   "channel": "Nick Regnier",
+   "channel_handle": "@nickregnier1",
+   "channel_url": "https://www.youtube.com/@nickregnier1",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-nr",
    "style": "Iwama",
    "techniques": [
     "ken suburi / bokken suburi"
@@ -7703,16 +7930,15 @@
    ]
   },
   {
-   "id": "clE-9TkTIu0",
-   "title": "1st suburi: finding the arc",
-   "youtube_title": "BOKKEN BASICS: 1st Suburi - Finding the Arc with Lewis Bernaldo de Quiros - www.aikidoonline.org",
-   "url": "https://www.youtube.com/watch?v=clE-9TkTIu0",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
+   "id": "douZO5pYHEY",
+   "title": "how to hold and swing the bokken",
+   "youtube_title": "【自主練用】木刀の握り方＆振り方の基本 How to grab a bokken",
+   "url": "https://www.youtube.com/watch?v=douZO5pYHEY",
+   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
+   "channel_handle": "@takemusuaikidokai7328",
+   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
+   "style": "Kai",
    "techniques": [
     "ken suburi / bokken suburi"
    ],
@@ -7721,16 +7947,15 @@
    ]
   },
   {
-   "id": "_A6RzdF5LoA",
-   "title": "ken suburi: centring the cut",
-   "youtube_title": "Bokken - Centring the Cut 🔥#takemusu #aikido www.aikidoonline.org",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=_A6RzdF5LoA",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
+   "id": "DGdUOh4m7T4",
+   "title": "shomen, yokumen and kesa giri",
+   "youtube_title": "Shomen, yokomen & Kesagiri strike with bokken basic technique 正面打ち, 横面打ち, 袈裟切り + 木刀 練習法",
+   "url": "https://www.youtube.com/watch?v=DGdUOh4m7T4",
+   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
+   "channel_handle": "@takemusuaikidokai7328",
+   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
+   "style": "Kai",
    "techniques": [
     "ken suburi / bokken suburi"
    ],
@@ -7739,189 +7964,15 @@
    ]
   },
   {
-   "id": "cYMcoBvL5Uk",
-   "title": "bokken basics for beginners",
-   "youtube_title": "𝗙𝗥𝗘𝗘 AIKIDO ONLINE CLASS - Bokken Basics for Beginners",
-   "url": "https://www.youtube.com/watch?v=cYMcoBvL5Uk",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "IjzQp8K_61g",
-   "title": "bokken basics, finding the arc, Lewis Bernaldo de Quiros",
-   "youtube_title": "Bokken Basics - Finding the Arc - with Lewis Bernaldo de Quiros 6th Dan Aikikai",
-   "url": "https://www.youtube.com/watch?v=IjzQp8K_61g",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "_UpVokkc72c",
-   "title": "ken suburi 1–3",
-   "youtube_title": "Ken suburi: ichi no / ni no / san no - 一の / 二の / 三の剣素振り - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=_UpVokkc72c",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "glLN5mlovto",
-   "title": "7 bokken suburi tutorial, Lewis Bernaldo de Quiros",
-   "youtube_title": "7 Bokken Suburi Tutorial - Lewis Bernaldo de Quiros - English + Español",
-   "url": "https://www.youtube.com/watch?v=glLN5mlovto",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "6keXUcYUE3M",
-   "title": "ken suburi 4–7, Lewis Bernaldo de Quiros",
-   "youtube_title": "aikido instruction; ken suburi 4,5,6 and 7",
-   "url": "https://www.youtube.com/watch?v=6keXUcYUE3M",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "R11TOm4lBy4",
-   "title": "ken suburi 4–5",
-   "youtube_title": "Ken suburi: yon no / go no - 剣素振り - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=R11TOm4lBy4",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "aV0shvq8HnM",
-   "title": "bokken suburi 1–7, full video, Lewis Bernaldo de Quiros",
-   "youtube_title": "Lewis Bokken Suburi Full Video🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
-   "url": "https://www.youtube.com/watch?v=aV0shvq8HnM",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "ToI5ZwhjUNw",
-   "title": "ken suburi 2 and 3, Lewis Bernaldo de Quiros",
-   "url": "https://www.youtube.com/watch?v=ToI5ZwhjUNw",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "LGFRQp-GSDE",
-   "title": "Saito Sensei, 7 suburi in slow motion",
-   "youtube_title": "Saito Sensei Slow-Motion Seven Suburi🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
-   "url": "https://www.youtube.com/watch?v=LGFRQp-GSDE",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Morihiro Saito",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "LUGvMsiWtFw",
-   "title": "ken suburi 6–7",
-   "youtube_title": "Ken suburi: roku no / shichi no - 剣素振り - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=LUGvMsiWtFw",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "2sLLhWPiyiY",
-   "title": "ken suburi 1–3, tutorial",
-   "youtube_title": "1-3 Ken Suburi tutorial",
-   "url": "https://www.youtube.com/watch?v=2sLLhWPiyiY",
-   "channel": "Nick Regnier",
-   "channel_handle": "@nickregnier1",
-   "channel_url": "https://www.youtube.com/@nickregnier1",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-nr",
-   "style": "Iwama",
+   "id": "6lNwfob0RQY",
+   "title": "basic bokken training",
+   "youtube_title": "Basic Bokken training Eaton Honbucho 木刀稽古",
+   "url": "https://www.youtube.com/watch?v=6lNwfob0RQY",
+   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
+   "channel_handle": "@takemusuaikidokai7328",
+   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
+   "style": "Kai",
    "techniques": [
     "ken suburi / bokken suburi"
    ],
@@ -8015,57 +8066,6 @@
    ]
   },
   {
-   "id": "douZO5pYHEY",
-   "title": "how to hold and swing the bokken",
-   "youtube_title": "【自主練用】木刀の握り方＆振り方の基本 How to grab a bokken",
-   "url": "https://www.youtube.com/watch?v=douZO5pYHEY",
-   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
-   "channel_handle": "@takemusuaikidokai7328",
-   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
-   "style": "Kai",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "DGdUOh4m7T4",
-   "title": "shomen, yokumen and kesa giri",
-   "youtube_title": "Shomen, yokomen & Kesagiri strike with bokken basic technique 正面打ち, 横面打ち, 袈裟切り + 木刀 練習法",
-   "url": "https://www.youtube.com/watch?v=DGdUOh4m7T4",
-   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
-   "channel_handle": "@takemusuaikidokai7328",
-   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
-   "style": "Kai",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "6lNwfob0RQY",
-   "title": "basic bokken training",
-   "youtube_title": "Basic Bokken training Eaton Honbucho 木刀稽古",
-   "url": "https://www.youtube.com/watch?v=6lNwfob0RQY",
-   "channel": "Takemusu Aikido Kai (Japan headquarters and Australia)",
-   "channel_handle": "@takemusuaikidokai7328",
-   "channel_url": "https://www.youtube.com/@takemusuaikidokai7328",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tak",
-   "style": "Kai",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
    "id": "COqD2dkyhcc",
    "title": "go and shichi no awase explained",
    "youtube_title": "BOKKEN AWASE EXPLAINED: Go no Awase + Shichi no Awase - Lewis Bernaldo de Quiros - TAE",
@@ -8094,6 +8094,280 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-tae",
    "style": "Iwama",
    "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "PPfvzhCnNZ4",
+   "title": "kumitachi 1, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 1",
+   "url": "https://www.youtube.com/watch?v=PPfvzhCnNZ4",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "JRJ6lpPWiOs",
+   "title": "kumi tachi 1 tachi dori",
+   "youtube_title": "KUMITACHI #1 - Tachi dori (Aikido Iwama)",
+   "url": "https://www.youtube.com/watch?v=JRJ6lpPWiOs",
+   "channel": "Aikido Takemusu (Philippe Voarino)",
+   "channel_handle": "@AikidoTakemusu",
+   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi",
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/",
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "Kxv_t--dOho",
+   "title": "kumitachi 1",
+   "youtube_title": "Ichi no kumitachi (1) - 一の組太刀 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=Kxv_t--dOho",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "5VQRkcy_P0Y",
+   "title": "kumitachi 2",
+   "youtube_title": "Ni no kumitachi (2) - 二の組太刀 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=5VQRkcy_P0Y",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "f6d3m_1Dgfw",
+   "title": "kumitachi 3",
+   "youtube_title": "San no kumitachi (3) - 三の組太刀 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=f6d3m_1Dgfw",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "9Ysa97c4o54",
+   "title": "kumitachi 1, variations",
+   "youtube_title": "Aikido Techniques TAKN: Kumitachi 1 with variations",
+   "url": "https://www.youtube.com/watch?v=9Ysa97c4o54",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "rLUyFlyzvjc",
+   "title": "kumitachi 2, variations",
+   "youtube_title": "Aikido Techniques TAKN: Kumitachi 2 with variations",
+   "url": "https://www.youtube.com/watch?v=rLUyFlyzvjc",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "E2KbDrP0PfQ",
+   "title": "kumitachi 3, variations",
+   "youtube_title": "Aikido Techniques TAKN: Kumitachi 3 with variations",
+   "url": "https://www.youtube.com/watch?v=E2KbDrP0PfQ",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "H-HgssdjLpk",
+   "title": "kumitachi 2, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 2",
+   "url": "https://www.youtube.com/watch?v=H-HgssdjLpk",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "Vglkf0V4tEM",
+   "title": "kumitachi 3, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 3",
+   "url": "https://www.youtube.com/watch?v=Vglkf0V4tEM",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "kVltk-m1crw",
+   "title": "ken awase",
+   "youtube_title": "Aiki Ken Awase Tutorial",
+   "url": "https://www.youtube.com/watch?v=kVltk-m1crw",
+   "channel": "Nick Regnier",
+   "channel_handle": "@nickregnier1",
+   "channel_url": "https://www.youtube.com/@nickregnier1",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-nr",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "xnxIMuBVoDE",
+   "title": "kumitachi 4",
+   "youtube_title": "Yon no kumitachi (4) - 四の組太刀 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=xnxIMuBVoDE",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "UHTzNuKjujg",
+   "title": "kumitachi 5",
+   "youtube_title": "Go no kumitachi (5) - 五の組太刀 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=UHTzNuKjujg",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "D-HmElSTMyk",
+   "title": "kumitachi 4, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 4",
+   "url": "https://www.youtube.com/watch?v=D-HmElSTMyk",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "zbwRwNBppco",
+   "title": "kumitachi 5, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 5",
+   "url": "https://www.youtube.com/watch?v=zbwRwNBppco",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumitachi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumitachi/"
+   ]
+  },
+  {
+   "id": "5LboTh8Zx2A",
+   "title": "kumitachi 1–5 in sequence, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumitachi  1 - 5",
+   "url": "https://www.youtube.com/watch?v=5LboTh8Zx2A",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
    "techniques": [
     "kumitachi"
    ],
@@ -8776,280 +9050,6 @@
    ]
   },
   {
-   "id": "PPfvzhCnNZ4",
-   "title": "kumitachi 1, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 1",
-   "url": "https://www.youtube.com/watch?v=PPfvzhCnNZ4",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "JRJ6lpPWiOs",
-   "title": "kumi tachi 1 tachi dori",
-   "youtube_title": "KUMITACHI #1 - Tachi dori (Aikido Iwama)",
-   "url": "https://www.youtube.com/watch?v=JRJ6lpPWiOs",
-   "channel": "Aikido Takemusu (Philippe Voarino)",
-   "channel_handle": "@AikidoTakemusu",
-   "channel_url": "https://www.youtube.com/@AikidoTakemusu",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-pv",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi",
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/",
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "Kxv_t--dOho",
-   "title": "kumitachi 1",
-   "youtube_title": "Ichi no kumitachi (1) - 一の組太刀 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=Kxv_t--dOho",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "5VQRkcy_P0Y",
-   "title": "kumitachi 2",
-   "youtube_title": "Ni no kumitachi (2) - 二の組太刀 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=5VQRkcy_P0Y",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "f6d3m_1Dgfw",
-   "title": "kumitachi 3",
-   "youtube_title": "San no kumitachi (3) - 三の組太刀 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=f6d3m_1Dgfw",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "9Ysa97c4o54",
-   "title": "kumitachi 1, variations",
-   "youtube_title": "Aikido Techniques TAKN: Kumitachi 1 with variations",
-   "url": "https://www.youtube.com/watch?v=9Ysa97c4o54",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "rLUyFlyzvjc",
-   "title": "kumitachi 2, variations",
-   "youtube_title": "Aikido Techniques TAKN: Kumitachi 2 with variations",
-   "url": "https://www.youtube.com/watch?v=rLUyFlyzvjc",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "E2KbDrP0PfQ",
-   "title": "kumitachi 3, variations",
-   "youtube_title": "Aikido Techniques TAKN: Kumitachi 3 with variations",
-   "url": "https://www.youtube.com/watch?v=E2KbDrP0PfQ",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "H-HgssdjLpk",
-   "title": "kumitachi 2, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 2",
-   "url": "https://www.youtube.com/watch?v=H-HgssdjLpk",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "Vglkf0V4tEM",
-   "title": "kumitachi 3, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 3",
-   "url": "https://www.youtube.com/watch?v=Vglkf0V4tEM",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "kVltk-m1crw",
-   "title": "ken awase",
-   "youtube_title": "Aiki Ken Awase Tutorial",
-   "url": "https://www.youtube.com/watch?v=kVltk-m1crw",
-   "channel": "Nick Regnier",
-   "channel_handle": "@nickregnier1",
-   "channel_url": "https://www.youtube.com/@nickregnier1",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-nr",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "xnxIMuBVoDE",
-   "title": "kumitachi 4",
-   "youtube_title": "Yon no kumitachi (4) - 四の組太刀 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=xnxIMuBVoDE",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "UHTzNuKjujg",
-   "title": "kumitachi 5",
-   "youtube_title": "Go no kumitachi (5) - 五の組太刀 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=UHTzNuKjujg",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "D-HmElSTMyk",
-   "title": "kumitachi 4, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 4",
-   "url": "https://www.youtube.com/watch?v=D-HmElSTMyk",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "zbwRwNBppco",
-   "title": "kumitachi 5, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi nr. 5",
-   "url": "https://www.youtube.com/watch?v=zbwRwNBppco",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
-   "id": "5LboTh8Zx2A",
-   "title": "kumitachi 1–5 in sequence, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumitachi  1 - 5",
-   "url": "https://www.youtube.com/watch?v=5LboTh8Zx2A",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumitachi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumitachi/"
-   ]
-  },
-  {
    "id": "04soGyr_HnU",
    "title": "paired kesa giri",
    "youtube_title": "袈裟切り立会い",
@@ -9095,422 +9095,6 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-tae",
    "style": "Iwama",
    "teacher": "Michael Ormerod",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "yA93C7UD1mw",
-   "title": "nagare no bu",
-   "youtube_title": "Jo suburi: Nagare no bu - 杖素振り流れの部 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=yA93C7UD1mw",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "H0ThPeHwQtg",
-   "title": "happo tsuki",
-   "youtube_title": "Happo tsuki - Marco Rubatto",
-   "url": "https://www.youtube.com/watch?v=H0ThPeHwQtg",
-   "channel": "Hara Kai (Marco Rubatto)",
-   "channel_handle": "@HaraKai",
-   "channel_url": "https://www.youtube.com/@HaraKai",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "G2KAa4bYIL8",
-   "title": "jo suburi 1–20, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido instruction: jo suburi 1 thru 20",
-   "url": "https://www.youtube.com/watch?v=G2KAa4bYIL8",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "tksVkgCg6Os",
-   "title": "jo suburi 1–5, Paul Keessen",
-   "youtube_title": "Aikido at home: jo suburi 1-5",
-   "url": "https://www.youtube.com/watch?v=tksVkgCg6Os",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "ote84Po2YDc",
-   "title": "zengo tsuki, Arjan de Haan",
-   "youtube_title": "Aikido at home: zengo tsuki",
-   "url": "https://www.youtube.com/watch?v=ote84Po2YDc",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "V8GdsqU0N-w",
-   "title": "20 jo suburi, Francesco Corallini",
-   "youtube_title": "JO SUBURI NIJUPPON - IWAMA AIKIDO 岩間合氣道 - Francesco Corallini (6° dan)",
-   "url": "https://www.youtube.com/watch?v=V8GdsqU0N-w",
-   "channel": "Takemusu Aikido Association Italy (Corallini)",
-   "channel_handle": "@takemusuaikidoassociationitaly",
-   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
-   "style": "Iwama",
-   "teacher": "Francesco Corallini",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "SzshZ-Wf96Q",
-   "title": "jo suburi 1–5, basic to flow",
-   "youtube_title": "Jo Suburi 1-5. Basic to Flow.",
-   "url": "https://www.youtube.com/watch?v=SzshZ-Wf96Q",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "6oXIhWln7pA",
-   "title": "jo suburi 6–10, basic to flow",
-   "youtube_title": "Jo Suburi 6-10. Basic to Flow.",
-   "url": "https://www.youtube.com/watch?v=6oXIhWln7pA",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "uu1NPyQ_J28",
-   "title": "jo suburi 11–13, basic to flow",
-   "youtube_title": "Jo Suburi 11-13. Basic to Flow.",
-   "url": "https://www.youtube.com/watch?v=uu1NPyQ_J28",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "OTvjVZLNTU8",
-   "title": "jo suburi 14–18, hasso gaeshi, basic to flow",
-   "youtube_title": "Jo Suburi 14-18 Hasso Gaeshi. Basic to Flow.",
-   "url": "https://www.youtube.com/watch?v=OTvjVZLNTU8",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "GCYwnNAZQ80",
-   "title": "jo suburi 19–20, basic to flow",
-   "youtube_title": "Jo Suburi 19-20. Basic to Flow.",
-   "url": "https://www.youtube.com/watch?v=GCYwnNAZQ80",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "sitLJ4yN7f8",
-   "title": "the 20 aiki jo suburi",
-   "youtube_title": "Aikijo no suburi",
-   "length": "9:39",
-   "url": "https://www.youtube.com/watch?v=sitLJ4yN7f8",
-   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
-   "channel_handle": "@AikidoAuckland",
-   "channel_url": "https://www.youtube.com/@AikidoAuckland",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "fvCa416elrE",
-   "title": "jo suburi 1 to 3",
-   "youtube_title": "#QuédateEnCasa 6. SUBURIS JO 1 A 3",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=fvCa416elrE",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "pOAx-kzYuDY",
-   "title": "jo suburi 4 and 5",
-   "youtube_title": "#QuédateEnCasa 7. SUBURIS JO 4 Y 5",
-   "length": "Short",
-   "url": "https://www.youtube.com/watch?v=pOAx-kzYuDY",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "HKcw47EfzPA",
-   "title": "jo suburi 1 to 5",
-   "youtube_title": "Suburis 1- 5 Jo",
-   "length": "1:41",
-   "url": "https://www.youtube.com/watch?v=HKcw47EfzPA",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "eATOVu0p2SM",
-   "title": "jo suburi 1, choku tsuki and rooting the feet",
-   "youtube_title": "#QuédateEnCasa 8. Suburi jo 1",
-   "length": "2:47",
-   "url": "https://www.youtube.com/watch?v=eATOVu0p2SM",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "xZ7yaJkmr2Y",
-   "title": "jo suburi 11 to 13",
-   "youtube_title": "#QuédateEnCasa  suburis jo 11-13",
-   "url": "https://www.youtube.com/watch?v=xZ7yaJkmr2Y",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "TcO3iX7Q9_g",
-   "title": "jo suburi 19 and 20",
-   "youtube_title": "#QuédateEnCasa 17. SUBURIS JO 19-20",
-   "url": "https://www.youtube.com/watch?v=TcO3iX7Q9_g",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "53ZmQ44dQMQ",
-   "title": "jo suburi: zengo, shiho and happo tsuki",
-   "youtube_title": "#QuédateEnCasa 18. ZENGO-SHIHO Y HAPPO TSUKI",
-   "url": "https://www.youtube.com/watch?v=53ZmQ44dQMQ",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "1Q5WXi2vS-k",
-   "title": "jo suburi 1 to 10 joined",
-   "youtube_title": "#QuédateEnCasa 38. FLUID CONNECTION SUBURIS JO 1 AL 10.",
-   "url": "https://www.youtube.com/watch?v=1Q5WXi2vS-k",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "NSAM6fSlVeE",
-   "title": "jo suburi 1 to 13 joined",
-   "youtube_title": "#QuédateEnCasa 39. SUBURI JO 1 AL 13. FLUID CONNECTION",
-   "url": "https://www.youtube.com/watch?v=NSAM6fSlVeE",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi",
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/",
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "z-3n0xtBBG4",
-   "title": "jo suburi 14 to 18 slow, then 1 to 18 joined",
-   "youtube_title": "#QuédateEnCasa 40. SUBURI JO 14 TO 18 SLOW. 1 TO 18 FLUID CONNECTION.",
-   "url": "https://www.youtube.com/watch?v=z-3n0xtBBG4",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "O-6mYIQj0U8",
-   "title": "jo suburi 1 to 20 joined, slow and fluid",
-   "youtube_title": "#QuédateEnCasa 41, SLOW-FLUID CONNECTION SUBURI JO 1 TO 20",
-   "url": "https://www.youtube.com/watch?v=O-6mYIQj0U8",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "jo suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
-   ]
-  },
-  {
-   "id": "jA38oP1U7yo",
-   "title": "the 20 jo suburi joined, slow",
-   "youtube_title": "#QuédateEnCasa 45. SLOW CONNECTION 20 SUBURIS JO .",
-   "url": "https://www.youtube.com/watch?v=jA38oP1U7yo",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
    "techniques": [
     "jo suburi"
    ],
@@ -10209,6 +9793,439 @@
    ]
   },
   {
+   "id": "yA93C7UD1mw",
+   "title": "nagare no bu",
+   "youtube_title": "Jo suburi: Nagare no bu - 杖素振り流れの部 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=yA93C7UD1mw",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "H0ThPeHwQtg",
+   "title": "happo tsuki",
+   "youtube_title": "Happo tsuki - Marco Rubatto",
+   "url": "https://www.youtube.com/watch?v=H0ThPeHwQtg",
+   "channel": "Hara Kai (Marco Rubatto)",
+   "channel_handle": "@HaraKai",
+   "channel_url": "https://www.youtube.com/@HaraKai",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-hk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "G2KAa4bYIL8",
+   "title": "jo suburi 1–20, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido instruction: jo suburi 1 thru 20",
+   "url": "https://www.youtube.com/watch?v=G2KAa4bYIL8",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "tksVkgCg6Os",
+   "title": "jo suburi 1–5, Paul Keessen",
+   "youtube_title": "Aikido at home: jo suburi 1-5",
+   "url": "https://www.youtube.com/watch?v=tksVkgCg6Os",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "ote84Po2YDc",
+   "title": "zengo tsuki, Arjan de Haan",
+   "youtube_title": "Aikido at home: zengo tsuki",
+   "url": "https://www.youtube.com/watch?v=ote84Po2YDc",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "V8GdsqU0N-w",
+   "title": "20 jo suburi, Francesco Corallini",
+   "youtube_title": "JO SUBURI NIJUPPON - IWAMA AIKIDO 岩間合氣道 - Francesco Corallini (6° dan)",
+   "url": "https://www.youtube.com/watch?v=V8GdsqU0N-w",
+   "channel": "Takemusu Aikido Association Italy (Corallini)",
+   "channel_handle": "@takemusuaikidoassociationitaly",
+   "channel_url": "https://www.youtube.com/@takemusuaikidoassociationitaly",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taai",
+   "style": "Iwama",
+   "teacher": "Francesco Corallini",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "SzshZ-Wf96Q",
+   "title": "jo suburi 1–5, basic to flow",
+   "youtube_title": "Jo Suburi 1-5. Basic to Flow.",
+   "url": "https://www.youtube.com/watch?v=SzshZ-Wf96Q",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "6oXIhWln7pA",
+   "title": "jo suburi 6–10, basic to flow",
+   "youtube_title": "Jo Suburi 6-10. Basic to Flow.",
+   "url": "https://www.youtube.com/watch?v=6oXIhWln7pA",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "uu1NPyQ_J28",
+   "title": "jo suburi 11–13, basic to flow",
+   "youtube_title": "Jo Suburi 11-13. Basic to Flow.",
+   "url": "https://www.youtube.com/watch?v=uu1NPyQ_J28",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "OTvjVZLNTU8",
+   "title": "jo suburi 14–18, hasso gaeshi, basic to flow",
+   "youtube_title": "Jo Suburi 14-18 Hasso Gaeshi. Basic to Flow.",
+   "url": "https://www.youtube.com/watch?v=OTvjVZLNTU8",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "GCYwnNAZQ80",
+   "title": "jo suburi 19–20, basic to flow",
+   "youtube_title": "Jo Suburi 19-20. Basic to Flow.",
+   "url": "https://www.youtube.com/watch?v=GCYwnNAZQ80",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "sitLJ4yN7f8",
+   "title": "the 20 aiki jo suburi",
+   "youtube_title": "Aikijo no suburi",
+   "length": "9:39",
+   "url": "https://www.youtube.com/watch?v=sitLJ4yN7f8",
+   "channel": "Aikido Auckland Seishinkan (Alan Roberts)",
+   "channel_handle": "@AikidoAuckland",
+   "channel_url": "https://www.youtube.com/@AikidoAuckland",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-akl",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "fvCa416elrE",
+   "title": "jo suburi 1 to 3",
+   "youtube_title": "#QuédateEnCasa 6. SUBURIS JO 1 A 3",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=fvCa416elrE",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "pOAx-kzYuDY",
+   "title": "jo suburi 4 and 5",
+   "youtube_title": "#QuédateEnCasa 7. SUBURIS JO 4 Y 5",
+   "length": "Short",
+   "url": "https://www.youtube.com/watch?v=pOAx-kzYuDY",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "HKcw47EfzPA",
+   "title": "jo suburi 1 to 5",
+   "youtube_title": "Suburis 1- 5 Jo",
+   "length": "1:41",
+   "url": "https://www.youtube.com/watch?v=HKcw47EfzPA",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "eATOVu0p2SM",
+   "title": "jo suburi 1, choku tsuki and rooting the feet",
+   "youtube_title": "#QuédateEnCasa 8. Suburi jo 1",
+   "length": "2:47",
+   "url": "https://www.youtube.com/watch?v=eATOVu0p2SM",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "xZ7yaJkmr2Y",
+   "title": "jo suburi 11 to 13",
+   "youtube_title": "#QuédateEnCasa  suburis jo 11-13",
+   "url": "https://www.youtube.com/watch?v=xZ7yaJkmr2Y",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "TcO3iX7Q9_g",
+   "title": "jo suburi 19 and 20",
+   "youtube_title": "#QuédateEnCasa 17. SUBURIS JO 19-20",
+   "url": "https://www.youtube.com/watch?v=TcO3iX7Q9_g",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "53ZmQ44dQMQ",
+   "title": "jo suburi: zengo, shiho and happo tsuki",
+   "youtube_title": "#QuédateEnCasa 18. ZENGO-SHIHO Y HAPPO TSUKI",
+   "url": "https://www.youtube.com/watch?v=53ZmQ44dQMQ",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "1Q5WXi2vS-k",
+   "title": "jo suburi 1 to 10 joined",
+   "youtube_title": "#QuédateEnCasa 38. FLUID CONNECTION SUBURIS JO 1 AL 10.",
+   "url": "https://www.youtube.com/watch?v=1Q5WXi2vS-k",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "NSAM6fSlVeE",
+   "title": "jo suburi 1 to 13 joined",
+   "youtube_title": "#QuédateEnCasa 39. SUBURI JO 1 AL 13. FLUID CONNECTION",
+   "url": "https://www.youtube.com/watch?v=NSAM6fSlVeE",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi",
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/",
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "z-3n0xtBBG4",
+   "title": "jo suburi 14 to 18 slow, then 1 to 18 joined",
+   "youtube_title": "#QuédateEnCasa 40. SUBURI JO 14 TO 18 SLOW. 1 TO 18 FLUID CONNECTION.",
+   "url": "https://www.youtube.com/watch?v=z-3n0xtBBG4",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "O-6mYIQj0U8",
+   "title": "jo suburi 1 to 20 joined, slow and fluid",
+   "youtube_title": "#QuédateEnCasa 41, SLOW-FLUID CONNECTION SUBURI JO 1 TO 20",
+   "url": "https://www.youtube.com/watch?v=O-6mYIQj0U8",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "jA38oP1U7yo",
+   "title": "the 20 jo suburi joined, slow",
+   "youtube_title": "#QuédateEnCasa 45. SLOW CONNECTION 20 SUBURIS JO .",
+   "url": "https://www.youtube.com/watch?v=jA38oP1U7yo",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
+   "id": "c4C9Rr5FBxo",
+   "title": "20 jo suburi run-through",
+   "youtube_title": "20JoKata",
+   "url": "https://www.youtube.com/watch?v=c4C9Rr5FBxo",
+   "channel": "Takemusu Aikido Norwich",
+   "channel_handle": "@takemusuaikidonorwich9874",
+   "channel_url": "https://www.youtube.com/@takemusuaikidonorwich9874",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-tan",
+   "style": "Kai",
+   "techniques": [
+    "jo suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-suburi/"
+   ]
+  },
+  {
    "id": "EDBPIkJXPoM",
    "title": "ten-count kata",
    "youtube_title": "Jo Ten Count Kata",
@@ -10243,20 +10260,109 @@
    ]
   },
   {
-   "id": "c4C9Rr5FBxo",
-   "title": "20 jo suburi run-through",
-   "youtube_title": "20JoKata",
-   "url": "https://www.youtube.com/watch?v=c4C9Rr5FBxo",
-   "channel": "Takemusu Aikido Norwich",
-   "channel_handle": "@takemusuaikidonorwich9874",
-   "channel_url": "https://www.youtube.com/@takemusuaikidonorwich9874",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-tan",
-   "style": "Kai",
+   "id": "-gPNSv6dNmE",
+   "title": "roku no jo kata",
+   "youtube_title": "Roku no jo kata - 六の杖の型 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=-gPNSv6dNmE",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
+   "style": "Iwama",
    "techniques": [
-    "jo suburi"
+    "31 jo kata / 13 jo kata / roku no jo"
    ],
    "pages": [
-    "https://tyger.com/aikido/jo-suburi/"
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "aeiKX-xF99k",
+   "title": "six-count kata, three levels, slow motion",
+   "youtube_title": "6 jo kata in slow motion, 3 levels. Arjan de Haan. godan",
+   "url": "https://www.youtube.com/watch?v=aeiKX-xF99k",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "teacher": "Arjan de Haan",
+   "techniques": [
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "kME3EwCs-SM",
+   "title": "six-count kata",
+   "youtube_title": "aikido instruction; 6 jo kata / roku no kata / six count kata",
+   "url": "https://www.youtube.com/watch?v=kME3EwCs-SM",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "v5AAyFkV2x8",
+   "title": "31 jo kata, full flow",
+   "youtube_title": "31 JO KATA FULL FLOW - Lewis Bernaldo de Quiros - THIS IS TAKEMUSU AIKIDO",
+   "url": "https://www.youtube.com/watch?v=v5AAyFkV2x8",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "ndrfVian_ZY",
+   "title": "31 jo kata, slow",
+   "youtube_title": "31 jo kata - SUPER SLOW MOTION - Lewis Bernaldo de Quiros - 🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
+   "url": "https://www.youtube.com/watch?v=ndrfVian_ZY",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-kata/"
+   ]
+  },
+  {
+   "id": "sYWtK6NhFYU",
+   "title": "31 jo kata, slow motion, Arjan de Haan",
+   "youtube_title": "31 jo kata in slow motion. Arjan de Haan. godan",
+   "url": "https://www.youtube.com/watch?v=sYWtK6NhFYU",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "teacher": "Arjan de Haan",
+   "techniques": [
+    "31 jo kata / 13 jo kata / roku no jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jo-kata/"
    ]
   },
   {
@@ -10847,112 +10953,6 @@
    ]
   },
   {
-   "id": "-gPNSv6dNmE",
-   "title": "roku no jo kata",
-   "youtube_title": "Roku no jo kata - 六の杖の型 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=-gPNSv6dNmE",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "aeiKX-xF99k",
-   "title": "six-count kata, three levels, slow motion",
-   "youtube_title": "6 jo kata in slow motion, 3 levels. Arjan de Haan. godan",
-   "url": "https://www.youtube.com/watch?v=aeiKX-xF99k",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "teacher": "Arjan de Haan",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "kME3EwCs-SM",
-   "title": "six-count kata",
-   "youtube_title": "aikido instruction; 6 jo kata / roku no kata / six count kata",
-   "url": "https://www.youtube.com/watch?v=kME3EwCs-SM",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "v5AAyFkV2x8",
-   "title": "31 jo kata, full flow",
-   "youtube_title": "31 JO KATA FULL FLOW - Lewis Bernaldo de Quiros - THIS IS TAKEMUSU AIKIDO",
-   "url": "https://www.youtube.com/watch?v=v5AAyFkV2x8",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "ndrfVian_ZY",
-   "title": "31 jo kata, slow",
-   "youtube_title": "31 jo kata - SUPER SLOW MOTION - Lewis Bernaldo de Quiros - 🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
-   "url": "https://www.youtube.com/watch?v=ndrfVian_ZY",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
-   "id": "sYWtK6NhFYU",
-   "title": "31 jo kata, slow motion, Arjan de Haan",
-   "youtube_title": "31 jo kata in slow motion. Arjan de Haan. godan",
-   "url": "https://www.youtube.com/watch?v=sYWtK6NhFYU",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "teacher": "Arjan de Haan",
-   "techniques": [
-    "31 jo kata / 13 jo kata / roku no jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jo-kata/"
-   ]
-  },
-  {
    "id": "0XKayN34j1A",
    "title": "five-count kata",
    "youtube_title": "Jo Five  Count Kata",
@@ -11065,6 +11065,93 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-tae",
    "style": "Iwama",
    "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "kumijo / ken tai jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumijo/"
+   ]
+  },
+  {
+   "id": "2C2VhlSi-QQ",
+   "title": "kumijo 1, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumijo nr. 1",
+   "url": "https://www.youtube.com/watch?v=2C2VhlSi-QQ",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumijo / ken tai jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumijo/"
+   ]
+  },
+  {
+   "id": "E4cvjIgQnrA",
+   "title": "kumijo 2, Lewis Bernaldo de Quiros",
+   "youtube_title": "Aikido Techniques TAKN; Kumijo nr. 2",
+   "url": "https://www.youtube.com/watch?v=E4cvjIgQnrA",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "kumijo / ken tai jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumijo/"
+   ]
+  },
+  {
+   "id": "kwjeMcqklxA",
+   "title": "kumijo 2 (i), Lewis Bernaldo de Quiros, 2024",
+   "youtube_title": "No. 2 Kumi Jo (i) (2024) with Lewis Bernaldo de Quiros",
+   "url": "https://www.youtube.com/watch?v=kwjeMcqklxA",
+   "channel": "West Cumbria Aikido",
+   "channel_handle": "@WestCumbriaAikido",
+   "channel_url": "https://www.youtube.com/@WestCumbriaAikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "kumijo / ken tai jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumijo/"
+   ]
+  },
+  {
+   "id": "oy_DLvvqOq0",
+   "title": "kumijo 2 (ii), Lewis Bernaldo de Quiros, 2024",
+   "youtube_title": "No. 2 Kumi Jo (ii) (2024) with Lewis Bernaldo de Quiros",
+   "url": "https://www.youtube.com/watch?v=oy_DLvvqOq0",
+   "channel": "West Cumbria Aikido",
+   "channel_handle": "@WestCumbriaAikido",
+   "channel_url": "https://www.youtube.com/@WestCumbriaAikido",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "kumijo / ken tai jo"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kumijo/"
+   ]
+  },
+  {
+   "id": "v9ODXl2mMtY",
+   "title": "10 kumijo, Lewis Bernaldo de Quiros and Arjan de Haan, indoors",
+   "youtube_title": "𝟭𝟬 𝗞𝗨𝗠𝗜𝗝𝗢 - 𝗟𝗲𝘄𝗶𝘀 𝗕𝗲𝗿𝗻𝗮𝗹𝗱𝗼 𝗱𝗲 𝗤𝘂𝗶𝗿𝗼𝘀 + 𝗔𝗿𝗷𝗮𝗻 𝗱𝗲 𝗛𝗮𝗮𝗻 - Takemusu Aikido Online Dojo",
+   "url": "https://www.youtube.com/watch?v=v9ODXl2mMtY",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
    "techniques": [
     "kumijo / ken tai jo"
    ],
@@ -12282,111 +12369,6 @@
    ]
   },
   {
-   "id": "2C2VhlSi-QQ",
-   "title": "kumijo 1, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumijo nr. 1",
-   "url": "https://www.youtube.com/watch?v=2C2VhlSi-QQ",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumijo / ken tai jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumijo/"
-   ]
-  },
-  {
-   "id": "E4cvjIgQnrA",
-   "title": "kumijo 2, Lewis Bernaldo de Quiros",
-   "youtube_title": "Aikido Techniques TAKN; Kumijo nr. 2",
-   "url": "https://www.youtube.com/watch?v=E4cvjIgQnrA",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "kumijo / ken tai jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumijo/"
-   ]
-  },
-  {
-   "id": "kwjeMcqklxA",
-   "title": "kumijo 2 (i), Lewis Bernaldo de Quiros, 2024",
-   "youtube_title": "No. 2 Kumi Jo (i) (2024) with Lewis Bernaldo de Quiros",
-   "url": "https://www.youtube.com/watch?v=kwjeMcqklxA",
-   "channel": "West Cumbria Aikido",
-   "channel_handle": "@WestCumbriaAikido",
-   "channel_url": "https://www.youtube.com/@WestCumbriaAikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "kumijo / ken tai jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumijo/"
-   ]
-  },
-  {
-   "id": "oy_DLvvqOq0",
-   "title": "kumijo 2 (ii), Lewis Bernaldo de Quiros, 2024",
-   "youtube_title": "No. 2 Kumi Jo (ii) (2024) with Lewis Bernaldo de Quiros",
-   "url": "https://www.youtube.com/watch?v=oy_DLvvqOq0",
-   "channel": "West Cumbria Aikido",
-   "channel_handle": "@WestCumbriaAikido",
-   "channel_url": "https://www.youtube.com/@WestCumbriaAikido",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "kumijo / ken tai jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumijo/"
-   ]
-  },
-  {
-   "id": "v9ODXl2mMtY",
-   "title": "10 kumijo, Lewis Bernaldo de Quiros and Arjan de Haan, indoors",
-   "youtube_title": "𝟭𝟬 𝗞𝗨𝗠𝗜𝗝𝗢 - 𝗟𝗲𝘄𝗶𝘀 𝗕𝗲𝗿𝗻𝗮𝗹𝗱𝗼 𝗱𝗲 𝗤𝘂𝗶𝗿𝗼𝘀 + 𝗔𝗿𝗷𝗮𝗻 𝗱𝗲 𝗛𝗮𝗮𝗻 - Takemusu Aikido Online Dojo",
-   "url": "https://www.youtube.com/watch?v=v9ODXl2mMtY",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "techniques": [
-    "kumijo / ken tai jo"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kumijo/"
-   ]
-  },
-  {
-   "id": "lJv1SdNSsG4",
-   "title": "jumbi dosa (warm up exercises)",
-   "youtube_title": "JUMBI DOSA . A. NAVARRO 6 DAN",
-   "url": "https://www.youtube.com/watch?v=lJv1SdNSsG4",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "teacher": "Arturo Navarro",
-   "techniques": [
-    "aiki taiso"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/aiki-taiso/"
-   ]
-  },
-  {
    "id": "dS1ntc3EKKg",
    "title": "Full Body Warmup #1",
    "youtube_title": "AIKIDO / FOLLOW ALONG Full Body Warmup #1 - 20 mins for Martial Arts - TAKEMUSU AIKIDO ONLINE DOJO",
@@ -12457,6 +12439,24 @@
    ]
   },
   {
+   "id": "lJv1SdNSsG4",
+   "title": "jumbi dosa (warm up exercises)",
+   "youtube_title": "JUMBI DOSA . A. NAVARRO 6 DAN",
+   "url": "https://www.youtube.com/watch?v=lJv1SdNSsG4",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
+   "teacher": "Arturo Navarro",
+   "techniques": [
+    "aiki taiso"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/aiki-taiso/"
+   ]
+  },
+  {
    "id": "DAr3ny3bEqY",
    "title": "happo undo with the hand blade",
    "youtube_title": "合気道　八方運動(手刀Version) happoundo undo hand blade",
@@ -12503,23 +12503,6 @@
    ],
    "pages": [
     "https://tyger.com/aikido/hanmi-handachi/"
-   ]
-  },
-  {
-   "id": "ONvYVVLFDuU",
-   "title": "three techniques from ushiro ryote dori, Jonas Palm",
-   "youtube_title": "Jonas Palm, 3 techniques from ushiro ryute dori",
-   "url": "https://www.youtube.com/watch?v=ONvYVVLFDuU",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "ushiro waza"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ushiro-waza/"
    ]
   },
   {
@@ -12634,6 +12617,23 @@
    ]
   },
   {
+   "id": "ONvYVVLFDuU",
+   "title": "three techniques from ushiro ryote dori, Jonas Palm",
+   "youtube_title": "Jonas Palm, 3 techniques from ushiro ryute dori",
+   "url": "https://www.youtube.com/watch?v=ONvYVVLFDuU",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "ushiro waza"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ushiro-waza/"
+   ]
+  },
+  {
    "id": "LYyMQKvti9E",
    "title": "henka waza game, Lewis Bernaldo de Quiros",
    "youtube_title": "HENKA WAZA GAME - Traditional Aikido Europe - Lewis Bernaldo de Quiros",
@@ -12662,6 +12662,41 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-tae",
    "style": "Iwama",
    "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "jiyu waza / randori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jiyu-waza/"
+   ]
+  },
+  {
+   "id": "BawFPNS4AqA",
+   "title": "katate dori jiyu waza",
+   "youtube_title": "Aikido techniques TAKN: Katate dori jiyu waza",
+   "url": "https://www.youtube.com/watch?v=BawFPNS4AqA",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "jiyu waza / randori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/jiyu-waza/"
+   ]
+  },
+  {
+   "id": "f-zDXW-g8_U",
+   "title": "demonstration, Lewis Bernaldo de Quiros",
+   "youtube_title": "TAKEMUSU AIKIDO DEMO - Lewis Bernaldo de Quiros + Michael Ormerod",
+   "url": "https://www.youtube.com/watch?v=f-zDXW-g8_U",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Michael Ormerod",
    "techniques": [
     "jiyu waza / randori"
    ],
@@ -12776,41 +12811,6 @@
    ]
   },
   {
-   "id": "BawFPNS4AqA",
-   "title": "katate dori jiyu waza",
-   "youtube_title": "Aikido techniques TAKN: Katate dori jiyu waza",
-   "url": "https://www.youtube.com/watch?v=BawFPNS4AqA",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "jiyu waza / randori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jiyu-waza/"
-   ]
-  },
-  {
-   "id": "f-zDXW-g8_U",
-   "title": "demonstration, Lewis Bernaldo de Quiros",
-   "youtube_title": "TAKEMUSU AIKIDO DEMO - Lewis Bernaldo de Quiros + Michael Ormerod",
-   "url": "https://www.youtube.com/watch?v=f-zDXW-g8_U",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Michael Ormerod",
-   "techniques": [
-    "jiyu waza / randori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/jiyu-waza/"
-   ]
-  },
-  {
    "id": "pWGy_911sBw",
    "title": "freestyle training",
    "youtube_title": "Some more freestyle training",
@@ -12879,6 +12879,40 @@
    ]
   },
   {
+   "id": "NEGoGvqxTpQ",
+   "title": "tachi dori",
+   "youtube_title": "Aikido Techniques TAKN; Tachidori",
+   "url": "https://www.youtube.com/watch?v=NEGoGvqxTpQ",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
+   "id": "ajkjDWwEbQM",
+   "title": "tachi dori, Hilversum",
+   "youtube_title": "Tachidori   Hilversum",
+   "url": "https://www.youtube.com/watch?v=ajkjDWwEbQM",
+   "channel": "TakemusuAikidoNL",
+   "channel_handle": "@TakemusuAikidoNL",
+   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
+   "style": "Iwama",
+   "techniques": [
+    "tachi dori / bokken dori / tachi tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tachi-dori/"
+   ]
+  },
+  {
    "id": "bFyVcA5Z-FM",
    "title": "tachi dori",
    "youtube_title": "TACHIDORI.",
@@ -12906,40 +12940,6 @@
    "channel_handle": "@ZaragozaAikidojo",
    "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
    "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "NEGoGvqxTpQ",
-   "title": "tachi dori",
-   "youtube_title": "Aikido Techniques TAKN; Tachidori",
-   "url": "https://www.youtube.com/watch?v=NEGoGvqxTpQ",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
-   "style": "Iwama",
-   "techniques": [
-    "tachi dori / bokken dori / tachi tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tachi-dori/"
-   ]
-  },
-  {
-   "id": "ajkjDWwEbQM",
-   "title": "tachi dori, Hilversum",
-   "youtube_title": "Tachidori   Hilversum",
-   "url": "https://www.youtube.com/watch?v=ajkjDWwEbQM",
-   "channel": "TakemusuAikidoNL",
-   "channel_handle": "@TakemusuAikidoNL",
-   "channel_url": "https://www.youtube.com/@TakemusuAikidoNL",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-takn",
    "style": "Iwama",
    "techniques": [
     "tachi dori / bokken dori / tachi tori"
@@ -13053,41 +13053,6 @@
    ]
   },
   {
-   "id": "dGZ4ZdVkaEU",
-   "title": "tanto dori",
-   "youtube_title": "TANTO DORI - KNIFE TAKING",
-   "url": "https://www.youtube.com/watch?v=dGZ4ZdVkaEU",
-   "channel": "Aikido Alive U.K. (Björn Säw)",
-   "channel_handle": "@AikidoAliveUK",
-   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
-   "style": "Iwama",
-   "techniques": [
-    "tanken dori / tanto dori / tanto tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tanto-dori/"
-   ]
-  },
-  {
-   "id": "ZKmUrVDMJE8",
-   "title": "tanto dori",
-   "youtube_title": "TANTODORI.",
-   "length": "0:24",
-   "url": "https://www.youtube.com/watch?v=ZKmUrVDMJE8",
-   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
-   "channel_handle": "@ZaragozaAikidojo",
-   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
-   "style": "Iwama",
-   "techniques": [
-    "tanken dori / tanto dori / tanto tori"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/tanto-dori/"
-   ]
-  },
-  {
    "id": "WSV4gvsoHFA",
    "title": "tanto / tanken dori",
    "youtube_title": "TANTO/ TANKEN DORI - Lewis Bernaldo de Quiros - THIS IS TAKEMUSU AIKIDO",
@@ -13170,6 +13135,41 @@
    "channel_card": "https://tyger.com/aikido/channels/#chan-wca",
    "style": "Iwama",
    "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "tanken dori / tanto dori / tanto tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tanto-dori/"
+   ]
+  },
+  {
+   "id": "dGZ4ZdVkaEU",
+   "title": "tanto dori",
+   "youtube_title": "TANTO DORI - KNIFE TAKING",
+   "url": "https://www.youtube.com/watch?v=dGZ4ZdVkaEU",
+   "channel": "Aikido Alive U.K. (Björn Säw)",
+   "channel_handle": "@AikidoAliveUK",
+   "channel_url": "https://www.youtube.com/@AikidoAliveUK",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-aauk",
+   "style": "Iwama",
+   "techniques": [
+    "tanken dori / tanto dori / tanto tori"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/tanto-dori/"
+   ]
+  },
+  {
+   "id": "ZKmUrVDMJE8",
+   "title": "tanto dori",
+   "youtube_title": "TANTODORI.",
+   "length": "0:24",
+   "url": "https://www.youtube.com/watch?v=ZKmUrVDMJE8",
+   "channel": "Aikidojo Zaragoza (Arturo Navarro)",
+   "channel_handle": "@ZaragozaAikidojo",
+   "channel_url": "https://www.youtube.com/@ZaragozaAikidojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-zar",
+   "style": "Iwama",
    "techniques": [
     "tanken dori / tanto dori / tanto tori"
    ],

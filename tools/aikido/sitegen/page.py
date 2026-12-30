@@ -153,12 +153,15 @@ def build(path_xml, grades_xml, ref_xml, out):
     links_html, links_nav = links_section()
     topics_html = (tab_open("topics", "Videos", "More videos by topic")
                    + "".join(h for sec, t, h in b.parts["grades"] if sec == "grades-more-videos-by-topic" and not h.startswith("<h2")) + "</section>")
-    # Techniques tab: Techniques, More videos by topic, Index by attack, Reference, Links, Sources and credits, Video channels.
+    # Techniques tab: Techniques and Index by attack only. The secondary sections (More videos by topic, Reference, Links,
+    # Sources and credits, Video channels) sit at the end of the About page, in .xref (Barrie, 30 Dec 2026).
     # Syllabus tab (syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     # The Grades tab stays in the page (between GRADES markers) only until its videos are filed under techniques.
-    main = [tech_html, topics_html, att_html, ref_html, links_html, credits_html, wrap(GRADES, grades_html)]
-    nav = tech_nav + [(1, "topics", "More videos by topic", "topics")] + att_nav + ref_nav + links_nav + credits_nav
-    nav = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in nav]
+    main = [tech_html, att_html, wrap(GRADES, grades_html)]
+    xref = [topics_html, ref_html, links_html, credits_html]
+    full = tech_nav + att_nav + [(1, "topics", "More videos by topic", "topics")] + ref_nav + links_nav + credits_nav
+    full = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in full]
+    nav = [e for e in full if e[1] in {h for _, h, _, _ in tech_nav + att_nav}]  # the side menu: Techniques tab only
     today = datetime.date.today().strftime("%-d %B %Y")
     page = f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -198,10 +201,10 @@ def build(path_xml, grades_xml, ref_xml, out):
 </div>
 {syllabus_section(b.parts)}
 <section id="progress" class="prog" hidden><h1 class="vh">Progress</h1><div class="prog-in"></div></section>
-<section id="help" class="help" hidden>{asset('help.html')}</section>
+<section id="help" class="help" hidden>{asset('help.html')}<div class="xref">{''.join(xref)}</div></section>
 {asset('welcome.html')}
 <button id="totop" aria-label="Back to top">↑</button>
-{asset('video-dialog.html')}{page_data(nav, sem_tech)}
+{asset('video-dialog.html')}{page_data(full, sem_tech)}
 <script>{page_js()}</script>
 </body>
 </html>

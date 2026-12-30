@@ -60,9 +60,10 @@ var UNITS = [],
 (function () {
   var sec = '',
     sub = '';
+  // the Techniques tab, the secondary sections at the end of About (.xref), and the Syllabus tab
   document
     .querySelectorAll(
-      'main h1, main h2, main h3, main tbody tr, main li, main p, main .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
+      'main h1, main h2, main h3, main tbody tr, main li, main p, main .vid, .xref h1, .xref h2, .xref h3, .xref tbody tr, .xref li, .xref p, .xref .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
     )
     .forEach(function (el) {
       var tg = el.tagName;
