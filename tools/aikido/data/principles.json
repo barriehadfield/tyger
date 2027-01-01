@@ -1,0 +1,1560 @@
+{
+ "_doc": "Principles shown first on the Techniques tab (sitegen/principles.py). Statements are the site's own words; every source is of the style it is tagged with, from research/principles.md. videos: YouTube ids of checked talk videos.",
+ "themes": [
+  {
+   "name": "How the practice is built",
+   "keys": [
+    "kihon",
+    "levels-of-practice",
+    "riai"
+   ]
+  },
+  {
+   "name": "Your own body",
+   "keys": [
+    "hanmi",
+    "tai-sabaki",
+    "kokyu-ryoku",
+    "relaxation"
+   ]
+  },
+  {
+   "name": "Meeting the partner",
+   "keys": [
+    "awase",
+    "musubi",
+    "maai",
+    "irimi",
+    "kuzushi",
+    "atemi",
+    "ukemi"
+   ]
+  },
+  {
+   "name": "Mind and purpose",
+   "keys": [
+    "zanshin",
+    "makoto-and-reigi",
+    "budo",
+    "takemusu-aiki"
+   ]
+  }
+ ],
+ "principles": {
+  "kihon": {
+   "name": "Kihon",
+   "sub": "Basics first, and the place to go back to",
+   "statement": "Everything later in the art grows out of a small set of basics. In the Iwama line these are tai no henko, morote dori kokyu ho and suwari waza kokyu ho, which O-Sensei taught in every practice, and ikkyo; for the weapons, the ken and jo suburi come before any paired form. They are practised precisely and in every session. Advanced technique is an extension of the basics, so when something goes wrong, the remedy is to go back to them.",
+   "techniques": [
+    "tai-no-henko",
+    "kokyu-ho",
+    "ikkyo",
+    "ken-suburi",
+    "jo-suburi"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Kihon: the depth of the foundation decides how high you can go, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     883
+    ],
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Kihon: “the dojo is where we train what we can’t do”, beginner’s mind, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     340
+    ],
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Kihon: strengthening the body and building good form, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     744
+    ],
+    [
+     "l0BUP1slQ80",
+     "AJ",
+     "Tai no henko, basic and ki no nagare: Morihiro Saito explains (subtitled)"
+    ],
+    [
+     "mkZCGhhW7jE",
+     "AVD",
+     "Why static attacks: learning the basics first"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"For taijutsu we practice ki flow techniques only after practicing the basics.\" Morihiro Saito, \"Interview with Morihiro Saito-Part 1 (1987)\" (Rome, 24 June 1986), Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"It has always been my belief that basic techniques are meaningless unless they are standardized.\" Morihiro Saito, \"Interview with Morihiro Saito–Part 2 (1987)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"basic movements should be practiced at each training session and should under no circumstances be omitted. Such movements include “Body Turns” and “Training of Abdominal Breath Power.”\" Morihiro Saito, Aikido: Its Heart and Appearance, ch. 1, quoted in \"Correct Training Method\", Online Dojo",
+     "url": "https://aikidoonline.org/2020/11/11/correct-training-method/"
+    },
+    {
+     "style": "iw",
+     "text": "“O-Sensei taught tai no henko, morotedori kokyuho, and suwariwaza kokyuho in every practice!” Morihiro Saito, Takemusu Aikido: Background & Basics, quoted in “Quotable quotes from Morihiro Saito’s Takemusu Aikido: Background & Basics”, Aikido Journal (2012)",
+     "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/"
+    },
+    {
+     "style": "iw",
+     "text": "“I think all the basics of the founder’s taijutsu are contained in these two techniques and ikkyo.” (the two: tai no henko and morotedori kokyuho) Hitohiro Saito, “Interview with Hitohiro Saito by Sonoko Tanaka”, Aikido Journal #113",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "“The basics to be learned for the kumijo and kumitachi are the suburi.” Morihiro Saito, “Interview with Morihiro Saito-Part 1 (1987)”, Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"There are no special techniques. The power of the system is in the basics and the advanced and ‘special’ techniques are just an extension of these basics.\" Lewis Bernaldo de Quiros, Questions and Answers, TAE Newsletter, first issue (2019), TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"In Morihiro Saito Sensei's didactical system, when problems come up during training the method is to work on them by returning to and emphasising the basics.\" Lewis Bernaldo de Quiros, \"4 Levels, 4 Corners\" (5 Feb 2007), p. 3, PDF on the Online Dojo",
+     "url": "https://aikidoonline.org/wp-content/uploads/2020/12/4_levels_4_corners.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 14:43: “The whole system is built from bottom up and the foundation is really important. I mean the depth of your foundation is going to decide how high you can go in the system.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=883s"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 5:57: “and then he also commented the dojo is where we train what we can’t do. Yeah. This is not a place for you to feel confident about what you’re doing. This is a place for learning”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=357s"
+    },
+    {
+     "style": "iw",
+     "text": "Hoa Newens, in conversation with Lewis Bernaldo de Quiros, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 12:24: “practicing the kihon to strengthen the body and to start the good form because everything is built from the good form”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=744s"
+    }
+   ]
+  },
+  "levels-of-practice": {
+   "name": "Levels of practice",
+   "sub": "Solid first, flowing later",
+   "statement": "A technique is practised at more than one level. It starts solid and static, against a firm hold, and moves towards softer and flowing forms, with ki no nagare coming later. The solid level stays in training, and when a freer level breaks down, you go back to the level below and rework it.",
+   "techniques": [
+    "kaiten-nage",
+    "jiyu-waza"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Levels: from basic to semi-flowing to flowing, a system built from the bottom up, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     869
+    ],
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Levels: holding firm, a little resistance to stimulate the partner, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     768
+    ],
+    [
+     "awrTZ-0dnDE",
+     "AVD",
+     "Katate dori tai no henko, kihon and ki no nagare"
+    ],
+    [
+     "l0BUP1slQ80",
+     "AJ",
+     "Tai no henko, basic and ki no nagare: Morihiro Saito explains (subtitled)"
+    ],
+    [
+     "I8dY2RhowoU",
+     "TAKN",
+     "Tai no henko in three levels: kihon, nagare and ki no nagare, Lewis Bernaldo de Quiros"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"At first we start with \"hard\" practice, then we teach ki no nagare, the study of moving with the movement of a partner.\" Morihiro Saito, \"Interview with Morihiro Saito (1991)\", Stanley Pranin, Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"The basic training consists in allowing your partner to hold you firmly.\" Hitohiro Saito, \"Interview with Hitohiro Saito by Sonoko Tanaka\", Aikido Journal #113 (1998)",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "\"These four distinctions within the traditional two levels of kihon and ki no nagare practice were often used by Saito Morihiro Sensei in his teachings\" TAE Grading Syllabus 2025, p. 10, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"the way forward lies in strengthening or returning to a lower level and reworking our understanding and ability from there.\" Lewis Bernaldo de Quiros, \"4 Levels, 4 Corners\" (2007), p. 3, Online Dojo PDF",
+     "url": "https://aikidoonline.org/wp-content/uploads/2020/12/4_levels_4_corners.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"It is vitally important to establish a solid foundation in Katai technique before moving on to ki-no-nagare, and to continue training Katai to prevent losing touch with the basics.\" David Alexander (ten years at the Iwama dojo), \"Constructive and Counterproductive Use of Resistance in Aikido Training\", Dragon Times (linked from TIA Europe's articles page)",
+     "url": "https://www.dragon-tsunami.org/Dtimes/Pages/articlea2.htm"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 14:29: “the progressive nature of the training that you’d work from like basic to semiflowing to flowing and he would construct the system.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=869s"
+    },
+    {
+     "style": "iw",
+     "text": "Hoa Newens, in conversation with Lewis Bernaldo de Quiros, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 12:48: “holding firm and … causing a little bit of resistance to your partner that helps … stimulate your partner’s energy”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=768s"
+    }
+   ]
+  },
+  "riai": {
+   "name": "Riai",
+   "sub": "Weapons and empty hand as one system",
+   "statement": "Weapon work and empty-hand work rest on the same principles, so training one deepens the other. In the Iwama line they are practised as one system. What joins them is the use of the body and the feeling of blending, not a sword version of every technique.",
+   "techniques": [
+    "shiho-nage",
+    "ken-suburi",
+    "kumitachi",
+    "jo-suburi",
+    "jo-kata"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Riai: weapons give you the skills to understand taijutsu, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     812
+    ],
+    [
+     "SlHAUnPlQ1A",
+     "PV",
+     "Riai: the relationship between techniques (French)"
+    ],
+    [
+     "tgT9z1UoBPY",
+     "TAAI",
+     "Riai: Morihiro Saito on passing on the founder’s weapons, Turin 1990 (subtitled)"
+    ],
+    [
+     "oOkhVrBsON4",
+     "IAH",
+     "Riai: what Hitohiro Saito’s teaching focuses on (interview, subtitled)",
+     174
+    ],
+    [
+     "tygOawnMMCU",
+     "TS",
+     "Why bother with weapons? Tony Sargeant"
+    ],
+    [
+     "CsFPMHdUqV8",
+     "NR",
+     "Why weapons in aikido? Nick Regnier"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"when O-Sensei explained Aikido he always said that taijutsu (body techniques) and ken and jo techniques were all the same.\" Morihiro Saito, \"Interview with Morihiro Saito-Part 1 (1987)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"It's not possible to try to relate all techniques to the sword. The feeling of awase or blending is important.\" Morihiro Saito, same interview",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Aikido consists of taijutsu (body or weaponless techniques) and bukiwaza (weapon techniques) so we have to practice both.\" Morihiro Saito, \"Interview with Morihiro Saito–Part 2 (1987)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"I think taijutsu and weapons techniques should have a relationship, which is neither too close nor too remote.\" Morihiro Saito, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Sensei made it clear that riai (the harmony between empty handed work and weapons work) was in the use of the body.\" Lewis Bernaldo de Quiros, \"A Brief Discussion of Ken Suburi 1-5-7\", TAE Journal 10 (Autumn 2023), TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAE-Journal-101702635235.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"we train occasionally with weapons - primarily wooden sword and staff - as a means of developing greater understanding of aikido principles.\" Takemusu Aikido Kai Norwich, \"Fees\" page (unsigned club page)",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/fees"
+    },
+    {
+     "style": "iw",
+     "text": "Hoa Newens, in conversation with Lewis Bernaldo de Quiros, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 13:32: “bukiwaza gives you … the skills to understand taijutsu much better. So bukiwaza is not … Aikido in itself but it’s really necessary for Aikido.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=812s"
+    }
+   ]
+  },
+  "hanmi": {
+   "name": "Hanmi",
+   "sub": "The triangular stance",
+   "statement": "Taijutsu, ken and jo all rest on hanmi, a half-body stance with the feet in a triangle. The back foot stays in line with the front foot, so the stance is there again after a turn. Hanmi serves movement: it isn't one fixed shape to hold in every situation.",
+   "techniques": [
+    "tai-sabaki",
+    "ken-suburi",
+    "jo-suburi",
+    "jo-kata"
+   ],
+   "videos": [
+    [
+     "yRiBwiZ-kPE",
+     "PV",
+     "Hanmi, the neutral position (French)"
+    ],
+    [
+     "kgtWCvMzVBw",
+     "PV",
+     "Hanmi, hito e mi and kenkagoshi (French)"
+    ],
+    [
+     "206T-mlcVYw",
+     "AVD",
+     "Hanmi explained"
+    ],
+    [
+     "EOH-QRBwt9Q",
+     "PV",
+     "From hanmi to hanmi (French)"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"That is why I insist my students keep their back foot in line with the front foot when in hanmi.\" Morihiro Saito, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Ura, or turning movements, begin from gyaku hanmi, with both of you in a stance with your opposite foot forward.\" Morihiro Saito, Takemusu Aikido: Background & Basics, in \"Quotable quotes from Morihiro Saito's 'Takemusu Aikido: Background & Basics'\", Aikido Journal, 21 May 2012",
+     "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Saito Sensei says that all taijutsu, ken and jo techniques are based on hanmi. First you should master hanmi.\" Hitohiro Saito, Aikido Journal #113 (1998)",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Triangular bodywork both allows us to engage an attack (by either receiving it along the line of attack or by stepping off that line)\" Lewis Bernaldo de Quiros, Questions and Answers, TAE Newsletter, second issue (2019), p. 28, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter_2nd.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"We should not make the mistake of defining footwork as a few basic rather fixed positions and then trying to apply them in all situations.\" Lewis Bernaldo de Quiros, same, p. 29",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter_2nd.pdf"
+    }
+   ]
+  },
+  "tai-sabaki": {
+   "name": "Tai sabaki",
+   "sub": "The body moves as a whole",
+   "statement": "The body moves as one, driven by the feet and hips rather than the arms, and keeps its posture and centre while it moves. In the Iwama line the basic turn, tai no henko, is practised regularly, often at the start of a class, and is turned through completely; without it, the partner is met with a clash.",
+   "techniques": [
+    "tai-sabaki",
+    "tai-no-henko",
+    "shikko",
+    "te-sabaki",
+    "shiho-nage",
+    "kote-gaeshi",
+    "ushiro-kiri-otoshi",
+    "suwari-waza",
+    "ushiro-waza"
+   ],
+   "videos": [
+    [
+     "l0BUP1slQ80",
+     "AJ",
+     "Tai no henko, basic and ki no nagare: Morihiro Saito explains (subtitled)"
+    ],
+    [
+     "QguXyWqJhdY",
+     "RL",
+     "Tai no henko: technique and meaning"
+    ],
+    [
+     "frMiYrH8E1k",
+     "TAKN",
+     "Tai sabaki 1 to 3 (tenkan), Lewis Bernaldo de Quiros"
+    ],
+    [
+     "VFjKRSup3yY",
+     "TAE",
+     "Use your feet with your hands: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"If you cannot do correct footwork, you will not be able to use your hips effectively.\" Morihiro Saito, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"O-Sensei taught tai no henko, morotedori kokyuho, and suwariwaza kokyuho in every practice!\" Morihiro Saito, Takemusu Aikido: Background & Basics, in Aikido Journal \"Quotable quotes\" (2012)",
+     "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/"
+    },
+    {
+     "style": "iw",
+     "text": "\"If you have not mastered tai no henko, you will always end up clashing with your opponent in the other movements.\" Hitohiro Saito, Aikido Journal #113 (1998)",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "\"The basic footwork, hipwork and handwork of empty-handed techniques are rooted in sword work.\" Lewis Bernaldo de Quiros, Takemusu Aikido Compendium, part 2 of West Cumbria Aikido's four-part reprint",
+     "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros"
+    },
+    {
+     "style": "iw",
+     "text": "\"In tai no henko we are constantly reminded to turn completely and look the same direction the partner is facing.\" Andrea Pfisterer (TAE board member), \"Metsuke\", TAE Journal 9 (Winter 2023), p. 31, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"This requires less physical strength, as the Aikido practitioner “leads” the attacker’s momentum using entering and turning movements.\" Takemusu Aikido Kai Australia, \"About Us\" (unsigned)",
+     "url": "https://tak.org.au/about-us/"
+    },
+    {
+     "style": "kai",
+     "text": "\"moving without retreating / maintaining forward posture even while moving backwards / keeping centre\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Maintaining balance and posture\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"one of the skills of aikido is to continuously change position to maintain the ability to disrupt an opponent's structure.\" Takemusu Aikido Kai Norwich blog, \"Why using strength against an opponent is inefficient\" (28 June 2024)",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    }
+   ]
+  },
+  "kokyu-ryoku": {
+   "name": "Kokyu ryoku",
+   "sub": "Power from the ground, through the centre",
+   "statement": "The power in aikido comes from the whole body: rooted in the ground, moved from the centre and the hips, and expressed through the hands or the weapon. Muscular force in one part of the body, such as the arms, stiffens you and blocks it.",
+   "techniques": [
+    "kokyu-ho",
+    "te-sabaki",
+    "nikkyo",
+    "yonkyo",
+    "sokumen-irimi-nage",
+    "kokyu-nage",
+    "tenchi-nage",
+    "koshi-nage",
+    "tenbinage",
+    "ken-suburi",
+    "aiki-taiso",
+    "suwari-waza",
+    "hanmi-handachi",
+    "kubi-shime"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Kokyu ryoku: Saito’s contact and power, refined as his movement became smaller, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     924
+    ],
+    [
+     "nnVldOrwjKM",
+     "NR",
+     "Katate dori: gripping from the hara, not the hand"
+    ],
+    [
+     "Q7syXuPHHnU",
+     "CV",
+     "Kokyu handwork: a spiral from the centre through the hand, Lewis Bernaldo de Quiros"
+    ],
+    [
+     "uk1xOHyhbeY",
+     "TAAI",
+     "Morote dori kokyu ho: Morihiro Saito explains"
+    ],
+    [
+     "-PC7e6533Cs",
+     "NR",
+     "Kokyu: finding a strong feeling through ken suburi, Nick Regnier"
+    ],
+    [
+     "nVyOZMFXaZo",
+     "AVD",
+     "Base: power from the ground"
+    ],
+    [
+     "8s-YygDaNpw",
+     "TAE",
+     "The arms and the centre: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "0MhlKWMrA1A",
+     "TAE",
+     "Mobilise your centre: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "AXz2j-aR2SU",
+     "TAE",
+     "Now I have the centre: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "lDAubKXJer4",
+     "TAE",
+     "The ground is underneath: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "NSNCMt73hKI",
+     "TAE",
+     "Where the power needs to go: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"Kokyu in Aiki is like power in Sumo. Sumo without power is worse than a dance. Aikido without kokyu is even worse than that.\" Morihiro Saito, \"Interview with Morihiro Saito (1975)\" (October 1974), Aikido Journal",
+     "url": "https://aikidojournal.com/2004/05/26/interview-with-morihiro-saito-1975/"
+    },
+    {
+     "style": "iw",
+     "text": "\"The founder said that the key to effective hip work was in the legs, and the work of the brain depended on the arms.\" Morihiro Saito, reporting the founder, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"The power we are seeking to develop in Aikido is a ‘whole body power’ generated from our connection with the ground, directed through our center and expressed through our hands\" TAE Grading Syllabus 2025, p. 5, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Source power from the ground, direct from the center and express through the periphery (hand or weapon etc).\" Lewis Bernaldo de Quiros, \"Atemi and Aikido\", TAE Newsletter, first issue (2019), TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Kokyu is thus blocked through stiffness and locked joints during the execution of technique when localised muscular power takes over (ie 'force').\" Lewis Bernaldo de Quiros, \"4 Levels, 4 Corners\" (2007), p. 3",
+     "url": "https://aikidoonline.org/wp-content/uploads/2020/12/4_levels_4_corners.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"Knowing that whole body movement is more powerful than the application of muscular force / Understanding that movement begins from the centre\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Movement from the centre\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"Aikido seeks to overcome these difficulties by avoiding the direct use of muscle against an opponent but rather using the mass and momentum of the whole body.\" Takemusu Aikido Kai Norwich blog, \"Why using strength against an opponent is inefficient\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    },
+    {
+     "style": "kai",
+     "text": "\"Aikido training emphasises the use of coordinated whole-body movement and balance.\" Takemusu Aikido Kai Australia, \"About Us\" (unsigned)",
+     "url": "https://tak.org.au/about-us/"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 15:24: “what stayed the same was the quality of his contact and the quality of the … power that he was generating with his movement even though his body was doing less movement.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=924s"
+    }
+   ]
+  },
+  "awase": {
+   "name": "Awase",
+   "sub": "Blending, not opposing",
+   "statement": "An attack is met by blending with it, not by blocking or opposing it. You fit your movement and timing to the partner, not the partner to you. Blending starts with your own body and the ground, then reaches the partner's movement and intention, and a clash or resistance shows where the blend is incomplete.",
+   "techniques": [
+    "tai-sabaki",
+    "tai-no-henko",
+    "kokyu-nage",
+    "sumi-otoshi",
+    "aiki-nage",
+    "ude-kime-nage",
+    "kumitachi",
+    "kumijo",
+    "jiyu-waza",
+    "jo-dori"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Awase: the silent, intense presence at the heart of Saito’s awase, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     966
+    ],
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Awase: rethinking resistance and blending, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     1340
+    ],
+    [
+     "EL1OC2opQCQ",
+     "TS",
+     "Shomen: clash or blend, Tony Sargeant"
+    ],
+    [
+     "QKs7OmYQ81Q",
+     "AVD",
+     "Awase: harmony, not passivity"
+    ],
+    [
+     "l0BUP1slQ80",
+     "AJ",
+     "Tai no henko: blending with the partner, Morihiro Saito (subtitled)"
+    ],
+    [
+     "XOvwUpHa3zI",
+     "AVD",
+     "From conflict to connection: not going against the partner"
+    ],
+    [
+     "Iw8UsFd2BWY",
+     "TAOD",
+     "Go no awase: blending with intention, Lewis Bernaldo de Quiros, Lund 2006"
+    ],
+    [
+     "COqD2dkyhcc",
+     "TAE",
+     "Ken awase explained: go no awase and shichi no awase, Lewis Bernaldo de Quiros"
+    ],
+    [
+     "BZlQDToPD1k",
+     "CV",
+     "Blending with strikes: atemi movement exercise, Lewis Bernaldo de Quiros, Copenhagen 2020"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"In Aikido, everything starts with awase: taijutsu, jo, and ken. The forms are different but the feeling of blending is all the same.\" Morihiro Saito, \"Interview with Morihiro Saito-Part 1 (1987)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+    },
+    {
+     "style": "iw",
+     "text": "\"It is not that your partner blends with you, but that you should blend with him in everything: “Move, open, then take the lead.”\" Hitohiro Saito, reporting what the founder taught Morihiro Saito, Aikido Journal #113 (1998)",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "\"It should be emphasised from the beginning: ‘blending’ with one’s own body, with the ground and with the other.\" Lewis Bernaldo de Quiros, \"11 Questions about Aikido\" (interview by Jesper L. S. Nordin, 4 Oct 2023), question 8, Online Dojo.  (Same answer: \"Resistance is nothing but the feedback we get from various levels of incomplete blending.\")",
+     "url": "https://aikidoonline.org/2023/10/04/11-questions-about-aikido/"
+    },
+    {
+     "style": "iw",
+     "text": "\"To really be ‘with’ the cut we cannot be focused on the cut but rather on the intention from which it is generated. Blending always happens at this level.\" Lewis Bernaldo de Quiros, Q&A on migi awase, TAE Newsletter, first issue (2019), TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Awase: What ‘harmonising with an opponent’ ‘is’ and is ‘not’. An understanding of the Principle of Non-Resistance.\" TAE Grading Syllabus 2025, p. 5, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"knowing when to enter / adjusting speed depending on the opponent, not moving too fast or too slow / how to ward off and blend rather than block\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Timing and blending\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"In this type of practice we should not try to impose ourselves on our training partner but blend with them and merely guide them along a natural path towards the mat.\" Takemusu Aikido Kai Norwich blog, \"Finding the spiritual in aikido\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido"
+    },
+    {
+     "style": "kai",
+     "text": "\"Aikido is performed by blending with the motion of an attacker and redirecting the force of the attack rather than opposing it head-on.\" Takemusu Aikido Kai Australia, \"About Us\"",
+     "url": "https://tak.org.au/about-us/"
+    },
+    {
+     "style": "kai",
+     "text": "\"a traditional Japanese martial art that offers no conflict with the attacking force, instead skillfully blends with it using circular movements and techniques of throwing & immobilisations.\" Aikido Takemusu Kai Bristol, home page (unsigned)",
+     "url": "https://www.atk-bristol.co.uk"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 16:28: “just this kind of silent intense presence which was the heart of his awase work”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=988s"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 22:20: “what is this resistance what is you know the essence of awase”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=1340s"
+    }
+   ]
+  },
+  "musubi": {
+   "name": "Musubi",
+   "sub": "Keeping the connection",
+   "statement": "Once joined, the connection is kept through the whole technique: with the ground, within your own body, and with the partner, centre to centre. When the connection is lost, that is the thing to notice and put right.",
+   "techniques": [
+    "ukemi",
+    "sankyo",
+    "irimi-nage",
+    "kokyu-nage",
+    "kaiten-nage",
+    "kumijo",
+    "ushiro-waza"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Musubi: solidity, smoothness and connection, as Saito’s uke, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     185
+    ],
+    [
+     "Vp--v1gpA8o",
+     "AVD",
+     "Are you well connected? First explorations of connection"
+    ],
+    [
+     "mfdT7WTiqro",
+     "AVD",
+     "Connection, not application"
+    ],
+    [
+     "usRByIgDsNw",
+     "AJ",
+     "Morote dori kokyu ho: staying close and enveloping the partner, Morihiro Saito (subtitled)"
+    ],
+    [
+     "yt23ayOarTg",
+     "AVD",
+     "Three steps to a better connection"
+    ],
+    [
+     "vCPFOl15PCE",
+     "TAE",
+     "Much deeper connection: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "JblILqS1K9E",
+     "TAOD",
+     "Try harder doesn't work: from Extension is connection, Lewis Bernaldo de Quiros and Michael Ormerod"
+    ],
+    [
+     "7QISwE99-lw",
+     "TAE",
+     "Change your feeling of contact: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"'ki musubi' is defined as \"uniting of one's own ki with that of the opponent\"\" Morihiro Saito, Traditional Aikido Vol. 1 (1973), quoted in \"A Ki Question\", TAE Journal 9 (Winter 2023), p. 16, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"being able to maintain connection at three fundamental levels: with the ground, with oneself and with the other\" TAE Grading Syllabus 2025, p. 6, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"When connection at any of these three basic levels is weakened or lost in the practice, that must be noted and corrected. ‘Connection’ IS the practice (awase).\" Lewis Bernaldo de Quiros, \"10 Kumijo Explained\" (from the TAE Journal 8 Q&A), Online Dojo",
+     "url": "https://aikidoonline.org/2023/10/02/10-kumijo-explained/"
+    },
+    {
+     "style": "iw",
+     "text": "\"In ‘connecting’ deeply through steps 1-3 we are actually connecting centres such that his body becomes an extension of our own.\" Lewis Bernaldo de Quiros, \"11 Questions about Aikido\", question 7, Online Dojo",
+     "url": "https://aikidoonline.org/2023/10/04/11-questions-about-aikido/"
+    },
+    {
+     "style": "kai",
+     "text": "\"Bringing the opponent to your centre or your centre to the opponent\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Connection\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"sensitivity to our partner's movement and balance\" Takemusu Aikido Kai Norwich blog, \"Finding the spiritual in aikido\", from its list of the principles of aikido",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 3:19: “he had basically this martial quality, this amazing solidity and smoothness and connection”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=199s"
+    }
+   ]
+  },
+  "maai": {
+   "name": "Maai",
+   "sub": "Distance, angle and timing",
+   "statement": "Distance, angle and timing are set together: where you stand relative to the attacker, on or off their line, and when you move. You move off an attack's line or inside it rather than blocking it, and, when you can, meet it as it begins.",
+   "techniques": [
+    "tai-sabaki",
+    "gokyo",
+    "shiho-nage",
+    "kote-gaeshi",
+    "kumitachi",
+    "kumijo",
+    "hanmi-handachi",
+    "buki-dori",
+    "tachi-dori",
+    "jo-dori",
+    "tanto-dori"
+   ],
+   "videos": [
+    [
+     "rgysONG1emA",
+     "AVD",
+     "Maai: distance and timing"
+    ],
+    [
+     "usRByIgDsNw",
+     "AJ",
+     "Morote dori kokyu ho: don’t look at your partner, Morihiro Saito (subtitled)"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"Saito Sensei often made the point that when defending against a downward-moving shomen-uchi, nage should move off the line of attack and never attempt to block this strike.\" Ethan Weisgard, \"Go no sen / Sen no sen / Sensen no sen\", TAE Journal 8 (Summer 2022), pp. 19–22, TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAEJournal8Summer1657697037.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The spacing, or maai, between you and your partner will be wrong if you look at him.\" Morihiro Saito (signed \"– Morihiro Saito, 9th dan\"), \"Morihiro Saito on Morotedori Kokyuho\", Aikido Journal, 19 Nov 2015",
+     "url": "https://aikidojournal.com/2015/11/19/morihiro-saito-on-morotedori-kokyuho-o-sensei-would-practice-this-every-class-without-fail/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Understanding the dynamics of ‘line work’ in the context of distance, angle and timing is critical in that these are the basic spatial and temporal parameters of any encounter\" Lewis Bernaldo de Quiros, \"The Line: Reflections on the Motril Intensive 2018\", Online Dojo",
+     "url": "https://aikidoonline.org/2023/01/24/the-line-takemusu-aikido/"
+    },
+    {
+     "style": "iw",
+     "text": "\"If we are able to perceive the beginning of the attack (the intention) then we can enter deeply to the left of the wave and forestall it.\" Lewis Bernaldo de Quiros, \"The Levels of Practice\", TAE Journal 9 (Winter 2023), p. 39, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"With weapons everything is more \"amplified\" so distances, angles and times (ma-ai) are clearer.\" Lewis Bernaldo de Quiros, interview by Aikidojo Zaragoza, English translation printed by West Cumbria Aikido",
+     "url": "https://www.westcumbriaaikido.com/post/an-interview-with-sensei-de-quiros-learning-and-teaching-aikido"
+    },
+    {
+     "style": "kai",
+     "text": "\"awareness of defensive distance, ability to be in a safe zone with regard to an opponent\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Awareness of threat\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"Understanding how close you need to be to control your opponent / Closing the distance while remaining safe\" same post (under \"Connection\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"Key elements of this include correct distance and positioning, the use of strikes to create movement, awareness of threats and adopting stronger and faster attacks as students progress.\" Takemusu Aikido Kai Norwich, \"Frequently asked questions\" (a club instructor, unnamed)",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/about-2"
+    }
+   ]
+  },
+  "irimi": {
+   "name": "Irimi",
+   "sub": "Entering (and tenkan, turning)",
+   "statement": "Irimi is entering: taking the initiative by moving into the attack, along its line or just off it, so that the partner can't avoid the movement. Tenkan, turning, is named beside it as the other basic direction of movement.",
+   "techniques": [
+    "ikkyo",
+    "irimi-nage",
+    "sokumen-irimi-nage",
+    "tenchi-nage",
+    "koshi-nage",
+    "aiki-otoshi",
+    "hanmi-handachi",
+    "buki-dori",
+    "tachi-dori",
+    "jo-dori"
+   ],
+   "videos": [
+    [
+     "ZeyeDutJSyM",
+     "AVD",
+     "Irimi: entering, and why"
+    ],
+    [
+     "YEyrDYwC5D8",
+     "AJ",
+     "Shomen uchi ikkyo omote: everything starts at the first move, Morihiro Saito (subtitled)"
+    ],
+    [
+     "BpQ8KWABusk",
+     "AJ",
+     "Irimi nage: Morihiro Saito explains, with Stanley Pranin"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"With these techniques you enter with your body in such a way that the opponent cannot avoid your movement.\" Morihiro Saito, on sword movements the founder said came into jujutsu, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"In shomenuchi ikkyo omote, the person throwing initiates the technique.\" Morihiro Saito, Takemusu Aikido: Background & Basics, in Aikido Journal \"Quotable quotes\" (2012)",
+     "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/"
+    },
+    {
+     "style": "iw",
+     "text": "\"Irimi: entering, to take the initiative (yang)\"; \"Tenkan: to turn leading the initiative of the other (yin)\" Lewis Bernaldo de Quiros, Takemusu Aikido Compendium, glossary (part 4 of West Cumbria Aikido's reprint;",
+     "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros"
+    },
+    {
+     "style": "iw",
+     "text": "\"We can move off the line of attack and triangulate a second line to his centre directly and in the same timing as his attack (awase).\" Lewis Bernaldo de Quiros, \"The Line\", Online Dojo.  (Same page: \"We can stay on the line and ‘wedge’ into his attack.\")",
+     "url": "https://aikidoonline.org/2023/01/24/the-line-takemusu-aikido/"
+    },
+    {
+     "style": "iw",
+     "text": "\"The emphasis at this entry level is on developing ukemi and footwork plus a clear sense of direction and basic movement skill (front and back, entering and turning)\" TAE Grading Syllabus 2025, p. 4, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"This requires less physical strength, as the Aikido practitioner “leads” the attacker’s momentum using entering and turning movements.\" Takemusu Aikido Kai Australia, \"About Us\"",
+     "url": "https://tak.org.au/about-us/"
+    },
+    {
+     "style": "kai",
+     "text": "\"knowing when to enter\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Timing and blending\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    }
+   ]
+  },
+  "kuzushi": {
+   "name": "Kuzushi",
+   "sub": "Taking the balance",
+   "statement": "A technique works only once the partner's balance has been taken, and it is taken by moving and turning your own body, not by pulling or twisting with the arms. It starts at the first moment of contact, and you stay stable while the partner is not.",
+   "techniques": [
+    "tai-no-henko",
+    "te-sabaki",
+    "ikkyo",
+    "nikkyo",
+    "sankyo",
+    "yonkyo",
+    "rokkyo",
+    "irimi-nage",
+    "sokumen-irimi-nage",
+    "kote-gaeshi",
+    "kaiten-nage",
+    "tenchi-nage",
+    "sumi-otoshi",
+    "juji-nage",
+    "aiki-otoshi",
+    "ushiro-kiri-otoshi",
+    "aiki-nage",
+    "tenbinage",
+    "ude-kime-nage"
+   ],
+   "videos": [
+    [
+     "rzGJWsjMBUs",
+     "AVD",
+     "Sharing balance: keeping your own while taking the partner's"
+    ],
+    [
+     "YEyrDYwC5D8",
+     "AJ",
+     "Shomen uchi ikkyo omote: the first step breaks the balance, Morihiro Saito (subtitled)"
+    ],
+    [
+     "27Wvn4mVUCI",
+     "TAE",
+     "How to take someone's structure: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ],
+    [
+     "1QerL11yrjw",
+     "TAE",
+     "Create a misalignment: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"One way to free your hand naturally is to open your ﬁngers and turn your body strongly inward to unbalance your partner.\" Morihiro Saito, Takemusu Aikido: Background & Basics, in Aikido Journal \"Quotable quotes\" (2012)",
+     "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/"
+    },
+    {
+     "style": "iw",
+     "text": "\"choosing instead to focus on the fundamentals of ma-ai (distance, angles and timing) ukemi (receiving), kuzushi (balance breaking) and tai sabaki (body movement) while teaching the core techniques (kihon waza).\" Lewis Bernaldo de Quiros, on what Saito stressed at the basic level, \"Atemi and Aikido\", TAE Newsletter, first issue (2019), TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"keeping us safe from his attack and it’s potential follow-up (which we seek to nullify in the first moment of meeting through balance breaking).\" Lewis Bernaldo de Quiros, Q&A on hanmi, TAE Newsletter, second issue (2019), p. 28, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter_2nd.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Our training method consists in starting with the most unfavorable and realistic position, static: we learn how to perform the techniques correctly, to remain stable and to unbalance the opponent.\" Hitohiro Saito, interview by Olivier Eberhardt (2014, published 2015, translated), Aikido Blog .net",
+     "url": "https://aikidoblog.net/en/2015-saito-sensei-interview-2014-2/"
+    },
+    {
+     "style": "iw",
+     "text": "\"If the rotation has stopped, it means that uke is not unbalanced. If uke is not off balance, no Aikido technique is possible.\" Philippe Voarino, \"A step is missing\" (2024), aikidotakemusu.net",
+     "url": "https://www.aikidotakemusu.net/a-step-is-missing/"
+    },
+    {
+     "style": "kai",
+     "text": "\"The disruption of an opponent's balance is fundamental to the successful application of aikido techniques.\" Takemusu Aikido Kai Norwich blog, \"Why using strength against an opponent is inefficient\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    },
+    {
+     "style": "kai",
+     "text": "\"leaving your arm relaxed and moving the entire body in the appropriate direction will weirdly move the opponent's centre beyond his base and create instability.\" same post",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    },
+    {
+     "style": "kai",
+     "text": "\"Given that humans only have two legs they will always be unstable in two directions, namely perpendicular to the line drawn between their feet.\" same post",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    },
+    {
+     "style": "kai",
+     "text": "\"A key element of aikido techniques is to unbalance and control your partner while maintaining stable posture.\" Takemusu Aikido Kai Norwich blog, \"The benefits and requirements of training\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training"
+    }
+   ]
+  },
+  "atemi": {
+   "name": "Atemi",
+   "sub": "Strikes within technique",
+   "statement": "Strikes belong to aikido technique, used mainly to unbalance or distract the partner and open the way for a technique rather than to harm. An atemi fits the movement and doesn't break it up. At the basic level strikes can be left out until the body movement is sound.",
+   "techniques": [
+    "ikkyo",
+    "sankyo",
+    "gokyo",
+    "irimi-nage",
+    "kote-gaeshi"
+   ],
+   "videos": [
+    [
+     "7QkFvQhMJP4",
+     "AVD",
+     "Atemi: how it is used"
+    ],
+    [
+     "hjDGDhM2hxQ",
+     "TAE",
+     "Atemi and oyo waza: Lewis Bernaldo de Quiros, Weesp yudansha seminar 2019"
+    ],
+    [
+     "X31238WktE4",
+     "TAOD",
+     "Uraken uchi atemi in technique: Lewis Bernaldo de Quiros, Weesp 2019"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"In taijutsu, atemi is a vital element that we emphasize in our dojo.\" Morihiro Saito, \"Interview with Morihiro Saito (1991)\", Aikido Journal",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+    },
+    {
+     "style": "iw",
+     "text": "\"He said that atemi, if taught from the beginning, in many techniques would disturb and break up good body motion patterns.\" Lewis Bernaldo de Quiros, reporting Saito, Questions and Answers, TAE Journal 14 (Winter 2025), p. 37, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The atemi should not break up the movements but fit into them and the directness of the techniques at this level should not be technical shortcuts\" Lewis Bernaldo de Quiros, \"Levels of practice, ability and understanding in Takemusu Aikido\" (29 April 2013), p. 5, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/Levels%20of%20Takemusu%20Aikido%20copy-2.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"In oyo waza, atemi is used as a form of kuzushi where we distract or unbalance our attacker with a non lethal strike allowing us to perform a technique.\" Lewis Bernaldo de Quiros, \"The Levels of Practice\", TAE Journal 9, p. 37, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Strike, blow. Used to distract or unbalance the attacker during execution of a technique.\" TIA Europe, aikido dictionary (unsigned)",
+     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+    },
+    {
+     "style": "kai",
+     "text": "\"Although some would disagree I believe strikes are an integral part of aikido. They are used to unbalance an opponent both physically and psychologically rather than to do harm.\" Takemusu Aikido Kai Norwich blog, \"The benefits and requirements of training\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training"
+    },
+    {
+     "style": "kai",
+     "text": "\"Moving the body is not the only way we can disrupt an opponent's stability. Atemi or strikes can have a similar effect.\" Takemusu Aikido Kai Norwich blog, \"Why using strength against an opponent is inefficient\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient"
+    },
+    {
+     "style": "kai",
+     "text": "\"using atemi (strikes) and threats of strikes to disrupt the opponent\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    }
+   ]
+  },
+  "ukemi": {
+   "name": "Ukemi",
+   "sub": "Receiving",
+   "statement": "Ukemi is receiving, not just falling. Both partners receive: nage receives the attack, uke receives the technique, and uke stays connected and looks after themselves. A good uke gives an honest, measured attack that carries on, neither falling on cue nor blocking.",
+   "techniques": [
+    "ukemi",
+    "kokyu-nage",
+    "koshi-nage",
+    "juji-nage",
+    "aiki-otoshi"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Ukemi: totally controlled and taken care of, as Saito’s uke, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     185
+    ],
+    [
+     "WWsPt9qWV8g",
+     "AVD",
+     "The role of uke: eight thoughts"
+    ],
+    [
+     "i4nR8xDWCYw",
+     "AVD",
+     "Why uke follows the technique"
+    ],
+    [
+     "euf36GAaZp0",
+     "NR",
+     "Uke and tori: what should pass between them, Nick Regnier"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"Ukemi is the art of receiving (not just falling).\" Lewis Bernaldo de Quiros, Takemusu Aikido Compendium (part 2 of West Cumbria Aikido's reprint;",
+     "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros"
+    },
+    {
+     "style": "iw",
+     "text": "\"Nage receives uke’s attack and uke receives nage’s technique in an asymmetrical relationship which aims to restore harmony to conflict\" Lewis Bernaldo de Quiros, \"The Un-straightforward Issue of Ukemi in Aikido\", TAE Journal 7 (Nov 2021), TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAEJournal71638016479.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Both of these tendencies are just different ways of not connecting. Functional ukemi can be either light and flowing or heavy and dense. It is fundamentally about connection.\" Lewis Bernaldo de Quiros, same article, on over-facilitating and obstructing",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAEJournal71638016479.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"As Sensei also emphasised, the job of uke is to take care of himself with his ukemi and not facilitate the technique for Nage.\" Lewis Bernaldo de Quiros, Q&A, TAE Journal 11 (Spring 2024), p. 60, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"a good attack is a gift when delivered with precision, intention, and measured speed and power, which allows nage to develop real skills as an Aikidoka.\" Lewis Bernaldo de Quiros, Questions and Answers, TAE Journal 14, p. 38, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"Blending is a key element in aikido and any pair practice provides plenty of opportunity to practice this skill, both by tori as they blend with uke’s attack\" Takemusu Aikido Kai Norwich blog, \"Getting the most from being the attacker\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/manage-your-blog-from-your-live-site"
+    },
+    {
+     "style": "kai",
+     "text": "\"A live attacker will try to regain their posture and strike again, thereby providing some energy that tori can use in completing the technique. Aikido depends upon movement\" same post",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/manage-your-blog-from-your-live-site"
+    },
+    {
+     "style": "kai",
+     "text": "\"truthfulness in our role as 'uke'\" Takemusu Aikido Kai Norwich blog, \"Finding the spiritual in aikido\", from its list of principles",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 3:47: “my experience with him was like being totally controlled, and also on a martial level, and at the same time being taken care of irresistibly.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=227s"
+    }
+   ]
+  },
+  "zanshin": {
+   "name": "Zanshin",
+   "sub": "Awareness that doesn't lapse",
+   "statement": "Awareness stays open and unbroken before, during and after a technique, and takes in the surroundings and other possible attackers, not only the partner in front of you. It goes with close attention to the partner and a calm mind under pressure.",
+   "techniques": [
+    "nikkyo",
+    "gokyo",
+    "rokkyo",
+    "jo-kata",
+    "ushiro-waza",
+    "jiyu-waza",
+    "tachi-dori",
+    "tanto-dori",
+    "kubi-shime"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Zanshin: complete focus and awareness in Iwama training, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     604
+    ],
+    [
+     "ALFoqtxdXqo",
+     "AVD",
+     "Zanshin: remaining mind"
+    ],
+    [
+     "kCOCK_v1Ycc",
+     "AVD",
+     "From sharp focus to 360-degree awareness"
+    ],
+    [
+     "ImRA_3bihSo",
+     "NR",
+     "Zanshin: training as if surrounded, Nick Regnier (discussion)"
+    ],
+    [
+     "2KVHWJoK4Ok",
+     "TAE",
+     "Keep your attention wide open: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"Zanshin. To be able to maintain a broad awareness which registers the changes in our environment beyond the immediate engagement demands of the moment.\" TAE Grading Syllabus 2025, p. 9, TAE.  (Same page: \"Isshin. To be able to focus attention intensely, making a ‘feeling-connection’ with our partners whole body.\" and \"Mushin. To be able to remain calm and clear under pressure.\")",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"we do not drop our awareness of our partner(s) and contact with them at any time, we do not talk unnecessarily and we remain aware of our surroundings: Zanshin.\" Lewis Bernaldo de Quiros, \"Aikido and Self Defence, Part 1: Zanshin\", TAE Journal 14 (Winter 2025), p. 16, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Whether we move or are still, our energy or 'ki' should remain dynamic and expansive while our awareness should remain uninterrupted and open (zanshin).\" Lewis Bernaldo de Quiros, \"Levels of practice, ability and understanding in Takemusu Aikido\" (2013), p. 2, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/Levels%20of%20Takemusu%20Aikido%20copy-2.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Awareness is not concentrated on one point or person, but the entire surrounding area. In Iwama Ryu Zanshin is maintained at all times to anticipate another attack.\" TIA Europe, aikido dictionary (unsigned)",
+     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+    },
+    {
+     "style": "kai",
+     "text": "\"situational awareness, scanning the environment / behavioural awareness, sensitivity to behaviours that signify trouble / ability to anticipate an attack, sensitivity to physical cues that signal intention\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Awareness of threat\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"Maintaining martial awareness. Uke should always be ready to expect an atemi and to use both a flinch response and a protective hand if available.\" Takemusu Aikido Kai Norwich blog, \"Getting the most from being the attacker\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/manage-your-blog-from-your-live-site"
+    },
+    {
+     "style": "kai",
+     "text": "\"maintaining presence of mind and controlling fear / knowing that you are prepared to respond\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Calmness\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/manage-your-blog-from-your-live-site"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 10:47: “There’s no distractions. You got to be completely there”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=647s"
+    }
+   ]
+  },
+  "makoto-and-reigi": {
+   "name": "Makoto and reigi",
+   "sub": "Sincere, attentive practice",
+   "statement": "How you practise counts for more than how much: a few repetitions done with full attention and sincerity beat many empty ones, and every detail matters. Etiquette and respect are part of that attention. Training is cooperative, with care for the partner, not a contest.",
+   "techniques": [
+    "shikko"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Makoto: Saito’s simplicity and sincerity, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     1028
+    ],
+    [
+     "YaWUd9KRL8c",
+     "NR",
+     "Reigi: bowing standing, in seiza and entering the dojo"
+    ],
+    [
+     "rSr16mw2ngA",
+     "AVD",
+     "Reigi: entering and leaving the dojo, starting and finishing class"
+    ],
+    [
+     "zPPXmXuU0ig",
+     "AVD",
+     "Dojo etiquette: the basic rules"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"Morihiro Saito Sensei would often tell us that repeating just three kata with full attention and sincerity (makoto) was far better than endless empty repetitions.\" Lewis Bernaldo de Quiros, \"Aikido as a Modern Budo\", TAE Journal 11 (Spring 2024), p. 10, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"'A polite person is an attentive person'\" Lewis Bernaldo de Quiros, reporting Saito, \"Aikido and Self Defence\", TAE Journal 14 (Winter 2025), p. 16, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The founder stressed that every little detail should be correct. Otherwise it wasn't a technique.\" Morihiro Saito, quoted in Stanley Pranin's biography (from Takemusu Aikido Vol. 1), reprinted as \"Morihiro Saito Bio\", Online Dojo",
+     "url": "https://aikidoonline.org/2021/01/22/morihiro-saito-biography/"
+    },
+    {
+     "style": "iw",
+     "text": "\"In this sense the training format is a cooperative engagement and precludes competition. There are no winners or losers, only learners.\" TAE Grading Syllabus 2025, p. 5, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"A key element in the aikido mind-set is respect. You should respect the founder, your teacher, the training hall and your training partners.\" Takemusu Aikido Kai Norwich blog, \"The benefits and requirements of training\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training"
+    },
+    {
+     "style": "kai",
+     "text": "\"concern for the wellbeing of our training partner\" Takemusu Aikido Kai Norwich blog, \"Finding the spiritual in aikido\", from its list of principles",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/finding-the-spiritual-in-aikido"
+    },
+    {
+     "style": "kai",
+     "text": "\"The founder decided that competitions should not be used in aikido because it results in winners and losers which would turn aikido into a sport rather than a martial way.\" Takemusu Aikido Kai Norwich, \"Frequently asked questions\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/about-2"
+    },
+    {
+     "style": "kai",
+     "text": "「礼儀、健康、護身のために私たちと合気道を楽しみながら稽古してみませんか。」 [tr.] \"Why not enjoy training in aikido with us, for etiquette, health and self-defence?\" Takemusu Aikido Kai (Japan), Ohara class flyer",
+     "url": "https://takemusuaikidokai.org/wp-content/uploads/2016/09/oohara.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "Hoa Newens, in conversation with Lewis Bernaldo de Quiros, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 17:08: “what I felt about sensei as … an Aikido teacher is his simplicity and sincerity.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=1028s"
+    }
+   ]
+  },
+  "budo": {
+   "name": "Budo",
+   "sub": "To protect, not to defeat",
+   "statement": "The aim of the training is to settle an attack by joining with it and neutralising it, protecting yourself and, where possible, the attacker too, rather than defeating or harming them. Using technique in a real confrontation is a last resort.",
+   "techniques": [
+    "kumitachi",
+    "buki-dori",
+    "tachi-dori",
+    "tanto-dori"
+   ],
+   "videos": [
+    [
+     "5E6P4-j6GFY",
+     "AVD",
+     "Why we don't want to hurt the attacker"
+    ],
+    [
+     "oOkhVrBsON4",
+     "IAH",
+     "Budo: how aikido can contribute to peace, Hitohiro Saito (interview, subtitled)",
+     586
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"The intention is to join with and neutralise our attacking opponent and not to defeat him.\" Lewis Bernaldo de Quiros, \"Aikido as a Modern Budo\", TAE Journal 11, p. 12, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The ideal in self defence is not only that I get to go home but that my attackers also get home as well (whether they deserve to or not!).\" Lewis Bernaldo de Quiros, Q&A, TAE Journal 6 (July 2021), TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAEJournal61626421620.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The ultimate aim of training in Aikido is not to be just an effective fighter, but to not have to fight at all.\" TAE Grading Syllabus 2025, p. 5, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Physical confrontation where the techniques are used is always an absolute last resort.\" Lewis Bernaldo de Quiros, Takemusu Aikido Compendium (part 1 of West Cumbria Aikido's reprint)",
+     "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros"
+    },
+    {
+     "style": "iw",
+     "text": "\"Katsujinken refers to the martial ideal of using martial skill to preserve life, promote justice and restore harmony versus simply killing the other.\" Lewis Bernaldo de Quiros, Questions and Answers, TAE Journal 15 (Summer 2026), p. 47, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%2015.pdf"
+    },
+    {
+     "style": "kai",
+     "text": "\"However the aim of aikido is not to damage but to protect. This requires self-discipline and a change in attitude to physical threat.\" Takemusu Aikido Kai Norwich, \"Welcome\" (home page, unsigned)",
+     "url": "https://www.takemusu-aikido-kai-norwich.com"
+    },
+    {
+     "style": "kai",
+     "text": "\"Although aikido techniques can be used to damage an opponent this is not its main aim. Control and self preservation, preferably without injury to the attacker, is its martial goal.\" Takemusu Aikido Kai Norwich, \"Frequently asked questions\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/about-2"
+    },
+    {
+     "style": "kai",
+     "text": "「武産合氣道は対するものと決して争うのではなく共存和合を導くための道案内だからです。」 [tr.] \"Because Takemusu Aikido is not about fighting the one who faces you, but a guide leading to coexistence and harmony.\" Suzuki Shigeyuki (会主, head), 会主ご挨拶 (greeting), Takemusu Aikido Kai (Japan), 19 Sep 2016",
+     "url": "https://takemusuaikidokai.org/2016/09/19/%e3%81%94%e6%8c%a8%e6%8b%b6/"
+    },
+    {
+     "style": "kai",
+     "text": "\"O’Sensei came to realise that the true nature of martial arts was not to take life, but to defend, love and protect it.\" Takemusu Aikido Kai Australia, \"History\" (unsigned)",
+     "url": "https://tak.org.au/history/"
+    }
+   ]
+  },
+  "takemusu-aiki": {
+   "name": "Takemusu aiki",
+   "sub": "Spontaneous technique",
+   "statement": "The highest level described is spontaneous response: techniques that arise freely to fit the moment, beyond the set forms. It is the fruit of long training in those forms, not something practised in place of them.",
+   "techniques": [
+    "jiyu-waza"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Takemusu aiki: from Saito’s precise forms to “aikido has no forms”, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     1492
+    ],
+    [
+     "sYNafcileUY",
+     "AVD",
+     "Form and creativity"
+    ],
+    [
+     "o12Apu1H_Y4",
+     "AVD",
+     "Jiyu waza: free technique, an introduction"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"We should copy his example, then, individually take a bigger leap. This is takemusu aiki, the individual's own creation.\" Hitohiro Saito, Aikido Journal #113 (1998)",
+     "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    },
+    {
+     "style": "iw",
+     "text": "\"This being able to create techniques fluidly and spontaneously as demanded by the situation is considered the highest level of Aikido: Takemusu Aiki.\" Lewis Bernaldo de Quiros, \"The Levels of Practice\", TAE Journal 9, p. 40, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"In regular practice we learn ‘known technique’, but the mature application of technique will be unknown, unique and spontaneously appropriate.\" Lewis Bernaldo de Quiros, Takemusu Aikido Compendium (part 1 of West Cumbria Aikido's reprint)",
+     "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros"
+    },
+    {
+     "style": "iw",
+     "text": "\"Freely inspired responses to the unique demands of the moment based on the principles of Aiki. This can be either technical or 'non-technical'.\" Lewis Bernaldo de Quiros, \"Levels of practice, ability and understanding in Takemusu Aikido\" (2013), p. 5, TAE (p. 6 calls it \"the fruit of years of committed physical training\")",
+     "url": "https://traditionalaikido.eu/onewebmedia/Levels%20of%20Takemusu%20Aikido%20copy-2.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"This martial creativity, this inexhaustible source of techniques and vital energy, is takemusu aiki\" Paolo Corallini (founder of Takemusu Aikido Association Italy), interview, Aiki News #94 (1993), reprinted on zoehinis.com",
+     "url": "https://zoehinis.com/martial-arts/pablo-corallini-interview/"
+    },
+    {
+     "style": "kai",
+     "text": "\"Takemusu aikido involves the spontaneous development of responses to aggression and was the highest level of aikido taught by the founder.\" Takemusu Aikido Kai Norwich, \"Welcome\" (home page, unsigned)",
+     "url": "https://www.takemusu-aikido-kai-norwich.com"
+    },
+    {
+     "style": "iw",
+     "text": "Hoa Newens, in conversation with Lewis Bernaldo de Quiros, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 24:52: “when O Sensei said Aikido has no forms that’s quite a big statement with all the forms that we have from sensei.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=1492s"
+    }
+   ]
+  },
+  "relaxation": {
+   "name": "Relaxation that keeps its structure",
+   "sub": "",
+   "statement": "Relaxation means letting go of needless tension while staying aligned, grounded and extended. It isn't going limp. A relaxed body moves freely and stays calm under pressure, and a firm hold is met with more relaxation, not more strength.",
+   "techniques": [
+    "ukemi",
+    "kokyu-ho",
+    "aiki-taiso"
+   ],
+   "videos": [
+    [
+     "Vn81WrJKcY4",
+     "IALG",
+     "Relaxation: more sensitivity, no extra effort, no extra movement, Lewis Bernaldo de Quiros and Hoa Newens in conversation",
+     1352
+    ],
+    [
+     "2O3Z5wX5fJw",
+     "AVD",
+     "The unbendable arm"
+    ],
+    [
+     "dsFajz2G3wo",
+     "AVD",
+     "Staying relaxed: an aikido principle"
+    ],
+    [
+     "oOkhVrBsON4",
+     "IAH",
+     "A strong body without using strength: Hitohiro Saito (interview, subtitled)",
+     825
+    ],
+    [
+     "t97rxBB8q44",
+     "TAE",
+     "You need to be relaxing: Lewis Bernaldo de Quiros, Malmsheim 2018"
+    ]
+   ],
+   "sources": [
+    {
+     "style": "iw",
+     "text": "\"putting the structure in order, learning how to relax into the ground, integrating the body into a unit that is balanced and functioning from the centre.\" Lewis Bernaldo de Quiros, on what kihon static training is about, Questions and Answers, TAE Journal 10 (Autumn 2023), TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAE-Journal-101702635235.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The basics are about training the body and mind to be able to relax in the face of pressure and join with it.\" Lewis Bernaldo de Quiros, Q&A, TAE Journal 6 (July 2021), TAE",
+     "url": "https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAEJournal61626421620.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"Martial ability in Aikido is the result of a lengthy training whereby reactivity has been overcome though a dual process of physical conditioning and inner relaxation\" Lewis Bernaldo de Quiros, \"Aikido as a Modern Budo\", TAE Journal 11 (Spring 2024), p. 13, TAE",
+     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
+    },
+    {
+     "style": "iw",
+     "text": "\"The more firmly you are held, the more relaxed you should be; and vice-versa.\" Eric Savalli, \"The 10 key principles in Aikido\" (after Daniel Toutain), Aikido Blog .net",
+     "url": "https://aikidoblog.net/en/english-10-key-points-aikido/"
+    },
+    {
+     "style": "kai",
+     "text": "\"Firstly the unbendable arm is most definitely not a muscular, rigidly held straight arm. It has a certain amount of give at the elbow and it remains \"relaxed\" yet extended\" Takemusu Aikido Kai Norwich blog, \"What's the Unbendable Arm and how can you use it\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-unbendable-arm"
+    },
+    {
+     "style": "kai",
+     "text": "\"Appreciating that strength both signals your intention and stiffens the body preventing free movement\" Takemusu Aikido Kai Norwich blog, \"The principles of effective self defence\" (under \"Relaxation and the avoidance of force\")",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
+    },
+    {
+     "style": "kai",
+     "text": "\"Aikido techniques work best when applied with focus and relaxation. Training to be relaxed in the face of incoming aggression encourages calmness\" Takemusu Aikido Kai Norwich blog, \"The benefits and requirements of training\"",
+     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-benefits-and-requirements-of-training"
+    },
+    {
+     "style": "kai",
+     "text": "\"emphasising the ability to relax the mind and body under the stress of dangerous situations.\" Takemusu Aikido Kai Australia, \"About Us\"",
+     "url": "https://tak.org.au/about-us/"
+    },
+    {
+     "style": "iw",
+     "text": "Lewis Bernaldo de Quiros, in conversation with Hoa Newens, “Preserving the Legacy” (Iwama Aikido Legacy, YouTube), 23:19: “very simple, very effective, no extra effort, no extra movement.”",
+     "url": "https://www.youtube.com/watch?v=Vn81WrJKcY4&t=1399s"
+    }
+   ]
+  }
+ }
+}

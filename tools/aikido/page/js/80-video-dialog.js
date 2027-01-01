@@ -26,6 +26,8 @@
     info = q('.vd-info'),
     list = q('.vd-list');
   var cur = null,
+    curIt = null, // the item playing (play()), so a CC click can load it again
+    ccRe = null, // set for a moment by a CC click: reload at {t, paused, muted}, keeping the viewing count
     ctxs = [];
   function vid(u) {
     var m = /[?&]v=([\w-]{11})/.exec(u || '');
@@ -192,14 +194,17 @@
     if (st === 1 || st === 3) yp.pauseVideo();
     else yp.playVideo();
   };
-  // YouTube's own controls are hidden (controls=0), so fullscreen is ours too: the player box goes fullscreen
+  // YouTube's own controls are hidden (controls=0), so fullscreen is ours too: the left column goes fullscreen,
+  // showing only the player and our controls bar under it (.vd-left:fullscreen in page.css), so the seek bar, speed
+  // and CC stay there (Barrie, Jan 2027)
   var bfs = q('.vd-fs'),
-    fsOK = !!(player.requestFullscreen || player.webkitRequestFullscreen);
+    fsBox = q('.vd-left'),
+    fsOK = !!(fsBox.requestFullscreen || fsBox.webkitRequestFullscreen);
   bfs.hidden = !fsOK;
   bfs.onclick = function () {
     if (document.fullscreenElement || document.webkitFullscreenElement) {
       (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    } else (player.requestFullscreen || player.webkitRequestFullscreen).call(player);
+    } else (fsBox.requestFullscreen || fsBox.webkitRequestFullscreen).call(fsBox);
   };
   var bmute = q('.vd-mute');
   bmute.onclick = function () {
@@ -241,26 +246,66 @@
   }
   function ccTrack() {
     var l = ccTracks();
-    if (!l.length) return;
+    // the embed often lists no tracks, even for a video that has them (with controls=0): ask for English without
+    // naming the video's language. YouTube then shows an English track, or translates the video's own one
+    // (tested Jan 2027 on EOH-QRBwt9Q, French, and Vn81WrJKcY4, English)
+    if (!l.length) {
+      // name the language: once captions have been switched off, YouTube remembers it in the browser and ignores
+      // cc_load_policy and a track asked for without a languageCode (tested Jan 2027). A video whose captions
+      // aren't English is listed in <body data-ccl> ({id: 'fr'}), and gets YouTube's English translation of them
+      var lang = CCL[vidId(cur)] || '';
+      try {
+        yp.setOption(
+          'captions',
+          'track',
+          lang ? { languageCode: lang, translationLanguage: EN } : { languageCode: 'en' }
+        );
+      } catch (_) {}
+      return;
+    }
     var en = l.filter(function (t) {
       return /^en/.test(t.languageCode || '');
     })[0];
     try {
-      yp.setOption('captions', 'track', { languageCode: (en || l[0]).languageCode });
+      yp.setOption('captions', 'track', en ? { languageCode: en.languageCode } : ccEn(l[0]));
+    } catch (_) {}
+  }
+  // a track in another language (French, Italian…): YouTube's own English translation of it (Barrie, Jan 2027)
+  var EN = { languageCode: 'en', languageName: 'English' };
+  var CCL = {};
+  try {
+    CCL = JSON.parse(document.body.dataset.ccl || '{}');
+  } catch (_) {}
+  function ccEn(t) {
+    return { languageCode: t.languageCode, translationLanguage: EN };
+  }
+  function ccTranslate() {
+    try {
+      var tr = yp.getOption('captions', 'track');
+      if (
+        tr &&
+        tr.languageCode &&
+        !/^en/.test(tr.languageCode) &&
+        !tr.translationLanguage &&
+        tr.is_translateable !== false
+      )
+        yp.setOption('captions', 'track', ccEn(tr));
     } catch (_) {}
   }
   // apply the stored choice to the player that's loaded, never assuming its state: YouTube can switch captions on
   // by itself (the viewer's own YouTube setting, or a video that forces them). Off unloads the captions module and
   // clears the track; on loads it and picks a track, unless one is already showing.
-  function ccApply() {
+  // force (the CC button): load the module and ask for a track whatever the player reports, since after captions are
+  // switched off YouTube still reports the old track while the module is gone
+  function ccApply(force) {
     if (!yp || !yp.loadModule) return;
     try {
       if (ccOn()) {
         var tr = yp.getOption && yp.getOption('captions', 'track');
-        if (!tr || !tr.languageCode) {
+        if (force || !tr || !tr.languageCode) {
           yp.loadModule('captions');
           ccTrack();
-        }
+        } else ccTranslate();
       } else {
         yp.unloadModule('captions');
         try {
@@ -292,17 +337,26 @@
     });
   }
   // every click flips the stored choice, shows it and applies it
+  // every click flips the stored choice and loads the video again at the same moment with the new setting: the
+  // captions module only behaves when the player is loaded with captions on, so switching it live (unloadModule,
+  // then loadModule) left them off for good (Jan 2027)
   bcc.onclick = function () {
     try {
       localStorage.setItem('aikido-cc', ccOn() ? '0' : '1');
     } catch (_) {}
     ccShow();
-    ccApply();
     bcc.classList.remove('none');
+    if (!curIt || !yp || !yp.getCurrentTime) return ccApply();
+    try {
+      ccRe = { t: yp.getCurrentTime() || 0, paused: yp.getPlayerState() !== 1, muted: yp.isMuted() };
+    } catch (_) {
+      ccRe = { t: 0, paused: false, muted: false };
+    }
+    play(curIt);
     if (ccOn())
       setTimeout(function () {
-        if (ccOn() && yp && yp.getOption && !ccTracks().length) ccNone();
-      }, 2500);
+        if (ccOn() && yp && yp.getOption && !ccHas && !ccTracks().length) ccNone();
+      }, 4000);
   };
   ccShow();
   // keyboard, while the dialog is open: space play/pause, arrows 5s
@@ -360,7 +414,10 @@
     }
   }
   function play(it) {
+    var re = ccRe;
+    ccRe = null;
     cur = it.u;
+    curIt = it;
     if (VD) {
       VD.u = it.u;
       vdSave(false);
@@ -370,23 +427,29 @@
     seek.value = 0;
     tnow.textContent = '0:00';
     tdur.textContent = '';
-    played = playedAt = 0;
-    counted = false;
+    if (!re) {
+      played = playedAt = 0;
+      counted = false;
+    }
     ccHas = ccChecked = false;
     ccDone = 0;
     bcc.classList.remove('none');
     ccShow();
     playedId = vidId(it.u);
-    var id = vid(it.u),
-      st = start(it.u),
+    // vdHold (44-principles.js): the video window coming back under a principle's panel, paused where it was
+    var hold = vdHold,
+      id = vid(it.u),
+      st = re ? Math.floor(re.t) : hold ? Math.floor(hold.t || 0) : start(it.u),
       f = document.createElement('iframe');
     var org =
       location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : '';
     f.src =
       'https://www.youtube-nocookie.com/embed/' +
       id +
-      '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&controls=0&iv_load_policy=3&disablekb=1' +
-      (ccOn() ? '&cc_load_policy=1&cc_lang_pref=en' : '&cc_load_policy=0') +
+      '?autoplay=' +
+      (hold || (re && re.paused) ? 0 : 1) +
+      '&rel=0&playsinline=1&enablejsapi=1&controls=0&iv_load_policy=3&disablekb=1' +
+      (ccOn() ? '&cc_load_policy=1&cc_lang_pref=en&hl=en' : '&cc_load_policy=0') +
       org +
       (st ? '&start=' + st : '');
     f.title = it.t;
@@ -399,6 +462,7 @@
         yp = new YT.Player(f, {
           events: {
             onReady: function () {
+              if (re && re.muted && yp) yp.mute();
               upd();
               ccReady();
               ccApi();
@@ -898,6 +962,7 @@
   function vdSave(push) {
     if (!canHist || !VD) return;
     var st = { y: window.scrollY, tab: TAB, vd: VD };
+    if (vdMore) for (var k in vdMore) st[k] = vdMore[k];
     try {
       if (push) history.pushState(st, '', '#video-' + vid(VD.u));
       else history.replaceState(st, '', '#video-' + vid(VD.u));
@@ -919,7 +984,7 @@
       : (from || s).closest('.syl-item');
     var it = item(s);
     srcBox = boxFor(s);
-    ctxs = contexts(s);
+    ctxs = s.closest('.prx') ? [] : contexts(s);
     tabs.textContent = '';
     ctxs.forEach(function (c, i) {
       var b = document.createElement('button');
@@ -964,7 +1029,18 @@
     })[0];
   }
   // Back/Forward onto a dialog entry reopens it; onto any other entry closes it
+  vdTime = function () {
+    try {
+      return dlg.open && yp && yp.getCurrentTime ? yp.getCurrentTime() : 0;
+    } catch (_) {
+      return 0;
+    }
+  };
+  vdNow = function () {
+    return VD && dlg.open ? JSON.parse(JSON.stringify(VD)) : null;
+  };
   vdState = function (vd) {
+    if (dlg.open && VD && vd && VD.v === vd.v && VD.u === vd.u && VD.t === vd.t) return;
     var s = vd && document.querySelectorAll('.vid[data-u]')[vd.v];
     // a video in the .xref sections, before they've arrived (a reload, then Back)
     if (vd && !s && !xrefDone)
@@ -984,14 +1060,24 @@
   // before any jump the link makes; closing from Back/Forward doesn't
   function leave() {
     if (VD && canHist) {
+      var st = { y: window.scrollY, tab: TAB },
+        back = VD.back;
+      if (PV) {
+        st.vd = PV.under;
+        st.pr = PV.pr;
+        st.at = PV.at;
+        back = PV.back;
+      }
       try {
-        history.pushState({ y: window.scrollY, tab: TAB }, '', VD.back);
+        history.pushState(st, '', back);
       } catch (_) {}
     }
     VD = null;
   }
   dlg.addEventListener('cancel', leave);
   dlg.addEventListener('close', function () {
+    // the close event comes after a task: reopened meanwhile (a principle's player taking the top), it stays as it is
+    if (dlg.open) return;
     VD = null;
     clearInterval(tick2);
     yp = null;
@@ -999,6 +1085,7 @@
     document.body.appendChild(tip);
     hideTip();
     document.documentElement.classList.remove('vd-open');
+    if (PV) pvClosed(); // the player closed by hand: the panel, over the video window it came from
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg) {
@@ -1010,6 +1097,7 @@
     // a link inside: the jump it makes is the next entry, and Back from there reopens this dialog
     if (a && !(a.classList.contains('term') && touch && tipFor !== a)) {
       VD = null;
+      PV = vdMore = null;
       dlg.close();
     }
   });

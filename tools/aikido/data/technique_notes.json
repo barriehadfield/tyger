@@ -2,102 +2,202 @@
  "tai-sabaki": {
   "summary": [
    [
-    "Tai sabaki (body movement) is the general term for movements such as irimi (entering) and tenkan (turning).",
+    "Tai sabaki is the name for the body’s movements, such as irimi (entering) and tenkan (turning).",
     0
+   ],
+   [
+    "It is one of the things unique to aikido, and one of the first fundamentals, trained before strikes are added to a technique.",
+    1,
+    2,
+    3
    ]
   ],
   "key_points": [
    [
-    "Takemusu Iwama Aikido Europe's dictionary links omote with irimi (entering), and calls katate dori tai no henko the basis of all ura waza.",
-    0
+    "It starts from hanmi, with the back foot in line with the front foot, so the stance is there again after a turn.",
+    6,
+    7
    ],
    [
-    "Morihiro Saito taught that all taijutsu, ken and jo techniques are based on hanmi, so hanmi comes first.",
-    1
+    "The whole body moves, led by the centre, with the weight low: footwork is body work.",
+    8
    ],
    [
-    "At Hitohiro Saito's Tanrenkan dojo, irimi nage is taught with more opening of the body and less stepping round behind uke, the toes lined up with uke's as in tai no henko.",
-    2
+    "You move off the line of the attack, or stay on it and wedge in, rather than blocking it.",
+    9
    ],
    [
-    "The Tanrenkan account also warns that moving too quickly disconnects you from the attack and lets uke re-aim, so the blending is done with calm, subtle movement.",
-    2
+    "Entering and turning lead the attacker’s momentum, so the movement needs less strength.",
+    11
+   ],
+   [
+    "You keep a forward posture even when moving back, and keep changing position.",
+    12,
+    13
+   ],
+   [
+    "Steps taken in the wrong order, or taken too fast, lose the connection with the attack.",
+    6,
+    10
+   ],
+   [
+    "Its footwork, hip work and hand work come from the sword, and they are the same with a weapon and without one.",
+    4,
+    5
    ]
   ],
   "sources": [
    {
-    "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido Europe",
-    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+    "text": "Takemusu Iwama Aikido Europe, Aikido dictionary: “Tai Sabaki: Body Movement - used to refer to movements such as IRIMI and TENKAN.”",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/",
+    "style": "iw"
    },
    {
-    "title": "Interview with Hitohiro Saito",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    "text": "Morihiro Saito, Interview with Morihiro Saito (1975), Aikido Journal: “The way of using ki, kokyu (breathing), tai sabaki (body blending) are not a part of Daito-ryu. They are unique to Aikido.”",
+    "url": "https://aikidojournal.com/2004/05/26/interview-with-morihiro-saito-1975/",
+    "style": "iw"
    },
    {
-    "title": "Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane (training at Hitohiro Saito's Tanrenkan dojo)",
-    "publisher": "BUDO JAPAN, Tim Haffner",
-    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
+    "text": "Lewis Bernaldo de Quiros, “Atemi and Aikido”, TAE Newsletter 1 (2019): Saito chose “instead to focus on the fundamentals of ma-ai (distance, angles and timing) ukemi (receiving), kuzushi (balance breaking) and tai sabaki (body movement)”.",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf",
+    "style": "iw"
+   },
+   {
+    "text": "Lewis Bernaldo de Quiros, Questions and Answers, TAE Journal 14 (2025), p. 37: “Sensei would have us practice this technique at first without the atemi, focusing on good awase (joining -leading) and tai sabaki (body movement).”",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf",
+    "style": "iw"
+   },
+   {
+    "text": "Lewis Bernaldo de Quiros, Takemusu Aikido Compendium (West Cumbria Aikido reprint): “The basic footwork, hipwork and handwork of empty-handed techniques are rooted in sword work.”",
+    "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros",
+    "style": "iw"
+   },
+   {
+    "text": "Lewis Bernaldo de Quiros, “Bukiwaza and its Place in Aikido”, TAE Journal 10 (2023): “the hip work is the same, the footwork (triangular) and movement patterns are the same, the timings are the same”.",
+    "url": "https://www.westcumbriaaikido.com/post/tae-journal-edition-10-bukiwaza-and-its-place-in-aikido-by-lewis-bernaldo-de-quiros",
+    "style": "iw"
+   },
+   {
+    "text": "Morihiro Saito, Interview with Morihiro Saito (1991), Aikido Journal: “That is why I insist my students keep their back foot in line with the front foot when in hanmi.” Also: “If the limbs are moved in the wrong order, you no longer have an effective technique.”",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/",
+    "style": "iw"
+   },
+   {
+    "text": "Hitohiro Saito, Interview with Hitohiro Saito (1998), Aikido Journal: “Saito Sensei says that all taijutsu, ken and jo techniques are based on hanmi.”",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/",
+    "style": "iw"
+   },
+   {
+    "text": "Questions and Answers with Lewis Bernaldo de Quiros, TAE Newsletter 2: “movement that is directed from the centre region of the body (hara) while the weight stays low”; “I have come to see that footwork is bodywork in its totality.”",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter_2nd.pdf",
+    "style": "iw"
+   },
+   {
+    "text": "Lewis Bernaldo de Quiros, “The Line”, Takemusu Aikido Online Dojo (2023): “We can move off the line of attack and triangulate a second line to his centre directly and in the same timing as his attack (awase).” Also: “We can stay on the line and ‘wedge’ into his attack.”",
+    "url": "https://aikidoonline.org/2023/01/24/the-line-takemusu-aikido/",
+    "style": "iw"
+   },
+   {
+    "text": "Tim Haffner, Iwama-ryu Aikido: Irimi-nage, The Eye of the Hurricane, BUDO JAPAN (training at Hitohiro Saito's Tanrenkan dojo).",
+    "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/",
+    "style": "iw"
+   },
+   {
+    "text": "Takemusu Aikido Kai Australia, About us: “the Aikido practitioner “leads” the attacker’s momentum using entering and turning movements.”",
+    "url": "https://tak.org.au/about-us/",
+    "style": "kai"
+   },
+   {
+    "text": "Takemusu Aikido Kai Norwich blog, The principles of effective self defence: “moving without retreating”, “maintaining forward posture even while moving backwards”.",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence",
+    "style": "kai"
+   },
+   {
+    "text": "Takemusu Aikido Kai Norwich blog, Why using strength against an opponent is inefficient: “one of the skills of aikido is to continuously change position to maintain the ability to disrupt an opponent's structure.”",
+    "url": "https://www.takemusu-aikido-kai-norwich.com/post/why-using-strength-against-an-opponent-is-inefficient",
+    "style": "kai"
    }
+  ],
+  "principles": [
+   "tai-sabaki",
+   "hanmi",
+   "awase",
+   "maai"
   ]
  },
  "tai-no-henko": {
   "summary": [
    [
-    "Tai no henko (turn of the body): uke holds the wrist firmly and nage turns to face the same way as uke.",
-    0,
-    1,
-    3
+    "Tai no henko (turn of the body) is the basic turn, practised from a wrist grab (katate dori).",
+    2
    ],
    [
-    "It is learnt first as kihon against a firm hold.",
+    "In the Iwama line it is a regular part of practice, often done at the start of a class.",
+    0,
     1
    ],
    [
-    "Takemusu Iwama Aikido Europe's dictionary calls katate dori tai no henko the basis of all ura waza.",
-    0
+    "Its purpose is blending with the partner, and it is the basis of all the ura forms.",
+    2,
+    3
    ]
   ],
   "key_points": [
    [
-    "Hitohiro Saito: training starts with uke holding firmly, and you can't forge yourself by practising ki no nagare from the beginning.",
-    1
+    "You meet the partner toe to toe, then pivot on the big toe of the front foot.",
+    0
    ],
    [
-    "The pivot is on the front foot, turning around the big toe so that nage's toes end up level with uke's.",
-    1
+    "The grabbed hand hardly moves: the body turns, and the partner’s balance goes while your posture stays solid.",
+    5
    ],
    [
-    "Morihiro Saito would let uke grip his wrist with all their strength and still turn freely, then say chikara nai (no strength).",
-    2
+    "The turn is complete: you end up looking the same way as the partner. A head turned only halfway leaves the hips turned only halfway, and the balance isn’t taken.",
+    4
    ],
    [
-    "Uke holds firmly but correctly, not in a nasty or devious way, and attacks at half power when much stronger than nage.",
-    1
+    "Without it, you clash with the partner in every other movement.",
+    0
    ]
   ],
   "sources": [
    {
-    "title": "Aikido dictionary",
-    "publisher": "Takemusu Iwama Aikido Europe",
-    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
+    "text": "Hitohiro Saito, Interview with Hitohiro Saito (1998), Aikido Journal: “One of the founder’s instructions was to start with tai no henko. You should not neglect even one tai no henko practice.” Also: “Your body pivots around the big toe of your front foot”; “First you learn how to blend with your partner “toe to toe,” then how to pivot on your front foot”; “If you have not mastered tai no henko, you will always end up clashing with your opponent in the other movements.”",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/",
+    "style": "iw"
    },
    {
-    "title": "Interview with Hitohiro Saito",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/2002/08/26/interview-with-hitohiro-saito/"
+    "text": "Morihiro Saito, Takemusu Aikido: Background & Basics, in Aikido Journal’s “Quotable quotes” (2012): “O-Sensei taught tai no henko, morotedori kokyuho, and suwariwaza kokyuho in every practice!”",
+    "url": "https://aikidojournal.com/2012/05/21/quotable-quotes-from-morihiro-saitos-takemusu-aikido-background-basics-2/",
+    "style": "iw"
    },
    {
-    "title": "Saito Sensei's trick",
-    "publisher": "Aikido Takemusu, Philippe Voarino",
-    "url": "https://www.aikidotakemusu.net/saito-senseis-trick/"
+    "text": "Takemusu Iwama Aikido Europe, Aikido dictionary: “Tai-No-Henko: “Turn of the Body”. Used at the beginning of every class to develop blending with opponent.” Also: “KATATEDORI TAI NO HENKO forms the basis of all URA WAZA.”",
+    "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/",
+    "style": "iw"
    },
    {
-    "title": "TAE Journal, Edition 9 (Winter 2023): Questions and Answers with Lewis Bernaldo de Quiros; Metsuke (Andrea Pfisterer)",
-    "publisher": "Traditional Aikido Europe",
-    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
+    "text": "Lewis Bernaldo de Quiros, Takemusu Aikido Compendium (West Cumbria Aikido reprint): tai no henko “(emphasis on blending)”.",
+    "url": "https://www.westcumbriaaikido.com/post/the-takemusu-aikido-student-compendium-part-1-4-by-sensei-de-quiros",
+    "style": "iw"
+   },
+   {
+    "text": "Andrea Pfisterer, “Metsuke”, TAE Journal 9 (2023), p. 31: “In tai no henko we are constantly reminded to turn completely and look the same direction the partner is facing.”",
+    "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf",
+    "style": "iw"
+   },
+   {
+    "text": "Stanley Pranin, The secret to performing tai no henko against two uke, Aikido Journal (2013): “Notice in particular how Saito Sensei's grabbed hand hardly moves at all when he performs the basic tai no henko.”",
+    "url": "https://aikidojournal.com/2013/03/22/the-secret-to-performing-tai-no-henko-against-two-uke-by-stanley-pranin/",
+    "style": "iw"
    }
+  ],
+  "gap": "No public Kai source describes tai no henka, so these points all come from Iwama sources.",
+  "principles": [
+   "tai-sabaki",
+   "awase",
+   "kuzushi",
+   "kihon"
   ]
  },
  "ukemi": {
@@ -144,6 +244,11 @@
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    }
+  ],
+  "principles": [
+   "ukemi",
+   "relaxation",
+   "musubi"
   ]
  },
  "shikko": {
@@ -164,6 +269,10 @@
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/aikido-dictionary/"
    }
+  ],
+  "principles": [
+   "tai-sabaki",
+   "makoto-and-reigi"
   ]
  },
  "kokyu-ho": {
@@ -238,6 +347,11 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    }
+  ],
+  "principles": [
+   "kokyu-ryoku",
+   "relaxation",
+   "kihon"
   ]
  },
  "te-sabaki": {
@@ -276,6 +390,11 @@
     "publisher": "BUDO JAPAN, Tim Haffner",
     "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "tai-sabaki",
+   "kokyu-ryoku"
   ]
  },
  "ikkyo": {
@@ -327,6 +446,12 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/?p=47514"
    }
+  ],
+  "principles": [
+   "kihon",
+   "irimi",
+   "atemi",
+   "kuzushi"
   ]
  },
  "nikkyo": {
@@ -384,6 +509,11 @@
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "kokyu-ryoku",
+   "zanshin"
   ]
  },
  "sankyo": {
@@ -418,6 +548,11 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "musubi",
+   "atemi"
   ]
  },
  "yonkyo": {
@@ -443,6 +578,10 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-2-1987/"
    }
+  ],
+  "principles": [
+   "kokyu-ryoku",
+   "kuzushi"
   ]
  },
  "gokyo": {
@@ -465,6 +604,11 @@
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
+  ],
+  "principles": [
+   "maai",
+   "zanshin",
+   "atemi"
   ]
  },
  "rokkyo": {
@@ -490,6 +634,10 @@
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE%20Journal%20Edition%209.pdf"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "zanshin"
   ]
  },
  "shiho-nage": {
@@ -543,6 +691,11 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/?p=39234"
    }
+  ],
+  "principles": [
+   "riai",
+   "tai-sabaki",
+   "maai"
   ]
  },
  "irimi-nage": {
@@ -602,6 +755,12 @@
     "publisher": "BUDO JAPAN, Tim Haffner",
     "url": "https://budojapan.com/aiki-jujutsu/20230514iwr/"
    }
+  ],
+  "principles": [
+   "irimi",
+   "kuzushi",
+   "musubi",
+   "atemi"
   ]
  },
  "sokumen-irimi-nage": {
@@ -632,6 +791,11 @@
     "publisher": "Aikido Takemusu, Philippe Voarino",
     "url": "https://www.aikidotakemusu.net/morote-dori-kokyu-ho-how-to-create-a-loss-of-balance/"
    }
+  ],
+  "principles": [
+   "irimi",
+   "kokyu-ryoku",
+   "kuzushi"
   ]
  },
  "kote-gaeshi": {
@@ -692,6 +856,12 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/?p=51442"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "tai-sabaki",
+   "maai",
+   "atemi"
   ]
  },
  "kokyu-nage": {
@@ -731,6 +901,12 @@
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    }
+  ],
+  "principles": [
+   "awase",
+   "kokyu-ryoku",
+   "musubi",
+   "ukemi"
   ]
  },
  "kaiten-nage": {
@@ -770,6 +946,11 @@
     "publisher": "Takemusu Iwama Aikido Europe",
     "url": "https://takemusu-iwama-aikido.org/wp-content/uploads/2026/02/syllabus2026.pdf"
    }
+  ],
+  "principles": [
+   "musubi",
+   "kuzushi",
+   "levels-of-practice"
   ]
  },
  "tenchi-nage": {
@@ -790,6 +971,11 @@
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "irimi",
+   "kokyu-ryoku"
   ]
  },
  "sumi-otoshi": {
@@ -815,6 +1001,10 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "awase"
   ]
  },
  "koshi-nage": {
@@ -855,6 +1045,11 @@
     "publisher": "Traditional Aikido Europe",
     "url": "https://traditionalaikido.eu/onewebmedia/TAE-Journal-11.pdf"
    }
+  ],
+  "principles": [
+   "kokyu-ryoku",
+   "irimi",
+   "ukemi"
   ]
  },
  "juji-nage": {
@@ -890,6 +1085,10 @@
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "ukemi"
   ]
  },
  "aiki-otoshi": {
@@ -906,6 +1105,11 @@
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    }
+  ],
+  "principles": [
+   "irimi",
+   "kuzushi",
+   "ukemi"
   ]
  },
  "ushiro-kiri-otoshi": {
@@ -928,6 +1132,10 @@
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "tai-sabaki"
   ]
  },
  "aiki-nage": {
@@ -954,6 +1162,10 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    }
+  ],
+  "principles": [
+   "awase",
+   "kuzushi"
   ]
  },
  "tenbinage": {
@@ -974,6 +1186,10 @@
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Aikido_techniques"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "kokyu-ryoku"
   ]
  },
  "ude-kime-nage": {
@@ -1005,6 +1221,10 @@
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
+  ],
+  "principles": [
+   "kuzushi",
+   "awase"
   ]
  },
  "tachi-dori": {
@@ -1054,6 +1274,12 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    }
+  ],
+  "principles": [
+   "maai",
+   "irimi",
+   "zanshin",
+   "budo"
   ]
  },
  "jo-dori": {
@@ -1090,6 +1316,11 @@
     "publisher": "Aikido Journal TV",
     "url": "https://www.aikidojournal.tv/morihiro-saito/season:1/videos/morihiro-saito-aikijo-pt2"
    }
+  ],
+  "principles": [
+   "maai",
+   "awase",
+   "irimi"
   ]
  },
  "tanto-dori": {
@@ -1125,6 +1356,11 @@
     "publisher": "Takemusu Iwama Aikido",
     "url": "https://takemusu-iwama-aikido.org/?p=376"
    }
+  ],
+  "principles": [
+   "maai",
+   "zanshin",
+   "budo"
   ]
  },
  "kubi-shime": {
@@ -1150,6 +1386,10 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/?p=61266"
    }
+  ],
+  "principles": [
+   "zanshin",
+   "kokyu-ryoku"
   ]
  },
  "ken-suburi": {
@@ -1198,6 +1438,12 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
    }
+  ],
+  "principles": [
+   "kihon",
+   "riai",
+   "hanmi",
+   "kokyu-ryoku"
   ]
  },
  "kumitachi": {
@@ -1256,6 +1502,12 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/short-history-of-aikido-weapons/"
    }
+  ],
+  "principles": [
+   "awase",
+   "maai",
+   "riai",
+   "budo"
   ]
  },
  "jo-suburi": {
@@ -1301,6 +1553,11 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
    }
+  ],
+  "principles": [
+   "kihon",
+   "riai",
+   "hanmi"
   ]
  },
  "jo-kata": {
@@ -1356,6 +1613,11 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
    }
+  ],
+  "principles": [
+   "hanmi",
+   "riai",
+   "zanshin"
   ]
  },
  "kumijo": {
@@ -1416,6 +1678,11 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
    }
+  ],
+  "principles": [
+   "maai",
+   "awase",
+   "musubi"
   ]
  },
  "aiki-taiso": {
@@ -1464,6 +1731,10 @@
     "publisher": "Stefan Stenudd",
     "url": "https://www.stenudd.com/aikido/aikido-glossary.htm"
    }
+  ],
+  "principles": [
+   "relaxation",
+   "kokyu-ryoku"
   ]
  },
  "suwari-waza": {
@@ -1498,6 +1769,10 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2015/05/13/remembering-morihiro-saito-sensei/"
    }
+  ],
+  "principles": [
+   "kokyu-ryoku",
+   "tai-sabaki"
   ]
  },
  "hanmi-handachi": {
@@ -1528,6 +1803,11 @@
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2004/06/25/interview-with-bill-witt/"
    }
+  ],
+  "principles": [
+   "maai",
+   "irimi",
+   "kokyu-ryoku"
   ]
  },
  "ushiro-waza": {
@@ -1548,6 +1828,11 @@
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
    }
+  ],
+  "principles": [
+   "zanshin",
+   "musubi",
+   "tai-sabaki"
   ]
  },
  "jiyu-waza": {
@@ -1596,6 +1881,12 @@
     "publisher": "Takemusu Aikido Kai Norwich (blog)",
     "url": "https://www.takemusu-aikido-kai-norwich.com/post/the-principles-of-effective-self-defence"
    }
+  ],
+  "principles": [
+   "takemusu-aiki",
+   "levels-of-practice",
+   "zanshin",
+   "awase"
   ]
  },
  "buki-dori": {
@@ -1645,6 +1936,11 @@
     "publisher": "Takemusu Iwama Aikido",
     "url": "https://takemusu-iwama-aikido.org/?p=376"
    }
+  ],
+  "principles": [
+   "maai",
+   "irimi",
+   "budo"
   ]
  }
 }

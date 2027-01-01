@@ -137,7 +137,7 @@ LLMS = f"""# tyger.com
 
 ## Aikido video library
 
-- [Takemusu video library]({URL}): nearly 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
+- [Takemusu video library]({URL}): around 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown]({URL}llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 """
 

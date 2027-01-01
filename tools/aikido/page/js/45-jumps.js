@@ -2,7 +2,10 @@
 // in-page jumps go into browser history so Back returns to where you were.
 // pushState throws in the Claude artifact sandbox, so fall back to a plain scroll there.
 var canHist = true,
-  vdState = null; // set by the video dialog: reopens (state.vd) or closes it on Back/Forward
+  vdState = null, // set by the video dialog: reopens (state.vd) or closes it on Back/Forward
+  vdNow = null, // set by the video dialog: a copy of its history state while it's open, else null
+  vdTime = null, // set by the video dialog: where its video is, in seconds
+  vdHold = null; // set for a moment: the video window reopens paused at vdHold.t (44-principles.js)
 try {
   history.scrollRestoration = 'manual';
   history.replaceState({ y: window.scrollY }, '');
@@ -10,6 +13,14 @@ try {
   canHist = false;
 }
 function flash(el) {
+  // something in a principle's hidden entry (44-principles.js): a talk opens in the video window, anything else
+  // opens the principle's reading panel
+  var pr = el.closest && el.closest('main .prx');
+  if (pr) {
+    showTab('lib');
+    var pa = el.classList.contains('vid') && el.querySelector('a.yt');
+    return pa ? pa.click() : openPrinciple(pr.dataset.pr);
+  }
   // something in a technique's hidden detail (28-techcards.js): a video opens in the video window,
   // anything else (its notes, its table) lands on the technique's card
   var hid = el.closest && el.closest('main .tcx');
@@ -70,7 +81,7 @@ function jump(id) {
 }
 window.addEventListener('popstate', function (e) {
   var st = e.state || {};
-  if (vdState) vdState(st.vd);
+  prLayers(st); // the video window, a principle's panel and its player, as the entry had them (44-principles.js)
   if (typeof st.y === 'number') {
     if (st.tab) showTab(st.tab);
     window.scrollTo(0, st.y);

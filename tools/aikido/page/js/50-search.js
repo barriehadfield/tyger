@@ -133,7 +133,7 @@ onRoot(function (root) {
         });
         return;
       }
-      if (el.closest('#dd,nav')) return;
+      if (el.closest('#dd,nav,.fnl')) return; // not the footnote lists of principles and notes
       if (tg !== 'TR' && el.parentElement.closest('tbody tr, li')) return;
       if (tg === 'P' && el.closest('li')) return;
       var raw = readable(el);

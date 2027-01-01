@@ -8,7 +8,7 @@ import html
 import re
 
 from .config import (PICKS, FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES,
-                     TECHNIQUES, handle, norm_title, techs_matching)
+                     TECHNIQUES, handle, load, norm_title, techs_matching)
 from .markers import TECH, wrap
 from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_open, video_span
 from .text import link_plain
@@ -43,6 +43,34 @@ def howto_vid(n):
                       after=src_span("Howcast", handle("Howcast")) + f' <span class="dur">{esc(dur)}</span>')
 
 
+STYLE = {"iw": "Iwama", "kai": "Kai"}
+PR_NAMES = {k: v["name"] for k, v in load("principles.json")["principles"].items()}
+
+
+def fn(n, url, label=None):
+    """A small footnote number; the page's script scrolls to note n in the same panel or notes (data-n). The href is
+    the source itself, so it still leads somewhere without the script."""
+    return f'<a class="fnr" data-n="{n}" href="{attr(url)}" {NEW_TAB}>{label or n}</a>'
+
+
+def fn_group(nums, srcs):
+    """Footnote numbers after a sentence: '1–6' as one mark when they run on, else '1, 3'."""
+    nums = sorted(nums)
+    if len(nums) > 2 and nums == list(range(nums[0], nums[-1] + 1)):
+        return f'<sup class="fn cite">{fn(nums[0], srcs[nums[0] - 1]["url"], f"{nums[0]}–{nums[-1]}")}</sup>'
+    return '<sup class="fn cite">' + ", ".join(fn(n, srcs[n - 1]["url"]) for n in nums) + "</sup>"
+
+
+def source_list(srcs, tagged=True):
+    """The numbered footnotes: each source's text (its quote and where it is from), its style and a link."""
+    out = ['<ol class="fnl cite">']
+    for i, s in enumerate(srcs, 1):
+        tag = f'<span class="lbl {s["style"]}">{STYLE[s["style"]]}</span> ' if tagged and s.get("style") else ""
+        link = f' {ext_link(s["url"], "Source", "fns")}' if s.get("url") else ""
+        out.append(f'<li data-n="{i}">{tag}{esc(s["text"])}{link}</li>')
+    return "".join(out) + "</ol>"
+
+
 def tech_note(key, names=()):
     """The folded 'About this technique' notes (technique_notes.json), with glossary terms linked."""
     n = TECH_NOTES.get(key)
@@ -73,10 +101,13 @@ def tech_note(key, names=()):
         return f'{lp(text)} <span class="kps cite">[' + ", ".join(ref(i) for i in sorted(idx)) + "]</span>"
 
     summ = n["summary"] if isinstance(n["summary"], list) else [n["summary"]]
+    if any("text" in x for x in srcs):
+        return tech_note_fn(n, lp, summ, srcs)
     out = [f'<details class="tnote"><summary>About this technique</summary><p class="tsum">'
            + " ".join(sentence(x) for x in summ) + "</p>"]
     if n.get("key_points"):
         out.append('<p class="kp">Key points</p><ul>' + "".join(point(k) for k in n["key_points"]) + "</ul>")
+    out.append(principles_line(n))
     if srcs:
         out.append('<p class="srcs cite">Sources: ' + " · ".join(
             f'<span class="sn">{i + 1}</span> ' + ext_link(x["url"], esc(x["title"]))
@@ -85,6 +116,37 @@ def tech_note(key, names=()):
     out.append("</details>")
     return "".join(out)
 
+
+def principles_line(n):
+    """The principles a technique draws on most (`principles` in its notes, chosen per technique, Jan 2027), each
+    opening its reading panel (44-principles.js). The same lists give each principle its technique chips."""
+    prs = [k for k in n.get("principles", []) if k in PR_NAMES]
+    return ('<p class="kp">Principles</p><div class="tprs">' + "".join(
+        f'<button type="button" class="ptag" data-pr="{k}">{esc(PR_NAMES[k])}</button>' for k in prs) + "</div>") if prs else ""
+
+
+def tech_note_fn(n, lp, summ, srcs):
+    """Notes with footnotes (Barrie, Jan 2027): a plain description of the technique (summary, then key points), each
+    sentence followed by small footnote numbers leading to the numbered sources under Further reading; then
+    "Principles", the principles this technique draws on (`principles`: keys), each opening its reading panel."""
+    def sent(x):
+        if isinstance(x, str):
+            return lp(x)
+        text, *idx = x
+        return lp(text) + (fn_group([i + 1 for i in idx], srcs) if idx else "")
+    out = ['<details class="tnote fnote"><summary>About this technique</summary><p class="tsum">'
+           + " ".join(sent(x) for x in summ) + "</p>"]
+    if n.get("key_points"):
+        out.append('<p class="kp">Key points</p><ul>' + "".join(f"<li>{sent(k)}</li>" for k in n["key_points"]) + "</ul>")
+    out.append(principles_line(n))
+    if n.get("gap"):
+        out.append(f'<p class="tgap">{esc(n["gap"])}</p>')
+    if srcs:
+        out.append('<p class="kp">Further reading</p>' + source_list(
+            [{"text": s.get("text") or (s["title"] + (f' ({s["publisher"]})' if s.get("publisher") else "")),
+              "url": s["url"], "style": s.get("style")} for s in srcs]))
+    out.append("</details>")
+    return "".join(out)
 
 def technique_shell():
     """The section, with a TECH marker per technique for its video table. Returns (html, nav entries)."""

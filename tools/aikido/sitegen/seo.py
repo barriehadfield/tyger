@@ -12,7 +12,8 @@ import re
 
 from . import lastmod
 from .xref import read_full
-from .config import ATTACK_ITEMS, SHARE_PNG, ATTACKS, SOURCES, TECHNIQUES, TITLE_PEOPLE, load, tech_for
+from .config import ATTACK_ITEMS, SHARE_PNG, ATTACKS, SOURCES, TECHNIQUES, TECH_NOTES, TITLE_PEOPLE, load, tech_for
+from .principles import PR
 from .llms import LICENCE, LICENCE_URL, STYLE, URL, techniques
 from .markup import slug
 
@@ -249,6 +250,11 @@ INDEXED = set()  # filled by write(): the technique pages with videos, the only 
 def related(key):
     """Links from a technique page: the attacks the Index by attack files it under, and the other techniques in its group."""
     out = ""
+    prs = [k for k in TECH_NOTES.get(key, {}).get("principles", []) if k in PR]
+    if prs:  # each opens its reading panel in the library (44-principles.js reads #pr-<key> on load)
+        out += ("<h2>Principles</h2><ul>" + "".join(
+            f'<li><a href="{URL}#pr-{k}">{esc(PR[k]["name"])}</a>: {esc(PR[k]["sub"][:1].lower() + PR[k]["sub"][1:])}</li>'
+            for k in prs) + "</ul>")
     atks = ATTACKS_BY_TECH.get(key, [])
     if atks:
         out += ("<h2>Attacks</h2><p>In the library’s Index by attack under: " + ", ".join(
@@ -261,8 +267,8 @@ def related(key):
     return out
 
 
-# the library's size, as the site says it everywhere (CLAUDE.md: "nearly 1,000" until the count passes 1,000)
-LIB_SIZE = "nearly 1,000"
+# the library's size, as the site says it everywhere (CLAUDE.md: "around 1,000" until the count passes 1,000)
+LIB_SIZE = "around 1,000"
 N_TECH = sum(len(items) for _, items in TECHNIQUES)
 
 

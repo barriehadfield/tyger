@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-from .config import (SHARE_PNG, CACHE, CONCEPTS, LAB_PEOPLE, SOURCES, SYNC_LOCAL, SYNC_URL, TECHNIQUES, TITLE_PEOPLE, ATTACKS,
+from .config import (SHARE_PNG, CACHE, DATA, CONCEPTS, LAB_PEOPLE, SOURCES, SYNC_LOCAL, SYNC_URL, TECHNIQUES, TITLE_PEOPLE, ATTACKS,
                      ATTACK_ALIASES, asset, load, page_js)
 from .doc import Builder, EN_NAMES, ROWS, harvest
 from .finish import finish
@@ -13,6 +13,7 @@ from .markers import GRADES, wrap
 from .markup import esc, strip_tags, tab_open
 from .sections import attack_index, channels_section, links_section, seminars_section
 from .syllabus import syllabus_section
+from .principles import principles_section
 from .techniques import technique_shell
 from .text import GLOSS, set_glossary
 from .xref import write as write_split
@@ -29,6 +30,15 @@ def noembed():
     except (OSError, ValueError):
         return ""
     return " ".join(sorted(k for k, v in cache.items() if v.get("channel") is None and v.get("status") in (401, 403)))
+
+
+def caption_langs():
+    """Videos whose captions aren't English (data/caption_langs.json, from captions.py): {id: language}. The CC button
+    asks YouTube for its English translation of that track (80-video-dialog.js)."""
+    path = os.path.join(DATA, "caption_langs.json")
+    if not os.path.exists(path):
+        return "{}"
+    return json.dumps(load("caption_langs.json")["videos"], separators=(",", ":"), sort_keys=True).replace("&", "&amp;").replace('"', "&quot;")
 
 
 def picks():
@@ -123,7 +133,7 @@ def page_data(nav, sem_tech):
 
 
 SITE_URL = "https://tyger.com/aikido/"
-SITE_DESC = ("Nearly 1,000 free aikido videos, sorted by technique and by grade for the TAE (Iwama) and Takemusu Aikido "
+SITE_DESC = ("Around 1,000 free aikido videos, sorted by technique and by grade for the TAE (Iwama) and Takemusu Aikido "
              "Kai syllabuses, with notes, sources and progress.")
 
 
@@ -150,6 +160,7 @@ def build(path_xml, grades_xml, ref_xml, out):
     ref_html = b.tab(ref_xml, "ref", ("Reference", "Both styles"))
     att_html, att_nav = attack_index()
     tech_html, tech_nav = technique_shell()
+    pr_html, pr_nav = principles_section()
     ref_html, ref_nav, credits_html, credits_nav, sem_tech = reference(b, ref_html)
     links_html, links_nav = links_section()
     topics_html = (tab_open("topics", "Videos", "More videos by topic")
@@ -158,11 +169,11 @@ def build(path_xml, grades_xml, ref_xml, out):
     # Sources and credits, Video channels) sit at the end of the About page, in .xref (Barrie, 30 Dec 2026).
     # Syllabus tab (syllabus.py): the Steps and everything from Grade by grade except More videos by topic.
     # The Grades tab stays in the page (between GRADES markers) only until its videos are filed under techniques.
-    main = [tech_html, att_html, wrap(GRADES, grades_html)]
+    main = [pr_html, tech_html, att_html, wrap(GRADES, grades_html)]
     xref = [topics_html, ref_html, links_html, credits_html]
-    full = tech_nav + att_nav + [(1, "topics", "More videos by topic", "topics")] + ref_nav + links_nav + credits_nav
+    full = pr_nav + tech_nav + att_nav + [(1, "topics", "More videos by topic", "topics")] + ref_nav + links_nav + credits_nav
     full = [(lvl, hid, NAV_LABELS.get(hid, t) if lvl <= 2 else t, tab) for lvl, hid, t, tab in full]
-    nav = [e for e in full if e[1] in {h for _, h, _, _ in tech_nav + att_nav}]  # the side menu: Techniques tab only
+    nav = [e for e in full if e[1] in {h for _, h, _, _ in pr_nav + tech_nav + att_nav}]  # the side menu: Techniques tab only
     today = datetime.date.today().strftime("%-d %B %Y")
     page = f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -192,7 +203,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
 <style>{asset('page.css')}</style>
 </head>
-<body data-noembed="{noembed()}" data-unsure="{unsure()}" data-picks="{picks()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
+<body data-noembed="{noembed()}" data-unsure="{unsure()}" data-picks="{picks()}" data-ccl="{caption_langs()}" data-sync="{SYNC_URL}" data-sync-local="{SYNC_LOCAL}">
 {asset('top.html')}<div class="wrap">
 <nav class="side">{nav_html(nav)}</nav>
 <main>

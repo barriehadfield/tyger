@@ -108,7 +108,7 @@ try {
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
   const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
-  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkXref'), await checkXref(b)),(TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkPrinciples'), await checkPrinciples(b)), (TRACE('checkLayers'), await checkLayers(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkXref'), await checkXref(b)),(TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -162,7 +162,7 @@ async function checkVideoProgress(b) {
 // the video window names the video's YouTube channel, linked to open in a new tab
 async function checkChannel(b) {
   const pg = await fresh(b);
-  await pg.locator('.vid a.yt').first().click();
+  await pg.locator('.vid a.yt:visible').first().click();
   await pg.waitForTimeout(300);
   const c = await pg.evaluate(() => { const e = document.querySelector('#vd .vd-ch'); const a = e && e.querySelector('a'); return e && [e.hidden, a.textContent, a.href, a.target]; });
   if (!c || c[0] || !c[1] || !/^https:\/\/www\.youtube\.com\/(channel\/UC|@)/.test(c[2]) || c[3] !== '_blank') fail(`channel line wrong: ${JSON.stringify(c)}`);
@@ -563,7 +563,7 @@ async function checkDialog(b) {
       // a video filed under no technique and in no seminar shows on its own: no tabs, no list, no empty groups
       // (the Footwork alone row in Reference is one; its heading once picked up a stray section name)
       const lone = await pg.evaluate(() => { const tech = new Set([...document.querySelectorAll('#techniques .vid')].map((v) => (/v=([\w-]{11})/.exec(v.dataset.u) || [])[1]));
-        const all = [...document.querySelectorAll('main .vid[data-u]')].filter((v) => !v.closest('#techniques, .sem') && !tech.has((/v=([\w-]{11})/.exec(v.dataset.u) || [])[1]) && !v.querySelector('a.yt-out'));
+        const all = [...document.querySelectorAll('main .vid[data-u]')].filter((v) => !v.closest('#techniques, .sem, .prx') && !tech.has((/v=([\w-]{11})/.exec(v.dataset.u) || [])[1]) && !v.querySelector('a.yt-out'));
         const fw = all.find((v) => /^Footwork alone/.test(v.closest('tr')?.cells[0].textContent || '')) || all[0];
         return fw ? [...document.querySelectorAll('.vid[data-u]')].indexOf(fw) : -1; });
       if (lone < 0) fail('dialog: no video outside Techniques to test');
@@ -852,6 +852,122 @@ async function checkPicks(b) {
   return 'recommended videos';
 }
 
+// Principles (44-principles.js): cards first on the Techniques tab; a card opens the reading panel with its statement,
+// chips and numbered sources; a footnote number lights its note there and opens no tab; a chip opens the video window;
+// a principle label in a technique's notes opens that principle; Esc closes; at 390px the panel fits the screen.
+async function checkPrinciples(b) {
+  for (const w of [1400, 390]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 850 } });
+    await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+    await fakeYT(ctx);
+    await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); localStorage.setItem('aikido-tab', 'lib'); } catch (e) {} });
+    const pg = await ctx.newPage();
+    pg.on('pageerror', (e) => fail(`principles ${w}: page error: ${e.message}`));
+    await pg.goto(url);
+    const n = await pg.locator('main .pcard .pc-b').count();
+    if (n < 10) fail(`principles ${w}: only ${n} cards`);
+    const first = await pg.evaluate(() => { const m = document.querySelector('main'); const a = m.querySelector('#principles'), t = m.querySelector('#techniques'); return a && t && (a.compareDocumentPosition(t) & 4) ? 1 : 0; });
+    if (!first) fail(`principles ${w}: not before the techniques`);
+    await pg.locator('#pr-awase .pc-b').click(); await pg.waitForTimeout(200);
+    const r = await pg.evaluate(() => { const d = document.getElementById('prd'); return d && { open: d.open, h: d.querySelector('h2').textContent, st: !!d.querySelector('.pr-st sup.fn a.fnr'), notes: d.querySelectorAll('.fnl li').length, chips: d.querySelectorAll('.chips a[data-tech]').length, wide: d.getBoundingClientRect().right - innerWidth }; });
+    if (!r || !r.open || r.h !== 'Awase') fail(`principles ${w}: the Awase card didn't open its panel`);
+    else {
+      if (!r.st || !r.notes) fail(`principles ${w}: panel has no footnote or sources`);
+      if (!r.chips) fail(`principles ${w}: panel has no technique chips`);
+      if (r.wide > 1) fail(`principles ${w}: panel runs ${r.wide}px off the screen`);
+      const pages = ctx.pages().length;
+      await pg.locator('#prd .pr-st a.fnr').first().click(); await pg.waitForTimeout(200);
+      if (ctx.pages().length !== pages) fail(`principles ${w}: a footnote opened a tab`);
+      if (!(await pg.locator('#prd .fnl li.fn-hl').count())) fail(`principles ${w}: a footnote didn't light its note`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      if (await pg.evaluate(() => document.getElementById('prd').open)) fail(`principles ${w}: Esc didn't close the panel`);
+      await pg.locator('#pr-awase .pc-b').click(); await pg.waitForTimeout(200);
+      await pg.locator('#prd .chips a[data-tech]').first().click(); await pg.waitForTimeout(600);
+      if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail(`principles ${w}: a chip didn't open the video window`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      if (await pg.evaluate(() => document.getElementById('prd').open)) { await pg.keyboard.press('Escape'); await pg.waitForTimeout(150); }
+    }
+    if (w === 1400) {
+      // a principle label in tai sabaki's notes
+      const tag = await pg.evaluate(() => { const t = document.querySelector('main details.fnote .ptag[data-pr]'); if (!t) return null; t.closest('details').open = true; t.closest('.tcx') && t.closest('.tcx').classList.remove('tcx'); return t.dataset.pr; });
+      if (!tag) fail('principles: no principle label in any technique notes');
+      else {
+        await pg.locator(`main details.fnote .ptag[data-pr="${tag}"]`).first().click(); await pg.waitForTimeout(200);
+        const ok = await pg.evaluate((k) => { const d = document.getElementById('prd'); return d.open && d.dataset.pr === k; }, tag);
+        if (!ok) fail(`principles: the ${tag} label didn't open its principle`);
+      }
+    }
+    const sw = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (sw > 0) fail(`principles ${w}: page scrolls sideways by ${sw}px`);
+    await ctx.close();
+  }
+  return 'principles';
+}
+
+// Layers (44-principles.js): the video window, a principle's panel over it, and a Watch video's player over the panel.
+// The top layer is what a click lands on (a backdrop click lands on its dialog). Esc and Back close only the top one.
+async function checkLayers(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await fakeYT(ctx);
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); localStorage.setItem('aikido-tab', 'lib'); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`layers: page error: ${e.message}`));
+  await pg.goto(url);
+  const at = () => pg.evaluate(() => { const top = document.elementFromPoint(40, 450)?.closest('dialog'); const vd = document.getElementById('vd'), pr = document.getElementById('prd');
+    return { top: top ? top.id : '', vd: vd.open, solo: vd.classList.contains('vd-nolist'), pr: !!(pr && pr.open), prk: pr && pr.dataset.pr,
+      v: document.querySelector('#vd iframe')?.src.match(/embed\/([\w-]{11})/)?.[1] || '', head: document.querySelector('#vd .vd-title')?.textContent || '' }; });
+  const want = (name, got, exp) => { for (const k in exp) if (got[k] !== exp[k]) { fail(`layers: ${name}: ${k} is ${JSON.stringify(got[k])}, not ${JSON.stringify(exp[k])}`); return; } };
+  const wait = (ms = 350) => pg.waitForTimeout(ms);
+  // from the page: panel, then a Watch video plays on top of it, alone
+  await pg.locator('#pr-awase .pc-b').click(); await wait();
+  want('page → panel', await at(), { top: 'prd', pr: true, vd: false });
+  const id1 = await pg.evaluate(() => document.querySelector('#prd .pr-vids .vid').dataset.u.match(/v=([\w-]{11})/)[1]);
+  await pg.locator('#prd .pr-vids a.yt').first().click(); await wait(700);
+  want('page → panel → video', await at(), { top: 'vd', vd: true, solo: true, pr: true, v: id1 });
+  await pg.keyboard.press('Escape'); await wait();
+  want('player closed by Esc', await at(), { top: 'prd', vd: false, pr: true });
+  await pg.goBack(); await wait(700);
+  want('Back to the player', await at(), { top: 'vd', solo: true, pr: true, v: id1 });
+  await pg.goBack(); await wait(700);
+  want('Back to the panel', await at(), { top: 'prd', vd: false, pr: true });
+  await pg.keyboard.press('Escape'); await wait();
+  want('panel closed by Esc', await at(), { top: '', vd: false, pr: false });
+  // from the video window: tai sabaki, its notes' Hanmi label, a Watch video, then back down the stack
+  await pg.evaluate(() => document.querySelector('main .chips a[data-tech="tai-sabaki"]').click()); await wait(700);
+  const tech = await at();
+  want('technique window', tech, { top: 'vd', vd: true, solo: false });
+  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="hanmi"]'); t.closest('details').open = true; t.click(); }); await wait();
+  want('video window → panel', await at(), { top: 'prd', pr: true, prk: 'hanmi', vd: true, solo: false });
+  const id2 = await pg.evaluate(() => document.querySelector('#prd .pr-vids .vid').dataset.u.match(/v=([\w-]{11})/)[1]);
+  await pg.locator('#prd .pr-vids a.yt').first().click(); await wait(700);
+  want('video window → panel → video', await at(), { top: 'vd', vd: true, solo: true, pr: true, v: id2 });
+  await pg.locator('#vd .vd-x').click(); await wait(700);
+  want('player closed by ✕', await at(), { top: 'prd', pr: true, vd: true, solo: false, head: tech.head });
+  if (!(await pg.evaluate(() => /[?&]autoplay=0/.test(document.querySelector('#vd iframe')?.src || ''))))
+    fail('layers: the technique video under the panel started playing again after the player closed');
+  await pg.keyboard.press('Escape'); await wait();
+  if (!(await pg.evaluate(() => /[?&]autoplay=0/.test(document.querySelector('#vd iframe')?.src || ''))))
+    fail('layers: closing the panel set the technique video playing');
+  await pg.goBack(); await wait(700);
+  await pg.goBack(); await wait(700);
+  want('Back to the player over the window', await at(), { top: 'vd', solo: true, pr: true, v: id2 });
+  await pg.goBack(); await wait(700);
+  want('Back to the panel over the window', await at(), { top: 'prd', pr: true, vd: true, solo: false, head: tech.head });
+  await pg.goBack(); await wait(700);
+  want('Back to the window', await at(), { top: 'vd', pr: false, vd: true, solo: false, head: tech.head });
+  // a technique chip in the panel: the window switches to it; Back brings the panel back
+  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="hanmi"]'); t.closest('details').open = true; t.click(); }); await wait();
+  await pg.evaluate(() => document.querySelector('#prd .chips a[data-tech]:not([data-tech="tai-sabaki"])').click()); await wait(700);
+  const sw = await at();
+  want('chip in the panel', sw, { top: 'vd', pr: false, vd: true, solo: false });
+  if (sw.head === tech.head) fail('layers: a chip in the panel left the window on the same technique');
+  await pg.goBack(); await wait(700);
+  want('Back from the chip', await at(), { top: 'prd', pr: true, prk: 'hanmi', vd: true, head: tech.head });
+  await ctx.close();
+  return 'principle layers';
+}
+
 // Unsure videos: a "?" after each listing (page and dialog title); clicking it copies the link and opens nothing.
 async function checkUnsure(b) {
   const pg = await fresh(b);
@@ -860,7 +976,7 @@ async function checkUnsure(b) {
   if (!ids.length) { await pg.context().close(); return 'unsure (none listed)'; }
   const miss = await pg.evaluate((ids) => ids.filter((id) => ![...document.querySelectorAll(`.vid[data-u*="v=${id}"]`)].some((v) => v.querySelector('button.unsure'))), ids);
   if (miss.length) fail(`unsure: ${miss.length} listed videos have no marker on the page`);
-  const q = pg.locator('main .vid button.unsure').first();
+  const q = pg.locator('main .vid button.unsure:visible').first();
   const u = await q.evaluate((e) => e.closest('.vid').dataset.u);
   await q.scrollIntoViewIfNeeded(); await q.click(); await pg.waitForTimeout(150);
   const r = await pg.evaluate(async () => ({ clip: await navigator.clipboard.readText(), open: document.getElementById('vd').open, txt: document.querySelector('main button.unsure.done')?.textContent }));
