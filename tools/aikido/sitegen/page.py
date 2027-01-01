@@ -122,8 +122,8 @@ def page_data(nav, sem_tech):
 
 
 SITE_URL = "https://tyger.com/aikido/"
-SITE_DESC = ("Free aikido videos sorted by technique and grade for the TAE (Iwama) and Takemusu Aikido Kai syllabuses, "
-             "with notes, sources and progress.")
+SITE_DESC = ("Nearly 1,000 free aikido videos, sorted by technique and by grade for the TAE (Iwama) and Takemusu Aikido "
+             "Kai syllabuses, with notes, sources and progress.")
 
 
 def tech_pages():

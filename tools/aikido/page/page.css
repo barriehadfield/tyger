@@ -693,3 +693,5 @@ body.syl-unset #syllabus .syl-pills,body.syl-unset #syllabus .syl-stage{display:
 .xref{max-width:1300px;margin:0 auto;padding:8px 32px 120px;border-top:1px solid var(--line)}
 @media (max-width:900px){.xref{padding:6px 14px 100px}}
 .help-toc:has(+ .help-toc2){border-bottom:0;padding-bottom:6px}.help-toc2 span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);align-self:center;margin-right:4px}
+/* the top bar's name is the page's own h1 (search engines read it as the page's subject); it looks as before */
+.top h1.brand-h{margin:0;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;display:flex;align-items:center}

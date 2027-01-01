@@ -1,6 +1,6 @@
 # Takemusu video library
 
-> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2026-12-30).
+> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2027-01-01).
 
 Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. Learn aikido from a qualified teacher.
 

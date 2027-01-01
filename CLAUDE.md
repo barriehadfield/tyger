@@ -57,9 +57,9 @@ Run any Python here with `python3 -I`. The scripts put their own folder on the p
 ## Search engines, sharing and language models
 
 Since 27 Dec 2026 (Barrie) the library is meant to be found, shared and read by language models. It used to be private (noindex, no robots.txt naming it); that's over.
-- **Head** (`sitegen/page.py`): a title and description (`SITE_DESC`), `canonical` https://tyger.com/aikido/, Open Graph and Twitter card tags with `share.png`, schema.org `CollectionPage` JSON-LD, and a `<link rel="alternate" type="text/markdown">` to `llms-full.txt`. No `noindex` anywhere; `referrer no-referrer` stays. `check.py` checks these.
+- **Head** (`sitegen/page.py`): a title and description (`SITE_DESC`, starting "Nearly 1,000 free aikido videos"); the top bar's name is the page's h1 (`h1.brand-h` in `page/top.html`, styled to look as before), `canonical` https://tyger.com/aikido/, Open Graph and Twitter card tags with `share.png`, schema.org `CollectionPage` JSON-LD, and a `<link rel="alternate" type="text/markdown">` to `llms-full.txt`. No `noindex` anywhere; `referrer no-referrer` stays. `check.py` checks these.
 - **Root files** (crawlers look only at the domain root, so they sit there although the site is in `/aikido/`): `robots.txt` (allow all, names the sitemap), `sitemap.xml` (lists /aikido/), `llms.txt` (points at the library and `llms-full.txt`). All written by `sitegen/llms.py` on every build.
-- **Technique pages** (`sitegen/seo.py`, Dec 2026): the library is one big page, so each technique also gets `tyger.com/aikido/<key>/` with its own title ("Kote gaeshi: aikido videos, Iwama and Kai | Takemusu video library"), description, canonical, breadcrumb JSON-LD and one h1, read back from the finished page like llms-full.txt. "Watch in the library" links to `#tech-<key>`. A technique with no videos gets a page with `noindex`, left out of the sitemap. The library's footer links every page. The sitemap, llms.txt and llms-full.txt (`Page:` lines) list them; `videos.json` holds every filed video. `check.py` checks each one.
+- **Technique pages** (`sitegen/seo.py`, Dec 2026): the library is one big page, so each technique also gets `tyger.com/aikido/<key>/` with its own title, searched name and count first ("Tanto dori (tanken dori): 12 aikido videos | Takemusu video library": the name matching its address, then one other name; `search_names()`), a description that ends "Part of a free library of nearly 1,000 aikido videos." (`LIB_SIZE`; ", with sourced notes" dropped when it would run past 155 characters), a visible line "One of 42 techniques in a free library of nearly 1,000 aikido videos…" under the meaning (Barrie, 31 Dec 2026: a searcher should see it is a whole library), canonical, breadcrumb JSON-LD and one h1, read back from the finished page like llms-full.txt. "Watch in the library" links to `#tech-<key>`. A technique with no videos gets a page with `noindex`, left out of the sitemap. The library's footer links every page. The sitemap, llms.txt and llms-full.txt (`Page:` lines) list them; `videos.json` holds every filed video. `check.py` checks each one.
 - **Information pages** (`sitegen/seo.py`, Dec 2026): `/aikido/about/` (what the library is, the two syllabuses, the tags, how videos are chosen, how notes are sourced, Sources and credits, the files for language models), `/aikido/techniques/` (every technique with its meaning and video count) and `/aikido/channels/` (the Video channels section, read back from the finished page). Each static page has a breadcrumb line to all three; they come first in the sitemap and llms.txt, and the library's footer links them. Keep About's text true and within the sourcing rules, as for the page's own About.
 - **Dates** (`sitegen/lastmod.py`, Dec 2026): each public page keeps its date until its content changes (a hash of the page without dates, in `data/lastmod.json`, committed). It feeds the sitemap's `lastmod`, the static pages' `dateModified` and their "Updated" line. Pages write `{{MOD}}` / `{{MODISO}}` where the date goes.
 - **Licence:** the site's own text and data are CC BY 4.0 (Barrie, 29 Dec 2026), crediting the Takemusu video library; videos and cited sources stay with their owners. Stated in the footers, JSON-LD `license`, About › Terms, the static About page, llms.txt, llms-full.txt and videos.json.
@@ -340,7 +340,31 @@ Use this before adding a video, so you don't add duplicates.
 - Keep `techniques` in `data/attacks.json` in step with any new technique rows.
 - When the doc changes, re-export all three tabs, rebuild, commit and push.
 
+## Data model
+
+Diagram: "Aikido Sync Schema", a private Claude artifact, https://claude.ai/artifact/Cy3PnrF5fNqc8LoMpgUPZn (Dec 2026; source in the session scratchpad, so read it back from the artifact before editing). Update that artifact (read it, then publish to its URL) when the model changes, rather than making a new one.
+
+Two halves: the **library** (content, built from `tools/aikido/data/` into static pages, no database) and **yours** (each person's progress, in localStorage, synced to D1 when signed in). Yours only ever points at the library by its identifiers, so renaming an identifier orphans everyone's stored progress.
+
+| Entity | Identifier | Lives in | Links |
+|---|---|---|---|
+| Technique | `key` (`kote-gaeshi`), also its page `/aikido/<key>/` and anchor `#tech-<key>` | `techniques.json` (7 groups, 42), notes in `technique_notes.json` | filed videos (many to many, by `match` on titles, else the row name; `include`/`exclude`/`first`) |
+| Video | 11-character YouTube id | links in `data/*.xml`, `seminars.json`, `howcast.json` | one label (channel); style from the label unless `video_styles`; flags from `picks.json`, `unsure.json`, `shorts`, noembed cache |
+| Channel | label (`TAE`, never shown) | `sources.json` `labels` (style, handle, channel_id, people); card in `channels.json` (one card can cover several labels) | its videos |
+| Attack | `key` (`shomen-uchi`) | `attacks.json` | techniques each syllabus lists from it, with grades and a stage row |
+| Syllabus · grade · checklist item | style (`iw`/`kai`) · grade heading · item key | `grades.xml` checklists (`SYL` in `doc.py`); Steps in `path.xml` | an item about a technique takes its tick (`data-techs`); others have their own key |
+| Stage · stage row | 0 (Getting started), 1–6, Dan · row id | grade map (`STAGES`), stage tables (`STAGE_ROWS`) in `grades.xml` | a stage pairs one Iwama and one Kai grade; a row's note and picked videos join the card for the same technique |
+
+Yours, as localStorage keys (the D1 `ticks` table stores the same keys, one row each):
+- Level: `aikido-chk-tech-<technique key>`, or `aikido-chk-<item key>` for any other checklist item or Steps row: `'0'` Not started, `'a'` Aware, `'1'` Learning, `'2'` Practising, `'3'` Confident. The codes are permanent; only the names may change (Learnt and Practised became Learning and Practising on 31 Dec 2026 with no data change).
+- Video mark `aikido-vid-<id>` (`'0'`/`'w'`/`'s'`/`'x'`) and view `aikido-seen-<id>` (`'v'`, its time the latest view).
+- Times for all of these in `aikido-sync-ts`; the diary in `aikido-log` (D1 `events`), levels coded 10 + level since Aware (older entries 0–3).
+- Preferences (`aikido-view`, `-tab`, `-stage`, `-tech-filter`, `-prog-view`, `-cc`, `-welcome`) never sync. Anonymous usage (`aikido-usage-*`, D1 `usage`) is separate and never linked to an account.
+
+State flow: every change goes `setLevel()`/`setVid()` → `tick()` (writes the key and its time) → `paint()` (repaints every view from storage; there is no other copy of state). Signed in, a change is sent 0.3s later and changes are fetched on open and on tab return; per key the newest time wins in D1 and on the page. A few things live only in memory for the visit (current tab, folded chapters `chapShut`, hand-cleared marks `NOAUTO`).
+
 ## Tick sync (sign in)
+
 
 Optional sign-in so a person's ticks follow them across devices. Signed out, ticks stay in that browser as before.
 

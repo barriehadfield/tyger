@@ -23,7 +23,7 @@ a{color:var(--or)}.w{max-width:820px;margin:0 auto;padding:18px 16px 40px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
 .top a{text-decoration:none;font-weight:700}.top small{color:var(--mute);font-weight:400}
 h1{font-size:30px;line-height:1.2;margin:26px 0 6px;color:var(--or)}h2{font-size:20px;margin:30px 0 8px}
-.mean{color:var(--mute);margin:0 0 16px}.go{display:inline-block;border:1px solid var(--or);border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600}
+.mean{color:var(--mute);margin:0 0 8px}.lib{margin:0 0 16px}.go{display:inline-block;border:1px solid var(--or);border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:600}
 ul{padding-left:20px}li{margin:4px 0}.ch{color:var(--mute);font-size:14px}.n{color:var(--mute);font-size:14px}
 .cite{color:var(--mute);font-size:13px}h2.iw{color:var(--or)}h2.kai{color:var(--kai)}h2.oth{color:var(--oth)}
 .lbl{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 6px;color:#222}.lbl.iw{background:var(--or)}.lbl.kai{background:var(--kai)}.lbl.oth{background:var(--oth)}
@@ -133,7 +133,7 @@ def about_page(page, techs, keys):
     n = len(set(re.findall(r'data-u="https://www\.youtube\.com/watch\?v=([\w-]{11})', page)))
     n = round(n, -1)
     tae = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
-    body = f"""<p class="mean">A free, unofficial library of about {n} aikido videos from YouTube, sorted by technique and by grade,
+    body = f"""<p class="mean">A free, unofficial library of {LIB_SIZE} aikido videos from YouTube, sorted by technique and by grade,
 for two syllabuses in the Takemusu (Iwama) tradition.</p>
 <p><a class="go" href="{URL}">Open the library ›</a></p>
 <h2>What it is</h2>
@@ -184,7 +184,7 @@ and the notes paraphrase the sources they cite.</p>
 <h2>Feedback</h2>
 <p>Corrections and suggestions are welcome: <a href="mailto:barrie@tyger.com?subject=Aikido%20site%20feedback">email</a>.</p>"""
     return shell(f"{URL}about/", f"About the {BRAND}: aikido videos for Iwama and Kai",
-                 cut(f"What the {BRAND} is: about {n} free aikido videos sorted by technique and grade for the TAE (Iwama) "
+                 cut(f"What the {BRAND} is: {LIB_SIZE} free aikido videos sorted by technique and grade for the TAE (Iwama) "
                      "and Takemusu Aikido Kai syllabuses, with sourced notes.", 155),
                  f"About the {BRAND}", body, [("About", f"{URL}about/")])
 
@@ -260,12 +260,39 @@ def related(key):
     return out
 
 
+# the library's size, as the site says it everywhere (CLAUDE.md: "nearly 1,000" until the count passes 1,000)
+LIB_SIZE = "nearly 1,000"
+N_TECH = sum(len(items) for _, items in TECHNIQUES)
+
+
+def search_names(key, names):
+    """The name a technique page leads with, and one other name: the name matching the page's address (people search
+    "tanto dori", which the syllabus calls tanken dori), else the key itself for a family of names (jo kata)."""
+    ns = names.split(" / ")
+    lead = next((x for x in ns if slug(x) == key), None) or key.replace("-", " ")
+    alt = next((x for x in ns if x != lead), "")
+    return lead, alt
+
+
 def page_for(key, names, mean, summ, points, vids):
     first = names.split(" / ")[0]
-    title = f"{first[:1].upper() + first[1:]}: aikido videos, Iwama and Kai | {BRAND}"
+    lead, alt = search_names(key, names)
     n = sum(len(v) for v in vids.values())
-    tail = f" {n} videos, Iwama, Kai and other styles, with sourced notes."
-    desc = cut(mean.rstrip("."), 155 - len(tail) - 1) + "." + tail
+    cap = lead[:1].upper() + lead[1:]
+    # the searched name and the count first (Barrie, 31 Dec 2026: a searcher should see it is a library of videos)
+    title = (f"{cap}{f' ({alt})' if alt else ''}: " + (f"{n} aikido video{'' if n == 1 else 's'}" if n else "aikido notes")
+             + f" | {BRAND}")
+    gloss = re.split(r"[:.(]", mean)[0].strip()
+    gloss = gloss[:1].lower() + gloss[1:]
+    have = [s for s, w in (("iw", "Iwama"), ("kai", "Kai"), ("oth", "other")) if vids.get(s)]
+    who = {("iw", "kai", "oth"): "Iwama, Kai and other teachers", ("iw", "kai"): "Iwama and Kai teachers",
+           ("iw", "oth"): "Iwama and other teachers", ("kai", "oth"): "Kai and other teachers", ("iw",): "Iwama teachers",
+           ("kai",): "Kai teachers", ("oth",): "aikido teachers"}.get(tuple(have), "aikido teachers")
+    lib = f" Part of a free library of {LIB_SIZE} aikido videos."
+    desc = ((f"{n} {lead} video{'' if n == 1 else 's'} ({gloss}) from {who}, with sourced notes." if n
+             else f"{cap} ({gloss}): notes with sources. No videos yet.") + lib)
+    if len(desc) > 155:  # Google cuts near 155 characters: keep the library sentence, drop the notes
+        desc = desc.replace(", with sourced notes.", ".")
     url = f"{URL}{key}/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": "en-GB",
@@ -302,7 +329,7 @@ def page_for(key, names, mean, summ, points, vids):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{BRAND}">
-<meta property="og:title" content="{esc(names)}: aikido videos and notes">
+<meta property="og:title" content="{esc(cap)}: {n} aikido videos and notes">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{URL}{SHARE_PNG}">
@@ -318,6 +345,7 @@ def page_for(key, names, mean, summ, points, vids):
 {NAV}
 <h1>{esc(names)}</h1>
 <p class="mean">{esc(mean)}</p>
+<p class="lib">One of {N_TECH} techniques in a free library of {LIB_SIZE} aikido videos, sorted by technique and by grade.</p>
 <p><a class="go" href="{URL}#tech-{key}">Watch in the library ›</a></p>
 {('<h2>About ' + esc(first) + '</h2>' + notes) if notes else ''}
 {lists}
