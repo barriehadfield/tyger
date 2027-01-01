@@ -11,6 +11,7 @@ sections      Index by attack, Links, Reference > Seminars, About > Video channe
 syllabus      the Syllabus tab, from what doc.py collected
 page          the build: arranges the tabs, the side menu, the page's script data and the shell
 finish        the last passes over the whole page: markers resolved, videos filed, channel counts, moved links
+xref          splits the finished page: the .xref sections (end of About) go to aikido/xref.html, loaded after the page
 attack_icons  one inline SVG per attack
 youtube       request headers and challenge test for the helper scripts (not the build)
 

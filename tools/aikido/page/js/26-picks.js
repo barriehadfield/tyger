@@ -16,6 +16,8 @@ function pickStar() {
   s.setAttribute('aria-label', 'Recommended');
   return s;
 }
-document.querySelectorAll('.vid[data-u]').forEach(function (v) {
-  if (isPick(v.dataset.u)) v.querySelector('a.yt').after(pickStar());
+onRoot(function (root) {
+  root.querySelectorAll('.vid[data-u]').forEach(function (v) {
+    if (isPick(v.dataset.u)) v.querySelector('a.yt').after(pickStar());
+  });
 });

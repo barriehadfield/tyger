@@ -8,12 +8,14 @@
   if (!dlg || !dlg.showModal) return;
   var NOEMBED = (document.body.dataset.noembed || '').split(' ');
   // Mark those links so it's clear before clicking that they open on YouTube in a new tab
-  [].forEach.call(document.querySelectorAll('.vid a.yt'), function (l) {
-    var m = l.href.match(/(?:v=|youtu\.be\/)([\w-]{11})/);
-    if (m && NOEMBED.indexOf(m[1]) >= 0) {
-      l.classList.add('yt-out');
-      l.title = 'Opens on YouTube (its owner doesn\u2019t allow it to play here)';
-    }
+  onRoot(function (root) {
+    [].forEach.call(root.querySelectorAll('.vid a.yt'), function (l) {
+      var m = l.href.match(/(?:v=|youtu\.be\/)([\w-]{11})/);
+      if (m && NOEMBED.indexOf(m[1]) >= 0) {
+        l.classList.add('yt-out');
+        l.title = 'Opens on YouTube (its owner doesn\u2019t allow it to play here)';
+      }
+    });
   });
   var q = function (s) {
       return dlg.querySelector(s);
@@ -654,6 +656,11 @@
   }
   function playAt(id, t) {
     var s = semSpan(id);
+    // the seminar classes are in the .xref sections (05-xref.js): play once they're in
+    if (!s && !xrefDone)
+      return xrefReady(function () {
+        if (semSpan(id)) playAt(id, t);
+      });
     if (!s) return;
     var it = item(s);
     it.u = s.dataset.u + '&t=' + t + 's';
@@ -959,6 +966,11 @@
   // Back/Forward onto a dialog entry reopens it; onto any other entry closes it
   vdState = function (vd) {
     var s = vd && document.querySelectorAll('.vid[data-u]')[vd.v];
+    // a video in the .xref sections, before they've arrived (a reload, then Back)
+    if (vd && !s && !xrefDone)
+      return xrefReady(function () {
+        if (document.querySelectorAll('.vid[data-u]')[vd.v]) vdState(vd);
+      });
     if (dlg.open && !s) {
       VD = null;
       dlg.close();
@@ -1002,7 +1014,8 @@
     }
   });
   var hv = /^#video-([\w-]{11})$/.exec(location.hash);
-  if (hv) {
+  // a #video-<id> address: open it; a video only in the .xref sections opens once they're in (05-xref.js)
+  function fromHash() {
     var s0 = [].filter.call(document.querySelectorAll('main .vid[data-u], .vid[data-u]'), function (v) {
       return vid(v.dataset.u) === hv[1];
     })[0];
@@ -1013,8 +1026,12 @@
         history.replaceState({ y: 0, tab: TAB }, '', location.pathname + location.search);
       } catch (_) {}
       open(s0);
-    }
+    } else if (!xrefDone)
+      xrefReady(function () {
+        if (location.hash === hv[0]) fromHash();
+      });
   }
+  if (hv) fromHash();
   q('.vd-x').onclick = function () {
     leave();
     dlg.close();

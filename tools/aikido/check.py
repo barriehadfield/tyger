@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from sitegen import config, markers  # noqa: E402
+from sitegen import config, markers, xref  # noqa: E402
 
 # Open to search engines since 27 Dec 2026 (Barrie): these must be in the head, and nothing may say noindex.
 HEAD_META = [
@@ -103,6 +103,29 @@ def data_checks():
     return errs, notes
 
 
+def xref_checks(out):
+    """The .xref sections are in xref.html beside the page (sitegen/xref.py): the page's .xref is empty and names the
+    fragment with its hash, so a changed fragment gets a new address."""
+    errs = []
+    page = open(out, encoding="utf-8").read()
+    p = xref.path_for(out)
+    m = re.search(r'<div class="xref" data-src="xref\.html\?v=(\w+)"></div>', page)
+    if not m:
+        errs.append('the page has no empty <div class="xref" data-src="xref.html?v=...">')
+    elif not os.path.exists(p):
+        errs.append(f"{xref.FILE} is missing beside the page")
+    else:
+        frag = open(p, encoding="utf-8").read()
+        if xref.split(xref.join(page, frag))[0] != page:
+            errs.append(f"{xref.FILE} doesn't match the hash in the page's data-src: rebuild")
+        for want in ('id="topics"', 'id="ref"', 'id="ref-seminars"', 'id="links"', 'id="ref-sources-and-credits"', 'id="ref-video-channels"'):
+            if want not in frag:
+                errs.append(f"{xref.FILE} lacks {want}")
+        if "<html" in frag or "<script" in frag:
+            errs.append(f"{xref.FILE} should be a bare fragment, with no <html> or <script>")
+    return errs
+
+
 def site_checks():
     """The home page doesn't link the library (Barrie's choice); robots.txt, the sitemap, llms.txt, llms-full.txt and
     the share picture are in place (sitegen/llms.py, share_image.mjs)."""
@@ -125,6 +148,7 @@ def site_checks():
     pages = re.findall(r"<loc>https://tyger\.com/aikido/([^<]+)/</loc>", sm)
     if len(pages) < 30:
         errs.append(f"sitemap lists only {len(pages)} technique pages")
+    full = xref.read_full(config.OUT) if os.path.exists(config.OUT) else ""  # the page and xref.html
     for k in pages:
         p = os.path.join(config.REPO, "aikido", k, "index.html")
         if not os.path.exists(p):
@@ -135,7 +159,7 @@ def site_checks():
                 or "noindex" in h or "<title>" not in h or 'name="description"' not in h):
             errs.append(f"aikido/{k}/index.html: canonical, title, description, one h1 or noindex wrong")
         for href in re.findall(r'href="(https://tyger\.com/aikido/#[^"]+)"', h):
-            if href.split("#")[1] and f'id="{href.split("#")[1]}"' not in open(os.path.join(config.REPO, "aikido", "index.html"), encoding="utf-8").read():
+            if href.split("#")[1] and f'id="{href.split("#")[1]}"' not in full:
                 errs.append(f"aikido/{k}/: link {href} lands nowhere")
     if not os.path.exists(os.path.join(config.REPO, "aikido", "videos.json")):
         errs.append("aikido/videos.json is missing")
@@ -154,10 +178,10 @@ def browser_check(out):
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     out = args[0] if args else config.OUT
-    h = open(out, encoding="utf-8").read()
+    h = xref.read_full(out)  # the page and xref.html together: ids in either count as link targets
     errs, notes = page_checks(h)
     e2, n2 = data_checks()
-    errs += e2 + site_checks()
+    errs += e2 + xref_checks(out) + site_checks()
     notes += n2
     ok = not errs
     if "--browser" in argv:

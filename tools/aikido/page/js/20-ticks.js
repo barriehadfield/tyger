@@ -219,17 +219,19 @@ function paint() {
   if (typeof techFilter === 'function') techFilter(); // the level filter on the Techniques tab (29-techfilter.js)
   if (typeof paintProg === 'function') paintProg();
 }
-document.querySelectorAll('input[data-techs]').forEach(function (c) {
-  // carry over a tick saved before the item was linked to its techniques
-  if (c.dataset.old && lvk('aikido-chk-' + c.dataset.old)) {
-    T(c).forEach(function (k) {
-      if (store.get(TK + k) === null) tick(TK + k, '1');
-    });
-    tick('aikido-chk-' + c.dataset.old, '0');
-  }
-});
-document.querySelectorAll('input[data-techs], input[data-key]').forEach(function (c) {
-  lvlize(c, !!c.closest('.happy'));
+onRoot(function (root) {
+  root.querySelectorAll('input[data-techs]').forEach(function (c) {
+    // carry over a tick saved before the item was linked to its techniques
+    if (c.dataset.old && lvk('aikido-chk-' + c.dataset.old)) {
+      T(c).forEach(function (k) {
+        if (store.get(TK + k) === null) tick(TK + k, '1');
+      });
+      tick('aikido-chk-' + c.dataset.old, '0');
+    }
+  });
+  root.querySelectorAll('input[data-techs], input[data-key]').forEach(function (c) {
+    lvlize(c, !!c.closest('.happy'));
+  });
 });
 // once per browser: every tick made before levels goes into the diary as Learning, on the date it was ticked
 if (!store.get(LOG)) {

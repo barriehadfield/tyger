@@ -304,6 +304,9 @@ var paintProg = (function () {
   }
   // Videos: the ones you've marked, by mark (with the date), and every one you've opened, newest first
   var VIDS = null;
+  document.addEventListener('xref', function () {
+    VIDS = null; // the .xref sections are in (05-xref.js): their videos too
+  });
   function pageVid(id) {
     if (!VIDS) {
       VIDS = {};

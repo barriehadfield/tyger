@@ -51,6 +51,11 @@ function flash(el) {
 }
 function jump(id) {
   var el = document.getElementById(id);
+  // an id in the .xref sections before they've arrived (05-xref.js): jump once they're in
+  if (!el && !xrefDone)
+    return xrefReady(function () {
+      if (document.getElementById(id)) jump(id);
+    });
   if (!el) return;
   if (canHist) {
     try {
@@ -74,6 +79,11 @@ window.addEventListener('popstate', function (e) {
   var id = st.id || location.hash.slice(1),
     el = id && document.getElementById(id);
   if (el) flash(el);
+  else if (id && !xrefDone)
+    xrefReady(function () {
+      var x = document.getElementById(id);
+      if (x) flash(x);
+    });
   else window.scrollTo(0, 0);
 });
 // instant in-page jumps
@@ -81,9 +91,18 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href^="#"]');
   if (!a || e.metaKey || e.ctrlKey) return;
   var id = a.getAttribute('href').slice(1);
-  if (!document.getElementById(id)) return;
+  if (!id || (!document.getElementById(id) && xrefDone)) return;
   e.preventDefault();
   jump(id);
+});
+// an address into the .xref sections (#ref-seminars) on load: they arrive after the page, so land there then
+window.addEventListener('load', function () {
+  var h = location.hash.slice(1);
+  if (!h || xrefDone || document.getElementById(h) || /^video-/.test(h)) return;
+  xrefReady(function () {
+    var el = document.getElementById(h);
+    if (el && location.hash === '#' + h) flash(el);
+  });
 });
 // external links always open in a new tab
 document.addEventListener('click', function (e) {

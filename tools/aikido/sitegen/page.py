@@ -15,6 +15,7 @@ from .sections import attack_index, channels_section, links_section, seminars_se
 from .syllabus import syllabus_section
 from .techniques import technique_shell
 from .text import GLOSS, set_glossary
+from .xref import write as write_split
 
 # menu group headings say what each part is; the grade checklists are where progress gets ticked off
 NAV_LABELS = {"grades": "Grade by grade", "ref": "Reference", "path": "My aikido path",
@@ -210,5 +211,5 @@ def build(path_xml, grades_xml, ref_xml, out):
 </html>
 """
     page = finish(page)
-    open(out, "w").write(page)
-    print("wrote", out, len(page), "bytes;", len(b.nav), "nav entries")
+    page, frag = write_split(out, page)  # the .xref sections go to xref.html beside it, loaded after the page (xref.py)
+    print("wrote", out, len(page), "bytes, and", len(frag), "in xref.html;", len(b.nav), "nav entries")

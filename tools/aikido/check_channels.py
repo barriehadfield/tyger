@@ -20,6 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sitegen import config  # noqa: E402
+from sitegen.xref import read_full  # noqa: E402
 
 CACHE = os.path.join(config.CACHE, "oembed.json")
 
@@ -38,7 +39,7 @@ def page_videos(h):
 
 def main(argv):
     out = argv[0] if argv else config.OUT
-    vids = page_videos(open(out, encoding="utf-8").read())
+    vids = page_videos(read_full(out))  # the page and xref.html
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     todo = [v for v in vids if v not in cache]
     print(f"{len(vids)} videos, {len(todo)} to look up")

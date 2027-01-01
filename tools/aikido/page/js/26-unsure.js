@@ -28,8 +28,10 @@ function copyText(t) {
   a.remove();
   return Promise.resolve();
 }
-document.querySelectorAll('.vid[data-u]').forEach(function (v) {
-  if (UNSURE[vidId(v.dataset.u)]) v.querySelector('a.yt').after(unsureBtn(v.dataset.u));
+onRoot(function (root) {
+  root.querySelectorAll('.vid[data-u]').forEach(function (v) {
+    if (UNSURE[vidId(v.dataset.u)]) v.querySelector('a.yt').after(unsureBtn(v.dataset.u));
+  });
 });
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('button.unsure');

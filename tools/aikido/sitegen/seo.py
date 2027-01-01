@@ -11,6 +11,7 @@ import os
 import re
 
 from . import lastmod
+from .xref import read_full
 from .config import ATTACK_ITEMS, SHARE_PNG, ATTACKS, SOURCES, TECHNIQUES, TITLE_PEOPLE, load, tech_for
 from .llms import LICENCE, LICENCE_URL, STYLE, URL, techniques
 from .markup import slug
@@ -378,7 +379,7 @@ def yt_cache():
 
 
 def write(out_html):
-    page = open(out_html, encoding="utf-8").read()
+    page = read_full(out_html)  # with the .xref sections (xref.py)
     root = os.path.dirname(out_html)
     keys = re.findall(r'<h3 id="tech-([^"]+)"', page[page.find('id="techniques"'):])
     techs = techniques(page)

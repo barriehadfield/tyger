@@ -3,15 +3,38 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import http from 'node:http';
+import fs from 'node:fs';
 
 const file = process.argv[2] || path.join(import.meta.dirname, '..', '..', 'aikido', 'index.html');
-const url = pathToFileURL(path.resolve(file)).href;
+// the page is served over http, as on tyger.com, so it can fetch xref.html (the secondary sections at the end of
+// About, loaded after the page: 05-xref.js); fileUrl is the same page opened as a file, where that fetch can't happen
+const fileUrl = pathToFileURL(path.resolve(file)).href;
+const dir = path.dirname(path.resolve(file));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png' };
+const server = http.createServer((req, res) => {
+  const p = path.join(dir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!p.startsWith(dir) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const url = `http://127.0.0.1:${server.address().port}/${path.basename(file)}`;
 const fails = [];
 // YouTube is blocked in the checks; this stands in for its iframe API: a player that is always playing
 const FAKE_YT = `window.YT={Player:function(f,o){var t0=Date.now(),me=this;me.getDuration=function(){return 120};me.getCurrentTime=function(){return (Date.now()-t0)/1000};me.getPlayerState=function(){return 1};me.getPlaybackRate=function(){return 1};me.isMuted=function(){return false};['mute','unMute','pauseVideo','playVideo','seekTo','setPlaybackRate','setOption'].forEach(function(k){me[k]=function(){}});var cc=false;me.loadModule=function(m){cc=true;(window.__yt=window.__yt||[]).push('load:'+m)};me.unloadModule=function(m){cc=false;(window.__yt=window.__yt||[]).push('unload:'+m)};me.getOptions=function(){return ['captions']};me.getOption=function(m,k){return k==='tracklist'?(cc?[{languageCode:'en'}]:[]):null};setTimeout(function(){o.events&&o.events.onReady&&o.events.onReady();o.events&&o.events.onApiChange&&o.events.onApiChange()},0)}};if(window.onYouTubeIframeAPIReady)window.onYouTubeIframeAPIReady();`;
 const fakeYT = (ctx) => ctx.route(/youtube\.com\/iframe_api/, (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }));
 const fail = (m) => fails.push(m);
 const b = await chromium.launch({ channel: 'chrome' });
+// every goto and reload also waits for the secondary sections to arrive, so the checks find them in the page
+{
+  const P = Object.getPrototypeOf(await b.newPage());
+  const xrefIn = (pg) => pg.waitForFunction(() => !document.querySelector('.xref[data-src]') || location.protocol === 'file:', null, { timeout: 10000 }).catch(() => fail(`xref.html not loaded into .xref at ${pg.url()}`));
+  for (const k of ['goto', 'reload']) {
+    const f = (P[k + 'Raw'] = P[k]); // gotoRaw: without the wait (checkXref)
+    P[k] = async function (...a) { const r = await f.apply(this, a); await xrefIn(this); return r; };
+  }
+}
 try {
   for (const w of [390, 1400]) {
     const pg = await b.newPage({ viewport: { width: w, height: 900 } });
@@ -85,7 +108,7 @@ try {
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
   const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
-  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkXref'), await checkXref(b)),(TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -936,6 +959,84 @@ async function checkHelp(b) {
     await pg.context().close();
   }
   return 'help';
+}
+
+// The secondary sections come from xref.html after the page has loaded (05-xref.js): they fill .xref with the stars,
+// marks and search entries the rest of the page has; an address or a jump into them waits for them, then lands;
+// a topic-row video opens in the video window; opened as a file (no fetch), the page works without them.
+async function checkXref(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await ctx.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both'); } catch (e) {} });
+  const errs = [];
+  const watch = (pg) => { pg.on('pageerror', (e) => errs.push(e.message)); pg.on('console', (m) => m.type() === 'error' && !/fonts\.g|youtube|ytimg|workers\.dev/.test(m.text() + ' ' + (m.location()?.url || '')) && errs.push(m.text() + ' ' + (m.location()?.url || ''))); return pg; };
+  let pg = watch(await ctx.newPage());
+  // the first response holds none of it; the fragment fills .xref
+  const first = await (await ctx.request.get(url)).text();
+  if (/id="ref-seminars"/.test(first) || !/<div class="xref" data-src="xref\.html\?v=\w+"><\/div>/.test(first)) fail('xref: the page itself should have an empty .xref naming xref.html');
+  await pg.goto(url);
+  const f = await pg.evaluate(() => { const x = document.querySelector('#help .xref'), picks = new Set((document.body.dataset.picks || '').split(' ').filter(Boolean));
+    const vids = [...x.querySelectorAll('.vid[data-u]')], want = vids.filter((v) => picks.has((v.dataset.u.match(/v=([\w-]{11})/) || [])[1])).length;
+    return { ids: x.querySelectorAll('[id]').length, vids: vids.length, sem: !!x.querySelector('#ref-seminars ~ .sems .sem'), chan: !!x.querySelector('#chan-tae'),
+      stars: x.querySelectorAll('.vid .pick').length, want, src: x.hasAttribute('data-src') }; });
+  if (f.ids < 100 || f.vids < 400 || !f.sem || !f.chan || f.src || f.stars !== f.want) fail(`xref: .xref not filled as it should be ${JSON.stringify(f)}`);
+  // a search hit inside it lands there, on About
+  await pg.fill('#q', 'endorsed'); await pg.waitForTimeout(300);
+  const hit = pg.locator('#dd li[role=option]:has-text("Sources and credits")').first();
+  if (!(await hit.count())) fail('xref: search finds nothing in Sources and credits');
+  else {
+    await hit.dispatchEvent('mousedown'); await pg.waitForTimeout(300);
+    const l = await pg.evaluate(() => { const el = document.getElementById(location.hash.slice(1)); return { help: !document.getElementById('help').hidden, inx: !!(el && el.closest('.xref')), top: el ? Math.round(el.getBoundingClientRect().top) : null }; });
+    if (!l.help || !l.inx || !(l.top >= 0 && l.top < 400)) fail(`xref: search hit in Sources and credits did not land ${JSON.stringify(l)}`);
+  }
+  // a topic-row video opens in the video window
+  await pg.evaluate(() => document.querySelector('#topics .vid a.yt').click()); await pg.waitForTimeout(400);
+  if (!(await pg.evaluate(() => document.getElementById('vd').open))) fail('xref: a video in More videos by topic did not open the video window');
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+  // a #video- address for a video listed only in there opens it once the fragment is in
+  const only = await pg.evaluate(() => { const out = new Set([...document.querySelectorAll('.wrap .vid[data-u], #syllabus .vid[data-u]')].map((v) => v.dataset.u.match(/v=([\w-]{11})/)?.[1]));
+    return [...document.querySelectorAll('.xref .vid[data-u]')].map((v) => v.dataset.u.match(/v=([\w-]{11})/)?.[1]).find((id) => id && !out.has(id)); });
+  await pg.close();
+  pg = watch(await ctx.newPage());
+  await pg.goto(url + '#video-' + only); await pg.waitForTimeout(400);
+  if (!only || !(await pg.evaluate((id) => document.getElementById('vd').open && (document.querySelector('#vd .vd-player iframe')?.src || '').includes(id), only))) fail(`xref: #video-${only} (only in the secondary sections) did not open`);
+  await pg.close();
+  // an address into it, as the page loads: About opens there once the fragment is in
+  for (const h of ['ref-seminars', 'chan-tae', 'ref-footwork-entering-and-turning']) {
+    pg = watch(await ctx.newPage());
+    await pg.goto(url + '#' + h); await pg.waitForTimeout(400);
+    const l = await pg.evaluate((h) => { const el = document.getElementById(h); return { help: !document.getElementById('help').hidden, top: el ? Math.round(el.getBoundingClientRect().top) : null }; }, h);
+    if (!l.help || !(l.top >= 0 && l.top < 300)) fail(`xref: loading #${h} did not land there ${JSON.stringify(l)}`);
+    await pg.close();
+  }
+  // a jump before it has arrived (held back for a second) waits for it, then lands; Back returns
+  await ctx.route(/xref\.html/, async (r) => { await new Promise((z) => setTimeout(z, 1000)); await r.continue(); });
+  pg = watch(await ctx.newPage());
+  await pg.gotoRaw(url); await pg.click('#helpbtn');
+  const early = await pg.evaluate(() => !!document.querySelector('.xref[data-src]'));
+  await pg.click('.help-toc2 a[href="#ref-video-channels"]');
+  await pg.waitForFunction(() => !document.querySelector('.xref[data-src]'), null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(300);
+  const j = await pg.evaluate(() => { const el = document.getElementById('ref-video-channels'); return { hash: location.hash, top: el ? Math.round(el.getBoundingClientRect().top) : null }; });
+  if (!early || j.hash !== '#ref-video-channels' || !(j.top >= 0 && j.top < 300)) fail(`xref: a jump before the fragment arrived did not land ${JSON.stringify({ early, ...j })}`);
+  await pg.goBack(); await pg.waitForTimeout(300);
+  if ((await pg.evaluate(() => location.hash)) !== '#help') fail('xref: Back after a waiting jump should return to About');
+  await pg.close();
+  await ctx.close();
+  if (errs.length) fail(`xref: console errors ${errs.slice(0, 3).join(' | ')}`);
+  // opened as a file there's nothing to fetch: no errors, About and search still work without the sections
+  const c2 = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await c2.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await c2.addInitScript(() => { try { localStorage.setItem('aikido-welcome', '2'); } catch (e) {} });
+  const e2 = [];
+  pg = await c2.newPage();
+  pg.on('pageerror', (e) => e2.push(e.message)); pg.on('console', (m) => m.type() === 'error' && !/fonts\.g|youtube|ytimg|workers\.dev/.test(m.text() + ' ' + (m.location()?.url || '')) && e2.push(m.text() + ' ' + (m.location()?.url || '')));
+  await pg.goto(fileUrl + '#ref-seminars'); await pg.waitForTimeout(500);
+  await pg.click('#helpbtn'); await pg.click('.help-toc2 a[href="#ref"]'); await pg.waitForTimeout(200);
+  await pg.fill('#q', 'ikkyo'); await pg.waitForTimeout(300);
+  const nf = await pg.evaluate(() => ({ help: !document.getElementById('help').hidden, empty: !document.querySelector('.xref').children.length, dd: document.querySelectorAll('#dd li[role=option]').length }));
+  if (e2.length || !nf.help || !nf.empty || !nf.dd) fail(`xref: as a file, without the sections ${JSON.stringify({ ...nf, errs: e2.slice(0, 3) })}`);
+  await c2.close();
+  return 'secondary sections from xref.html';
 }
 
 // Seminars: Reference > Seminars lists classes with chapters; a chapter time opens its class at that moment with

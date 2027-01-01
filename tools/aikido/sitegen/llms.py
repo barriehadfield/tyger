@@ -11,6 +11,7 @@ import os
 import re
 
 from . import lastmod
+from .xref import read_full
 from .config import REPO
 
 SITE = "https://tyger.com"
@@ -143,7 +144,7 @@ LLMS = f"""# tyger.com
 
 def write(out_html, pages=()):
     """pages: [(technique key, names)] from seo.write(), for llms.txt and the sitemap."""
-    page = open(out_html, encoding="utf-8").read()
+    page = read_full(out_html)  # with the .xref sections (xref.py)
     main = lastmod.when("aikido/", page)
     robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS)
     files = {

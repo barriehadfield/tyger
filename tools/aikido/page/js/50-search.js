@@ -57,13 +57,16 @@ function readable(el) {
 var UNITS = [],
   VIDS = [],
   fid = 0;
-(function () {
+// the Techniques tab and the Syllabus tab at load; the secondary sections at the end of About (.xref) when they
+// arrive (05-xref.js), after the rest, as they come in the page
+onRoot(function (root) {
   var sec = '',
     sub = '';
-  // the Techniques tab, the secondary sections at the end of About (.xref), and the Syllabus tab
-  document
+  root
     .querySelectorAll(
-      'main h1, main h2, main h3, main tbody tr, main li, main p, main .vid, .xref h1, .xref h2, .xref h3, .xref tbody tr, .xref li, .xref p, .xref .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
+      root === document
+        ? 'main h1, main h2, main h3, main tbody tr, main li, main p, main .vid, .xref h1, .xref h2, .xref h3, .xref tbody tr, .xref li, .xref p, .xref .vid, #syllabus h2, #syllabus h3, #syllabus tbody tr, #syllabus li, #syllabus p'
+        : 'h1, h2, h3, tbody tr, li, p, .vid'
     )
     .forEach(function (el) {
       var tg = el.tagName;
@@ -150,6 +153,7 @@ var UNITS = [],
       if (sc) name = sub + ' \u00b7 ' + sc.querySelector('a.yt').textContent;
       UNITS.push({ el: el, raw: raw, t: norm(raw), where: where, name: name });
     });
+  if (root !== document) return; // (a result's address in .xref lands once it's in: 45-jumps.js)
   try {
     var h = location.hash.slice(1);
     if (/^[fv]\d+$/.test(h)) {
@@ -157,7 +161,7 @@ var UNITS = [],
       if (el) el.scrollIntoView({ block: 'start' });
     }
   } catch (_) {}
-})();
+});
 var CKEYS = Object.keys(CONCEPTS).map(function (k) {
   return [norm(k), CONCEPTS[k].map(norm)];
 });
