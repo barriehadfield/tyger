@@ -1,5 +1,5 @@
 {
- "_about": "The Techniques index. Each name says where it comes from, by its sources: iw if the TAE Grading Syllabus or an Iwama source uses it, kai if the Kai club syllabus PDF or the club's promotion process or Dan grading page uses it, both only if both do (shown in the Iwama colour), oth if neither. 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names. 'form': true marks a way of practising (suwari waza, jiyu waza...) rather than a technique: it collects its videos, but a syllabus item takes its tick only when the item is about nothing else. 'include' lists video ids to file under that technique whatever their title or row says (titles like 'full' or 'in sections'). A technique's optional \"first\" lists video ids shown first in their style's column, in that order.",
+ "_about": "The Techniques index. Each name says where it comes from, by its sources: iw if the TAE Grading Syllabus or an Iwama source uses it, kai if the Kai club syllabus PDF or the club's promotion process or Dan grading page uses it, both only if both do (shown in the Iwama colour), oth if neither. 'match' is a regex that finds the technique in a video title, or in the grade-table row a video sits in. 'howcast' lists Howcast playlist numbers. Notes per technique are in technique_notes.json under the same key. 'exclude' lists video ids never to file under that technique, for titles that match but don't fit. 'english' starts with the literal meaning of the name, then a plain description; it is the technique's subheading and the popup text for its names. 'form': true marks a way of practising (suwari waza, jiyu waza...) rather than a technique: it collects its videos, but a syllabus item takes its tick only when the item is about nothing else. 'include' lists video ids to file under that technique whatever their title or row says (titles like 'full' or 'in sections'). A technique's optional \"first\" lists video ids shown first in their style's column, in that order. 'units' (optional) splits a large technique's videos into short rows on its card and in the video window: [label, regex on the normalised title, match order], shown in list order; a title goes to the unit that matches first in match order (the catch-all '.*' last). 'playlist' (optional) is a YouTube playlist the technique follows, its videos in order ('include' and 'first').",
  "groups": [
   {
    "title": "Foundations: moving, falling, kneeling",
@@ -439,135 +439,6 @@
    ]
   },
   {
-   "title": "Weapons: ken and jo",
-   "techniques": [
-    {
-     "key": "ken-suburi",
-     "names": [
-      [
-       "ken suburi",
-       "iw"
-      ],
-      [
-       "bokken suburi",
-       "kai"
-      ]
-     ],
-     "english": "Sword cuts: the basic solo exercises with the wooden sword (bokken), seven in each syllabus",
-     "match": "\\bken suburi|bokken suburi|\\bken kamae|bokken chudan|chudan kamae|\\b(1st|first) suburi|\\bsuburi\\b.*\\b(ken|bokken|sword)\\b|\\b(ken|bokken|sword)\\b.*\\bsuburi\\b|^sword\\b(?!.*(against|taking|staff))|bokken (basics|grip)|how to hold and swing|side and diagonal cuts|first cuts|numbered cuts",
-     "howcast": [],
-     "exclude": [
-      "5VQRkcy_P0Y",
-      "9Ysa97c4o54",
-      "E2KbDrP0PfQ",
-      "Kxv_t--dOho",
-      "UHTzNuKjujg",
-      "f6d3m_1Dgfw",
-      "rLUyFlyzvjc",
-      "xnxIMuBVoDE"
-     ],
-     "first": [
-      "jcjvjPuGF1I",
-      "ToI5ZwhjUNw"
-     ]
-    },
-    {
-     "key": "kumitachi",
-     "names": [
-      [
-       "kumitachi",
-       "both"
-      ]
-     ],
-     "english": "Paired sword: set forms (kata) for two partners with wooden swords",
-     "match": "kumi ?tachi|ki musubi no tachi|paired sword|ken tai ken|paired kesa|ken partner practice|^(?!.*(\\bjo\\b|\\b13\\b)).*\\bawase\\b",
-     "howcast": [],
-     "include": [
-      "5VQRkcy_P0Y",
-      "9Ysa97c4o54",
-      "E2KbDrP0PfQ",
-      "Kxv_t--dOho",
-      "UHTzNuKjujg",
-      "f6d3m_1Dgfw",
-      "rLUyFlyzvjc",
-      "xnxIMuBVoDE"
-     ]
-    },
-    {
-     "key": "jo-suburi",
-     "names": [
-      [
-       "jo suburi",
-       "both"
-      ]
-     ],
-     "english": "Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)",
-     "match": "\\bjo suburi|\\bjo kamae|^staff\\b(?!.*(against|taking|sword))|(?<!level )choku tsuki|kaeshi tsuki|ushiro tsuki|\\bjo basics|five thrusts|basic thrust|turning thrust|rear thrust|\\bjo suburi",
-     "howcast": [],
-     "exclude": [
-      "P0Y67Pv_T_4",
-      "jcv0_tr93lA",
-      "NI7Pr1IGKIE",
-      "LlNGHmW6bzA",
-      "QDTnemyayqE",
-      "tbk7LhOZJiw",
-      "DH-399ICNJM",
-      "zKjrJwylk8k"
-     ]
-    },
-    {
-     "key": "jo-kata",
-     "names": [
-      [
-       "31 jo kata",
-       "iw"
-      ],
-      [
-       "13 jo kata",
-       "iw"
-      ],
-      [
-       "roku no jo",
-       "iw"
-      ]
-     ],
-     "english": "Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form",
-     "match": "\\b31 jo|\\b13 jo|sanjuichi|jusan|roku no jo|jo no kata|\\bjo kata|\\b31 count|\\b13 count|six count kata|five count kata",
-     "howcast": []
-    },
-    {
-     "key": "kumijo",
-     "names": [
-      [
-       "kumijo",
-       "both"
-      ],
-      [
-       "ken tai jo",
-       "iw"
-      ]
-     ],
-     "english": "Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)",
-     "match": "kumi ?jo|ken tai jo|sword against staff|ken vs\\.? jo|jo vs\\.? ken|\\bjo awase|jo tsuki awase|\\b13\\b.*\\bawase\\b|\\bawase\\b.*\\bjo\\b|partnered jo|31 kumijo",
-     "howcast": [],
-     "include": [
-      "CZeXfZjg-2M",
-      "SHZnOcn5MO0",
-      "ZrbY7gmSDis",
-      "gM390ZRT7Ho",
-      "nO49WHpK1KE"
-     ],
-     "exclude": [
-      "iZ74d-a9mXQ",
-      "ab2uRiI85kA",
-      "_p9E9pU0SUM",
-      "r34ce2S06G0",
-      "sNOq6MDQNNU"
-     ]
-    }
-   ]
-  },
-  {
    "title": "Ways of practising: kneeling, from behind, free",
    "techniques": [
     {
@@ -641,6 +512,414 @@
      "match": "jiyu ?waza|free practice|randori|taninzu|multiple attackers|two attackers|ninin ?dori",
      "howcast": [],
      "form": true
+    }
+   ]
+  },
+  {
+   "title": "Sword: ken",
+   "techniques": [
+    {
+     "key": "bokken-basics",
+     "names": [
+      [
+       "bokken basics",
+       "iw"
+      ]
+     ],
+     "english": "Getting started with the wooden sword: finding the arc, the first and seventh suburi and centring the cut, Lewis Bernaldo de Quiros's five-video course, in order",
+     "match": "(?!)",
+     "howcast": [],
+     "include": [
+      "s4mU__xiyeM",
+      "mniAbz2oIhU",
+      "glLN5mlovto",
+      "clE-9TkTIu0",
+      "_A6RzdF5LoA"
+     ],
+     "first": [
+      "s4mU__xiyeM",
+      "mniAbz2oIhU",
+      "glLN5mlovto",
+      "clE-9TkTIu0",
+      "_A6RzdF5LoA"
+     ],
+     "playlist": "https://www.youtube.com/playlist?list=PLvgGZpUN-HoHz4SLo-EUQmVA4XL3pf9bW"
+    },
+    {
+     "key": "ken-suburi",
+     "names": [
+      [
+       "ken suburi",
+       "iw"
+      ],
+      [
+       "bokken suburi",
+       "kai"
+      ]
+     ],
+     "english": "Sword cuts: the seven solo cuts with the wooden sword (bokken), with the grip and basic cuts that lead to them",
+     "match": "^(?!.*(happo giri|shiho giri|zengo giri|eight direction|ten directions|\\bjo suburi))(?:\\bken suburi|bokken suburi|\\bken kamae|bokken chudan|chudan kamae|\\b(1st|first) suburi|\\bsuburi\\b.*\\b(ken|bokken|sword)\\b|\\b(ken|bokken|sword)\\b.*\\bsuburi\\b|^sword\\b(?!.*(against|taking|staff))|bokken (basics|grip)|how to hold and swing|side and diagonal cuts|first cuts|numbered cuts)",
+     "howcast": [],
+     "exclude": [
+      "5VQRkcy_P0Y",
+      "9Ysa97c4o54",
+      "E2KbDrP0PfQ",
+      "Kxv_t--dOho",
+      "UHTzNuKjujg",
+      "f6d3m_1Dgfw",
+      "rLUyFlyzvjc",
+      "xnxIMuBVoDE",
+      "IoFPuPnoz_U"
+     ],
+     "first": [
+      "jcjvjPuGF1I",
+      "ToI5ZwhjUNw"
+     ],
+     "include": [
+      "mniAbz2oIhU",
+      "glLN5mlovto",
+      "clE-9TkTIu0",
+      "_A6RzdF5LoA"
+     ],
+     "units": [
+      [
+       "basics",
+       ".*",
+       3
+      ],
+      [
+       "suburi 1–3",
+       "suburi [1-3]\\b",
+       2
+      ],
+      [
+       "suburi 4–7",
+       "suburi [4-7]\\b|\\b7th suburi",
+       1
+      ],
+      [
+       "1–7 together",
+       "\\b7 (aiki )?(ken |bokken )?suburi|suburi 1 7\\b",
+       0
+      ]
+     ]
+    },
+    {
+     "key": "happo-giri",
+     "names": [
+      [
+       "happo giri",
+       "iw"
+      ]
+     ],
+     "english": "Cutting in eight directions: a sword cut repeated while turning, to the front and back, four or eight directions",
+     "match": "happo giri|shiho giri|zengo giri|eight direction|ten directions",
+     "howcast": [],
+     "exclude": [
+      "bkb63kRu5WQ"
+     ]
+    },
+    {
+     "key": "ken-awase",
+     "names": [
+      [
+       "migi and hidari awase",
+       "iw"
+      ],
+      [
+       "go no awase",
+       "iw"
+      ],
+      [
+       "shichi no awase",
+       "iw"
+      ]
+     ],
+     "english": "Sword blending: short paired exercises with the wooden sword",
+     "match": "^(?!.*(\\bjo\\b|\\b13\\b|\\b31\\b|kumi ?tachi|kumi ?jo|tai no henko|katate dori)).*\\bawase\\b",
+     "howcast": []
+    },
+    {
+     "key": "kumitachi",
+     "names": [
+      [
+       "kumitachi",
+       "both"
+      ],
+      [
+       "ki musubi no tachi",
+       "iw"
+      ]
+     ],
+     "english": "Paired sword: set forms (kata) for two partners with wooden swords",
+     "match": "kumi ?tachi|ki musubi no tachi|paired sword|ken tai ken|paired kesa|ken partner practice",
+     "howcast": [],
+     "include": [
+      "5VQRkcy_P0Y",
+      "9Ysa97c4o54",
+      "E2KbDrP0PfQ",
+      "Kxv_t--dOho",
+      "UHTzNuKjujg",
+      "f6d3m_1Dgfw",
+      "rLUyFlyzvjc",
+      "xnxIMuBVoDE"
+     ],
+     "units": [
+      [
+       "kumitachi 1",
+       "kumi ?tachi 1\\b|\\b1st kumi|ichi no kumi",
+       3
+      ],
+      [
+       "kumitachi 2 and 3",
+       "kumi ?tachi [23]\\b|\\b2nd kumi|\\bni no kumi|san no kumi",
+       4
+      ],
+      [
+       "kumitachi 4 and 5",
+       "kumi ?tachi [45]\\b|\\b5th kumi|\\bgo no kumi",
+       5
+      ],
+      [
+       "1 to 5 together",
+       "1 5\\b|1 3\\b|1 to 3|1, 3 and 4",
+       2
+      ],
+      [
+       "variations",
+       "variation|henka",
+       1
+      ],
+      [
+       "ki musubi no tachi",
+       "ki musubi",
+       0
+      ],
+      [
+       "more",
+       ".*",
+       6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Staff: jo",
+   "techniques": [
+    {
+     "key": "jo-suburi",
+     "names": [
+      [
+       "jo suburi",
+       "both"
+      ]
+     ],
+     "english": "Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)",
+     "match": "\\bjo suburi|\\bjo kamae|^staff\\b(?!.*(against|taking|sword))|(?<!level )choku tsuki|kaeshi tsuki|ushiro tsuki|\\bjo basics|five thrusts|basic thrust|turning thrust|rear thrust|\\bjo suburi",
+     "howcast": [],
+     "exclude": [
+      "P0Y67Pv_T_4",
+      "jcv0_tr93lA",
+      "NI7Pr1IGKIE",
+      "LlNGHmW6bzA",
+      "QDTnemyayqE",
+      "tbk7LhOZJiw",
+      "DH-399ICNJM",
+      "zKjrJwylk8k",
+      "0XKayN34j1A",
+      "1hgVLf4i6_A",
+      "EDBPIkJXPoM",
+      "uqrFEuLlPr0"
+     ],
+     "units": [
+      [
+       "suburi 1–5",
+       "suburi [1-5]\\b|tsuki no bu|tsuki basics|basic thrust|choku tsuki",
+       2
+      ],
+      [
+       "suburi 6–10",
+       "suburi ([6-9]|10)\\b|uchi no bu",
+       3
+      ],
+      [
+       "suburi 11–13",
+       "suburi 1[1-3]\\b|katate no bu|one handed",
+       4
+      ],
+      [
+       "suburi 14–18",
+       "suburi 1[4-8]\\b|hasso",
+       5
+      ],
+      [
+       "suburi 19–20",
+       "suburi (19|20)\\b|nagare no bu",
+       6
+      ],
+      [
+       "1–20 joined",
+       "joined|run through|\\b20 (aiki )?jo suburi|suburi 1 20|suburi 1 to 20",
+       0
+      ],
+      [
+       "zengo, shiho and happo tsuki",
+       "zengo tsuki|shiho tsuki|happo tsuki",
+       1
+      ],
+      [
+       "more",
+       ".*",
+       7
+      ]
+     ]
+    },
+    {
+     "key": "roku-no-jo",
+     "names": [
+      [
+       "roku no jo",
+       "iw"
+      ],
+      [
+       "jo roku no kata",
+       "iw"
+      ]
+     ],
+     "english": "The six-count kata: a short solo form with the staff (the TAE syllabus calls it jo roku no kata)",
+     "match": "roku no jo|six count kata|\\b6 count jo kata",
+     "howcast": []
+    },
+    {
+     "key": "jo-kata",
+     "names": [
+      [
+       "31 jo kata",
+       "iw"
+      ],
+      [
+       "31 jo no kata",
+       "iw"
+      ]
+     ],
+     "english": "The 31-count kata: the long solo form with the staff (31 jo no kata)",
+     "match": "^(?!.*(kumi ?jo|awase|partner)).*(\\b31 jo|sanjuichi|\\b31 count)",
+     "howcast": [],
+     "exclude": [
+      "NSAM6fSlVeE"
+     ]
+    },
+    {
+     "key": "13-jo-kata",
+     "names": [
+      [
+       "13 jo kata",
+       "iw"
+      ],
+      [
+       "13 jo no kata",
+       "iw"
+      ]
+     ],
+     "english": "The 13-count kata: a solo form with the staff (13 jo no kata)",
+     "match": "^(?!.*(kumi ?jo|awase|partner|suburi)).*(\\b13 jo|jusan|\\b13 count)",
+     "howcast": [],
+     "exclude": [
+      "NSAM6fSlVeE"
+     ]
+    },
+    {
+     "key": "kumijo",
+     "names": [
+      [
+       "kumijo",
+       "both"
+      ]
+     ],
+     "english": "Paired staff: the ten kumijo for two partners with staffs, their variations, and partnered jo awase",
+     "match": "^(?!.*(\\b31\\b|\\b13\\b|ken tai jo)).*(kumi ?jo|\\bjo awase|jo tsuki awase|\\bawase\\b.*\\bjo\\b|partnered jo)",
+     "howcast": [],
+     "include": [
+      "nO49WHpK1KE"
+     ],
+     "units": [
+      [
+       "one at a time",
+       ".*",
+       3
+      ],
+      [
+       "several together",
+       "\\b10 kumi|1 10\\b|\\bkanren|kumijo [1-9] [0-9]+\\b",
+       0
+      ],
+      [
+       "variations",
+       "henka",
+       1
+      ],
+      [
+       "jo awase and partnered practice",
+       "awase|partnered|slow flow",
+       2
+      ]
+     ]
+    },
+    {
+     "key": "13-jo-awase",
+     "names": [
+      [
+       "13 kata no awase",
+       "iw"
+      ]
+     ],
+     "english": "The 13 jo kata with a partner",
+     "match": "\\b13 (kata no|no jo|jo) awase|\\b13 kumi ?jo|\\b13 jo kata partner",
+     "howcast": [],
+     "include": [
+      "gM390ZRT7Ho"
+     ]
+    },
+    {
+     "key": "31-kumijo",
+     "names": [
+      [
+       "31 kumijo",
+       "iw"
+      ]
+     ],
+     "english": "Paired staff: the 31 kumijo, built on the 31 jo kata, practised in sections and then joined",
+     "match": "\\b31 kumi ?jo|\\b31 (no )?jo awase",
+     "howcast": [],
+     "include": [
+      "CZeXfZjg-2M",
+      "SHZnOcn5MO0",
+      "ZrbY7gmSDis"
+     ]
+    },
+    {
+     "key": "ken-tai-jo",
+     "names": [
+      [
+       "ken tai jo",
+       "iw"
+      ],
+      [
+       "kentai jo",
+       "iw"
+      ]
+     ],
+     "english": "Sword against staff: paired forms, one partner with a wooden sword, one with a staff",
+     "match": "ken ?tai jo|sword against staff|ken vs\\.? jo|jo vs\\.? ken",
+     "howcast": [],
+     "exclude": [
+      "iZ74d-a9mXQ",
+      "ab2uRiI85kA",
+      "_p9E9pU0SUM",
+      "r34ce2S06G0",
+      "sNOq6MDQNNU"
+     ]
     }
    ]
   },
@@ -720,25 +999,6 @@
      "match": "tanken|tanto [dt]ori",
      "howcast": [
       27
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Also in the Howcast series",
-   "techniques": [
-    {
-     "key": "kubi-shime",
-     "names": [
-      [
-       "kubi shime",
-       "oth"
-      ]
-     ],
-     "english": "Neck choke. Not on either syllabus",
-     "match": "kubi ?shime",
-     "howcast": [
-      26
      ]
     }
    ]

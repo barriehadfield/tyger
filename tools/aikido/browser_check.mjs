@@ -108,7 +108,7 @@ try {
   await pg.close();
   const done = [`${n} nav links`, 'view switch', 'search'];
   const TRACE = process.env.TRACE ? (n) => console.error('step: ' + n) : () => {};
-  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkPrinciples'), await checkPrinciples(b)), (TRACE('checkLayers'), await checkLayers(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkXref'), await checkXref(b)),(TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
+  done.push((TRACE('checkTicks'), await checkTicks(b)), (TRACE('checkDialog'), await checkDialog(b)), (TRACE('checkDialogControls'), await checkDialogControls(b)), (TRACE('checkTip'), await checkTip(b)), (TRACE('checkSyllabus'), await checkSyllabus(b)), (TRACE('checkDialogHistory'), await checkDialogHistory(b)), (TRACE('checkUnsure'), await checkUnsure(b)), (TRACE('checkPicks'), await checkPicks(b)), (TRACE('checkPrinciples'), await checkPrinciples(b)), (TRACE('checkLayers'), await checkLayers(b)), (TRACE('checkLevels'), await checkLevels(b)), (TRACE('checkHelp'), await checkHelp(b)), (TRACE('checkXref'), await checkXref(b)),(TRACE('checkSeminars'), await checkSeminars(b)), (TRACE('checkStyleDefault'), await checkStyleDefault(b)), (TRACE('checkWelcome'), await checkWelcome(b)), (TRACE('checkChannel'), await checkChannel(b)), (TRACE('checkUsage'), await checkUsage(b)), (TRACE('checkCards'), await checkCards(b)), (TRACE('checkUnits'), await checkUnits(b)), (TRACE('checkTechFilter'), await checkTechFilter(b)), (TRACE('checkMenuTabs'), await checkMenuTabs(b)), (TRACE('checkVideoProgress'), await checkVideoProgress(b)), (TRACE('checkSync'), await checkSync(b)));
   console.log(`browser: 390px and 1400px loaded; checked ${done.join(', ')}`);
 } finally {
   await b.close();
@@ -225,6 +225,43 @@ async function checkTechFilter(b) {
   if (r.f !== 'all' || !r.vis) fail(`level filter: a jump to a hidden technique should show All ${JSON.stringify(r)}`);
   await ctx.close();
   return 'level filter';
+}
+
+// a large technique's videos in parts (units in techniques.json): a row of marks per part on its card, the parts as
+// headings in the video window, a syllabus card showing the videos for the numbers it names first; and techniques
+// split out of a larger one starting at its level (SPLIT in 20-ticks.js), once, without overriding their own
+async function checkUnits(b) {
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 900 } });
+  await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com|workers\.dev/, (r) => r.abort());
+  await fakeYT(ctx);
+  await ctx.addInitScript(() => { try { if (sessionStorage.getItem('u-init')) return; sessionStorage.setItem('u-init', '1');
+    localStorage.setItem('aikido-welcome', '2'); localStorage.setItem('aikido-view', 'both');
+    localStorage.setItem('aikido-chk-tech-kumijo', '2'); localStorage.setItem('aikido-chk-tech-ken-tai-jo', '1');
+    localStorage.setItem('aikido-sync-ts', JSON.stringify({ 'aikido-chk-tech-kumijo': 1767000000000, 'aikido-chk-tech-ken-tai-jo': 1767100000000 })); } catch (e) {} });
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => fail(`units: page error: ${e.message}`));
+  await pg.goto(url);
+  const r = await pg.evaluate(() => {
+    const ts = JSON.parse(localStorage.getItem('aikido-sync-ts') || '{}'), c = document.querySelector('#tech-jo-suburi ~ .tcard');
+    return { k31: localStorage.getItem('aikido-chk-tech-31-kumijo'), t31: ts['aikido-chk-tech-31-kumijo'], ktj: localStorage.getItem('aikido-chk-tech-ken-tai-jo'),
+      roku: localStorage.getItem('aikido-chk-tech-roku-no-jo'), rows: [...c.querySelectorAll('.tc-u .tc-ul')].map((x) => x.textContent),
+      marks: c.querySelectorAll('.tc-u .tc-m i').length, vids: document.querySelector('#tech-jo-suburi ~ .tw').querySelectorAll('.vid[data-u]').length };
+  });
+  if (r.k31 !== '2' || r.t31 !== 1767000000000 || r.ktj !== '1' || r.roku !== null) fail(`units: levels of split techniques ${JSON.stringify(r)}`);
+  if (r.rows[0] !== 'suburi 1–5' || r.rows.length < 6 || r.marks !== r.vids) fail(`units: jo suburi card rows ${JSON.stringify(r)}`);
+  await pg.click('#tech-jo-suburi ~ .tcard .tc-go'); await pg.waitForTimeout(500);
+  const h = await pg.evaluate(() => [...document.querySelectorAll('#vd .vd-iw .vd-uh')].map((x) => x.textContent));
+  if (h[0] !== 'suburi 1–5' || h.length < 6) fail(`units: video window headings ${JSON.stringify(h)}`);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
+  // the Syllabus card for ken suburi 1–3 shows a 1–3 video first; none filed only under another technique
+  const sy = await pg.evaluate(() => { const b = [...document.querySelectorAll('.syl-vids[data-tech="ken-suburi"][data-c="iw"]')]
+    .find((x) => /ken suburi 1\u20133/.test(x.parentNode.querySelector('.syl-form')?.textContent || ''));
+    const t = [...(b?.querySelectorAll('.syl-vl .vid a.yt') || [])].map((a) => a.textContent);
+    const all = [...document.querySelectorAll('.syl-vids[data-tech="ken-suburi"] .syl-vl .vid a.yt')].map((a) => a.textContent);
+    return { t, kt: all.filter((x) => /^kumitachi/.test(x)) }; });
+  if (!/1\u20133|1 and 2|2 and 3/.test(sy.t[0] || '') || sy.kt.length) fail(`units: syllabus ken suburi card ${JSON.stringify(sy)}`);
+  await ctx.close();
+  return 'technique parts and split levels';
 }
 
 async function checkCards(b) {

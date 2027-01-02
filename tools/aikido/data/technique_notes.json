@@ -1362,35 +1362,6 @@
    "budo"
   ]
  },
- "kubi-shime": {
-  "summary": [
-   [
-    "Kubi shime is a choke from behind, as the Takemusu Iwama Aikido dictionary defines it.",
-    0
-   ],
-   [
-    "Morihiro Saito's Takemusu Aikido vol. 3 includes kubishime koshinage, a hip throw against it.",
-    1
-   ]
-  ],
-  "key_points": [],
-  "sources": [
-   {
-    "title": "Aikido Dictionary",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/?p=376"
-   },
-   {
-    "title": "Morihiro Saito: Takemusu Aikido, Volume 3 — Basics Concluded (contents)",
-    "publisher": "Aikido Journal",
-    "url": "https://aikidojournal.com/?p=61266"
-   }
-  ],
-  "principles": [
-   "zanshin",
-   "kokyu-ryoku"
-  ]
- },
  "ken-suburi": {
   "summary": [
    [
@@ -1562,13 +1533,9 @@
  "jo-kata": {
   "summary": [
    [
-    "The 31 and 13 jo kata are solo forms with the jo: Morihiro Saito learned the 31 jo kata from O-Sensei and made the 13 jo kata himself.",
+    "The 31 jo kata is a solo form with the jo, which Morihiro Saito learned from O-Sensei.",
     0,
     1,
-    3
-   ],
-   [
-    "Roku no jo (the 6 jo kata) is a short form of six movements in Iwama-style weapons practice.",
     2
    ]
   ],
@@ -1581,14 +1548,6 @@
    [
     "Saito said that when Koichi Tohei trained at Iwama the kata was not yet perfected, so what Tohei learned was different.",
     1
-   ],
-   [
-    "Saito made the 13 jo kata by imitating kata O-Sensei had shown him, of which he remembered only half.",
-    0
-   ],
-   [
-    "Roku no jo, as Takemusu Iwama Aikido gives it, runs from tsuki no kamae: choku tsuki, a high parry moving to the rear right, a stepping strike to the head (shomen uchikomi), drawing the jo to the rear left, and a low counter (gedan gaeshi).",
-    2
    ]
   ],
   "sources": [
@@ -1601,11 +1560,6 @@
     "title": "Interview with Morihiro Saito (1991)",
     "publisher": "Aikido Journal",
     "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
-   },
-   {
-    "title": "The 6 Jo Kata",
-    "publisher": "Takemusu Iwama Aikido",
-    "url": "https://takemusu-iwama-aikido.org/the-6-jo-kata/"
    },
    {
     "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
@@ -1623,18 +1577,13 @@
   "summary": [
    [
     "Kumijo are paired staff forms.",
-    2,
+    1,
     0
-   ],
-   [
-    "Ken tai jo are paired forms of sword against staff.",
-    2,
-    4
    ]
   ],
   "key_points": [
    [
-    "Morihiro Saito said kumijo began when university students asked him what to do in a demonstration, and that he created the 31 kumijo only recently, while practising with a partner.",
+    "Morihiro Saito said kumijo began when university students asked him what to do in a demonstration.",
     0
    ],
    [
@@ -1644,11 +1593,6 @@
    [
     "Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo.",
     0
-   ],
-   [
-    "Jason Wotherspoon (Takemusu Aiki Association) counts three introductory ken tai jo awase and ten sets, and says they show the distance relationships between body, sword and staff.",
-    3,
-    4
    ]
   ],
   "sources": [
@@ -1666,16 +1610,6 @@
     "title": "The technical curriculum of Iwama Aikido (Jason Wotherspoon)",
     "publisher": "Aikido Australia, Takemusu Aiki Association",
     "url": "https://aikidoaus.com.au/library/technical-curriculum-of-iwama-aikido/"
-   },
-   {
-    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
-   },
-   {
-    "title": "Ken tai jo (Jason Wotherspoon)",
-    "publisher": "Aikido Australia, Takemusu Aiki Association",
-    "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
    }
   ],
   "principles": [
@@ -1939,6 +1873,196 @@
   "principles": [
    "maai",
    "budo"
+  ]
+ },
+ "roku-no-jo": {
+  "summary": [
+   [
+    "Roku no jo (the 6 jo kata) is a short form of six movements in Iwama-style weapons practice.",
+    0
+   ]
+  ],
+  "key_points": [
+   [
+    "Roku no jo, as Takemusu Iwama Aikido gives it, runs from tsuki no kamae: choku tsuki, a high parry moving to the rear right, a stepping strike to the head (shomen uchikomi), drawing the jo to the rear left, and a low counter (gedan gaeshi).",
+    0
+   ]
+  ],
+  "sources": [
+   {
+    "title": "The 6 Jo Kata",
+    "publisher": "Takemusu Iwama Aikido",
+    "url": "https://takemusu-iwama-aikido.org/the-6-jo-kata/"
+   }
+  ],
+  "principles": [
+   "tai-sabaki",
+   "riai",
+   "zanshin"
+  ]
+ },
+ "13-jo-kata": {
+  "summary": [
+   [
+    "The 13 jo kata is a solo form with the jo, made by Morihiro Saito.",
+    0,
+    1
+   ]
+  ],
+  "key_points": [
+   [
+    "Saito made the 13 jo kata by imitating kata O-Sensei had shown him, of which he remembered only half.",
+    0
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
+   }
+  ],
+  "principles": [
+   "tai-sabaki",
+   "riai",
+   "zanshin"
+  ]
+ },
+ "ken-tai-jo": {
+  "summary": [
+   [
+    "Ken tai jo are paired forms of sword against staff.",
+    0,
+    1
+   ]
+  ],
+  "key_points": [
+   [
+    "Jason Wotherspoon (Takemusu Aiki Association) counts three introductory ken tai jo awase and ten sets, and says they show the distance relationships between body, sword and staff.",
+    0,
+    1
+   ]
+  ],
+  "sources": [
+   {
+    "title": "A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/organisation-of-aikido-weapons/"
+   },
+   {
+    "title": "Ken tai jo (Jason Wotherspoon)",
+    "publisher": "Aikido Australia, Takemusu Aiki Association",
+    "url": "https://aikidoaus.com.au/library/ken-tai-jo/"
+   }
+  ],
+  "principles": [
+   "riai",
+   "maai",
+   "awase"
+  ]
+ },
+ "31-kumijo": {
+  "summary": [
+   [
+    "The 31 kumijo is a paired form with the jo.",
+    0
+   ]
+  ],
+  "key_points": [
+   [
+    "Morihiro Saito said, in 1987, that he had created the 31 kumijo only recently, while practising with a partner.",
+    0
+   ],
+   [
+    "Saito advised learning the 31 jo kata and the twenty suburi properly before starting kumijo.",
+    0
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   }
+  ],
+  "principles": [
+   "awase",
+   "maai",
+   "zanshin"
+  ]
+ },
+ "ken-awase": {
+  "summary": [
+   "Short paired exercises with the wooden sword, where one partner's cut is met and joined by the other's."
+  ],
+  "key_points": [
+   [
+    "Morihiro Saito said the feeling of blending (awase) is the same in taijutsu, jo and ken.",
+    0,
+    1
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Interview with Morihiro Saito, Part 1 (1987)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/"
+   },
+   {
+    "title": "Interview with Morihiro Saito (1991)",
+    "publisher": "Aikido Journal",
+    "url": "https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/"
+   }
+  ],
+  "principles": [
+   "awase",
+   "maai",
+   "musubi"
+  ]
+ },
+ "happo-giri": {
+  "summary": [
+   "A cut repeated while turning: to the front and back (zengo giri), in four directions (shiho giri) or in eight (happo giri)."
+  ],
+  "principles": [
+   "kihon",
+   "tai-sabaki",
+   "zanshin"
+  ]
+ },
+ "13-jo-awase": {
+  "summary": [
+   "The 13 jo kata practised with a partner."
+  ],
+  "principles": [
+   "awase",
+   "maai",
+   "riai"
+  ]
+ },
+ "bokken-basics": {
+  "summary": [
+   [
+    "Five short lessons from the Takemusu Aikido Online Dojo with Lewis Bernaldo de Quiros, in the order of its playlist Bokken basics: finding the arc, the seventh suburi, the seven suburi, the first suburi and centring the cut.",
+    0
+   ]
+  ],
+  "sources": [
+   {
+    "title": "Bokken basics (playlist)",
+    "publisher": "Takemusu Aikido Online Dojo, YouTube",
+    "url": "https://www.youtube.com/playlist?list=PLvgGZpUN-HoHz4SLo-EUQmVA4XL3pf9bW"
+   }
+  ],
+  "principles": [
+   "kihon",
+   "grounding",
+   "kokyu-ryoku"
   ]
  }
 }

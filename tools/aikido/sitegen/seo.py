@@ -143,7 +143,7 @@ for two syllabuses in the Takemusu (Iwama) tradition.</p>
 <h2>What it is</h2>
 <p>The {BRAND} gathers short, focused YouTube videos of aikido techniques from teachers and dojos, and files each one
 under the technique it shows: the pins (ikkyo to rokkyo), the throws (shiho nage, irimi nage, kote gaeshi, kokyu nage
-and more), the foundations (tai sabaki, ukemi, shikko), sword and staff (ken and jo suburi, kumitachi, kumijo) and the
+and more), the foundations (tai sabaki, ukemi, shikko), sword and staff (bokken basics, ken and jo suburi, happo giri, ken awase, kumitachi, the jo kata, kumijo, ken tai jo) and the
 ways of practising (suwari waza, hanmi handachi, ushiro waza, buki dori). It is a personal reference, offered free for
 anyone’s benefit. It doesn’t replace a teacher.</p>
 <h2>The two syllabuses</h2>
@@ -372,9 +372,11 @@ N_TECH = sum(len(items) for _, items in TECHNIQUES)
 
 def search_names(key, names):
     """The name a technique page leads with, and one other name: the name matching the page's address (people search
-    "tanto dori", which the syllabus calls tanken dori), else the key itself for a family of names (jo kata)."""
+    "tanto dori", which the syllabus calls tanken dori), else a name ending in it (jo-kata: "31 jo kata"), else the key
+    itself, which names the group ("ken awase" for migi and hidari, go and shichi no awase)."""
     ns = names.split(" / ")
-    lead = next((x for x in ns if slug(x) == key), None) or key.replace("-", " ")
+    k = key.replace("-", " ")
+    lead = (next((x for x in ns if slug(x) == key), None) or next((x for x in ns if x.endswith(" " + k)), None) or k)
     alt = next((x for x in ns if x != lead), "")
     return lead, alt
 
@@ -482,6 +484,18 @@ def yt_cache():
     return out
 
 
+# pages that were techniques and moved (their address stays, so old links and search results still land)
+MOVED = {"kubi-shime": ("Kubi shime", "#attack-kubi-shime", "now an attack in the Index by attack")}
+
+
+def moved_page(name, anchor, why):
+    to = URL + anchor
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<meta name="referrer" content="no-referrer"><link rel="canonical" href="{URL}">'
+            f'<meta http-equiv="refresh" content="0; url={to}"><title>{esc(name)} | {BRAND}</title></head>'
+            f'<body><p>{esc(name)} is {esc(why)}: <a href="{to}">{to}</a></p></body></html>')
+
+
 def write(out_html):
     page = read_full(out_html)  # with the .xref sections (xref.py)
     root = os.path.dirname(out_html)
@@ -489,6 +503,10 @@ def write(out_html):
     techs = techniques(page)
     INDEXED.update(k for k, t in zip(keys, techs) if any(t[4].values()))
     written, videos, yt = [], {}, yt_cache()
+    for key, (name, anchor, why) in MOVED.items():
+        if key not in keys:
+            with open(os.path.join(root, key, "index.html"), "w", encoding="utf-8") as f:
+                f.write(moved_page(name, anchor, why))
     for key, (names, mean, summ, points, vids) in zip(keys, techs):
         d = os.path.join(root, key)
         os.makedirs(d, exist_ok=True)

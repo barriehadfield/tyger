@@ -120,6 +120,7 @@ var sync = (function () {
           }
         });
         store.set(TS, JSON.stringify(ts));
+        if (inherit()) changed = true; // a split technique the pull gave a parent level to
         if (changed) paint();
         if (!quiet || /^(Saved|Synced)/.test(msg.textContent) || !msg.textContent)
           say('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));

@@ -1,5 +1,5 @@
 {
- "_about": "Index by attack. 'attacks': key, names ('Iwama / Kai' when they differ) and English. 'groups' order the attacks; every attack used must be in a group. 'techniques' says what each syllabus lists from each attack and points at a grade-table row by stage and row name (the build fails if the row is missing). 'howcast' adds Howcast overview videos. 'search_aliases' are extra names for search.",
+ "_about": "Index by attack. 'attacks': key, names ('Iwama / Kai' when they differ) and English. 'groups' order the attacks; every attack used must be in a group. 'techniques' says what each syllabus lists from each attack and points at a grade-table row by stage and row name (the build fails if the row is missing). 'howcast' adds Howcast overview videos. 'search_aliases' are extra names for search. An attack no syllabus names a technique from (kubi shime) shows with its meaning and Howcast video only.",
  "attacks": [
   {
    "key": "shomen-uchi",
@@ -52,6 +52,11 @@
    "english": "Both wrists grabbed from behind"
   },
   {
+   "key": "kubi-shime",
+   "names": "ushiro kubi shime",
+   "english": "Choke from behind"
+  },
+  {
    "key": "tachi-dori",
    "names": "tachi dori / bokken dori",
    "english": "Sword attack: taking the sword"
@@ -95,7 +100,8 @@
   {
    "title": "From behind: ushiro",
    "attacks": [
-    "ushiro-ryote-dori"
+    "ushiro-ryote-dori",
+    "kubi-shime"
    ]
   },
   {
@@ -576,6 +582,9 @@
   ],
   "tsuki": [
    9
+  ],
+  "kubi-shime": [
+   26
   ]
  },
  "search_aliases": [
@@ -630,6 +639,14 @@
   [
    "Knife attack",
    "tanto-dori"
+  ],
+  [
+   "Choke from behind",
+   "kubi-shime"
+  ],
+  [
+   "Neck choke",
+   "kubi-shime"
   ]
  ]
 }

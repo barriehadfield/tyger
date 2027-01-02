@@ -44,7 +44,7 @@ def attack_index():
            + '). Techniques whose attack a syllabus leaves free aren’t listed.</p>']
     nav = [(1, "attacks", "Index by attack", "attacks")]
     for group, keys in ATTACK_GROUPS:
-        keys = [k for k in keys if k in groups]
+        keys = [k for k in keys if k in groups or k in ATTACK_HOWCAST]  # no syllabus rows: its Howcast video only
         if not keys:
             continue
         gid = "attacks-" + slug(group.split(":")[0])
@@ -53,10 +53,13 @@ def attack_index():
         nav.append((2, gid, group.split(":")[0], "attacks"))
         for key in keys:
             _, ja, en = byk[key]
-            items = groups[key]
+            items = groups.get(key, [])
             hc = "".join(f'<p class="hc">Overview from another style: {howto_vid(n)}</p>' for n in ATTACK_HOWCAST.get(key, []))
             out.append(heading(3, f"attack-{key}", aicon(key) + attack_names(ja)) + f'<p class="sub">{esc(en)}</p>{hc}')
             nav.append((3, f"attack-{key}", ("html", aicon(key, "aicon nav") + '<span>' + attack_names(ja) + f' <span class="ne">{esc(en.split(":")[0])}</span></span>', "ai"), "attacks"))
+            if not items:
+                out.append('<p class="none">Neither syllabus names a technique from this attack.</p>')
+                continue
             out.append('<div class="tw"><table class="t"><thead><tr><th>Technique</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Where</th></tr></thead><tbody>')
             for tech, iw, kai, stage, rid in items:
                 ks = tech_for(tech)
@@ -124,6 +127,8 @@ def seminars_section():
                         re.search(r"(?i)\bjo\b", c["title"]) and not re.search(r"(?i)bokken|\bken\b", c["title"]))
                     if jo and "ken-suburi" in keys:
                         keys = [k for k in keys if k != "ken-suburi"] + ([] if "jo-suburi" in keys else ["jo-suburi"])
+                    if jo and "ken-awase" in keys:  # jo awase ("Tsuki Awase (Chudan)", "Hayagaeshi Partner Awase")
+                        keys = [k for k in keys if k != "ken-awase"] + ([] if "kumijo" in keys else ["kumijo"])
                     for k in keys:
                         by_tech.setdefault(k, []).append([c["id"], secs, name, s["name"] + (" · " + c["title"] if c["title"] else "")])
                 out.append("</ol></details>")

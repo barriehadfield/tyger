@@ -99,6 +99,13 @@ function attackFilter() {
         if (on) rows++;
       });
     });
+    // an attack no syllabus names a technique from (kubi shime) has no rows to filter: shown under All only
+    if (
+      !blk.some(function (e) {
+        return e.querySelector && e.querySelector('table');
+      })
+    )
+      rows = LVF === 'all' ? 1 : 0;
     blk.forEach(function (e) {
       e.classList.toggle('lvf-off', !rows);
     });

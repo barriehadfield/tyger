@@ -1,5 +1,5 @@
 // Technique cards on the Techniques tab: each technique is one card with your level (and when),
-// one mark per video in the dialog's order (Iwama, Kai, other): dim ▸ to watch, bright ▸ viewed (10 seconds played),
+// one mark per video in the dialog's order (Iwama, Kai, other; a large technique's in a row per unit): dim ▸ to watch, bright ▸ viewed (10 seconds played),
 // ✓ watched, ★ favourite, ✗ not useful; how many are left to watch; and Watch (Watch again once all are viewed).
 // The full detail (video table, level buttons, About) stays in the page, hidden (class tcx): the video window, search,
 // Progress and the syllabus read their lists and notes from it. Setting a level is done in the video window.
@@ -21,6 +21,20 @@ var TCARDS = [];
       }
     }
     var vids = tw ? [].slice.call(tw.querySelectorAll('.vid[data-u]')) : [];
+    // a large technique's units (data-units, techniques.json): its videos in unit order, a row of marks per unit
+    var tab = tw && tw.querySelector('table.tech'),
+      units = tab && tab.dataset.units ? JSON.parse(tab.dataset.units) : null;
+    if (units)
+      vids = vids
+        .map(function (v, i) {
+          return [unitOf(v), i, v];
+        })
+        .sort(function (a, b) {
+          return a[0] - b[0] || a[1] - b[1];
+        })
+        .map(function (x) {
+          return x[2];
+        });
     if (!happy) return;
     // the name and meaning are the top of the card
     h.classList.add('tc-top');
@@ -74,6 +88,26 @@ var TCARDS = [];
     });
     s.appendChild(document.createElement('span')).className = 'tc-last';
     var t = { h: h, c: c, lv: lv, cb: cb, vids: vids };
+    if (units) {
+      var m0 = c.querySelector('.tc-m'),
+        us = document.createElement('div');
+      us.className = 'tc-us';
+      t.units = [];
+      units.forEach(function (name, i) {
+        var uv = vids.filter(function (v) {
+          return unitOf(v) === i;
+        });
+        if (!uv.length) return;
+        var r = document.createElement('div');
+        r.className = 'tc-u';
+        r.innerHTML = '<span class="tc-ul"></span><span class="tc-m" aria-hidden="true"></span>';
+        r.firstChild.textContent = name;
+        us.appendChild(r);
+        t.units.push({ m: r.lastChild, vids: uv });
+      });
+      m0.replaceWith(us);
+      c.classList.add('tc-units'); // the parts get a row of their own under the count and Watch
+    }
     c.querySelector('.tc-go').addEventListener('click', function () {
       watch(t);
     });
@@ -85,6 +119,11 @@ var TCARDS = [];
     if (a) a.click();
   }
 })();
+// the unit a video is in on its technique's table (data-unit), or 0
+function unitOf(v) {
+  var d = v.closest('[data-unit]');
+  return d ? +d.dataset.unit : 0;
+}
 // a technique heading's name, without its anchor or the card's level
 function headName(h) {
   var x = h.cloneNode(true);
@@ -147,6 +186,17 @@ function paintMarks(m, vids) {
   n.last = last;
   return n;
 }
+// the marks of each unit in its own row, counted together as paintMarks() counts one row
+function unitMarks(units) {
+  var n = { '': 0, v: 0, w: 0, s: 0, x: 0, viewed: 0, last: 0 };
+  units.forEach(function (u) {
+    var k = paintMarks(u.m, u.vids);
+    Object.keys(n).forEach(function (x) {
+      n[x] = x === 'last' ? Math.max(n.last, k.last) : n[x] + k[x];
+    });
+  });
+  return n;
+}
 // "2 viewed · 1 favourite · 1 not useful"
 function viewedLine(n) {
   return [
@@ -168,7 +218,7 @@ function paintCards() {
     w.textContent = ls.l ? ago(ls.t) : '';
     if (t.none) return;
     var m = c.querySelector('.tc-m'),
-      n = paintMarks(m, t.vids),
+      n = t.units ? unitMarks(t.units) : paintMarks(m, t.vids),
       last = n.last;
     var left = n[''],
       viewed = n.viewed;
@@ -177,7 +227,10 @@ function paintCards() {
       viewed || n.x ? viewedLine(n) : t.vids.length === 1 ? '1 video' : t.vids.length + ' videos';
     c.querySelector('.tc-last').textContent = last ? ' \u00b7 last viewed ' + ago(last) : '';
     c.querySelector('.tc-go').textContent = left ? '\u25b6 Watch' : '\u25b6 Watch again';
-    m.setAttribute('aria-label', viewed + ' of ' + t.vids.length + ' viewed');
+    (t.units ? c.querySelector('.tc-us') : m).setAttribute(
+      'aria-label',
+      viewed + ' of ' + t.vids.length + ' viewed'
+    );
   });
 }
 paintCards();

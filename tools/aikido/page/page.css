@@ -217,6 +217,7 @@ html.vd-open{overflow:hidden}
 .vd-jump{gap:6px;margin:0 0 10px}.vd-jump button{background:#333;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
 .vd-jump .vd-iw{color:var(--or)}.vd-jump .vd-kai{color:var(--kai)}.vd-jump .vd-oth{color:var(--oth)}
 .vd-g{min-width:0}.vd-gh{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.vd-uh{margin:8px 0 2px;font-size:12px;color:var(--mute)}.vd-gh+.vd-uh{margin-top:2px}
 .vd-iw .vd-gh{color:var(--or)}.vd-kai .vd-gh{color:var(--kai)}.vd-oth .vd-gh{color:var(--oth)}
 .vd-g button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:6px;color:var(--ink);padding:5px 8px;font:inherit;font-size:13.5px;cursor:pointer;line-height:1.35}
 .vd-g button:hover{background:#333}.vd-g button.on{background:#383838}
@@ -531,6 +532,8 @@ main h3.tc-top+.tcard{padding-top:6px}
 .tc-n{grid-area:n;display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
 .tc-n b{color:#ececec;font-size:15px}.tc-n span{font-size:12px;color:var(--mute)}
 .tc-m{grid-area:m;display:flex;flex-wrap:wrap;gap:2px 7px;min-width:0;font-weight:700;font-size:16px;line-height:1.3}
+.tcard.tc-units{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n go" "m m" "s s"}.tc-us{grid-area:m;display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;align-items:baseline;min-width:0}.tc-u{display:contents}.tc-ul{color:var(--mute);font-size:13px;white-space:nowrap}.tc-us .tc-m{grid-area:auto}
+@media (max-width:899px){.tc-us{grid-template-columns:1fr;gap:0}.tc-ul{margin-top:4px}}
 .tc-m i{font-style:normal;min-width:.8em;text-align:center}.tcm-p,.tcm-v{font-size:24px;line-height:.8}.tcm-p{color:#5f5f5f}.tcm-v{color:#ececec}.tcm-w{color:#8fd694}.tcm-s{color:#f5c542}.tcm-x{color:#e57373}
 .tc-go{grid-area:go;justify-self:end;font:500 13px var(--font, inherit);font-family:inherit;background:#333;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:5px 14px;cursor:pointer;white-space:nowrap}
 .tc-go:hover{border-color:var(--or)}.tc-go:focus-visible{outline:2px solid var(--or);outline-offset:2px}

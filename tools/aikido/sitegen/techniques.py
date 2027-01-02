@@ -5,9 +5,10 @@ table goes. fill_techniques() runs once every other video on the page is final (
 its techniques and replaces the markers with the tables.
 """
 import html
+import json
 import re
 
-from .config import (PICKS, FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_NOTES,
+from .config import (PICKS, FORM_KEYS, HOWCAST, HOWTO_LIST, NOTES_TERMS, TECH_EXCLUDE, TECH_FIRST, TECH_INCLUDE, TECH_PLAYLIST, TECH_UNITS, TECH_NOTES,
                      TECHNIQUES, handle, load, norm_title, techs_matching)
 from .markers import TECH, wrap
 from .markup import NEW_TAB, attr, esc, ext_link, heading, slug, src_span, tab_open, video_span
@@ -148,6 +149,12 @@ def tech_note_fn(n, lp, summ, srcs):
     out.append("</details>")
     return "".join(out)
 
+def playlist(key):
+    """A technique that follows a YouTube playlist links it after its meaning."""
+    u = TECH_PLAYLIST.get(key)
+    return f' ({ext_link(u, "the playlist on YouTube")})' if u else ""
+
+
 def technique_shell():
     """The section, with a TECH marker per technique for its video table. Returns (html, nav entries)."""
     out = [tab_open("techniques", "Index", "Techniques",
@@ -163,7 +170,7 @@ def technique_shell():
             hid = f"tech-{t.key}"
             happy = f'<label class="happy"><input type="checkbox" data-techs="{t.key}"> happy with it</label>'
             out.append(heading(3, hid, tech_names(t.names), f' class="tk" data-techs="{t.key}"')
-                       + f'<p class="sub">{esc(t.english)}</p>{happy}{tech_note(t.key, t.names)}{wrap(TECH, t.key)}')
+                       + f'<p class="sub">{esc(t.english)}{playlist(t.key)}</p>{happy}{tech_note(t.key, t.names)}{wrap(TECH, t.key)}')
             nav.append((3, hid, ("html", tech_names(t.names, short=True)), "techniques"))
     out.append("</section>")
     return "".join(out), nav
@@ -205,10 +212,23 @@ def techs_for_video(vid, title, row):
     return (real if len(real) == 1 else []) + (forms if len(forms) == 1 else [])
 
 
-def video_table(f):
-    """A technique's videos in three columns: Iwama, Kai, other styles."""
-    cell = lambda vs, s: "".join(f"<div>{v}</div>" for v in vs) or f'<span class="none">No {s} video</span>'
-    return ('<div class="tw"><table class="t tech"><thead><tr><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Other styles</th></tr></thead><tbody><tr>'
+def unit_of(units, v):
+    """The index of the unit a video belongs to: of the units whose regex finds its title, the first in match order."""
+    a = re.search(r'class="yt"[^>]*>(.*?)</a>', v, re.S)
+    t = norm(html.unescape(re.sub(r"<[^>]+>", "", a.group(1)))) if a else ""
+    hits = [(p, i) for i, (_, rx, p) in enumerate(units) if rx.search(t)]
+    return min(hits)[1] if hits else len(units) - 1
+
+
+def video_table(f, units=None):
+    """A technique's videos in three columns: Iwama, Kai, other styles. With units, each column's entries are
+    (unit index, video) and each video's box says its unit (data-unit), the table lists them (data-units)."""
+    if units:
+        cell = lambda vs, s: "".join(f'<div data-unit="{i}">{v}</div>' for i, v in vs) or f'<span class="none">No {s} video</span>'
+    else:
+        cell = lambda vs, s: "".join(f"<div>{v}</div>" for v in vs) or f'<span class="none">No {s} video</span>'
+    du = f' data-units="{attr(json.dumps(units, ensure_ascii=False))}"' if units else ""
+    return (f'<div class="tw"><table class="t tech"{du}><thead><tr><th class="c-iw">Iwama</th><th class="c-kai">Kai</th><th>Other styles</th></tr></thead><tbody><tr>'
             f'<td class="c-iw" data-label="Iwama">{cell(f["iw"], "Iwama")}</td><td class="c-kai" data-label="Kai">{cell(f["kai"], "Kai")}</td>'
             f'<td data-label="Other styles">{cell(f["oth"], "other-style")}</td></tr></tbody></table></div>')
 
@@ -268,5 +288,9 @@ def fill_techniques(page):
                               next((n for k, n in lead.items() if k in v), len(lead)))
             f = {c: rl_before_avd(sorted(vs, key=rank)) for c, vs in f.items()}
             f["oth"] = f["oth"][:OTH_MAX]  # other styles: at most 10 per technique (Barrie, Dec 2026)
-            page = page.replace(wrap(TECH, t.key), video_table(f), 1)
+            units = TECH_UNITS.get(t.key)
+            if units:
+                # each video in its unit (the first whose regex finds its title), the units in their order
+                f = {c: sorted(((unit_of(units, v), v) for v in vs), key=lambda x: x[0]) for c, vs in f.items()}
+            page = page.replace(wrap(TECH, t.key), video_table(f, [u[0] for u in units] if units else None), 1)
     return page

@@ -94,6 +94,9 @@ for _t in _traw:
     for _v in _t.get("include", []):
         TECH_INCLUDE.setdefault(_v, []).append(_t["key"])
 TECH_EXCLUDE = {t["key"]: set(t.get("exclude", [])) for t in _traw}
+# units: a large technique's videos in short rows on its card and in the video window ([label, regex on the title])
+TECH_UNITS = {t["key"]: [(u[0], re.compile(u[1]), u[2] if len(u) > 2 else i) for i, u in enumerate(t["units"])] for t in _traw if t.get("units")}
+TECH_PLAYLIST = {t["key"]: t["playlist"] for t in _traw if t.get("playlist")}
 TECH_NOTES = load("technique_notes.json") if os.path.exists(os.path.join(DATA, "technique_notes.json")) else {}
 TECH_RX = [(t.key, re.compile(t.match)) for t in TECH.values()]
 

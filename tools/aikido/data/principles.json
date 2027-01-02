@@ -49,7 +49,9 @@
     "tai-no-henko",
     "kokyu-ho",
     "ikkyo",
+    "bokken-basics",
     "ken-suburi",
+    "happo-giri",
     "jo-suburi"
    ],
    "videos": [
@@ -208,7 +210,11 @@
     "ken-suburi",
     "kumitachi",
     "jo-suburi",
-    "jo-kata"
+    "roku-no-jo",
+    "jo-kata",
+    "13-jo-kata",
+    "13-jo-awase",
+    "ken-tai-jo"
    ],
    "videos": [
     [
@@ -387,6 +393,7 @@
     "tai-sabaki",
     "ukemi",
     "kokyu-ho",
+    "bokken-basics",
     "aiki-taiso"
    ],
    "videos": [
@@ -494,8 +501,11 @@
     "kote-gaeshi",
     "ushiro-kiri-otoshi",
     "ken-suburi",
+    "happo-giri",
     "jo-suburi",
+    "roku-no-jo",
     "jo-kata",
+    "13-jo-kata",
     "suwari-waza",
     "ushiro-waza"
    ],
@@ -628,7 +638,7 @@
     "tenchi-nage",
     "koshi-nage",
     "tenbinage",
-    "kubi-shime",
+    "bokken-basics",
     "ken-suburi",
     "aiki-taiso",
     "suwari-waza",
@@ -751,9 +761,13 @@
     "sumi-otoshi",
     "aiki-nage",
     "ude-kime-nage",
-    "jo-dori",
+    "ken-awase",
     "kumitachi",
-    "kumijo"
+    "kumijo",
+    "13-jo-awase",
+    "31-kumijo",
+    "ken-tai-jo",
+    "jo-dori"
    ],
    "videos": [
     [
@@ -922,6 +936,7 @@
     "irimi-nage",
     "kokyu-nage",
     "kaiten-nage",
+    "ken-awase",
     "kumijo",
     "ushiro-waza"
    ],
@@ -1031,13 +1046,17 @@
     "tenchi-nage",
     "koshi-nage",
     "aiki-otoshi",
-    "tachi-dori",
-    "jo-dori",
-    "tanto-dori",
+    "ken-awase",
     "kumitachi",
     "kumijo",
+    "13-jo-awase",
+    "31-kumijo",
+    "ken-tai-jo",
     "hanmi-handachi",
-    "buki-dori"
+    "buki-dori",
+    "tachi-dori",
+    "jo-dori",
+    "tanto-dori"
    ],
    "videos": [
     [
@@ -1318,12 +1337,15 @@
     "nikkyo",
     "gokyo",
     "rokkyo",
-    "tachi-dori",
-    "tanto-dori",
-    "kubi-shime",
+    "happo-giri",
+    "roku-no-jo",
     "jo-kata",
+    "13-jo-kata",
+    "31-kumijo",
     "ushiro-waza",
-    "jiyu-waza"
+    "jiyu-waza",
+    "tachi-dori",
+    "tanto-dori"
    ],
    "videos": [
     [
@@ -1396,9 +1418,9 @@
    "sub": "Calm response, not reaction",
    "statement": "Under pressure the mind stays calm and clear. Calm isn't something you make yourself do: it is what is left once the defensive reflex of reacting is dropped, so that what you do answers the whole situation rather than fear. Long training, of the body and within, is what replaces reaction with response.",
    "techniques": [
-    "tanto-dori",
     "ushiro-waza",
-    "jiyu-waza"
+    "jiyu-waza",
+    "tanto-dori"
    ],
    "videos": [],
    "sources": [
@@ -1538,10 +1560,10 @@
    "sub": "To protect, not to defeat",
    "statement": "The aim of the training is to settle an attack by joining with it and neutralising it, protecting yourself and, where possible, the attacker too, rather than defeating or harming them; using technique in a real confrontation is a last resort. That ideal isn't reached by avoiding conflict and hard training but by entering it directly and going through it, which needs martial and mental skill greater than the attacker's. In that sense aikido is a budo.",
    "techniques": [
-    "tachi-dori",
-    "tanto-dori",
     "kumitachi",
-    "buki-dori"
+    "buki-dori",
+    "tachi-dori",
+    "tanto-dori"
    ],
    "videos": [
     [

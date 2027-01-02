@@ -60,6 +60,35 @@ function since(k) {
   var t = (jget(TS) || {})[k];
   return t > 1e12 ? t : 0;
 }
+// Techniques split out of a larger one (Jan 2027: the weapons) start at the level the larger one had: once, while the
+// new one has no level and no time of its own, it takes the old one's value and time (so a newer level set anywhere
+// still wins in sync). Run at load and after each sync pull (30-sync.js).
+var SPLIT = {
+  'bokken-basics': 'ken-suburi',
+  'happo-giri': 'ken-suburi',
+  'ken-awase': 'kumitachi',
+  'roku-no-jo': 'jo-kata',
+  '13-jo-kata': 'jo-kata',
+  '13-jo-awase': 'kumijo',
+  '31-kumijo': 'kumijo',
+  'ken-tai-jo': 'kumijo'
+};
+function inherit() {
+  var ts = jget(TS) || {},
+    any = false;
+  Object.keys(SPLIT).forEach(function (k) {
+    var n = TK + k,
+      o = TK + SPLIT[k],
+      v = store.get(o);
+    if (store.get(n) !== null || ts[n] || !v || v === '0') return;
+    store.set(n, v);
+    if (ts[o]) ts[n] = ts[o];
+    any = true;
+  });
+  if (any) store.set(TS, JSON.stringify(ts));
+  return any;
+}
+inherit();
 // the diary: {k: key, v: level, p: previous level (both as logLv() reads them), t: ms, c: 0}; only ever added to
 // (entries with c: 1 are confirmations written by older versions; the history still reads them)
 function logAll() {

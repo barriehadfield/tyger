@@ -161,27 +161,98 @@ function techVids(key) {
   while (e && !e.classList.contains('tw') && !/^H[123]$/.test(e.tagName)) e = e.nextElementSibling;
   return e && e.classList.contains('tw') ? [].slice.call(e.querySelectorAll('.vid')) : [];
 }
-// a card's videos: the ones the stage table picks for it, then the technique's other videos in that style.
+// the numbers a line names: "ken suburi 1–3" 1, 2, 3; "jo suburi 8–14"; "kumitachi 2 and 3"; "1st suburi" 1
+function numsIn(t) {
+  var n = {};
+  t = t.replace(/(\d+)\s*(?:[\u2013-]|to)\s*(\d+)/g, function (_, a, b) {
+    for (var i = +a; i <= +b && i - a < 40; i++) n[i] = 1;
+    return ' ';
+  });
+  (t.match(/\d+/g) || []).forEach(function (x) {
+    n[+x] = 1;
+  });
+  return n;
+}
+// a technique's videos with units (28-techcards.js) for a line that names numbers: those in units covering them
+// first, the closest-fitting unit first ("kumitachi 2–3" puts kumitachi 2 and 3 before 1 to 5 together)
+function byUnits(key, vids, line, picks) {
+  var h = document.getElementById('tech-' + key),
+    tb = null;
+  for (var e = h && h.nextElementSibling; e && !/^H[123]$/.test(e.tagName); e = e.nextElementSibling)
+    if ((tb = e.querySelector && e.querySelector('table.tech[data-units]'))) break;
+  var want = numsIn(line || ''),
+    wk = Object.keys(want);
+  if (!tb || !wk.length) return vids;
+  // a unit's fit: how many numbers it and the line don't share (0 is exact); one naming no numbers is neutral,
+  // one naming only other numbers comes last
+  var score = JSON.parse(tb.dataset.units).map(function (u) {
+    var n = numsIn(u),
+      k = Object.keys(n);
+    if (!k.length) return 1e8;
+    var miss = k.filter(function (x) {
+      return !want[x];
+    }).length;
+    return miss === k.length
+      ? 1e9
+      : miss +
+          wk.filter(function (x) {
+            return !n[x];
+          }).length;
+  });
+  return vids
+    .map(function (v, i) {
+      var sc = v.closest('table.tech') ? score[unitOf(v)] : 0;
+      // the stage table's own picks stay first unless their unit is for other numbers
+      if (picks && picks[ytId(v.dataset.u)] && sc < 1e9) sc = -1;
+      return [sc, i, v];
+    })
+    .sort(function (a, b) {
+      return a[0] - b[0] || a[1] - b[1];
+    })
+    .map(function (x) {
+      return x[2];
+    });
+}
+// a card's videos: the ones the stage table picks for it, then the technique's other videos in that style
+// (for a technique with units, the ones for the numbers the card names first).
 // The first three show; the rest are a click away in the dialog.
 function fillCard(box) {
   var key = box.dataset.tech,
     c = box.dataset.c,
     pref = box.querySelector('.syl-pref'),
     seen = {},
-    list = [];
-  [].slice
-    .call(pref.querySelectorAll('.vid'))
-    .concat(
-      techVids(key).filter(function (v) {
-        return v.classList.contains('vid-' + c);
+    list = [],
+    mine = {};
+  var tv = techVids(key).filter(function (v) {
+    return v.classList.contains('vid-' + c);
+  });
+  tv.forEach(function (v) {
+    mine[ytId(v.dataset.u)] = v;
+  });
+  // the stage table's picks first, as the technique lists them (so they sort by unit too); a pick filed under
+  // another technique only (a cell covering two, "bokken suburi 4–7, kumitachi 1") is left to that one's card
+  var picks = [].slice.call(pref.querySelectorAll('.vid')).filter(function (v) {
+    var id = ytId(v.dataset.u);
+    return mine[id] || !document.querySelector('table.tech .vid[data-u*="' + id + '"]');
+  });
+  byUnits(
+    key,
+    picks
+      .map(function (v) {
+        return mine[ytId(v.dataset.u)] || v;
       })
-    )
-    .forEach(function (v) {
-      var id = ytId(v.dataset.u);
-      if (!id || seen[id]) return;
-      seen[id] = 1;
-      list.push(v);
-    });
+      .concat(tv),
+    (box.parentNode.querySelector('.syl-form') || {}).textContent,
+    picks.reduce(function (o, v) {
+      o[ytId(v.dataset.u)] = 1;
+      return o;
+    }, {})
+  ).forEach(function (v) {
+    var id = ytId(v.dataset.u);
+    if (!id || seen[id]) return;
+    seen[id] = 1;
+    list.push(v);
+  });
   pref.remove();
   box.dataset.ids = Object.keys(seen).join(' ');
   var shown = document.createElement('div');

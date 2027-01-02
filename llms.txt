@@ -40,20 +40,23 @@
 - [aiki otoshi](https://tyger.com/aikido/aiki-otoshi/): Aiki drop: sweeping the partner's legs away with your arms
 - [ushiro kiri otoshi / ushiro ate](https://tyger.com/aikido/ushiro-kiri-otoshi/): Rear cutting drop. The Kai syllabus calls it ushiro ate (rear pull down)
 - [ude kime nage](https://tyger.com/aikido/ude-kime-nage/): Arm-locking throw. Not on either syllabus
-- [ken suburi / bokken suburi](https://tyger.com/aikido/ken-suburi/): Sword cuts: the basic solo exercises with the wooden sword (bokken), seven in each syllabus
-- [kumitachi](https://tyger.com/aikido/kumitachi/): Paired sword: set forms (kata) for two partners with wooden swords
-- [jo suburi](https://tyger.com/aikido/jo-suburi/): Staff exercises: the solo movements with the jo, a wooden staff, starting from the stance (jo kamae) and the straight thrust (choku tsuki)
-- [31 jo kata / 13 jo kata / roku no jo](https://tyger.com/aikido/jo-kata/): Staff forms: set solo sequences with the jo. Iwama has the 31-count and 13-count kata and roku no jo, a six-movement form
-- [kumijo / ken tai jo](https://tyger.com/aikido/kumijo/): Paired staff: set forms for two partners with staffs (kumijo), and sword against staff (ken tai jo)
 - [aiki taiso](https://tyger.com/aikido/aiki-taiso/): Aiki exercises
 - [suwari waza](https://tyger.com/aikido/suwari-waza/): Seated techniques: both partners kneel
 - [hanmi handachi](https://tyger.com/aikido/hanmi-handachi/): Half-sitting, half-standing: you kneel while your partner attacks standing
 - [ushiro waza](https://tyger.com/aikido/ushiro-waza/): Techniques from behind: answering grabs from the rear, such as both wrists held from behind (ushiro ryote tori)
 - [jiyu waza / randori](https://tyger.com/aikido/jiyu-waza/): Free techniques: practice without a set attack or response. Later grades add more than one attacker
+- [bokken basics](https://tyger.com/aikido/bokken-basics/): Getting started with the wooden sword: finding the arc, the first and seventh suburi and centring the cut, Lewis Bernaldo de Quiros's five-video course, in order (the playlist on YouTube)
+- [happo giri](https://tyger.com/aikido/happo-giri/): Cutting in eight directions: a sword cut repeated while turning, to the front and back, four or eight directions
+- [migi and hidari awase / go no awase / shichi no awase](https://tyger.com/aikido/ken-awase/): Sword blending: short paired exercises with the wooden sword
+- [roku no jo / jo roku no kata](https://tyger.com/aikido/roku-no-jo/): The six-count kata: a short solo form with the staff (the TAE syllabus calls it jo roku no kata)
+- [31 jo kata / 31 jo no kata](https://tyger.com/aikido/jo-kata/): The 31-count kata: the long solo form with the staff (31 jo no kata)
+- [13 jo kata / 13 jo no kata](https://tyger.com/aikido/13-jo-kata/): The 13-count kata: a solo form with the staff (13 jo no kata)
+- [13 kata no awase](https://tyger.com/aikido/13-jo-awase/): The 13 jo kata with a partner
+- [31 kumijo](https://tyger.com/aikido/31-kumijo/): Paired staff: the 31 kumijo, built on the 31 jo kata, practised in sections and then joined
+- [ken tai jo / kentai jo](https://tyger.com/aikido/ken-tai-jo/): Sword against staff: paired forms, one partner with a wooden sword, one with a staff
 - [tachi dori / bokken dori / tachi tori](https://tyger.com/aikido/tachi-dori/): Sword taking (Kai bokken dori, wooden-sword taking): taking the sword from an attacker
 - [jo dori / jo tori](https://tyger.com/aikido/jo-dori/): Staff taking: disarming an attacker's staff. The TIA syllabus lists it apart from jo nage, throwing with the staff
 - [tanken dori / tanto dori / tanto tori](https://tyger.com/aikido/tanto-dori/): Short-sword taking, or knife taking: taking the knife from an attacker
-- [kubi shime](https://tyger.com/aikido/kubi-shime/): Neck choke. Not on either syllabus
 
 ## Optional
 

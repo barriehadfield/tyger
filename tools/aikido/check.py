@@ -53,7 +53,7 @@ def page_checks(h):
     if "vid-unk" in h or 'class="lbl unk"' in h:
         errs.append("videos with no Iwama/Kai/Aikido tag")
     techs = re.findall(r'<h3 id="tech-([\w-]+)"', h)
-    tables = h.count('<table class="t tech">')
+    tables = len(re.findall(r'<table class="t tech"[ >]', h))
     if len(techs) != tables:
         errs.append(f"{len(techs)} techniques but {tables} technique video tables")
     wl = re.search(r'<dialog id="welcome".*?</dialog>', h, re.S)

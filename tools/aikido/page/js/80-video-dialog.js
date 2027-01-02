@@ -49,6 +49,8 @@
       lab: ((s.querySelector('.src') || {}).dataset || {}).l || '',
       dur: (s.querySelector('.dur') || {}).textContent || '',
       c: /vid-iw/.test(s.className) ? 'iw' : /vid-kai/.test(s.className) ? 'kai' : 'oth',
+      // its unit on its technique's table (data-unit), -1 if none
+      un: s.closest('[data-unit]') ? +s.closest('[data-unit]').dataset.unit : -1,
       // a seminar class: its seminar's name, shown before the title in the dialog's heading
       sem: s.closest('.sem') ? s.closest('.sem').querySelector('.sem-h').textContent : ''
     };
@@ -589,7 +591,18 @@
         n.textContent = 'No ' + (g[0] === 'oth' ? 'other-style' : g[1]) + ' video';
         d.appendChild(n);
       }
+      var tb = c.kind === 'tech' && c.vids[0] && c.vids[0].closest('table.tech'),
+        units = tb && tb.dataset.units ? JSON.parse(tb.dataset.units) : null,
+        un = null;
       groups[g[0]].forEach(function (it) {
+        // a large technique's videos come in units: a small heading where each starts
+        if (units && it.un >= 0 && it.un !== un) {
+          un = it.un;
+          var uh = document.createElement('p');
+          uh.className = 'vd-uh';
+          uh.textContent = units[un];
+          d.appendChild(uh);
+        }
         var bt = document.createElement('button');
         bt.type = 'button';
         bt.dataset.u = it.u;
