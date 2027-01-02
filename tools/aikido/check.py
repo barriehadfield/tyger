@@ -158,9 +158,15 @@ def site_checks():
         if (f'<link rel="canonical" href="https://tyger.com/aikido/{k}/">' not in h or h.count("<h1") != 1
                 or "noindex" in h or "<title>" not in h or 'name="description"' not in h):
             errs.append(f"aikido/{k}/index.html: canonical, title, description, one h1 or noindex wrong")
+        for sub in set(re.findall(r'href="https://tyger\.com/aikido/([\w-]+)/"', h)):  # links between the static pages
+            if not os.path.exists(os.path.join(config.REPO, "aikido", sub, "index.html")):
+                errs.append(f"aikido/{k}/: link to /aikido/{sub}/, which doesn't exist")
         for href in re.findall(r'href="(https://tyger\.com/aikido/#[^"]+)"', h):
             if href.split("#")[1] and f'id="{href.split("#")[1]}"' not in full:
                 errs.append(f"aikido/{k}/: link {href} lands nowhere")
+    for k in ("about", "principles", "techniques", "attacks", "syllabus", "channels"):  # the information pages (seo.STATIC)
+        if k not in pages:
+            errs.append(f"sitemap is missing /aikido/{k}/")
     if not os.path.exists(os.path.join(config.REPO, "aikido", "videos.json")):
         errs.append("aikido/videos.json is missing")
     return errs

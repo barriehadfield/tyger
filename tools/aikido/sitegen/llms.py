@@ -109,10 +109,13 @@ def full_md(page):
 
 def llms_txt(pages):
     today = datetime.date.today().isoformat()
-    info = {"about", "techniques", "channels"}
+    info = {"about", "principles", "techniques", "attacks", "syllabus", "channels"}
     tech = "\n".join(f"- [{n}]({URL}{k}/)" + (f": {m}" if m else "") for k, n, m in pages if k not in info)
     return LLMS + f"""- [About the library]({URL}about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
+- [Principles]({URL}principles/): the principles behind the techniques (kihon, riai, grounding, awase, musubi, kuzushi, zanshin and more), each with its sources and videos.
 - [All techniques]({URL}techniques/): every technique with its meaning and number of videos.
+- [By attack]({URL}attacks/): the techniques each syllabus names from each attack, with grades.
+- [Syllabus]({URL}syllabus/): what each kyu grade asks for in the TAE (Iwama) and Takemusu Aikido Kai syllabuses.
 - [Video channels]({URL}channels/): every YouTube channel, who runs it, its lineage and style.
 
 ## Techniques

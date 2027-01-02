@@ -7,7 +7,10 @@
 - [Takemusu video library](https://tyger.com/aikido/): around 1,000 YouTube videos from teachers and dojos, sorted by technique and by grade for the Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai syllabuses, with notes on each technique and their sources.
 - [The library as Markdown](https://tyger.com/aikido/llms-full.txt): every technique with its names, meaning, notes, sources and videos by style and channel.
 - [About the library](https://tyger.com/aikido/about/): what it is, the two syllabuses, how videos are tagged and chosen, how notes are sourced.
+- [Principles](https://tyger.com/aikido/principles/): the principles behind the techniques (kihon, riai, grounding, awase, musubi, kuzushi, zanshin and more), each with its sources and videos.
 - [All techniques](https://tyger.com/aikido/techniques/): every technique with its meaning and number of videos.
+- [By attack](https://tyger.com/aikido/attacks/): the techniques each syllabus names from each attack, with grades.
+- [Syllabus](https://tyger.com/aikido/syllabus/): what each kyu grade asks for in the TAE (Iwama) and Takemusu Aikido Kai syllabuses.
 - [Video channels](https://tyger.com/aikido/channels/): every YouTube channel, who runs it, its lineage and style.
 
 ## Techniques

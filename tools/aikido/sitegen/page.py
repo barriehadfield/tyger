@@ -208,7 +208,7 @@ def build(path_xml, grades_xml, ref_xml, out):
 <nav class="side">{nav_html(nav)}</nav>
 <main>
 {''.join(main)}
-<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it. The site’s own text and data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, crediting the Takemusu video library; videos and linked sources belong to their owners.<br><a href="about/">About the library</a> · <a href="techniques/">All techniques</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
+<footer>Built {today}. Videos are linked, not copied, and stay with their owners. Every video is tagged <span class="lbl iw">Iwama</span>, <span class="lbl kai">Kai</span> or <span class="lbl oth">Aikido</span> (other styles). Free, for anyone’s benefit: please share it. The site’s own text and data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, crediting the Takemusu video library; videos and linked sources belong to their owners.<br><a href="about/">About the library</a> · <a href="principles/">Principles</a> · <a href="techniques/">All techniques</a> · <a href="attacks/">By attack</a> · <a href="syllabus/">Syllabus</a> · <a href="channels/">Video channels</a><br>Technique pages: {tech_pages()}</footer>
 </main>
 </div>
 {syllabus_section(b.parts)}

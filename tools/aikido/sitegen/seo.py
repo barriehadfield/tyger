@@ -35,6 +35,7 @@ nav.crumb{font-size:14px;color:var(--mute);margin-top:10px}nav.crumb a{color:var
 .chan-h{display:block;font-weight:600}.chan-tn{display:block}.chan-tc{white-space:nowrap;color:var(--mute)}
 @media (max-width:640px){.chan-tab,.chan-tab tbody,.chan-tab tr,.chan-tab td,.chan-tab th{display:block;width:auto}.chan-tab thead{display:none}
 .chan-tab td{border:0;padding:2px 0}.chan-tab tr{border-bottom:1px solid var(--line);padding:8px 0}}
+.aicon{width:22px;height:22px;vertical-align:-5px;margin-right:6px}.aicon.sm{width:17px;height:17px;vertical-align:-3px;margin-right:4px}.chips a{display:inline-block;margin:0 10px 6px 0}.chips a span:last-child{color:var(--mute)}.chips a span:last-child::before{content:"· "}.niw{color:var(--or)}.nkai{color:var(--kai)}.noth{color:var(--oth)}.sub{color:var(--mute);margin:0 0 8px}th.c-iw{color:var(--or)}th.c-kai{color:var(--kai)}.vid{display:block}.pr h3{margin:26px 0 2px;font-size:18px}.pr ol{font-size:14px;color:var(--mute)}.pr .h{font-weight:600;margin:10px 0 2px}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:13px}"""
 
 
@@ -73,8 +74,9 @@ def cut(s, n):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
-NAV = (f'<nav class="crumb"><a href="{URL}about/">About the library</a> · <a href="{URL}techniques/">All techniques</a> · '
-       f'<a href="{URL}channels/">Video channels</a></nav>')
+STATIC = [("about", "About the library"), ("principles", "Principles"), ("techniques", "All techniques"),
+          ("attacks", "By attack"), ("syllabus", "Syllabus"), ("channels", "Video channels")]
+NAV = '<nav class="crumb">' + " · ".join(f'<a href="{URL}{k}/">{n}</a>' for k, n in STATIC) + "</nav>"
 
 
 def shell(url, title, desc, h1, body, crumbs, og_type="website"):
@@ -221,6 +223,102 @@ def channels_page(page):
 
 
 TAG = {"iw": "Iwama", "kai": "Kai", "oth": "Aikido"}
+
+
+def principles_page():
+    """Every principle (principles.json) with its statement, techniques, videos and sources, grouped by theme."""
+    from .config import handle, lab_cat
+    from .principles import PRINCIPLES, TECH_BY_KEY
+    body = [f'<p class="mean">The ideas behind every technique in Takemusu aikido, in plain words. Each comes with the '
+            f'techniques it shows in, videos, and its sources: Traditional Aikido Europe, Morihiro Saito and Hitohiro Saito '
+            f'for Iwama, and the Takemusu Aikido Kai clubs for Kai.</p>'
+            f'<p><a class="go" href="{URL}#principles">Open the principles in the library ›</a></p><div class="pr">']
+    for th in PRINCIPLES["themes"]:
+        body.append(f"<h2>{esc(th['name'])}</h2>")
+        for k in th["keys"]:
+            p = PR[k]
+            body.append(f'<h3 id="pr-{k}">{esc(p["name"])}</h3><p class="sub">{esc(p["sub"])}</p>')
+            if p.get("style"):
+                body.append(f'<p class="n"><span class="lbl {p["style"]}">{TAG[p["style"]]}</span> This principle comes from {TAG[p["style"]]} sources.</p>')
+            body.append(f"<p>{esc(p['statement'])}</p>")
+            techs = [TECH_BY_KEY[t] for t in p.get("techniques", []) if t in TECH_BY_KEY and t in INDEXED]
+            if techs:
+                body.append('<p class="h">Techniques</p><p>' + " · ".join(
+                    f'<a href="{URL}{t.key}/">{esc(" / ".join(n for n, _ in t.names))}</a>' for t in techs) + "</p>")
+            if p.get("videos"):
+                body.append('<p class="h">Watch</p><ul>')
+                for v in p["videos"]:
+                    vid, lab, title = v[:3]
+                    u = f"https://www.youtube.com/watch?v={vid}" + (f"&t={v[3]}s" if len(v) > 3 and v[3] else "")
+                    body.append(f'<li><a href="{esc(u)}" {NEW_TAB}>{esc(title)}</a> {video_meta(lab_cat(lab), title, handle(lab))}</li>')
+                body.append("</ul>")
+            if p.get("sources"):
+                body.append(f'<details><summary>Sources ({len(p["sources"])})</summary><ol>' + "".join(
+                    f'<li><span class="lbl {x["style"]}">{TAG[x["style"]]}</span> {esc(x["text"])} '
+                    f'<a href="{esc(x["url"])}" {NEW_TAB}>Source</a></li>' for x in p["sources"]) + "</ol></details>")
+    body.append("</div>")
+    n = len(PR)
+    return shell(f"{URL}principles/", f"Takemusu aikido principles: kihon, awase, musubi, zanshin | {BRAND}",
+                 cut(f"The {n} principles behind Takemusu (Iwama) aikido, from kihon and riai to awase, musubi, kuzushi "
+                     "and zanshin: each with sources, techniques and videos.", 155),
+                 "Principles of Takemusu aikido", "\n".join(body), [("Principles", f"{URL}principles/")])
+
+
+def tech_links(h):
+    """A technique named in a library section opens the video window there; here it links to its own page."""
+    h = re.sub(r'<a ([^>]*?)data-tech="([\w-]+)"([^>]*?)href="[^"]*"', lambda m: f'<a {m.group(1)}href="{URL}{m.group(2)}/"{m.group(3)}', h)
+    return re.sub(r'href="#tech-([\w-]+)"', lambda m: f'href="{URL}{m.group(1)}/"', h)
+
+
+def attacks_page(page):
+    body = section(page, "attacks")
+    body = tech_links(body.replace(f'href="{URL}#attack', 'href="#attack'))
+    return shell(f"{URL}attacks/", f"Aikido techniques by attack: strikes, grabs, weapons | {BRAND}",
+                 "Aikido techniques by attack in the TAE (Iwama) and Takemusu Aikido Kai syllabuses: shomen uchi, yokomen "
+                 "uchi, tsuki, katate dori, kata dori and more.", "Aikido techniques by attack",
+                 f'<p><a class="go" href="{URL}#attacks">Open the index in the library ›</a></p>' + body,
+                 [("By attack", f"{URL}attacks/")])
+
+
+def syllabus_page():
+    """The grade checklists of both syllabuses (doc.SYL, from grades.xml), each item linked to its technique's page."""
+    from . import doc
+    tae = "https://traditionalaikido.eu/onewebmedia/TAE%20Syllabus%202025_final_en.docx.pdf"
+
+    def item(li):
+        keys = [k for k in (re.search(r'data-techs="([^"]*)"', li) or re.search("()", "")).group(1).split() if k in INDEXED]
+        h = re.sub(r"</?(label|input)[^>]*>", "", li)
+        h = re.sub(r'<a class="term"[^>]*>(.*?)</a>', r"\1", h)
+        h = re.sub(r"^<li[^>]*>\s*(<span>)?|(</span>)?\s*</li>$", "", h.strip()).strip()
+        if len(keys) == 1 and "<a " not in h:
+            h = f'<a href="{URL}{keys[0]}/">{h}</a>'
+        elif keys:
+            h += ' <span class="n">(' + ", ".join(f'<a href="{URL}{k}/">{esc(k.replace("-", " "))}</a>' for k in keys) + ")</span>"
+        return f"<li>{local_links(h)}</li>"
+
+    body = [f'<p class="mean">What each grade asks for, 6th to 1st kyu in the TAE (Iwama) syllabus and 7th to 1st kyu in the '
+            f'Takemusu Aikido Kai syllabus, with a page of videos for every technique.</p>'
+            f'<p><a class="go" href="{URL}#syllabus">Open the Syllabus tab in the library ›</a></p>'
+            f'<ul><li><b>Iwama</b>: the <a href="{tae}" {NEW_TAB}>TAE Grading Syllabus, December 2025</a>, from Traditional Aikido Europe.</li>'
+            f'<li><b>Kai</b>: the Takemusu Aikido Kai Norwich grading syllabus, available on request from the club.</li></ul>'
+            '<h2>Grade map</h2><p class="n">The library pairs the grades in stages; the pairing is the library’s own, not official.</p>'
+            '<div class="tw"><table><thead><tr><th>Stage</th><th class="c-iw">Iwama</th><th class="c-kai">Kai</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{esc(r["n"])}</td><td>{esc(r["iw"])}</td><td>{esc(r["kai"])}</td></tr>' for r in doc.STAGES)
+            + "</tbody></table></div>"]
+    names = {"grades-iwama-tae-grading-syllabus": ("iw", "Iwama: TAE Grading Syllabus"),
+             "grades-kai-norwich-club-syllabus": ("kai", "Kai: Takemusu Aikido Kai syllabus")}
+    for sid in ("grades-iwama-tae-grading-syllabus", "grades-kai-norwich-club-syllabus"):
+        st, title = names[sid]
+        body.append(f'<h2 class="{st}">{title}</h2>')
+        for grade, lis in doc.SYL.get(sid, []):
+            body.append(f"<h3>{esc(grade)}</h3><ul>" + "".join(item(li) for li in lis) + "</ul>")
+        for grade, h in doc.SYL_REF.get(sid, []):
+            h = re.sub(r'<a class="term"[^>]*>(.*?)</a>', r"\1", h)
+            body.append(f"<h3>{esc(grade)}</h3>" + local_links(re.sub(r"</?div[^>]*>", "", f"<p>{h}</p>")))
+    return shell(f"{URL}syllabus/", f"Aikido grading syllabus, kyu grades: TAE (Iwama) and Kai | {BRAND}",
+                 "What each aikido kyu grade asks for in the TAE (Iwama) and Takemusu Aikido Kai syllabuses, 7th to 1st kyu, "
+                 "with videos for every technique.", "Aikido grading syllabuses: Iwama and Kai", "\n".join(body),
+                 [("Syllabus", f"{URL}syllabus/")])
 
 
 def video_meta(st, title, handle):
@@ -415,13 +513,13 @@ def write(out_html):
                                      "techniques": [], "pages": []}
                 e["techniques"].append(names)
                 e["pages"].append(f"{URL}{key}/")
-    for name, html_ in (("about", about_page(page, techs, keys)), ("techniques", techniques_page(techs, keys)),
-                        ("channels", channels_page(page))):
+    made = {"about": about_page(page, techs, keys), "principles": principles_page(), "techniques": techniques_page(techs, keys),
+            "attacks": attacks_page(page), "syllabus": syllabus_page(), "channels": channels_page(page)}
+    for name, html_ in made.items():
         os.makedirs(os.path.join(root, name), exist_ok=True)
         with open(os.path.join(root, name, "index.html"), "w", encoding="utf-8") as f:
             f.write(lastmod.stamp(name, html_))
-    written = [("about", "About the library", ""), ("techniques", "All techniques", ""),
-               ("channels", "Video channels", "")] + written
+    written = [(k, n, "") for k, n in STATIC] + written
     with open(os.path.join(root, "videos.json"), "w", encoding="utf-8") as f:
         json.dump({"about": f"Videos filed under techniques in the {BRAND} ({URL}), with title, channel, style "
                             "(Iwama, Kai or Aikido for other lines), the teacher where the video's own title names them, "
