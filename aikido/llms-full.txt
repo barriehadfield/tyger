@@ -1142,7 +1142,15 @@ Page: https://tyger.com/aikido/happo-giri/
 
 Cutting in eight directions: a sword cut repeated while turning, to the front and back, four or eight directions
 
-A cut repeated while turning: to the front and back (zengo giri), in four directions (shiho giri) or in eight (happo giri).
+Happo giri is a cut made from ken kamae in eight directions, the four main and four in-between points of the compass; shiho giri cuts in four. [1] [2]
+
+Key points:
+- Jason Wotherspoon (Takemusu Aiki Association) counts five forms: a basic form, in an old and a new version, and three variations, two of which follow the cut with a thrust, as in the 6th and 7th suburi. [1]
+- He writes that happo giri and shiho giri teach turning in every direction quickly and powerfully while keeping balance and form, which matters when facing several attackers. [2]
+- The variations step differently in the same directions, for example by adding movements from the suburi. [2]
+
+[1]: Aiki-ken: an organisational overview (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/aiki-ken-curriculum/>
+[2]: A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/organisation-of-aikido-weapons/>
 
 Videos, Iwama:
 - [zengo giri, shiho giri, happo giri, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=vs157f6dlXs) (@TakemusuAikidoNL)
@@ -1174,13 +1182,23 @@ Page: https://tyger.com/aikido/ken-awase/
 
 Sword blending: short paired exercises with the wooden sword
 
-Short paired exercises with the wooden sword, where one partner's cut is met and joined by the other's.
+Ken awase are short paired exercises with the wooden sword, one or two steps long: the level of weapons practice between the solo suburi and kata and the long forms, kumitachi and kumijo. [3] Lewis Bernaldo de Quiros writes that the ken suburi are taken mainly from this awase work. [4]
 
 Key points:
-- Morihiro Saito said the feeling of blending (awase) is the same in taijutsu, jo and ken. [1] [2]
+- Migi and hidari awase train you to join the intention, rhythm and movement of an attack, so that you are one with it; combat application comes later, in the kumitachi and their variations. [1]
+- Migi awase is fundamental to the system, in the spirit of “two swords one cut”: to be with the cut, you attend to the intention it comes from rather than to the cut itself. [1]
+- In go no awase both the attack and the replies are yokomen uchi, and every cut finishes on the attacker's (uchitachi's) centre line; the hip work, not the way the sword is raised, gives the cut its diagonal. [1] [2]
+- In shichi no awase the first parry is a block that sticks to uchitachi's sword and presses it down, and uchitachi goes on into a thrust, as in the 7th suburi. It is learned in three levels: three movements, then two, then one. [2]
+- Saito told Lewis Bernaldo de Quiros that most of their training with O-Sensei in Iwama was this simple one- and two-step awase, and only rarely the longer forms such as the kumitachi. [3] [4]
+- Morihiro Saito put the suburi and awase before kumitachi, and said: “In Aikido, everything starts with awase: taijutsu, jo, and ken.” [5]
+- Jason Wotherspoon (Takemusu Aiki Association) counts seven sword blending patterns, each with several variations. [6]
 
-[1]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
-[2]: Interview with Morihiro Saito (1991) (Aikido Journal) <https://aikidojournal.com/2002/08/26/interview-with-morihiro-saito-1991/>
+[1]: Questions & Answers with Lewis Bernaldo de Quiros, TAE Newsletter 1 (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Newsletter%20Edition%201%20PDF.pdf>
+[2]: Questions and Answers, Lewis Bernaldo de Quiros, TAE Journal 15 (2026) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE%20Journal%2015.pdf>
+[3]: Bukiwaza and its place in Aikido (Lewis Bernaldo de Quiros), TAE Journal 10 (2023) (Traditional Aikido Europe) <https://designrr.s3.amazonaws.com/takemusuaikidoonline_at_gmail.com_139183/takemusuaikidoonlinegmailcom_TAE-Journal-101702635235.pdf>
+[4]: Questions and Answers, Lewis Bernaldo de Quiros, TAE Journal 14 (2025) (Traditional Aikido Europe) <https://traditionalaikido.eu/onewebmedia/TAE_Journal_14.pdf>
+[5]: Interview with Morihiro Saito, Part 1 (1987) (Aikido Journal) <https://aikidojournal.com/2003/02/28/interview-with-morihiro-saito-part-1-1987/>
+[6]: Aiki-ken: an organisational overview (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/aiki-ken-curriculum/>
 
 Videos, Iwama:
 - [go and shichi no awase explained](https://www.youtube.com/watch?v=COqD2dkyhcc) (@TraditionalAikidoEurope)
