@@ -19,11 +19,17 @@ def video_of(vid, lab, title, t=0):
     return video_span(cat, u, ext_link(u, esc(title), "yt"), CATS[cat], after=src_span(lab, handle(lab)), attrs=' data-sem="principle"')
 
 
+def style_lbl(p):
+    """A principle stated in one style's sources only (style: kai) says so on its card and in its panel."""
+    st = p.get("style")
+    return f' <span class="lbl {st} pr-only" title="Stated in {CATS[st]} sources">{CATS[st]}</span>' if st else ""
+
+
 def detail(key, p):
     """The principle's full entry, hidden on the page; the reading panel shows a copy."""
     srcs = p["sources"]
     out = [f'<div class="prx" data-pr="{key}" hidden>',
-           f'<p class="pr-st">{esc(p["statement"])}{fn_group(range(1, len(srcs) + 1), srcs) if srcs else ""}</p>']
+           (f'<p class="pr-only-l">{style_lbl(p).strip()} This principle comes from {CATS[p["style"]]} sources.</p>' if p.get("style") else "") + f'<p class="pr-st">{esc(p["statement"])}{fn_group(range(1, len(srcs) + 1), srcs) if srcs else ""}</p>']
     techs = [TECH_BY_KEY[k] for k in p.get("techniques", []) if k in TECH_BY_KEY]
     if techs:
         out.append('<p class="pr-h">Techniques that exemplify it</p><div class="chips">' + "".join(
@@ -46,13 +52,9 @@ def principles_section():
         nav.append((2, tid, th["name"], "techniques"))
         for key in th["keys"]:
             p = PR[key]
-            n_t = len([k for k in p.get("techniques", []) if k in TECH_BY_KEY])
-            n_v = len(p.get("videos", []))
-            meta = " · ".join(x for x in [f"{n_t} technique{'s' if n_t != 1 else ''}" if n_t else "",
-                                           f"{n_v} video{'s' if n_v != 1 else ''}" if n_v else ""] if x)
             out.append(f'<div class="pcard" id="pr-{key}"><button type="button" class="pc-b" data-pr="{key}" aria-haspopup="dialog">'
                        f'<b class="pc-n">{esc(p["name"])}</b><span class="pc-m">{esc(p["sub"])}</span>'
-                       + (f'<span class="pc-x">{meta}</span>' if meta else "") + "</button>" + detail(key, p) + "</div>")
+                       + "</button>" + detail(key, p) + "</div>")
         out.append("</div>")
     out.append("</section>")
     return "".join(out), nav

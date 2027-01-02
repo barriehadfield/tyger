@@ -1,7 +1,7 @@
 {
  "about": "Videos filed under techniques in the Takemusu video library (https://tyger.com/aikido/), with title, channel, style (Iwama, Kai or Aikido for other lines), the teacher where the video's own title names them, and the techniques and pages each is filed under. The videos belong to their owners.",
  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for this data; credit the Takemusu video library, https://tyger.com/aikido/",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "videos": [
   {
    "id": "lbgtIH7ZhTs",
@@ -1056,23 +1056,6 @@
    ]
   },
   {
-   "id": "llR8Na5uecQ",
-   "title": "how to move on the knees",
-   "youtube_title": "How to: Move on the knees (shikko) -  膝行 - Aikido Virtual Dojo",
-   "url": "https://www.youtube.com/watch?v=llR8Na5uecQ",
-   "channel": "Aikido Virtual Dojo",
-   "channel_handle": "@AikidoVirtualDojo",
-   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
-   "style": "Iwama",
-   "techniques": [
-    "seiza / shikko"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/shikko/"
-   ]
-  },
-  {
    "id": "xIFFFSfYF14",
    "title": "shikko (knee walking)",
    "url": "https://www.youtube.com/watch?v=xIFFFSfYF14",
@@ -1096,6 +1079,23 @@
    "channel_handle": "@usdc.rokasleo",
    "channel_url": "https://www.youtube.com/@usdc.rokasleo",
    "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
+   "style": "Iwama",
+   "techniques": [
+    "seiza / shikko"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/shikko/"
+   ]
+  },
+  {
+   "id": "llR8Na5uecQ",
+   "title": "how to move on the knees",
+   "youtube_title": "How to: Move on the knees (shikko) -  膝行 - Aikido Virtual Dojo",
+   "url": "https://www.youtube.com/watch?v=llR8Na5uecQ",
+   "channel": "Aikido Virtual Dojo",
+   "channel_handle": "@AikidoVirtualDojo",
+   "channel_url": "https://www.youtube.com/@AikidoVirtualDojo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-avd",
    "style": "Iwama",
    "techniques": [
     "seiza / shikko"
@@ -1177,6 +1177,22 @@
    ]
   },
   {
+   "id": "eue9IptiGms",
+   "title": "kokyu ho, technique and philosophy",
+   "url": "https://www.youtube.com/watch?v=eue9IptiGms",
+   "channel": "Aikido Šiauliai (Rokas Leonavičius)",
+   "channel_handle": "@usdc.rokasleo",
+   "channel_url": "https://www.youtube.com/@usdc.rokasleo",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
+   "style": "Iwama",
+   "techniques": [
+    "kokyu ho"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/kokyu-ho/"
+   ]
+  },
+  {
    "id": "4YzDVWWrTYs",
    "title": "suwari waza ryote dori kokyu ho",
    "youtube_title": "Suwariwaza ryote-dori kokyu ho - 座技両手取り呼吸法",
@@ -1193,22 +1209,6 @@
    "pages": [
     "https://tyger.com/aikido/kokyu-ho/",
     "https://tyger.com/aikido/suwari-waza/"
-   ]
-  },
-  {
-   "id": "eue9IptiGms",
-   "title": "kokyu ho, technique and philosophy",
-   "url": "https://www.youtube.com/watch?v=eue9IptiGms",
-   "channel": "Aikido Šiauliai (Rokas Leonavičius)",
-   "channel_handle": "@usdc.rokasleo",
-   "channel_url": "https://www.youtube.com/@usdc.rokasleo",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-rl",
-   "style": "Iwama",
-   "techniques": [
-    "kokyu ho"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/kokyu-ho/"
    ]
   },
   {
@@ -7082,6 +7082,42 @@
    ]
   },
   {
+   "id": "jcjvjPuGF1I",
+   "title": "bokken basics and ken suburi 1, Lewis Bernaldo de Quiros",
+   "youtube_title": "Bokken Not Shinken - Basics & 1st Suburi🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢 - Lewis Bernaldo de Quiros",
+   "length": "6:05",
+   "url": "https://www.youtube.com/watch?v=jcjvjPuGF1I",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
+   "id": "ToI5ZwhjUNw",
+   "title": "ken suburi 2 and 3, Lewis Bernaldo de Quiros",
+   "url": "https://www.youtube.com/watch?v=ToI5ZwhjUNw",
+   "channel": "Takemusu Aikido Online Dojo",
+   "channel_handle": "@TAKEMUSUAIKIDO",
+   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
+   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
+   "style": "Iwama",
+   "teacher": "Lewis Bernaldo de Quiros",
+   "techniques": [
+    "ken suburi / bokken suburi"
+   ],
+   "pages": [
+    "https://tyger.com/aikido/ken-suburi/"
+   ]
+  },
+  {
    "id": "5yAA5oKVQgY",
    "title": "ken suburi 1–3, instruction",
    "youtube_title": "aikido instruction; ken suburi 1,2 and 3",
@@ -7278,23 +7314,6 @@
    "title": "bokken suburi 1–7, full video, Lewis Bernaldo de Quiros",
    "youtube_title": "Lewis Bokken Suburi Full Video🔥 𝗧𝗔𝗞𝗘𝗠𝗨𝗦𝗨 𝗔𝗜𝗞𝗜𝗗𝗢 𝗢𝗡𝗟𝗜𝗡𝗘 𝗗𝗢𝗝𝗢",
    "url": "https://www.youtube.com/watch?v=aV0shvq8HnM",
-   "channel": "Takemusu Aikido Online Dojo",
-   "channel_handle": "@TAKEMUSUAIKIDO",
-   "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",
-   "channel_card": "https://tyger.com/aikido/channels/#chan-taod",
-   "style": "Iwama",
-   "teacher": "Lewis Bernaldo de Quiros",
-   "techniques": [
-    "ken suburi / bokken suburi"
-   ],
-   "pages": [
-    "https://tyger.com/aikido/ken-suburi/"
-   ]
-  },
-  {
-   "id": "ToI5ZwhjUNw",
-   "title": "ken suburi 2 and 3, Lewis Bernaldo de Quiros",
-   "url": "https://www.youtube.com/watch?v=ToI5ZwhjUNw",
    "channel": "Takemusu Aikido Online Dojo",
    "channel_handle": "@TAKEMUSUAIKIDO",
    "channel_url": "https://www.youtube.com/@TAKEMUSUAIKIDO",

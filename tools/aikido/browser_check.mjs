@@ -896,6 +896,10 @@ async function checkPrinciples(b) {
         const ok = await pg.evaluate((k) => { const d = document.getElementById('prd'); return d.open && d.dataset.pr === k; }, tag);
         if (!ok) fail(`principles: the ${tag} label didn't open its principle`);
       }
+      // an address of a principle merged into another (#pr-hanmi) opens the one that took it in
+      await pg.goto(url + '#pr-hanmi'); await pg.reload(); await pg.waitForTimeout(600);
+      const mv = await pg.evaluate(() => { const d = document.getElementById('prd'); return d.open && d.dataset.pr === 'tai-sabaki' && location.hash === '#pr-tai-sabaki'; });
+      if (!mv) fail("principles: #pr-hanmi didn't open Tai sabaki and hanmi");
     }
     const sw = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (sw > 0) fail(`principles ${w}: page scrolls sideways by ${sw}px`);
@@ -933,12 +937,12 @@ async function checkLayers(b) {
   want('Back to the panel', await at(), { top: 'prd', vd: false, pr: true });
   await pg.keyboard.press('Escape'); await wait();
   want('panel closed by Esc', await at(), { top: '', vd: false, pr: false });
-  // from the video window: tai sabaki, its notes' Hanmi label, a Watch video, then back down the stack
+  // from the video window: tai sabaki, its notes' Grounding label, a Watch video, then back down the stack
   await pg.evaluate(() => document.querySelector('main .chips a[data-tech="tai-sabaki"]').click()); await wait(700);
   const tech = await at();
   want('technique window', tech, { top: 'vd', vd: true, solo: false });
-  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="hanmi"]'); t.closest('details').open = true; t.click(); }); await wait();
-  want('video window → panel', await at(), { top: 'prd', pr: true, prk: 'hanmi', vd: true, solo: false });
+  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="grounding"]'); t.closest('details').open = true; t.click(); }); await wait();
+  want('video window → panel', await at(), { top: 'prd', pr: true, prk: 'grounding', vd: true, solo: false });
   const id2 = await pg.evaluate(() => document.querySelector('#prd .pr-vids .vid').dataset.u.match(/v=([\w-]{11})/)[1]);
   await pg.locator('#prd .pr-vids a.yt').first().click(); await wait(700);
   want('video window → panel → video', await at(), { top: 'vd', vd: true, solo: true, pr: true, v: id2 });
@@ -957,13 +961,13 @@ async function checkLayers(b) {
   await pg.goBack(); await wait(700);
   want('Back to the window', await at(), { top: 'vd', pr: false, vd: true, solo: false, head: tech.head });
   // a technique chip in the panel: the window switches to it; Back brings the panel back
-  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="hanmi"]'); t.closest('details').open = true; t.click(); }); await wait();
+  await pg.evaluate(() => { const t = document.querySelector('#vd details.tnote .ptag[data-pr="grounding"]'); t.closest('details').open = true; t.click(); }); await wait();
   await pg.evaluate(() => document.querySelector('#prd .chips a[data-tech]:not([data-tech="tai-sabaki"])').click()); await wait(700);
   const sw = await at();
   want('chip in the panel', sw, { top: 'vd', pr: false, vd: true, solo: false });
   if (sw.head === tech.head) fail('layers: a chip in the panel left the window on the same technique');
   await pg.goBack(); await wait(700);
-  want('Back from the chip', await at(), { top: 'prd', pr: true, prk: 'hanmi', vd: true, head: tech.head });
+  want('Back from the chip', await at(), { top: 'prd', pr: true, prk: 'grounding', vd: true, head: tech.head });
   await ctx.close();
   return 'principle layers';
 }

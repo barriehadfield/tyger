@@ -194,11 +194,15 @@ html.vd-open{overflow:hidden}
 .vd-ctl button:hover{background:#444}.vd-ctl button.on{background:#555;border-color:#777}
 .vd-play{min-width:38px}.vd-seek{flex:1;min-width:60px;accent-color:#e33;cursor:pointer;height:22px}.vd-now,.vd-dur{font-variant-numeric:tabular-nums;min-width:34px}
 .vd-rate{min-width:42px}.vd-rate.on{color:var(--or)}.vd-fs[hidden]{display:none}.vd-player:fullscreen{border-radius:0;max-height:none;aspect-ratio:auto}
-/* full screen: the player and the controls bar only */
-#vd .vd-in .vd-left:fullscreen{display:flex;flex-direction:column;gap:0;padding:0;margin:0;max-height:none;overflow:hidden;background:#000;border:0}
-#vd .vd-left:fullscreen>:not(.vd-player):not(.vd-ctl){display:none}
-#vd .vd-left:fullscreen .vd-player{flex:1 1 auto;min-height:0;max-height:none;aspect-ratio:auto;border-radius:0;position:static;order:0}
-#vd .vd-left:fullscreen .vd-ctl{flex:none;position:static;order:1;margin:0;padding:10px 16px 14px;background:#111}
+/* full screen: the player, then one bar: the controls, and Favourite and Not useful at its right end */
+#vd .vd-in .vd-left:fullscreen{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:0;margin:0;max-height:none;overflow:hidden;background:#000;border:0}
+#vd .vd-left:fullscreen>:not(.vd-player):not(.vd-ctl):not(.vd-np){display:none}
+#vd .vd-left:fullscreen .vd-player{grid-column:1/-1;grid-row:1;min-height:0;max-height:none;aspect-ratio:auto;border-radius:0;position:static}
+#vd .vd-left:fullscreen .vd-ctl{grid-column:1;grid-row:2;position:static;margin:0;padding:10px 16px 14px;background:#111}
+#vd .vd-left:fullscreen .vd-np{grid-column:2;grid-row:2;display:flex;margin:0;padding:10px 16px 14px 0;background:#111}
+#vd .vd-left:fullscreen .vd-npt{display:none}
+#vd .vd-left:fullscreen .vd-np .vd-fs{flex:none;background:#3a3a3a;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:16px;width:36px;height:32px;cursor:pointer}
+#vd .vd-left:fullscreen .vd-np .vd-fs:hover{background:#4a4a4a}
 .vd-head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .vd-title{flex:1;min-width:0;font-size:15px;line-height:1.4}.vd-title b{color:var(--ink)}.vd-title .src{color:var(--mute);font-size:13px}
 .vd-x{background:#3a3a3a;border:0;border-radius:8px;color:var(--ink);font-size:16px;width:34px;height:34px;cursor:pointer;flex:none}.vd-x:hover{background:#4a4a4a}
@@ -712,8 +716,8 @@ body.syl-unset #syllabus .syl-pills,body.syl-unset #syllabus .syl-stage{display:
 .pc-b:hover{border-color:#777}
 .pc-b:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .pc-n{font-weight:600;font-size:14.5px;color:#e6e0d4}
+.pr-only-l{color:var(--mute);font-size:13px;margin:0 0 8px}
 .pc-m{color:var(--mute);font-size:12.5px;line-height:1.45}
-.pc-x{color:#8a8a8a;font-size:11.5px;margin-top:3px;align-self:end}
 .pcard{scroll-margin-top:80px;min-height:0}
 #prd{position:fixed;inset:0 0 0 auto;margin:0;width:min(580px,100vw);height:100%;max-height:100%;max-width:100vw;border:0;border-left:1px solid var(--line);background:#2f2f2f;color:var(--ink);padding:22px 24px 48px;overflow:auto;box-shadow:-12px 0 30px rgba(0,0,0,.35)}
 #prd::backdrop{background:rgba(0,0,0,.45)}

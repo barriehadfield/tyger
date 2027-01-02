@@ -213,6 +213,21 @@ def video_table(f):
             f'<td data-label="Other styles">{cell(f["oth"], "other-style")}</td></tr></tbody></table></div>')
 
 
+def rl_before_avd(vs):
+    """Aikido Šiauliai (RL) always before Aikido Virtual Dojo (AVD), even when a pick or a 'first' id would put AVD
+    ahead (Barrie, Jan 2027): any AVD video before the last RL one moves to just after it, in its own order."""
+    rl = [i for i, v in enumerate(vs) if 'data-l="RL"' in v]
+    if not rl:
+        return vs
+    early = [i for i in range(rl[-1]) if 'data-l="AVD"' in vs[i] and i not in rl]
+    if not early:
+        return vs
+    keep = [i for i in range(len(vs)) if i not in early]
+    at = keep.index(rl[-1]) + 1
+    order = keep[:at] + early + keep[at:]
+    return [vs[i] for i in order]
+
+
 def fill_techniques(page):
     """File every video on the page under its techniques and put each technique's table in place of its marker.
     Skipped: the Techniques and By attack sections themselves, untagged videos, seminar rows and whole seminar
@@ -251,7 +266,7 @@ def fill_techniques(page):
             rank = lambda v: (next((i for i, x in enumerate(first) if f"v={x}" in v), len(first)),
                               0 if any(f"v={x}" in v for x in PICKS) else 1,
                               next((n for k, n in lead.items() if k in v), len(lead)))
-            f = {c: sorted(vs, key=rank) for c, vs in f.items()}
+            f = {c: rl_before_avd(sorted(vs, key=rank)) for c, vs in f.items()}
             f["oth"] = f["oth"][:OTH_MAX]  # other styles: at most 10 per technique (Barrie, Dec 2026)
             page = page.replace(wrap(TECH, t.key), video_table(f), 1)
     return page

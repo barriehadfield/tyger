@@ -201,6 +201,17 @@
     fsBox = q('.vd-left'),
     fsOK = !!(fsBox.requestFullscreen || fsBox.webkitRequestFullscreen);
   bfs.hidden = !fsOK;
+  // in full screen the button moves to the end of the bar, after the marks, as a ✕ that leaves full screen; back in
+  // the controls bar as ⛶ when it ends (Barrie, Jan 2027)
+  function fsMove() {
+    var on = (document.fullscreenElement || document.webkitFullscreenElement) === fsBox;
+    if (on) np.appendChild(bfs);
+    else ctl.appendChild(bfs);
+    bfs.textContent = on ? '\u2715' : '\u26f6';
+    bfs.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+  }
+  document.addEventListener('fullscreenchange', fsMove);
+  document.addEventListener('webkitfullscreenchange', fsMove);
   bfs.onclick = function () {
     if (document.fullscreenElement || document.webkitFullscreenElement) {
       (document.exitFullscreen || document.webkitExitFullscreen).call(document);

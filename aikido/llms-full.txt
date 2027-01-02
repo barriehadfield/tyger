@@ -1,6 +1,6 @@
 # Takemusu video library
 
-> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2027-01-01).
+> A free library of aikido videos from teachers and dojos, sorted by technique and by grade for two syllabuses: Traditional Aikido Europe (Iwama) and Takemusu Aikido Kai. Source: https://tyger.com/aikido/ (updated 2027-01-02).
 
 Each technique below has its names, what it means, short notes with numbered sources, and its videos grouped by style: Iwama (the Morihiro Saito line), Kai (Takemusu Aikido Kai, from Suzuki Toshinobu) and other styles. Each video gives its YouTube channel. The videos belong to their owners; the notes paraphrase the sources cited. Learn aikido from a qualified teacher.
 
@@ -122,9 +122,9 @@ Seiza is the kneeling position from which suwari waza is done, and shikko is wal
 [1]: Aikido dictionary (Takemusu Iwama Aikido Europe) <https://takemusu-iwama-aikido.org/aikido-dictionary/>
 
 Videos, Iwama:
-- [how to move on the knees](https://www.youtube.com/watch?v=llR8Na5uecQ) (@AikidoVirtualDojo)
 - [shikko (knee walking)](https://www.youtube.com/watch?v=xIFFFSfYF14) (@usdc.rokasleo)
 - [seiza, how to sit](https://www.youtube.com/watch?v=bAJSawy-_Ys) (@usdc.rokasleo)
+- [how to move on the knees](https://www.youtube.com/watch?v=llR8Na5uecQ) (@AikidoVirtualDojo)
 - [seiza, bowing and shikko](https://www.youtube.com/watch?v=StyOBgg6j3w) (@nickregnier1)
 
 Videos, Kai:
@@ -157,8 +157,8 @@ Key points:
 [6]: Interview with Bill Witt (Aikido Journal) <https://aikidojournal.com/2004/06/25/interview-with-bill-witt/>
 
 Videos, Iwama:
-- [suwari waza ryote dori kokyu ho](https://www.youtube.com/watch?v=4YzDVWWrTYs) (@AikidoVirtualDojo)
 - [kokyu ho, technique and philosophy](https://www.youtube.com/watch?v=eue9IptiGms) (@usdc.rokasleo)
+- [suwari waza ryote dori kokyu ho](https://www.youtube.com/watch?v=4YzDVWWrTYs) (@AikidoVirtualDojo)
 - [morote dori kokyu ho](https://www.youtube.com/watch?v=P2sUiaDm3KQ) (@AikidoTakemusu)
 - [morote dori, how to hold](https://www.youtube.com/watch?v=ZzZxKSVhKS4) (@AikidoTakemusu)
 - [morote dori kokyu ho with variations, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=UEEpzGy5Mq4) (@TakemusuAikidoNL)
@@ -955,6 +955,8 @@ Key points:
 [3]: A brief commentary on the organisation of Aikido weapons (Jason Wotherspoon) (Aikido Australia, Takemusu Aiki Association) <https://aikidoaus.com.au/library/organisation-of-aikido-weapons/>
 
 Videos, Iwama:
+- [bokken basics and ken suburi 1, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=jcjvjPuGF1I) (@TAKEMUSUAIKIDO)
+- [ken suburi 2 and 3, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ToI5ZwhjUNw) (@TAKEMUSUAIKIDO)
 - [ken suburi 1–3, instruction](https://www.youtube.com/watch?v=5yAA5oKVQgY) (@TakemusuAikidoNL)
 - [zengo giri, shiho giri, happo giri, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=vs157f6dlXs) (@TakemusuAikidoNL)
 - [solo bokken slicing, Michael Ormerod](https://www.youtube.com/watch?v=T40Sa6WPbpg) (@chetvalleyaikido)
@@ -967,7 +969,6 @@ Videos, Iwama:
 - [ken suburi 4–7, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=6keXUcYUE3M) (@TakemusuAikidoNL)
 - [ken suburi 4–5](https://www.youtube.com/watch?v=R11TOm4lBy4) (@AikidoVirtualDojo)
 - [bokken suburi 1–7, full video, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=aV0shvq8HnM) (@TAKEMUSUAIKIDO)
-- [ken suburi 2 and 3, Lewis Bernaldo de Quiros](https://www.youtube.com/watch?v=ToI5ZwhjUNw) (@TAKEMUSUAIKIDO)
 - [Saito Sensei, 7 suburi in slow motion](https://www.youtube.com/watch?v=LGFRQp-GSDE) (@TAKEMUSUAIKIDO)
 - [ken suburi 6–7](https://www.youtube.com/watch?v=LUGvMsiWtFw) (@AikidoVirtualDojo)
 - [ken suburi 1–3, tutorial](https://www.youtube.com/watch?v=2sLLhWPiyiY) (@nickregnier1)

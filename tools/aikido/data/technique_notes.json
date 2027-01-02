@@ -120,7 +120,7 @@
   ],
   "principles": [
    "tai-sabaki",
-   "hanmi",
+   "grounding",
    "awase",
    "maai"
   ]
@@ -247,7 +247,7 @@
   ],
   "principles": [
    "ukemi",
-   "relaxation",
+   "grounding",
    "musubi"
   ]
  },
@@ -350,7 +350,7 @@
   ],
   "principles": [
    "kokyu-ryoku",
-   "relaxation",
+   "grounding",
    "kihon"
   ]
  },
@@ -449,7 +449,7 @@
   ],
   "principles": [
    "kihon",
-   "irimi",
+   "maai",
    "atemi",
    "kuzushi"
   ]
@@ -757,7 +757,7 @@
    }
   ],
   "principles": [
-   "irimi",
+   "maai",
    "kuzushi",
    "musubi",
    "atemi"
@@ -793,7 +793,7 @@
    }
   ],
   "principles": [
-   "irimi",
+   "maai",
    "kokyu-ryoku",
    "kuzushi"
   ]
@@ -974,7 +974,7 @@
   ],
   "principles": [
    "kuzushi",
-   "irimi",
+   "maai",
    "kokyu-ryoku"
   ]
  },
@@ -1048,7 +1048,7 @@
   ],
   "principles": [
    "kokyu-ryoku",
-   "irimi",
+   "maai",
    "ukemi"
   ]
  },
@@ -1107,7 +1107,7 @@
    }
   ],
   "principles": [
-   "irimi",
+   "maai",
    "kuzushi",
    "ukemi"
   ]
@@ -1277,7 +1277,6 @@
   ],
   "principles": [
    "maai",
-   "irimi",
    "zanshin",
    "budo"
   ]
@@ -1319,8 +1318,7 @@
   ],
   "principles": [
    "maai",
-   "awase",
-   "irimi"
+   "awase"
   ]
  },
  "tanto-dori": {
@@ -1359,6 +1357,7 @@
   ],
   "principles": [
    "maai",
+   "mushin",
    "zanshin",
    "budo"
   ]
@@ -1442,7 +1441,7 @@
   "principles": [
    "kihon",
    "riai",
-   "hanmi",
+   "tai-sabaki",
    "kokyu-ryoku"
   ]
  },
@@ -1557,7 +1556,7 @@
   "principles": [
    "kihon",
    "riai",
-   "hanmi"
+   "tai-sabaki"
   ]
  },
  "jo-kata": {
@@ -1615,7 +1614,7 @@
    }
   ],
   "principles": [
-   "hanmi",
+   "tai-sabaki",
    "riai",
    "zanshin"
   ]
@@ -1733,7 +1732,7 @@
    }
   ],
   "principles": [
-   "relaxation",
+   "grounding",
    "kokyu-ryoku"
   ]
  },
@@ -1806,7 +1805,6 @@
   ],
   "principles": [
    "maai",
-   "irimi",
    "kokyu-ryoku"
   ]
  },
@@ -1831,6 +1829,7 @@
   ],
   "principles": [
    "zanshin",
+   "mushin",
    "musubi",
    "tai-sabaki"
   ]
@@ -1884,9 +1883,9 @@
   ],
   "principles": [
    "takemusu-aiki",
+   "mushin",
    "levels-of-practice",
-   "zanshin",
-   "awase"
+   "zanshin"
   ]
  },
  "buki-dori": {
@@ -1939,7 +1938,6 @@
   ],
   "principles": [
    "maai",
-   "irimi",
    "budo"
   ]
  }

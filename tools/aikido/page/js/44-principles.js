@@ -150,10 +150,17 @@ document.addEventListener(
   },
   true
 );
-// an address naming a principle (#pr-kihon) opens its panel
+// an address naming a principle (#pr-kihon) opens its panel; principles merged into others (Jan 2027) keep their addresses
+var PR_MOVED = { hanmi: 'tai-sabaki', irimi: 'maai', relaxation: 'grounding' };
 window.addEventListener('load', function () {
-  var m = /^#pr-([\w-]+)$/.exec(location.hash),
-    c = m && document.getElementById('pr-' + m[1]);
+  var m = /^#pr-([\w-]+)$/.exec(location.hash);
+  if (m && PR_MOVED[m[1]]) {
+    m[1] = PR_MOVED[m[1]];
+    try {
+      history.replaceState(history.state, '', '#pr-' + m[1]);
+    } catch (_) {}
+  }
+  var c = m && document.getElementById('pr-' + m[1]);
   if (c && c.classList.contains('pcard')) {
     c.scrollIntoView({ block: 'center' });
     openPrinciple(m[1], true);
